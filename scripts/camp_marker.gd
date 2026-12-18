@@ -1,6 +1,14 @@
 extends Control
 
 # Çadır ve sıcak fener ışığı: tamamen yerel vektör çizimi.
+var reached: bool = false
+
+func set_reached(value: bool) -> void:
+	if reached == value:
+		return
+	reached = value
+	queue_redraw()
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -11,6 +19,10 @@ func _draw() -> void:
 	var cy := size.y * 0.53
 	# Zemindeki kamp gölgesi
 	draw_colored_polygon(PackedVector2Array([Vector2(cx - 14.0, cy + 8.0), Vector2(cx - 9.0, cy + 5.0), Vector2(cx + 10.0, cy + 5.0), Vector2(cx + 14.0, cy + 8.0), Vector2(cx + 9.0, cy + 12.0), Vector2(cx - 9.0, cy + 12.0)]), Color("#171c20"))
+	# Ulaşılan kampta taş halkası ve daha parlak ışık
+	if reached:
+		draw_arc(Vector2(cx, cy + 5.0), 15.0, PI, TAU, 24, Color("#d9a46b"), 1.8)
+		draw_circle(Vector2(cx + 13.0, cy - 4.0), 9.0, Color(1.0, 0.48, 0.18, 0.13))
 	# Çadır gövdesi
 	var tent := PackedVector2Array([
 		Vector2(cx - 13.0, cy + 7.0),
@@ -27,7 +39,7 @@ func _draw() -> void:
 		Vector2(cx + 4.0, cy + 7.0)
 	]), Color("#342b2b"))
 	# Fener ve yumuşak ışık halesi
-	draw_circle(Vector2(cx + 13.0, cy - 4.0), 6.0, Color(1.0, 0.62, 0.32, 0.16))
+	draw_circle(Vector2(cx + 13.0, cy - 4.0), 6.0, Color(1.0, 0.62, 0.32, 0.28 if reached else 0.16))
 	draw_line(Vector2(cx + 13.0, cy - 9.0), Vector2(cx + 13.0, cy - 7.0), Color("#d7c4ad"), 1.4)
 	draw_rect(Rect2(cx + 10.5, cy - 7.0, 5.0, 8.0), Color("#d99a55"))
 	draw_line(Vector2(cx + 13.0, cy - 5.0), Vector2(cx + 13.0, cy - 1.0), Color("#ffe0a0"), 1.2)
