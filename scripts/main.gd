@@ -43,20 +43,20 @@ func _build_interface() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 18)
-	margin.add_theme_constant_override("margin_right", 18)
-	margin.add_theme_constant_override("margin_top", 14)
-	margin.add_theme_constant_override("margin_bottom", 14)
+	margin.add_theme_constant_override("margin_left", 10)
+	margin.add_theme_constant_override("margin_right", 10)
+	margin.add_theme_constant_override("margin_top", 8)
+	margin.add_theme_constant_override("margin_bottom", 8)
 	add_child(margin)
 
 	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 10)
+	layout.add_theme_constant_override("separation", 6)
 	margin.add_child(layout)
 
 	var title := Label.new()
 	title.text = "ZORLU DAĞ  •  TOUGH MOUNTAIN"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 25)
+	title.add_theme_font_size_override("font_size", 21)
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
 	layout.add_child(title)
 
@@ -69,7 +69,7 @@ func _build_interface() -> void:
 
 	var info := HBoxContainer.new()
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	info.add_theme_constant_override("separation", 28)
+	info.add_theme_constant_override("separation", 14)
 	layout.add_child(info)
 
 	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 15)
@@ -89,10 +89,10 @@ func _build_interface() -> void:
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		var tile := Button.new()
-		tile.custom_minimum_size = Vector2(54, 48)
+		tile.custom_minimum_size = Vector2(42, 38)
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tile.add_theme_font_size_override("font_size", 19)
+		tile.add_theme_font_size_override("font_size", 16)
 		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
 		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
 		tile.pressed.connect(_on_tile_pressed.bind(i))
@@ -106,13 +106,13 @@ func _build_interface() -> void:
 
 	mode_button = Button.new()
 	mode_button.text = "Bayrak: Kapalı"
-	mode_button.custom_minimum_size = Vector2(170, 46)
+	mode_button.custom_minimum_size = Vector2(145, 40)
 	mode_button.pressed.connect(_toggle_flag_mode)
 	controls.add_child(mode_button)
 
 	var restart_button := Button.new()
 	restart_button.text = "Yeni Deneme"
-	restart_button.custom_minimum_size = Vector2(170, 46)
+	restart_button.custom_minimum_size = Vector2(145, 40)
 	restart_button.pressed.connect(_new_attempt)
 	controls.add_child(restart_button)
 
@@ -120,7 +120,7 @@ func _build_interface() -> void:
 	note.text = "Kareler arasında yalnızca komşu adımlar atılır. Çadırlar ilerlemeni kaydeder; zirveye ulaş."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_font_size_override("font_size", 12)
+	note.add_theme_font_size_override("font_size", 10)
 	note.add_theme_color_override("font_color", Color("#aab2bd"))
 	layout.add_child(note)
 
