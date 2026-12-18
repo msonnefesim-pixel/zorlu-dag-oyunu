@@ -243,6 +243,8 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if mines[index]:
+		if player_index >= 0 and player_index < climber_markers.size():
+			climber_markers[player_index].call("play_hit_effect")
 		lives -= 1
 		if lives <= 0:
 			attempt_points = int(floor(float(attempt_points) * 0.5))
