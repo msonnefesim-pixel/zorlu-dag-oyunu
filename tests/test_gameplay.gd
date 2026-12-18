@@ -75,7 +75,7 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", summit)
 	assert(bool(game.get("game_over")), "Zirveye ulaşınca seviye tamamlanmalı.")
 	assert(game.get("completed_levels").has(0), "İlk seviye tamamlandı olarak kaydedilmeli.")
-	assert(int(game.get("banked_points")) == 665, "Zirve ödülü doğru puana eklenmeli.")
+	assert(int(game.get("banked_points")) == 675, "Zirve ödülü ve güvenli adım puanı doğru eklenmeli.")
 	var next_button: Button = game.get("attempt_button")
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")
 	assert(Progression.get_next_unlocked_level(game.get("completed_levels")) == 1, "İlk seviye sonrası ikinci seviye sıradaki olmalı.")
