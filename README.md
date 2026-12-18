@@ -53,7 +53,8 @@ Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu i�
 
 1. **Godot validation** iş akışı; proje açılışını, 7×7 harita testlerini, yerel kayıt testlerini, 40 seviye ilerleme testlerini ve ana sahnenin açılmasını kontrol eder.
 2. **Android debug APK** iş akışı; Android test APK'sını üretir.
-3. Başarılı Android iş akışında **Artifacts** bölümünden `ZORLU-DAG-Android-Debug` paketini indir.
+3. **Web game deploy** iş akışı; Godot Web sürümünü üretir ve GitHub Pages'e yayınlar. Chrome üzerinden açılabilir; PWA kurulumu desteklenir.
+4. Başarılı Android iş akışında **Artifacts** bölümünden `ZORLU-DAG-Android-Debug` paketini indir.
 
 Bu debug APK yalnızca test içindir; Google Play'e yüklenmeye hazır üretim paketi değildir.
 
