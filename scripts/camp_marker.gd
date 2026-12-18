@@ -10,7 +10,7 @@ func _draw() -> void:
 	var cx := size.x * 0.5
 	var cy := size.y * 0.53
 	# Zemindeki kamp gölgesi
-	draw_ellipse(Vector2(cx, cy + 9.0), Vector2(14.0, 4.0), Color("#171c20"))
+	draw_colored_polygon(PackedVector2Array([Vector2(cx - 14.0, cy + 8.0), Vector2(cx - 9.0, cy + 5.0), Vector2(cx + 10.0, cy + 5.0), Vector2(cx + 14.0, cy + 8.0), Vector2(cx + 9.0, cy + 12.0), Vector2(cx - 9.0, cy + 12.0)]), Color("#171c20"))
 	# Çadır gövdesi
 	var tent := PackedVector2Array([
 		Vector2(cx - 13.0, cy + 7.0),
@@ -29,5 +29,5 @@ func _draw() -> void:
 	# Fener ve yumuşak ışık halesi
 	draw_circle(Vector2(cx + 13.0, cy - 4.0), 6.0, Color(1.0, 0.62, 0.32, 0.16))
 	draw_line(Vector2(cx + 13.0, cy - 9.0), Vector2(cx + 13.0, cy - 7.0), Color("#d7c4ad"), 1.4)
-	draw_rounded_rect(Rect2(cx + 10.5, cy - 7.0, 5.0, 8.0), 1.5, Color("#d99a55"))
+	draw_rect(Rect2(cx + 10.5, cy - 7.0, 5.0, 8.0), Color("#d99a55"))
 	draw_line(Vector2(cx + 13.0, cy - 5.0), Vector2(cx + 13.0, cy - 1.0), Color("#ffe0a0"), 1.2)
