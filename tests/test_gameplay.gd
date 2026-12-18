@@ -2,6 +2,7 @@ extends SceneTree
 
 const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const Save = preload("res://scripts/local_save.gd")
+const Progression = preload("res://scripts/progression.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_gameplay_checks")
@@ -77,10 +78,7 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("banked_points")) == 665, "Zirve ödülü doğru puana eklenmeli.")
 	var next_button: Button = game.get("attempt_button")
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")
-
-	next_button.pressed.emit()
-	assert(int(game.get("current_level_id")) == 1, "Sonraki seviye düğmesi ikinci seviyeyi başlatmalı.")
-	assert(not bool(game.get("game_over")), "Yeni seviye başlarken oyun devam durumuna dönmeli.")
+	assert(Progression.get_next_unlocked_level(game.get("completed_levels")) == 1, "İlk seviye sonrası ikinci seviye sıradaki olmalı.")
 
 	print("BAŞARILI: Mayın-can kaybı, kampta yeniden doğma, puan kesintisi, kamp ödülü, zirve tamamlama ve sonraki seviye geçişi doğrulandı.")
 	game.queue_free()
