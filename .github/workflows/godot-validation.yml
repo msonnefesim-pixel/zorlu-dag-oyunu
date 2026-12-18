@@ -39,5 +39,8 @@ jobs:
       - name: Run fog of war tests
         run: godot --headless --path . --script tests/test_fog.gd
 
+      - name: Run full gameplay loop tests
+        run: godot --headless --path . --script tests/test_gameplay.gd
+
       - name: Launch game scene smoke test
         run: godot --headless --path . --quit-after 5
