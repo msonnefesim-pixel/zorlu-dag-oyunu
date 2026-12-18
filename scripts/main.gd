@@ -168,7 +168,15 @@ func _toggle_flag_mode() -> void:
 	status_label.text = "Bayrak koyma modu." if flag_mode else "Tırmanış moduna döndün."
 
 func _on_tile_pressed(index: int) -> void:
-	if game_over or revealed[index]:
+	if game_over:
+		return
+
+	if revealed[index]:
+		if not flag_mode and _is_adjacent(player_index, index):
+			player_index = index
+			status_label.text = "Açık güvenli zeminde ilerledin."
+			_refresh_board()
+			_save_progress()
 		return
 
 	if flag_mode:
@@ -252,7 +260,7 @@ func _refresh_header() -> void:
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
-		tile.disabled = game_over or revealed[i]
+		tile.disabled = game_over
 		if revealed[i]:
 			var clue: String = str(_count_neighbour_mines(i))
 			if camp_indices.has(i):
