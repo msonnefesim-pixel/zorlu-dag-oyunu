@@ -6,49 +6,59 @@ const DEFAULT_MINE_COUNT: int = 7
 const MAX_GENERATION_ATTEMPTS: int = 2500
 const Solver = preload("res://scripts/logic_solver.gd")
 
-# İlk bölümün güvenli ana tırmanış omurgası: alt merkezden zirveye.
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return (board_size - 1) * board_size + int(board_size / 2)
 
+# Her haritada aynı başlangıç ve zirve korunur; aradaki güvenli rota değişir.
+# Her adım bir üst sıraya ve en fazla bir sütun yana ilerler.
 static func get_route_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int]:
 	var center_col: int = int(board_size / 2)
-	var route: Array[int] = []
-	for row in range(board_size - 1, -1, -1):
-		route.append(row * board_size + center_col)
+	var current_col: int = center_col
+	var route: Array[int] = [get_start_index(board_size)]
+	for row in range(board_size - 1, 0, -1):
+		var next_row: int = row - 1
+		var options: Array[int] = []
+		for delta in [-1, 0, 1]:
+			var candidate_col: int = current_col + delta
+			if candidate_col < 0 or candidate_col >= board_size:
+				continue
+			if abs(center_col - candidate_col) > next_row:
+				continue
+			options.append(candidate_col)
+		options.shuffle()
+		current_col = int(options[0])
+		route.append(next_row * board_size + current_col)
 	return route
 
-static func get_camp_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int]:
-	var route: Array[int] = get_route_indices(board_size)
+static func get_camp_indices(route: Array[int]) -> Array[int]:
 	var camps: Array[int] = []
 	if route.size() >= 5:
-		camps.append(route[2])
-		camps.append(route[4])
+		camps.append(route[int(route.size() / 3)])
+		camps.append(route[int(route.size() * 2 / 3)])
 	return camps
 
 static func get_summit_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return int(board_size / 2)
 
-# Ana rota ve kamplar güvenlidir. Diğer kareler rastgele mayın dağılımına açıktır.
-# Yalnızca tahminsiz ve oyuncunun güvenli adımlarla ilerleyebildiği haritalar kabul edilir.
 static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEFAULT_MINE_COUNT) -> Dictionary:
 	var total_cells: int = board_size * board_size
 	var start_index: int = get_start_index(board_size)
 	if board_size < 5 or mine_count < 1 or mine_count >= total_cells - board_size:
 		return {"success": false, "reason": "Geçersiz tahta veya mayın sayısı."}
 
-	var safe_route: Array[int] = get_route_indices(board_size)
-	var safe_set: Dictionary = {}
-	for cell in safe_route:
-		safe_set[cell] = true
-
-	var candidates: Array[int] = []
-	for cell in range(total_cells):
-		if not safe_set.has(cell):
-			candidates.append(cell)
-	if mine_count > candidates.size():
-		return {"success": false, "reason": "Mayın sayısı güvenli rota için fazla."}
-
 	for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
+		var safe_route: Array[int] = get_route_indices(board_size)
+		var safe_set: Dictionary = {}
+		for cell in safe_route:
+			safe_set[cell] = true
+
+		var candidates: Array[int] = []
+		for cell in range(total_cells):
+			if not safe_set.has(cell):
+				candidates.append(cell)
+		if mine_count > candidates.size():
+			return {"success": false, "reason": "Mayın sayısı güvenli rota için fazla."}
+
 		candidates.shuffle()
 		var mines: Array = []
 		for cell in range(total_cells):
@@ -61,7 +71,7 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 				"success": true,
 				"mines": mines,
 				"start_index": start_index,
-				"camp_indices": get_camp_indices(board_size),
+				"camp_indices": get_camp_indices(safe_route),
 				"summit_index": get_summit_index(board_size),
 				"safe_route": safe_route,
 				"attempts": attempt,
