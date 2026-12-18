@@ -2,6 +2,7 @@ extends Control
 
 const BOARD_SIZE: int = 7
 const MINE_COUNT: int = 7
+const Generator = preload("res://scripts/board_generator.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -120,7 +121,7 @@ func _make_label(value: String, font_size: int) -> Label:
 	return label
 
 func _new_attempt() -> void:
-	var generated: Dictionary = BoardGenerator.generate(BOARD_SIZE, MINE_COUNT)
+	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
 	if not bool(generated.get("success", false)):
 		status_label.text = "Çözülebilir harita üretilemedi. Yeniden dene."
 		return
