@@ -18,7 +18,8 @@ Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu i�
 - İlk bölüm için iki güvenli kamp ve zirve noktası.
 - İki can; iki can bitince son kamp noktasına dönüş.
 - Yalnızca mevcut denemede kazanılan puanın yarısı kaybedilir.
-- Cihazda sürümlü yerel kayıt; harita ve oyuncu konumu korunur.
+- Cihazda sürümlü yerel kayıt; harita, sis keşfi ve oyuncu konumu korunur.
+- Oyuncunun çevresindeki iki karelik keşif alanı; keşfedilen bölgeler kalıcı olarak açık kalır.
 - Dört dağ / 40 seviye ilerleme modeli ve seviye kilidi açma.
 - Ana menüden dört dağ seçimine, oradan 10 seviyelik dağ rotasına geçiş.
 - Tamamlanan seviyeler yeniden oynanabilir; kilitli dağ ve seviyeler seçilemez.
@@ -27,7 +28,7 @@ Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu i�
 ## Henüz yapılacaklar
 
 - İzometrik 3B dağ dünya haritası ve görsel rota/harita sanat çalışması.
-- Sis/görüş alanı, gerçek tırmanıcı ve kamp animasyonları.
+- Gerçek tırmanıcı ve kamp animasyonları.
 - İzometrik 3B dağ ortamı.
 - Başarımlar, gizli başarımlar, karakter ve kozmetik sistemi.
 - Ses efektleri, ayarlar ve erişilebilirlik.
