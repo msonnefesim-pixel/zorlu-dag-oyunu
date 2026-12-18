@@ -1,10 +1,12 @@
 extends Control
 
 const MOUNTAIN_SCENE: PackedScene = preload("res://scenes/mountain_map.tscn")
+const VersionBadge = preload("res://scripts/version_badge.gd")
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_menu()
+	VersionBadge.add_to(self)
 
 func _draw() -> void:
 	var s := size
