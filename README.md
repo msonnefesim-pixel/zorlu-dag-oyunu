@@ -20,11 +20,13 @@ Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu i�
 - Yalnızca mevcut denemede kazanılan puanın yarısı kaybedilir.
 - Cihazda sürümlü yerel kayıt; harita ve oyuncu konumu korunur.
 - Dört dağ / 40 seviye ilerleme modeli ve seviye kilidi açma.
+- Ana menüden dört dağ seçimine, oradan 10 seviyelik dağ rotasına geçiş.
+- Tamamlanan seviyeler yeniden oynanabilir; kilitli dağ ve seviyeler seçilemez.
 - Yatay telefon ekranlarına uyarlanmış 7×7 prototip arayüzü.
 
 ## Henüz yapılacaklar
 
-- Görsel dağ dünya haritası ve 40 seviyelik seviye seçimi.
+- İzometrik 3B dağ dünya haritası ve görsel rota/harita sanat çalışması.
 - Sis/görüş alanı, gerçek tırmanıcı ve kamp animasyonları.
 - İzometrik 3B dağ ortamı.
 - Başarımlar, gizli başarımlar, karakter ve kozmetik sistemi.
