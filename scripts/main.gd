@@ -3,14 +3,20 @@ extends Control
 const BOARD_SIZE: int = 7
 const MINE_COUNT: int = 7
 const Generator = preload("res://scripts/board_generator.gd")
+const Save = preload("res://scripts/local_save.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
 var flagged: Array[bool] = []
+var camp_indices: Array[int] = []
+var reached_camps: Array[int] = []
 var player_index: int = -1
+var checkpoint_index: int = -1
+var summit_index: int = -1
 var flag_mode: bool = false
 var lives: int = 2
-var points: int = 0
+var attempt_points: int = 0
+var banked_points: int = 0
 var game_over: bool = false
 
 var board_grid: GridContainer
@@ -22,7 +28,8 @@ var tile_buttons: Array[Button] = []
 
 func _ready() -> void:
 	_build_interface()
-	_new_attempt()
+	if not _load_saved_game():
+		_new_attempt()
 
 func _build_interface() -> void:
 	var background := ColorRect.new()
@@ -106,7 +113,7 @@ func _build_interface() -> void:
 	controls.add_child(restart_button)
 
 	var note := Label.new()
-	note.text = "Yalnızca bulunduğun karenin çevresindeki 8 komşu kareyi seçebilirsin. Harita tahmin gerektirmeyecek şekilde üretilir."
+	note.text = "Kareler arasında yalnızca komşu adımlar atılır. Çadırlar ilerlemeni kaydeder; zirveye ulaş."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 12)
@@ -123,28 +130,35 @@ func _make_label(value: String, font_size: int) -> Label:
 func _new_attempt() -> void:
 	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
 	if not bool(generated.get("success", false)):
-		status_label.text = "Çözülebilir harita üretilemedi. Yeniden dene."
+		status_label.text = "Çözülebilir rota üretilemedi. Yeniden deneyebilirsin."
 		return
 
 	mines.clear()
 	revealed.clear()
 	flagged.clear()
+	camp_indices.clear()
+	reached_camps.clear()
 	var generated_mines: Array = generated["mines"]
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		mines.append(bool(generated_mines[i]))
 		revealed.append(false)
 		flagged.append(false)
 
+	for camp in generated["camp_indices"]:
+		camp_indices.append(int(camp))
 	player_index = int(generated["start_index"])
+	checkpoint_index = player_index
+	summit_index = int(generated["summit_index"])
 	revealed[player_index] = true
 	flag_mode = false
 	lives = 2
-	points = 0
+	attempt_points = 0
 	game_over = false
-	status_label.text = "Yeni harita hazır (%d deneme). Komşu bir kare seç." % int(generated["attempts"])
+	status_label.text = "Yeni rota hazır (%d üretim denemesi). Komşu bir kare seç." % int(generated["attempts"])
 	mode_button.text = "Bayrak: Kapalı"
 	_refresh_header()
 	_refresh_board()
+	_save_progress()
 
 func _toggle_flag_mode() -> void:
 	if game_over:
@@ -159,6 +173,7 @@ func _on_tile_pressed(index: int) -> void:
 
 	if flag_mode:
 		flagged[index] = not flagged[index]
+		_save_progress()
 		_refresh_board()
 		return
 
@@ -173,22 +188,40 @@ func _on_tile_pressed(index: int) -> void:
 	if mines[index]:
 		lives -= 1
 		if lives <= 0:
-			game_over = true
-			status_label.text = "İki canını da kaybettin. Yeni deneme başlatabilirsin."
+			attempt_points = int(floor(float(attempt_points) * 0.5))
+			player_index = checkpoint_index
+			lives = 2
+			status_label.text = "İki can tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
 		else:
-			status_label.text = "Mayın! Bir can kaybettin. Bulunduğun karede kaldın."
+			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
 	else:
 		revealed[index] = true
 		player_index = index
-		points += 10
+		attempt_points += 10
 		var clue: int = _count_neighbour_mines(index)
-		status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
-		if _all_safe_tiles_revealed():
+		if camp_indices.has(index):
+			_reach_camp(index)
+		elif index == summit_index:
+			banked_points += attempt_points + 500
+			attempt_points = 0
 			game_over = true
-			status_label.text = "ZİRVE SENİN! İlk prototip parkurunu tamamladın."
+			status_label.text = "ZİRVE SENİN! Seviye tamamlandı. +500 zirve ödülü!"
+		else:
+			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
 
 	_refresh_header()
 	_refresh_board()
+	_save_progress()
+
+func _reach_camp(index: int) -> void:
+	checkpoint_index = index
+	if not reached_camps.has(index):
+		reached_camps.append(index)
+		banked_points += attempt_points + 100
+		attempt_points = 0
+		status_label.text = "KAMPA ULAŞTIN! +100 kamp ödülü. İlerlemen güvenceye alındı."
+	else:
+		status_label.text = "Kamp noktasına döndün. Burası yeni kontrol noktan."
 
 func _is_adjacent(from_index: int, to_index: int) -> bool:
 	var from_row: int = int(from_index / BOARD_SIZE)
@@ -196,12 +229,6 @@ func _is_adjacent(from_index: int, to_index: int) -> bool:
 	var to_row: int = int(to_index / BOARD_SIZE)
 	var to_col: int = to_index % BOARD_SIZE
 	return abs(from_row - to_row) <= 1 and abs(from_col - to_col) <= 1
-
-func _all_safe_tiles_revealed() -> bool:
-	for i in range(mines.size()):
-		if not mines[i] and not revealed[i]:
-			return false
-	return true
 
 func _count_neighbour_mines(index: int) -> int:
 	var row: int = int(index / BOARD_SIZE)
@@ -220,14 +247,21 @@ func _count_neighbour_mines(index: int) -> int:
 
 func _refresh_header() -> void:
 	lives_label.text = "Can: %d" % lives
-	points_label.text = "Puan: %d" % points
+	points_label.text = "Puan: %d" % (banked_points + attempt_points)
 
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
 		tile.disabled = game_over or revealed[i]
 		if revealed[i]:
-			tile.text = str(_count_neighbour_mines(i))
+			var clue: String = str(_count_neighbour_mines(i))
+			if camp_indices.has(i):
+				clue = "⛺ " + clue
+			elif i == summit_index:
+				clue = "⚑ " + clue
+			if i == player_index:
+				clue = "◆ " + clue
+			tile.text = clue
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", Color("#17202a"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
@@ -242,6 +276,76 @@ func _refresh_board() -> void:
 			tile.text = ""
 			tile.modulate = Color.WHITE
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#343e49")))
+
+func _save_progress() -> void:
+	if mines.size() != BOARD_SIZE * BOARD_SIZE:
+		return
+	var mine_bytes := PackedByteArray()
+	var revealed_bytes := PackedByteArray()
+	var flagged_bytes := PackedByteArray()
+	for i in range(mines.size()):
+		mine_bytes.append(1 if mines[i] else 0)
+		revealed_bytes.append(1 if revealed[i] else 0)
+		flagged_bytes.append(1 if flagged[i] else 0)
+	Save.save_game({
+		"board_size": BOARD_SIZE,
+		"mine_count": MINE_COUNT,
+		"mines": mine_bytes,
+		"revealed": revealed_bytes,
+		"flagged": flagged_bytes,
+		"camp_indices": camp_indices,
+		"reached_camps": reached_camps,
+		"player_index": player_index,
+		"checkpoint_index": checkpoint_index,
+		"summit_index": summit_index,
+		"lives": lives,
+		"attempt_points": attempt_points,
+		"banked_points": banked_points,
+		"game_over": game_over
+	})
+
+func _load_saved_game() -> bool:
+	var data: Dictionary = Save.load_game()
+	if data.is_empty() or int(data.get("board_size", 0)) != BOARD_SIZE:
+		return false
+	var saved_mines = data.get("mines", PackedByteArray())
+	var saved_revealed = data.get("revealed", PackedByteArray())
+	var saved_flagged = data.get("flagged", PackedByteArray())
+	if not (saved_mines is PackedByteArray) or not (saved_revealed is PackedByteArray) or not (saved_flagged is PackedByteArray):
+		return false
+	if saved_mines.size() != BOARD_SIZE * BOARD_SIZE or saved_revealed.size() != BOARD_SIZE * BOARD_SIZE or saved_flagged.size() != BOARD_SIZE * BOARD_SIZE:
+		return false
+
+	mines.clear()
+	revealed.clear()
+	flagged.clear()
+	for i in range(BOARD_SIZE * BOARD_SIZE):
+		mines.append(saved_mines[i] == 1)
+		revealed.append(saved_revealed[i] == 1)
+		flagged.append(saved_flagged[i] == 1)
+
+	camp_indices.clear()
+	reached_camps.clear()
+	for camp in data.get("camp_indices", []):
+		camp_indices.append(int(camp))
+	for camp in data.get("reached_camps", []):
+		reached_camps.append(int(camp))
+
+	player_index = int(data.get("player_index", -1))
+	checkpoint_index = int(data.get("checkpoint_index", -1))
+	summit_index = int(data.get("summit_index", -1))
+	lives = clampi(int(data.get("lives", 2)), 1, 2)
+	attempt_points = maxi(0, int(data.get("attempt_points", 0)))
+	banked_points = maxi(0, int(data.get("banked_points", 0)))
+	game_over = bool(data.get("game_over", false))
+	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
+		return false
+	flag_mode = false
+	mode_button.text = "Bayrak: Kapalı"
+	status_label.text = "Kayıtlı tırmanışın geri yüklendi."
+	_refresh_header()
+	_refresh_board()
+	return true
 
 func _tile_style(fill: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
