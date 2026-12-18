@@ -3,6 +3,7 @@ extends Control
 const Progression = preload("res://scripts/progression.gd")
 const Save = preload("res://scripts/local_save.gd")
 const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
+const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var mountain_index: int = 0
 var completed_levels: Array[int] = []
@@ -18,6 +19,7 @@ func _ready() -> void:
 		if id >= 0 and id < Progression.TOTAL_LEVELS and not completed_levels.has(id):
 			completed_levels.append(id)
 	_build_screen()
+	VersionBadge.add_to(self)
 
 func _build_screen() -> void:
 	draw_background()
