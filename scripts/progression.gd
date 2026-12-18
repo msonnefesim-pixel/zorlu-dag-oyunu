@@ -1,0 +1,68 @@
+extends RefCounted
+class_name MountainProgression
+
+const LEVELS_PER_MOUNTAIN: int = 10
+const MOUNTAIN_NAMES: Array[String] = [
+	"Kayalık Dağ",
+	"Uçurum Dağı",
+	"Karlı Dağ",
+	"Buz Dağı"
+]
+const TOTAL_LEVELS: int = 40
+
+static func get_level_id(mountain_index: int, level_number: int) -> int:
+	if mountain_index < 0 or mountain_index >= MOUNTAIN_NAMES.size():
+		return -1
+	if level_number < 1 or level_number > LEVELS_PER_MOUNTAIN:
+		return -1
+	return mountain_index * LEVELS_PER_MOUNTAIN + level_number - 1
+
+static func get_mountain_index(level_id: int) -> int:
+	if level_id < 0 or level_id >= TOTAL_LEVELS:
+		return -1
+	return int(level_id / LEVELS_PER_MOUNTAIN)
+
+static func get_level_number(level_id: int) -> int:
+	if get_mountain_index(level_id) < 0:
+		return -1
+	return level_id % LEVELS_PER_MOUNTAIN + 1
+
+static func get_level_display(level_id: int) -> String:
+	var mountain_index: int = get_mountain_index(level_id)
+	if mountain_index < 0:
+		return "Bilinmeyen seviye"
+	return "%s • SEVİYE %d" % [MOUNTAIN_NAMES[mountain_index], get_level_number(level_id)]
+
+static func is_level_unlocked(level_id: int, completed_levels: Array) -> bool:
+	if level_id < 0 or level_id >= TOTAL_LEVELS:
+		return false
+	if level_id == 0:
+		return true
+	return completed_levels.has(level_id - 1)
+
+static func complete_level(completed_levels: Array, level_id: int) -> Array[int]:
+	var result: Array[int] = []
+	for completed in completed_levels:
+		var value: int = int(completed)
+		if value >= 0 and value < TOTAL_LEVELS and not result.has(value):
+			result.append(value)
+	if is_level_unlocked(level_id, result) and not result.has(level_id):
+		result.append(level_id)
+	result.sort()
+	return result
+
+static func get_next_unlocked_level(completed_levels: Array) -> int:
+	for level_id in range(TOTAL_LEVELS):
+		if is_level_unlocked(level_id, completed_levels) and not completed_levels.has(level_id):
+			return level_id
+	return -1
+
+static func get_mountain_completion_count(completed_levels: Array, mountain_index: int) -> int:
+	if mountain_index < 0 or mountain_index >= MOUNTAIN_NAMES.size():
+		return 0
+	var total: int = 0
+	var first_id: int = mountain_index * LEVELS_PER_MOUNTAIN
+	for level_id in range(first_id, first_id + LEVELS_PER_MOUNTAIN):
+		if completed_levels.has(level_id):
+			total += 1
+	return total
