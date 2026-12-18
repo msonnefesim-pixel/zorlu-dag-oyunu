@@ -1,65 +1,146 @@
 extends RefCounted
 class_name LogicSolver
 
-# Basit ve deterministik Minesweeper çıkarım motoru.
-# Tahmin yapmaz: yalnızca sayı eşitliklerinden kesin güvenli/mayınlı kareleri çıkarır.
+# Oyuncunun güvenli adımlarla ilerleyebildiği, tahmin yapmayan doğrulayıcı.
+# Yalnızca kesin çıkarımları kullanır; simülasyonda da yalnızca mevcut konumun
+# komşusu olan kanıtlanmış güvenli kareye ilerler.
 
 static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool:
 	var total_cells: int = board_size * board_size
-	if mines.size() != total_cells or start_index < 0 or start_index >= total_cells:
+	if board_size < 2 or mines.size() != total_cells:
 		return false
-	if bool(mines[start_index]):
+	if start_index < 0 or start_index >= total_cells or bool(mines[start_index]):
 		return false
 
-	var revealed: Array = []
-	var flagged: Array = []
+	var revealed: Array[bool] = []
+	var known_safe: Array[bool] = []
+	var known_mines: Array[bool] = []
 	for i in range(total_cells):
 		revealed.append(false)
-		flagged.append(false)
+		known_safe.append(false)
+		known_mines.append(false)
+
+	var player_index: int = start_index
 	revealed[start_index] = true
+	known_safe[start_index] = true
 
-	var changed: bool = true
-	var safety_counter: int = 0
-	while changed and safety_counter < total_cells * 4:
-		changed = false
-		safety_counter += 1
+	var iteration: int = 0
+	while iteration < total_cells * 3:
+		iteration += 1
+		var constraints: Array[Dictionary] = _build_constraints(
+			mines, board_size, revealed, known_safe, known_mines
+		)
+		var deduction_changed: bool = true
+		var deduction_pass: int = 0
 
+		while deduction_changed and deduction_pass < total_cells:
+			deduction_changed = false
+			deduction_pass += 1
+
+			for constraint in constraints:
+				var cells: Array = constraint["cells"]
+				var remaining: int = int(constraint["mines"])
+				if cells.is_empty():
+					continue
+				if remaining == 0:
+					for cell in cells:
+						if not known_safe[cell]:
+							known_safe[cell] = true
+							deduction_changed = true
+				elif remaining == cells.size():
+					for cell in cells:
+						if not known_mines[cell]:
+							known_mines[cell] = true
+							deduction_changed = true
+
+			for first_index in range(constraints.size()):
+				for second_index in range(constraints.size()):
+					if first_index == second_index:
+						continue
+					var first_cells: Array = constraints[first_index]["cells"]
+					var second_cells: Array = constraints[second_index]["cells"]
+					if first_cells.size() >= second_cells.size():
+						continue
+					if _is_subset(first_cells, second_cells):
+						var difference: Array[int] = _difference(second_cells, first_cells)
+						var difference_mines: int = int(constraints[second_index]["mines"]) - int(constraints[first_index]["mines"])
+						if difference_mines == 0:
+							for cell in difference:
+								if not known_safe[cell]:
+									known_safe[cell] = true
+									deduction_changed = true
+						elif difference_mines == difference.size():
+							for cell in difference:
+								if not known_mines[cell]:
+									known_mines[cell] = true
+									deduction_changed = true
+
+			if deduction_changed:
+				constraints = _build_constraints(
+					mines, board_size, revealed, known_safe, known_mines
+				)
+
+		var next_safe: int = -1
 		for cell in range(total_cells):
-			if not revealed[cell]:
-				continue
-
-			var clue: int = _count_mines(mines, board_size, cell)
-			var hidden_neighbors: Array[int] = []
-			var flagged_neighbors: int = 0
-
-			for neighbor in _neighbors(board_size, cell):
-				if flagged[neighbor]:
-					flagged_neighbors += 1
-				elif not revealed[neighbor]:
-					hidden_neighbors.append(neighbor)
-
-			if hidden_neighbors.is_empty():
-				continue
-
-			if flagged_neighbors == clue:
-				for safe_cell in hidden_neighbors:
-					revealed[safe_cell] = true
-					changed = true
-			elif flagged_neighbors + hidden_neighbors.size() == clue:
-				for mine_cell in hidden_neighbors:
-					flagged[mine_cell] = true
-					changed = true
-
-	var all_classified: bool = true
-	for i in range(total_cells):
-		if bool(mines[i]):
-			if not flagged[i]:
-				all_classified = false
+			if known_safe[cell] and not revealed[cell] and _are_neighbors(player_index, cell, board_size):
+				next_safe = cell
 				break
-		elif not revealed[i]:
-			all_classified = false
-			break
-	return all_classified
+
+		if next_safe == -1:
+			for cell in range(total_cells):
+				if not bool(mines[cell]) and not revealed[cell]:
+					return false
+			return true
+
+		if bool(mines[next_safe]):
+			return false
+		revealed[next_safe] = true
+		player_index = next_safe
+
+	return false
+
+static func _build_constraints(
+	mines: Array,
+	board_size: int,
+	revealed: Array[bool],
+	known_safe: Array[bool],
+	known_mines: Array[bool]
+) -> Array[Dictionary]:
+	var constraints: Array[Dictionary] = []
+	for cell in range(revealed.size()):
+		if not revealed[cell]:
+			continue
+		var unknown: Array[int] = []
+		var flagged_count: int = 0
+		for neighbor in _neighbors(board_size, cell):
+			if known_mines[neighbor]:
+				flagged_count += 1
+			elif not known_safe[neighbor] and not revealed[neighbor]:
+				unknown.append(neighbor)
+		var required: int = _count_mines(mines, board_size, cell) - flagged_count
+		if not unknown.is_empty() and required >= 0 and required <= unknown.size():
+			constraints.append({"cells": unknown, "mines": required})
+	return constraints
+
+static func _is_subset(small: Array, large: Array) -> bool:
+	for value in small:
+		if not large.has(value):
+			return false
+	return true
+
+static func _difference(large: Array, small: Array) -> Array[int]:
+	var result: Array[int] = []
+	for value in large:
+		if not small.has(value):
+			result.append(int(value))
+	return result
+
+static func _are_neighbors(first: int, second: int, board_size: int) -> bool:
+	var first_row: int = int(first / board_size)
+	var first_col: int = first % board_size
+	var second_row: int = int(second / board_size)
+	var second_col: int = second % board_size
+	return abs(first_row - second_row) <= 1 and abs(first_col - second_col) <= 1
 
 static func _count_mines(mines: Array, board_size: int, cell: int) -> int:
 	var count: int = 0
