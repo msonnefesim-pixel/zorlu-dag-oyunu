@@ -5,6 +5,7 @@ const Solver = preload("res://scripts/logic_solver.gd")
 
 func _initialize() -> void:
 	var checked: int = 0
+	var route_signatures: Dictionary = {}
 	for attempt in range(50):
 		var result: Dictionary = Generator.generate(7, 7)
 		assert(bool(result.get("success", false)), "7x7 çözülebilir harita üretilemedi.")
@@ -17,11 +18,22 @@ func _initialize() -> void:
 		assert(not bool(mines[start_index]), "Başlangıç karesi güvenli olmalı.")
 		assert(camps.size() == 2, "İlk bölümde tam iki kamp olmalı.")
 		assert(route.size() == 7, "Ana rota yedi kare olmalı.")
-		for cell in route:
-			assert(not bool(mines[int(cell)]), "Ana tırmanış rotası güvenli olmalı.")
+		assert(int(route[0]) == start_index, "Rota başlangıç karesinden başlamalı.")
+		assert(int(route[route.size() - 1]) == int(result["summit_index"]), "Rota zirvede bitmeli.")
+		for route_index in range(route.size()):
+			var cell: int = int(route[route_index])
+			assert(not bool(mines[cell]), "Ana tırmanış rotası güvenli olmalı.")
+			if route_index > 0:
+				var previous: int = int(route[route_index - 1])
+				var row_gap: int = abs(int(previous / 7) - int(cell / 7))
+				var col_gap: int = abs((previous % 7) - (cell % 7))
+				assert(row_gap == 1 and col_gap <= 1, "Rota kareleri komşu olmalı.")
 		for camp in camps:
+			assert(route.has(int(camp)), "Kamp ana rota üzerinde olmalı.")
 			assert(not bool(mines[int(camp)]), "Kamp karesi güvenli olmalı.")
 		assert(Solver.is_solvable(mines, 7, start_index), "Üretilen harita tahminsiz çözülebilir olmalı.")
+		route_signatures[str(route)] = true
 		checked += 1
-	print("BAŞARILI: %d çözülebilir 7x7 harita, 7 mayın, 2 kamp ve güvenli rota kontrol edildi." % checked)
+	assert(route_signatures.size() > 1, "Farklı denemelerde rota şekli değişmeli.")
+	print("BAŞARILI: %d çözülebilir 7x7 harita, 7 mayın, 2 kamp ve değişken güvenli rota kontrol edildi. Farklı rota: %d" % [checked, route_signatures.size()])
 	quit(0)
