@@ -8,6 +8,7 @@ const Progression = preload("res://scripts/progression.gd")
 const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
+const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -39,6 +40,7 @@ var camp_markers: Array[Control] = []
 
 func _ready() -> void:
 	_build_interface()
+	VersionBadge.add_to(self)
 	if get_tree().has_meta("selected_level_id"):
 		var selected_level: int = int(get_tree().get_meta("selected_level_id"))
 		get_tree().remove_meta("selected_level_id")
