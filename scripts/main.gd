@@ -116,6 +116,12 @@ func _build_interface() -> void:
 	restart_button.pressed.connect(_new_attempt)
 	controls.add_child(restart_button)
 
+	var menu_button := Button.new()
+	menu_button.text = "Ana Menü"
+	menu_button.custom_minimum_size = Vector2(110, 40)
+	menu_button.pressed.connect(_return_to_menu)
+	controls.add_child(menu_button)
+
 	var note := Label.new()
 	note.text = "Kareler arasında yalnızca komşu adımlar atılır. Çadırlar ilerlemeni kaydeder; zirveye ulaş."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -123,6 +129,9 @@ func _build_interface() -> void:
 	note.add_theme_font_size_override("font_size", 10)
 	note.add_theme_color_override("font_color", Color("#aab2bd"))
 	layout.add_child(note)
+
+func _return_to_menu() -> void:
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _make_label(value: String, font_size: int) -> Label:
 	var label := Label.new()
