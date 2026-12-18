@@ -32,7 +32,16 @@ var tile_buttons: Array[Button] = []
 
 func _ready() -> void:
 	_build_interface()
-	if not _load_saved_game():
+	if get_tree().has_meta("selected_level_id"):
+		var selected_level: int = int(get_tree().get_meta("selected_level_id"))
+		get_tree().remove_meta("selected_level_id")
+		if not _load_saved_game():
+			current_level_id = clampi(selected_level, 0, Progression.TOTAL_LEVELS - 1)
+			_new_attempt(false)
+		else:
+			current_level_id = clampi(selected_level, 0, Progression.TOTAL_LEVELS - 1)
+			_new_attempt(false)
+	elif not _load_saved_game():
 		_new_attempt()
 
 func _build_interface() -> void:
@@ -140,8 +149,8 @@ func _make_label(value: String, font_size: int) -> Label:
 	label.add_theme_color_override("font_color", Color("#f0f0f0"))
 	return label
 
-func _new_attempt() -> void:
-	if completed_levels.has(current_level_id):
+func _new_attempt(advance_if_completed: bool = true) -> void:
+	if advance_if_completed and completed_levels.has(current_level_id):
 		var next_level: int = Progression.get_next_unlocked_level(completed_levels)
 		if next_level >= 0:
 			current_level_id = next_level
