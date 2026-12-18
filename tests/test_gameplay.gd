@@ -8,6 +8,12 @@ func _initialize() -> void:
 	call_deferred("_run_gameplay_checks")
 
 func _run_gameplay_checks() -> void:
+	var rules := GAME_SCENE.instantiate()
+	assert(int(rules.call("_get_lives_for_level", 0)) == 3, "Kayalık Dağ 3 can vermeli.")
+	assert(int(rules.call("_get_lives_for_level", 10)) == 3, "Uçurum Dağı 3 can vermeli.")
+	assert(int(rules.call("_get_lives_for_level", 20)) == 2, "Karlı Dağ 2 can vermeli.")
+	assert(int(rules.call("_get_lives_for_level", 30)) == 2, "Buz Dağı 2 can vermeli.")
+	rules.free()
 	Save.clear_save()
 	var game := GAME_SCENE.instantiate()
 	root.add_child(game)
