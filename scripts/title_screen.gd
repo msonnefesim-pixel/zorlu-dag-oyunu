@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
+const MOUNTAIN_SCENE: PackedScene = preload("res://scenes/mountain_map.tscn")
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -120,4 +120,4 @@ func _build_menu() -> void:
 	panel.add_child(foot)
 
 func _start_climb() -> void:
-	get_tree().change_scene_to_packed(GAME_SCENE)
+	get_tree().change_scene_to_packed(MOUNTAIN_SCENE)
