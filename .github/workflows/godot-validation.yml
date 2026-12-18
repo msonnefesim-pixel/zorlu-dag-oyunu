@@ -26,3 +26,9 @@ jobs:
 
       - name: Run 7x7 generator tests
         run: godot --headless --path . --script tests/test_generator.gd
+
+      - name: Run local save tests
+        run: godot --headless --path . --script tests/test_save.gd
+
+      - name: Launch game scene smoke test
+        run: godot --headless --path . --quit-after 5
