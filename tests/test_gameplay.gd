@@ -15,7 +15,7 @@ func _run_gameplay_checks() -> void:
 
 	var start: int = int(game.get("player_index"))
 	var adjacent := _neighbors(start)
-	assert(adjacent.size() >= 3, "Başlangıç karesinde en az üç komşu olmalı.")
+	assert(adjacent.size() >= 4, "Başlangıç karesinde en az dört komşu olmalı.")
 
 	var mines: Array = game.get("mines")
 	var revealed: Array = game.get("revealed")
@@ -38,25 +38,29 @@ func _run_gameplay_checks() -> void:
 
 	var first_mine: int = adjacent[0]
 	var second_mine: int = adjacent[1]
+	var third_mine: int = adjacent[2]
 	mines[first_mine] = true
 	mines[second_mine] = true
+	mines[third_mine] = true
 	game.set("player_index", start)
 	game.set("checkpoint_index", start)
-	game.set("lives", 2)
+	game.set("lives", 3)
 	game.set("attempt_points", 80)
 	game.set("banked_points", 0)
 	game.set("game_over", false)
 
 	game.call("_on_tile_pressed", first_mine)
-	assert(int(game.get("lives")) == 1, "İlk mayında bir can kalmalı.")
+	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
 	assert(int(game.get("player_index")) == start, "İlk mayında oyuncu yerinde kalmalı.")
 
 	game.call("_on_tile_pressed", second_mine)
-	assert(int(game.get("lives")) == 2, "İki can bitince iki can yenilenmeli.")
+	assert(int(game.get("lives")) == 1, "İkinci mayında bir can kalmalı.")
+	game.call("_on_tile_pressed", third_mine)
+	assert(int(game.get("lives")) == 3, "Üç can bitince seviye can sayısı yenilenmeli.")
 	assert(int(game.get("player_index")) == start, "Oyuncu son kontrol noktasına dönmeli.")
 	assert(int(game.get("attempt_points")) == 40, "Deneme puanının yalnızca yarısı kalmalı.")
 
-	var camp: int = adjacent[2]
+	var camp: int = adjacent[3]
 	camp_indices.append(camp)
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")
