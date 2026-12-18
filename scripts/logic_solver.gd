@@ -20,7 +20,6 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 		known_safe.append(false)
 		known_mines.append(false)
 
-	var player_index: int = start_index
 	revealed[start_index] = true
 	known_safe[start_index] = true
 
@@ -80,9 +79,11 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 					mines, board_size, revealed, known_safe, known_mines
 				)
 
+		# Açılmış güvenli kareler arasında geri dönülebilir; bu nedenle
+		# herhangi bir açılmış güvenli karenin komşusu olan kanıtlı kare erişilebilirdir.
 		var next_safe: int = -1
 		for cell in range(total_cells):
-			if known_safe[cell] and not revealed[cell] and _are_neighbors(player_index, cell, board_size):
+			if known_safe[cell] and not revealed[cell] and _touches_revealed(cell, revealed, board_size):
 				next_safe = cell
 				break
 
@@ -95,7 +96,6 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 		if bool(mines[next_safe]):
 			return false
 		revealed[next_safe] = true
-		player_index = next_safe
 
 	return false
 
@@ -135,12 +135,11 @@ static func _difference(large: Array, small: Array) -> Array[int]:
 			result.append(int(value))
 	return result
 
-static func _are_neighbors(first: int, second: int, board_size: int) -> bool:
-	var first_row: int = int(first / board_size)
-	var first_col: int = first % board_size
-	var second_row: int = int(second / board_size)
-	var second_col: int = second % board_size
-	return abs(first_row - second_row) <= 1 and abs(first_col - second_col) <= 1
+static func _touches_revealed(cell: int, revealed: Array[bool], board_size: int) -> bool:
+	for neighbor in _neighbors(board_size, cell):
+		if revealed[neighbor]:
+			return true
+	return false
 
 static func _count_mines(mines: Array, board_size: int, cell: int) -> int:
 	var count: int = 0
