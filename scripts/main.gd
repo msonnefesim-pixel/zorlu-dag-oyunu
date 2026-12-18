@@ -19,7 +19,7 @@ var player_index: int = -1
 var checkpoint_index: int = -1
 var summit_index: int = -1
 var flag_mode: bool = false
-var lives: int = 2
+var lives: int = 3
 var attempt_points: int = 0
 var banked_points: int = 0
 var game_over: bool = false
@@ -89,7 +89,7 @@ func _build_interface() -> void:
 
 	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 15)
 	info.add_child(status_label)
-	lives_label = _make_label("Can: 2", 16)
+	lives_label = _make_label("Can: 3", 16)
 	info.add_child(lives_label)
 	points_label = _make_label("Puan: 0", 16)
 	info.add_child(points_label)
@@ -196,7 +196,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	revealed[player_index] = true
 	_mark_explored_around_player()
 	flag_mode = false
-	lives = 2
+	lives = _get_lives_for_level(current_level_id)
 	attempt_points = 0
 	game_over = false
 	status_label.text = "Yeni rota hazır (%d üretim denemesi). Komşu bir kare seç." % int(generated["attempts"])
@@ -251,8 +251,8 @@ func _on_tile_pressed(index: int) -> void:
 			attempt_points = int(floor(float(attempt_points) * 0.5))
 			player_index = checkpoint_index
 			_mark_explored_around_player()
-			lives = 2
-			status_label.text = "İki can tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
+			lives = _get_lives_for_level(current_level_id)
+			status_label.text = "Canların tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
 		else:
 			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
 	else:
@@ -323,6 +323,10 @@ func _count_neighbour_mines(index: int) -> int:
 				if mines[nr * BOARD_SIZE + nc]:
 					total += 1
 	return total
+
+func _get_lives_for_level(level_id: int) -> int:
+	var mountain_index: int = Progression.get_mountain_index(level_id)
+	return 3 if mountain_index == 0 or mountain_index == 1 else 2
 
 func _refresh_header() -> void:
 	lives_label.text = "Can: %d" % lives
@@ -451,7 +455,7 @@ func _load_saved_game() -> bool:
 	player_index = int(data.get("player_index", -1))
 	checkpoint_index = int(data.get("checkpoint_index", -1))
 	summit_index = int(data.get("summit_index", -1))
-	lives = clampi(int(data.get("lives", 2)), 1, 2)
+	lives = clampi(int(data.get("lives", _get_lives_for_level(current_level_id))), 1, _get_lives_for_level(current_level_id))
 	attempt_points = maxi(0, int(data.get("attempt_points", 0)))
 	banked_points = maxi(0, int(data.get("banked_points", 0)))
 	game_over = bool(data.get("game_over", false))
