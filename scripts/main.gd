@@ -119,6 +119,7 @@ func _build_interface() -> void:
 		var camp_marker: Control = CampMarker.new()
 		camp_marker.visible = false
 		tile.add_child(camp_marker)
+		camp_marker.call("set_reached", false)
 		camp_markers.append(camp_marker)
 
 	var controls := HBoxContainer.new()
@@ -337,6 +338,7 @@ func _refresh_board() -> void:
 			tile.text = "" if i == player_index else clue
 			climber_markers[i].visible = i == player_index
 			camp_markers[i].visible = camp_indices.has(i) and i != player_index
+			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", Color("#17202a"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
@@ -346,6 +348,7 @@ func _refresh_board() -> void:
 		elif camp_indices.has(i) and explored[i]:
 			climber_markers[i].visible = false
 			camp_markers[i].visible = true
+			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.text = ""
 			tile.modulate = Color("#d3b58a")
 			tile.add_theme_color_override("font_color", Color("#352c22"))
