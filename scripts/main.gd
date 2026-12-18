@@ -4,6 +4,7 @@ const BOARD_SIZE: int = 7
 const MINE_COUNT: int = 7
 const Generator = preload("res://scripts/board_generator.gd")
 const Save = preload("res://scripts/local_save.gd")
+const Progression = preload("res://scripts/progression.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -18,11 +19,14 @@ var lives: int = 2
 var attempt_points: int = 0
 var banked_points: int = 0
 var game_over: bool = false
+var completed_levels: Array[int] = []
+var current_level_id: int = 0
 
 var board_grid: GridContainer
 var status_label: Label
 var lives_label: Label
 var points_label: Label
+var level_label: Label
 var mode_button: Button
 var tile_buttons: Array[Button] = []
 
@@ -56,12 +60,12 @@ func _build_interface() -> void:
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
 	layout.add_child(title)
 
-	var subtitle := Label.new()
-	subtitle.text = "YaPaYCiN sunar  |  KAYALIK DAĞ • SEVİYE 1"
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitle.add_theme_font_size_override("font_size", 14)
-	subtitle.add_theme_color_override("font_color", Color("#c65a60"))
-	layout.add_child(subtitle)
+	level_label = Label.new()
+	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	level_label.add_theme_font_size_override("font_size", 14)
+	level_label.add_theme_color_override("font_color", Color("#c65a60"))
+	layout.add_child(level_label)
 
 	var info := HBoxContainer.new()
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -128,6 +132,11 @@ func _make_label(value: String, font_size: int) -> Label:
 	return label
 
 func _new_attempt() -> void:
+	if completed_levels.has(current_level_id):
+		var next_level: int = Progression.get_next_unlocked_level(completed_levels)
+		if next_level >= 0:
+			current_level_id = next_level
+	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
 	if not bool(generated.get("success", false)):
 		status_label.text = "Çözülebilir rota üretilemedi. Yeniden deneyebilirsin."
@@ -213,7 +222,12 @@ func _on_tile_pressed(index: int) -> void:
 			banked_points += attempt_points + 500
 			attempt_points = 0
 			game_over = true
-			status_label.text = "ZİRVE SENİN! Seviye tamamlandı. +500 zirve ödülü!"
+			completed_levels = Progression.complete_level(completed_levels, current_level_id)
+			var next_level: int = Progression.get_next_unlocked_level(completed_levels)
+			if next_level >= 0:
+				status_label.text = "ZİRVE SENİN! +500 puan. Sonraki: %s" % Progression.get_level_display(next_level)
+			else:
+				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
 		else:
 			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
 
@@ -309,7 +323,9 @@ func _save_progress() -> void:
 		"lives": lives,
 		"attempt_points": attempt_points,
 		"banked_points": banked_points,
-		"game_over": game_over
+		"game_over": game_over,
+		"current_level_id": current_level_id,
+		"completed_levels": completed_levels
 	})
 
 func _load_saved_game() -> bool:
@@ -346,9 +362,18 @@ func _load_saved_game() -> bool:
 	attempt_points = maxi(0, int(data.get("attempt_points", 0)))
 	banked_points = maxi(0, int(data.get("banked_points", 0)))
 	game_over = bool(data.get("game_over", false))
+	current_level_id = int(data.get("current_level_id", 0))
+	completed_levels.clear()
+	for completed in data.get("completed_levels", []):
+		var completed_id: int = int(completed)
+		if completed_id >= 0 and completed_id < Progression.TOTAL_LEVELS and not completed_levels.has(completed_id):
+			completed_levels.append(completed_id)
+	if current_level_id < 0 or current_level_id >= Progression.TOTAL_LEVELS:
+		return false
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
 		return false
 	flag_mode = false
+	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mode_button.text = "Bayrak: Kapalı"
 	status_label.text = "Kayıtlı tırmanışın geri yüklendi."
 	_refresh_header()
