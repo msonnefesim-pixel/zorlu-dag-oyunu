@@ -36,5 +36,8 @@ jobs:
       - name: Run mountain and level navigation tests
         run: godot --headless --path . --script tests/test_navigation.gd
 
+      - name: Run fog of war tests
+        run: godot --headless --path . --script tests/test_fog.gd
+
       - name: Launch game scene smoke test
         run: godot --headless --path . --quit-after 5
