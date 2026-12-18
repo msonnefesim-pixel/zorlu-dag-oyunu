@@ -6,22 +6,47 @@ const DEFAULT_MINE_COUNT: int = 7
 const MAX_GENERATION_ATTEMPTS: int = 2500
 const Solver = preload("res://scripts/logic_solver.gd")
 
-# Başlangıç karesi alt sıranın ortasındadır.
+# İlk bölümün güvenli ana tırmanış omurgası: alt merkezden zirveye.
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return (board_size - 1) * board_size + int(board_size / 2)
 
-# Her denemede yeni rastgele dağılım üretir.
-# Yalnızca LogicSolver tarafından tahminsiz çözülebilen haritaları kabul eder.
+static func get_route_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int]:
+	var center_col: int = int(board_size / 2)
+	var route: Array[int] = []
+	for row in range(board_size - 1, -1, -1):
+		route.append(row * board_size + center_col)
+	return route
+
+static func get_camp_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int]:
+	var route: Array[int] = get_route_indices(board_size)
+	var camps: Array[int] = []
+	if route.size() >= 5:
+		camps.append(route[2])
+		camps.append(route[4])
+	return camps
+
+static func get_summit_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
+	return int(board_size / 2)
+
+# Ana rota ve kamplar güvenlidir. Diğer kareler rastgele mayın dağılımına açıktır.
+# Yalnızca tahminsiz ve oyuncunun güvenli adımlarla ilerleyebildiği haritalar kabul edilir.
 static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEFAULT_MINE_COUNT) -> Dictionary:
 	var total_cells: int = board_size * board_size
 	var start_index: int = get_start_index(board_size)
-	if board_size < 3 or mine_count < 1 or mine_count >= total_cells:
+	if board_size < 5 or mine_count < 1 or mine_count >= total_cells - board_size:
 		return {"success": false, "reason": "Geçersiz tahta veya mayın sayısı."}
+
+	var safe_route: Array[int] = get_route_indices(board_size)
+	var safe_set: Dictionary = {}
+	for cell in safe_route:
+		safe_set[cell] = true
 
 	var candidates: Array[int] = []
 	for cell in range(total_cells):
-		if cell != start_index:
+		if not safe_set.has(cell):
 			candidates.append(cell)
+	if mine_count > candidates.size():
+		return {"success": false, "reason": "Mayın sayısı güvenli rota için fazla."}
 
 	for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
 		candidates.shuffle()
@@ -36,6 +61,9 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 				"success": true,
 				"mines": mines,
 				"start_index": start_index,
+				"camp_indices": get_camp_indices(board_size),
+				"summit_index": get_summit_index(board_size),
+				"safe_route": safe_route,
 				"attempts": attempt,
 				"board_size": board_size,
 				"mine_count": mine_count
@@ -43,6 +71,6 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 
 	return {
 		"success": false,
-		"reason": "Tahminsiz çözülebilir harita bulunamadı.",
+		"reason": "Tahminsiz ve güvenli adımlarla çözülebilir harita bulunamadı.",
 		"attempts": MAX_GENERATION_ATTEMPTS
 	}
