@@ -3,12 +3,14 @@ extends Control
 const Progression = preload("res://scripts/progression.gd")
 const Save = preload("res://scripts/local_save.gd")
 const LEVEL_SCENE: PackedScene = preload("res://scenes/level_select.tscn")
+const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var completed_levels: Array[int] = []
 var mountain_buttons: Array[Button] = []
 
 func _ready() -> void:
 	_build_screen()
+	VersionBadge.add_to(self)
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#0b1017"))
