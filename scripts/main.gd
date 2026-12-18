@@ -32,6 +32,7 @@ var lives_label: Label
 var points_label: Label
 var level_label: Label
 var mode_button: Button
+var attempt_button: Button
 var tile_buttons: Array[Button] = []
 var climber_markers: Array[Control] = []
 var camp_markers: Array[Control] = []
@@ -133,11 +134,11 @@ func _build_interface() -> void:
 	mode_button.pressed.connect(_toggle_flag_mode)
 	controls.add_child(mode_button)
 
-	var restart_button := Button.new()
-	restart_button.text = "Yeni Deneme"
-	restart_button.custom_minimum_size = Vector2(145, 40)
-	restart_button.pressed.connect(_new_attempt)
-	controls.add_child(restart_button)
+	attempt_button = Button.new()
+	attempt_button.text = "YENİ DENEME"
+	attempt_button.custom_minimum_size = Vector2(145, 40)
+	attempt_button.pressed.connect(_new_attempt)
+	controls.add_child(attempt_button)
 
 	var menu_button := Button.new()
 	menu_button.text = "Ana Menü"
@@ -326,6 +327,10 @@ func _count_neighbour_mines(index: int) -> int:
 func _refresh_header() -> void:
 	lives_label.text = "Can: %d" % lives
 	points_label.text = "Puan: %d" % (banked_points + attempt_points)
+	if game_over:
+		attempt_button.text = "SONRAKİ SEVİYE" if Progression.get_next_unlocked_level(completed_levels) >= 0 else "TEKRAR TIRMAN"
+	else:
+		attempt_button.text = "YENİ DENEME"
 
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
