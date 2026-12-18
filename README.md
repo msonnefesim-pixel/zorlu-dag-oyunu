@@ -3,26 +3,65 @@
 
 Android için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
 
-## Tasarım hedefleri
-- Dört dağ, toplam 40 seviye.
-- İlk prototip: 7×7 kare, 7 mayın.
-- İlk başlangıç karesi güvenlidir.
-- Sekiz komşu karedeki mayın sayısı ipucu verir.
-- Oyuncu yalnızca bulunduğu karenin sekiz komşusuna ilerleyebilir.
-- Bayrak modu, iki can ve puan sistemi.
-- Her denemede yeni harita; mantık motorunun tahmin yapmadan çözebildiği haritalar kabul edilir.
-- Oyun cihaz üzerinde çalışacak; çevrimiçi servis veya ücretli API kullanılmayacak.
+## Proje durumu
+
+Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu içerir. Godot 4.4.1 ile otomatik doğrulama çalışır. Android debug APK üretim hattı kurulmuştur; son başarılı paket Actions içindeki **ZORLU-DAG-Android-Debug** artifact'idir.
+
+## Şu anda kodda bulunanlar
+
+- 7×7 tahta ve 7 mayın.
+- İlk kare güvenli.
+- Sekiz komşudaki mayın sayısı ipucu.
+- Bayrak modu; yanlış bayrağa ceza yok.
+- Tahmin yapmadan çözülebilen harita doğrulaması.
+- Her yeni denemede farklı güvenli ana rota.
+- İlk bölüm için iki güvenli kamp ve zirve noktası.
+- İki can; iki can bitince son kamp noktasına dönüş.
+- Yalnızca mevcut denemede kazanılan puanın yarısı kaybedilir.
+- Cihazda sürümlü yerel kayıt; harita ve oyuncu konumu korunur.
+- Dört dağ / 40 seviye ilerleme modeli ve seviye kilidi açma.
+- Yatay telefon ekranlarına uyarlanmış 7×7 prototip arayüzü.
+
+## Henüz yapılacaklar
+
+- Görsel dağ dünya haritası ve 40 seviyelik seviye seçimi.
+- Sis/görüş alanı, gerçek tırmanıcı ve kamp animasyonları.
+- İzometrik 3B dağ ortamı.
+- Başarımlar, gizli başarımlar, karakter ve kozmetik sistemi.
+- Ses efektleri, ayarlar ve erişilebilirlik.
+- Gerçek Android cihazında dokunmatik kullanım ve performans testi.
+- Google Play için üretim imzası, gizlilik ve yayın kontrolleri.
 
 ## Kod yapısı
-- `project.godot`: Godot proje ayarları.
-- `scenes/main.tscn`: Ana oyun sahnesi.
-- `scripts/main.gd`: İlk oynanabilir 7×7 arayüz prototipi.
-- `scripts/board_generator.gd`: Rastgele mayın haritası üretimi ve çözülebilir harita seçimi.
-- `scripts/logic_solver.gd`: Kesin çıkarımlarla çalışan, tahmin yapmayan mantık çözücüsü.
-- `tests/test_generator.gd`: Harita üreticisi için otomatik test.
 
-## Mevcut prototip sınırları
-Bu henüz nihai oyun değildir. Kamp/checkpoint ve can kaybı kuralları, sis ve görüş alanı, gerçek tırmanış rotası, kalıcı kayıt, 3B dağ dünyası, sesler ve Android APK dışa aktarma sonraki aşamalardır. Godot editöründe veya CI üzerinde derleme/test sonucu alınmadan prototipin hatasız olduğu iddia edilmez.
+- `project.godot`: Godot ve Android ayarları.
+- `scenes/main.tscn`: Ana oyun sahnesi.
+- `scripts/main.gd`: Oynanabilir 7×7 prototip ve oyun döngüsü.
+- `scripts/board_generator.gd`: Rastgele harita, değişken güvenli rota ve kamp üretimi.
+- `scripts/logic_solver.gd`: Kesin çıkarımlarla çalışan mantık çözücüsü.
+- `scripts/local_save.gd`: Cihaz içi yerel kayıt.
+- `scripts/progression.gd`: Dört dağ ve 40 seviye ilerleme/kilit sistemi.
+- `tests/`: Harita, kayıt ve ilerleme otomatik testleri.
+- `docs/DEVELOPMENT_ROADMAP.md`: Tam geliştirme yol haritası.
+
+## Otomatik kontroller ve Android test paketi
+
+[GitHub Actions](https://github.com/msonnefesim-pixel/zorlu-dag-oyunu/actions) sayfasında:
+
+1. **Godot validation** iş akışı; proje açılışını, 7×7 harita testlerini, yerel kayıt testlerini, 40 seviye ilerleme testlerini ve ana sahnenin açılmasını kontrol eder.
+2. **Android debug APK** iş akışı; Android test APK'sını üretir.
+3. Başarılı Android iş akışında **Artifacts** bölümünden `ZORLU-DAG-Android-Debug` paketini indir.
+
+Bu debug APK yalnızca test içindir; Google Play'e yüklenmeye hazır üretim paketi değildir.
+
+## Değişmez ürün kuralları
+
+- Tek oyunculu ve çevrimdışı.
+- Oyun kayıtları cihazda tutulur.
+- Ücretli API, sunucu, bulut aboneliği veya zorunlu satın alma yoktur.
+- Gerçek para ile oyun içi güç/avantaj satılmaz.
+- Bir derleme veya test çalıştırılmadan başarılı olduğu söylenmez.
 
 ## Godot
-Godot 4.x ile açılacak proje. Ana sahne: `res://scenes/main.tscn`.
+
+Godot 4.4.1 ile açılacak proje. Ana sahne: `res://scenes/main.tscn`.
