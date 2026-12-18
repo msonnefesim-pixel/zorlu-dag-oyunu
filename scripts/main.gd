@@ -5,6 +5,7 @@ const MINE_COUNT: int = 7
 const Generator = preload("res://scripts/board_generator.gd")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
+const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -46,8 +47,7 @@ func _ready() -> void:
 		_new_attempt()
 
 func _build_interface() -> void:
-	var background := ColorRect.new()
-	background.color = Color("#10151c")
+	var background := Backdrop.new()
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 
@@ -331,6 +331,16 @@ func _refresh_board() -> void:
 			if i == player_index:
 				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
+		elif camp_indices.has(i) and explored[i]:
+			tile.text = "⛺"
+			tile.modulate = Color("#d3b58a")
+			tile.add_theme_color_override("font_color", Color("#352c22"))
+			tile.add_theme_stylebox_override("normal", _tile_style(Color("#8d7557")))
+		elif i == summit_index and explored[i]:
+			tile.text = "⚑"
+			tile.modulate = Color("#ff9292")
+			tile.add_theme_color_override("font_color", Color("#ffffff"))
+			tile.add_theme_stylebox_override("normal", _tile_style(Color("#71313a")))
 		elif flagged[i] and explored[i]:
 			tile.text = "⚑"
 			tile.modulate = Color("#ff7777")
