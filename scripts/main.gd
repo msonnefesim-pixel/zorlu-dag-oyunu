@@ -6,7 +6,7 @@ const MINE_COUNT: int = 7
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
 var flagged: Array[bool] = []
-var first_move: bool = true
+var player_index: int = -1
 var flag_mode: bool = false
 var lives: int = 2
 var points: int = 0
@@ -60,7 +60,7 @@ func _build_interface() -> void:
 	info.add_theme_constant_override("separation", 28)
 	layout.add_child(info)
 
-	status_label = _make_label("İlk güvenli adımını seç.", 16)
+	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 15)
 	info.add_child(status_label)
 	lives_label = _make_label("Can: 2", 16)
 	info.add_child(lives_label)
@@ -105,7 +105,7 @@ func _build_interface() -> void:
 	controls.add_child(restart_button)
 
 	var note := Label.new()
-	note.text = "Komşu 8 karedeki mayın sayısı, açılan güvenli karede görünür."
+	note.text = "Yalnızca bulunduğun karenin çevresindeki 8 komşu kareyi seçebilirsin. Harita tahmin gerektirmeyecek şekilde üretilir."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 12)
@@ -120,19 +120,28 @@ func _make_label(value: String, font_size: int) -> Label:
 	return label
 
 func _new_attempt() -> void:
+	var generated: Dictionary = BoardGenerator.generate(BOARD_SIZE, MINE_COUNT)
+	if not bool(generated.get("success", false)):
+		status_label.text = "Çözülebilir harita üretilemedi. Yeniden dene."
+		return
+
 	mines.clear()
 	revealed.clear()
 	flagged.clear()
+	var generated_mines: Array = generated["mines"]
 	for i in range(BOARD_SIZE * BOARD_SIZE):
-		mines.append(false)
+		mines.append(bool(generated_mines[i]))
 		revealed.append(false)
 		flagged.append(false)
-	first_move = true
+
+	player_index = int(generated["start_index"])
+	revealed[player_index] = true
 	flag_mode = false
 	lives = 2
 	points = 0
 	game_over = false
-	status_label.text = "İlk güvenli adımını seç."
+	status_label.text = "Yeni harita hazır (%d deneme). Komşu bir kare seç." % int(generated["attempts"])
+	mode_button.text = "Bayrak: Kapalı"
 	_refresh_header()
 	_refresh_board()
 
@@ -141,43 +150,57 @@ func _toggle_flag_mode() -> void:
 		return
 	flag_mode = not flag_mode
 	mode_button.text = "Bayrak: " + ("Açık" if flag_mode else "Kapalı")
+	status_label.text = "Bayrak koyma modu." if flag_mode else "Tırmanış moduna döndün."
 
 func _on_tile_pressed(index: int) -> void:
 	if game_over or revealed[index]:
 		return
+
 	if flag_mode:
 		flagged[index] = not flagged[index]
 		_refresh_board()
 		return
-	if flagged[index]:
-		status_label.text = "Önce bayrağı kaldır."
+
+	if not _is_adjacent(player_index, index):
+		status_label.text = "Oraya henüz ulaşamazsın. Önce komşu bir kareyi keşfet."
 		return
-	if first_move:
-		_generate_mines(index)
-		first_move = false
+
+	if flagged[index]:
+		status_label.text = "Önce bu karenin bayrağını kaldır."
+		return
+
 	if mines[index]:
 		lives -= 1
 		if lives <= 0:
 			game_over = true
-			status_label.text = "Tırmanış sona erdi. Yeni deneme başlatabilirsin."
+			status_label.text = "İki canını da kaybettin. Yeni deneme başlatabilirsin."
 		else:
-			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
+			status_label.text = "Mayın! Bir can kaybettin. Bulunduğun karede kaldın."
 	else:
 		revealed[index] = true
+		player_index = index
 		points += 10
-		var clue := _count_neighbour_mines(index)
-		status_label.text = "Güvenli kare! Komşu mayın sayısı: %d" % clue
+		var clue: int = _count_neighbour_mines(index)
+		status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
+		if _all_safe_tiles_revealed():
+			game_over = true
+			status_label.text = "ZİRVE SENİN! İlk prototip parkurunu tamamladın."
+
 	_refresh_header()
 	_refresh_board()
 
-func _generate_mines(safe_index: int) -> void:
-	var candidates: Array[int] = []
-	for i in range(BOARD_SIZE * BOARD_SIZE):
-		if i != safe_index:
-			candidates.append(i)
-	candidates.shuffle()
-	for i in range(MINE_COUNT):
-		mines[candidates[i]] = true
+func _is_adjacent(from_index: int, to_index: int) -> bool:
+	var from_row: int = int(from_index / BOARD_SIZE)
+	var from_col: int = from_index % BOARD_SIZE
+	var to_row: int = int(to_index / BOARD_SIZE)
+	var to_col: int = to_index % BOARD_SIZE
+	return abs(from_row - to_row) <= 1 and abs(from_col - to_col) <= 1
+
+func _all_safe_tiles_revealed() -> bool:
+	for i in range(mines.size()):
+		if not mines[i] and not revealed[i]:
+			return false
+	return true
 
 func _count_neighbour_mines(index: int) -> int:
 	var row: int = int(index / BOARD_SIZE)
@@ -207,6 +230,9 @@ func _refresh_board() -> void:
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", Color("#17202a"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
+			if i == player_index:
+				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
+				tile.add_theme_color_override("font_color", Color("#ffffff"))
 		elif flagged[i]:
 			tile.text = "⚑"
 			tile.modulate = Color("#ff7777")
