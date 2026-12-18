@@ -6,6 +6,7 @@ const Generator = preload("res://scripts/board_generator.gd")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Backdrop = preload("res://scripts/mountain_backdrop.gd")
+const ClimberMarker = preload("res://scripts/climber_marker.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -31,6 +32,7 @@ var points_label: Label
 var level_label: Label
 var mode_button: Button
 var tile_buttons: Array[Button] = []
+var climber_markers: Array[Control] = []
 
 func _ready() -> void:
 	_build_interface()
@@ -108,6 +110,10 @@ func _build_interface() -> void:
 		tile.pressed.connect(_on_tile_pressed.bind(i))
 		board_grid.add_child(tile)
 		tile_buttons.append(tile)
+		var climber: Control = ClimberMarker.new()
+		climber.visible = false
+		tile.add_child(climber)
+		climber_markers.append(climber)
 
 	var controls := HBoxContainer.new()
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -324,7 +330,8 @@ func _refresh_board() -> void:
 				clue = "⚑ " + clue
 			if i == player_index:
 				clue = "◆ " + clue
-			tile.text = clue
+			tile.text = "" if i == player_index else clue
+			climber_markers[i].visible = i == player_index
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", Color("#17202a"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
@@ -332,25 +339,30 @@ func _refresh_board() -> void:
 				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
 		elif camp_indices.has(i) and explored[i]:
+			climber_markers[i].visible = false
 			tile.text = "⛺"
 			tile.modulate = Color("#d3b58a")
 			tile.add_theme_color_override("font_color", Color("#352c22"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#8d7557")))
 		elif i == summit_index and explored[i]:
+			climber_markers[i].visible = false
 			tile.text = "⚑"
 			tile.modulate = Color("#ff9292")
 			tile.add_theme_color_override("font_color", Color("#ffffff"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#71313a")))
 		elif flagged[i] and explored[i]:
+			climber_markers[i].visible = false
 			tile.text = "⚑"
 			tile.modulate = Color("#ff7777")
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
 		elif explored[i]:
+			climber_markers[i].visible = false
 			tile.text = "·"
 			tile.modulate = Color("#aab4bd")
 			tile.add_theme_color_override("font_color", Color("#d1d7dc"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#46515c")))
 		else:
+			climber_markers[i].visible = false
 			tile.text = ""
 			tile.modulate = Color("#58616b")
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#151d26")))
