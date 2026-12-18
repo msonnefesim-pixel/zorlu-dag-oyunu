@@ -1,0 +1,123 @@
+extends Control
+
+const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_menu()
+
+func _draw() -> void:
+	var s := size
+	draw_rect(Rect2(Vector2.ZERO, s), Color("#0b1017"))
+	for i in range(18):
+		var x := fmod(float(i * 173 + 41), maxf(s.x, 1.0))
+		var y := fmod(float(i * 71 + 29), maxf(s.y * 0.72, 1.0))
+		draw_circle(Vector2(x, y), 1.2 if i % 3 == 0 else 0.7, Color(0.72, 0.79, 0.86, 0.32))
+	var w := s.x
+	var h := s.y
+	var back := PackedVector2Array([
+		Vector2(w * 0.37, h), Vector2(w * 0.58, h * 0.38),
+		Vector2(w * 0.67, h * 0.54), Vector2(w * 0.78, h * 0.25),
+		Vector2(w, h * 0.67), Vector2(w, h), Vector2(w * 0.37, h)
+	])
+	draw_colored_polygon(back, Color("#202b36"))
+	var front := PackedVector2Array([
+		Vector2(w * 0.48, h), Vector2(w * 0.73, h * 0.34),
+		Vector2(w * 0.81, h * 0.49), Vector2(w * 0.91, h * 0.39),
+		Vector2(w, h * 0.58), Vector2(w, h), Vector2(w * 0.48, h)
+	])
+	draw_colored_polygon(front, Color("#34404b"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.73, h * 0.34), Vector2(w * 0.69, h * 0.47),
+		Vector2(w * 0.76, h * 0.43), Vector2(w * 0.81, h * 0.49)
+	]), Color("#aeb8c0"))
+	var peak := Vector2(w * 0.73, h * 0.34)
+	draw_line(peak, peak + Vector2(0, -h * 0.105), Color("#d7dce1"), 3.0)
+	draw_colored_polygon(PackedVector2Array([
+		peak + Vector2(1, -h * 0.10), peak + Vector2(w * 0.055, -h * 0.085),
+		peak + Vector2(1, -h * 0.065)
+	]), Color("#c83c49"))
+	for i in range(5):
+		var y := h * (0.73 + float(i) * 0.055)
+		draw_line(Vector2(w * 0.46, y), Vector2(w, y - h * 0.025), Color(0.66, 0.72, 0.78, 0.045), 18.0)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		queue_redraw()
+
+func _build_menu() -> void:
+	var panel := VBoxContainer.new()
+	panel.anchor_left = 0.075
+	panel.anchor_top = 0.12
+	panel.anchor_right = 0.57
+	panel.anchor_bottom = 0.88
+	panel.add_theme_constant_override("separation", 12)
+	add_child(panel)
+
+	var brand := Label.new()
+	brand.text = "YaPaYCiN SUNAR"
+	brand.add_theme_font_size_override("font_size", 15)
+	brand.add_theme_color_override("font_color", Color("#d05a63"))
+	panel.add_child(brand)
+
+	var title := Label.new()
+	title.text = "ZORLU DAĞ"
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", Color("#f1f3f5"))
+	panel.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "TOUGH MOUNTAIN"
+	subtitle.add_theme_font_size_override("font_size", 18)
+	subtitle.add_theme_color_override("font_color", Color("#aeb8c2"))
+	panel.add_child(subtitle)
+
+	var rule := ColorRect.new()
+	rule.color = Color("#87343e")
+	rule.custom_minimum_size = Vector2(210, 2)
+	panel.add_child(rule)
+
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 22
+	panel.add_child(gap)
+
+	var intro := Label.new()
+	intro.text = "Sislerin ardındaki zirve seni bekliyor.\nHer adım bir karar. Her rota yeni bir sınav."
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_font_size_override("font_size", 17)
+	intro.add_theme_color_override("font_color", Color("#c3cbd2"))
+	panel.add_child(intro)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_child(spacer)
+
+	var start := Button.new()
+	start.text = "TIRMANIŞA BAŞLA"
+	start.custom_minimum_size = Vector2(280, 62)
+	start.add_theme_font_size_override("font_size", 20)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#8f303b")
+	normal.corner_radius_top_left = 8
+	normal.corner_radius_top_right = 8
+	normal.corner_radius_bottom_left = 8
+	normal.corner_radius_bottom_right = 8
+	normal.border_color = Color("#d15b65")
+	normal.set_border_width_all(1)
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("#aa3946")
+	start.add_theme_stylebox_override("normal", normal)
+	start.add_theme_stylebox_override("hover", hover)
+	start.add_theme_stylebox_override("pressed", normal)
+	start.add_theme_color_override("font_color", Color.WHITE)
+	start.pressed.connect(_start_climb)
+	panel.add_child(start)
+
+	var foot := Label.new()
+	foot.text = "4 DAĞ  •  40 SEVİYE  •  ÇEVRİMDIŞI"
+	foot.add_theme_font_size_override("font_size", 12)
+	foot.add_theme_color_override("font_color", Color("#8d99a5"))
+	panel.add_child(foot)
+
+func _start_climb() -> void:
+	get_tree().change_scene_to_packed(GAME_SCENE)
