@@ -7,6 +7,7 @@ const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
+const CampMarker = preload("res://scripts/camp_marker.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -33,6 +34,7 @@ var level_label: Label
 var mode_button: Button
 var tile_buttons: Array[Button] = []
 var climber_markers: Array[Control] = []
+var camp_markers: Array[Control] = []
 
 func _ready() -> void:
 	_build_interface()
@@ -114,6 +116,10 @@ func _build_interface() -> void:
 		climber.visible = false
 		tile.add_child(climber)
 		climber_markers.append(climber)
+		var camp_marker: Control = CampMarker.new()
+		camp_marker.visible = false
+		tile.add_child(camp_marker)
+		camp_markers.append(camp_marker)
 
 	var controls := HBoxContainer.new()
 	controls.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -324,14 +330,13 @@ func _refresh_board() -> void:
 		tile.disabled = game_over or not explored[i]
 		if revealed[i]:
 			var clue: String = str(_count_neighbour_mines(i))
-			if camp_indices.has(i):
-				clue = "⛺ " + clue
-			elif i == summit_index:
+			if i == summit_index:
 				clue = "⚑ " + clue
 			if i == player_index:
 				clue = "◆ " + clue
 			tile.text = "" if i == player_index else clue
 			climber_markers[i].visible = i == player_index
+			camp_markers[i].visible = camp_indices.has(i) and i != player_index
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", Color("#17202a"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
@@ -340,12 +345,14 @@ func _refresh_board() -> void:
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
 		elif camp_indices.has(i) and explored[i]:
 			climber_markers[i].visible = false
-			tile.text = "⛺"
+			camp_markers[i].visible = true
+			tile.text = ""
 			tile.modulate = Color("#d3b58a")
 			tile.add_theme_color_override("font_color", Color("#352c22"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#8d7557")))
 		elif i == summit_index and explored[i]:
 			climber_markers[i].visible = false
+			camp_markers[i].visible = false
 			tile.text = "⚑"
 			tile.modulate = Color("#ff9292")
 			tile.add_theme_color_override("font_color", Color("#ffffff"))
@@ -357,12 +364,14 @@ func _refresh_board() -> void:
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
 		elif explored[i]:
 			climber_markers[i].visible = false
+			camp_markers[i].visible = false
 			tile.text = "·"
 			tile.modulate = Color("#aab4bd")
 			tile.add_theme_color_override("font_color", Color("#d1d7dc"))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#46515c")))
 		else:
 			climber_markers[i].visible = false
+			camp_markers[i].visible = false
 			tile.text = ""
 			tile.modulate = Color("#58616b")
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#151d26")))
