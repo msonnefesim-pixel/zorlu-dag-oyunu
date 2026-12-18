@@ -389,6 +389,7 @@ func _load_saved_game() -> bool:
 
 	mines.clear()
 	revealed.clear()
+	explored.clear()
 	flagged.clear()
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		mines.append(saved_mines[i] == 1)
