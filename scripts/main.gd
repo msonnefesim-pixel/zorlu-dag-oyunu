@@ -8,6 +8,7 @@ const Progression = preload("res://scripts/progression.gd")
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
+var explored: Array[bool] = []
 var flagged: Array[bool] = []
 var camp_indices: Array[int] = []
 var reached_camps: Array[int] = []
@@ -169,6 +170,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		mines.append(bool(generated_mines[i]))
 		revealed.append(false)
+		explored.append(false)
 		flagged.append(false)
 
 	for camp in generated["camp_indices"]:
@@ -177,6 +179,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	checkpoint_index = player_index
 	summit_index = int(generated["summit_index"])
 	revealed[player_index] = true
+	_mark_explored_around_player()
 	flag_mode = false
 	lives = 2
 	attempt_points = 0
@@ -212,6 +215,10 @@ func _on_tile_pressed(index: int) -> void:
 		_refresh_board()
 		return
 
+	if not explored[index]:
+		status_label.text = "Sislerin ardındaki kareleri henüz göremiyorsun. Yaklaşman gerekiyor."
+		return
+
 	if not _is_adjacent(player_index, index):
 		status_label.text = "Oraya henüz ulaşamazsın. Önce komşu bir kareyi keşfet."
 		return
@@ -225,6 +232,7 @@ func _on_tile_pressed(index: int) -> void:
 		if lives <= 0:
 			attempt_points = int(floor(float(attempt_points) * 0.5))
 			player_index = checkpoint_index
+			_mark_explored_around_player()
 			lives = 2
 			status_label.text = "İki can tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
 		else:
@@ -232,6 +240,7 @@ func _on_tile_pressed(index: int) -> void:
 	else:
 		revealed[index] = true
 		player_index = index
+		_mark_explored_around_player()
 		attempt_points += 10
 		var clue: int = _count_neighbour_mines(index)
 		if camp_indices.has(index):
@@ -270,6 +279,17 @@ func _is_adjacent(from_index: int, to_index: int) -> bool:
 	var to_col: int = to_index % BOARD_SIZE
 	return abs(from_row - to_row) <= 1 and abs(from_col - to_col) <= 1
 
+func _mark_explored_around_player() -> void:
+	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE:
+		return
+	var row: int = int(player_index / BOARD_SIZE)
+	var col: int = player_index % BOARD_SIZE
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			var nr: int = row + dy
+			var nc: int = col + dx
+			if nr >= 0 and nr < BOARD_SIZE and nc >= 0 and nc < BOARD_SIZE:
+				explored[nr * BOARD_SIZE + nc] = true
 func _count_neighbour_mines(index: int) -> int:
 	var row: int = int(index / BOARD_SIZE)
 	var col: int = index % BOARD_SIZE
@@ -292,7 +312,7 @@ func _refresh_header() -> void:
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
-		tile.disabled = game_over
+		tile.disabled = game_over or not explored[i]
 		if revealed[i]:
 			var clue: String = str(_count_neighbour_mines(i))
 			if camp_indices.has(i):
@@ -308,14 +328,19 @@ func _refresh_board() -> void:
 			if i == player_index:
 				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
-		elif flagged[i]:
+		elif flagged[i] and explored[i]:
 			tile.text = "⚑"
 			tile.modulate = Color("#ff7777")
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
+		elif explored[i]:
+			tile.text = "·"
+			tile.modulate = Color("#aab4bd")
+			tile.add_theme_color_override("font_color", Color("#d1d7dc"))
+			tile.add_theme_stylebox_override("normal", _tile_style(Color("#46515c")))
 		else:
 			tile.text = ""
-			tile.modulate = Color.WHITE
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#343e49")))
+			tile.modulate = Color("#58616b")
+			tile.add_theme_stylebox_override("normal", _tile_style(Color("#151d26")))
 
 func _save_progress() -> void:
 	if mines.size() != BOARD_SIZE * BOARD_SIZE:
@@ -323,15 +348,18 @@ func _save_progress() -> void:
 	var mine_bytes := PackedByteArray()
 	var revealed_bytes := PackedByteArray()
 	var flagged_bytes := PackedByteArray()
+	var explored_bytes := PackedByteArray()
 	for i in range(mines.size()):
 		mine_bytes.append(1 if mines[i] else 0)
 		revealed_bytes.append(1 if revealed[i] else 0)
 		flagged_bytes.append(1 if flagged[i] else 0)
+		explored_bytes.append(1 if explored[i] else 0)
 	Save.save_game({
 		"board_size": BOARD_SIZE,
 		"mine_count": MINE_COUNT,
 		"mines": mine_bytes,
 		"revealed": revealed_bytes,
+		"explored": explored_bytes,
 		"flagged": flagged_bytes,
 		"camp_indices": camp_indices,
 		"reached_camps": reached_camps,
@@ -353,6 +381,7 @@ func _load_saved_game() -> bool:
 	var saved_mines = data.get("mines", PackedByteArray())
 	var saved_revealed = data.get("revealed", PackedByteArray())
 	var saved_flagged = data.get("flagged", PackedByteArray())
+	var saved_explored = data.get("explored", PackedByteArray())
 	if not (saved_mines is PackedByteArray) or not (saved_revealed is PackedByteArray) or not (saved_flagged is PackedByteArray):
 		return false
 	if saved_mines.size() != BOARD_SIZE * BOARD_SIZE or saved_revealed.size() != BOARD_SIZE * BOARD_SIZE or saved_flagged.size() != BOARD_SIZE * BOARD_SIZE:
@@ -365,6 +394,7 @@ func _load_saved_game() -> bool:
 		mines.append(saved_mines[i] == 1)
 		revealed.append(saved_revealed[i] == 1)
 		flagged.append(saved_flagged[i] == 1)
+		explored.append(saved_explored is PackedByteArray and saved_explored.size() == BOARD_SIZE * BOARD_SIZE and saved_explored[i] == 1)
 
 	camp_indices.clear()
 	reached_camps.clear()
@@ -390,6 +420,8 @@ func _load_saved_game() -> bool:
 		return false
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
 		return false
+	if not explored.has(true):
+		_mark_explored_around_player()
 	flag_mode = false
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mode_button.text = "Bayrak: Kapalı"
