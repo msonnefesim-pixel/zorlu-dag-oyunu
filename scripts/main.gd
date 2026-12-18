@@ -163,6 +163,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 
 	mines.clear()
 	revealed.clear()
+	explored.clear()
 	flagged.clear()
 	camp_indices.clear()
 	reached_camps.clear()
@@ -204,19 +205,20 @@ func _on_tile_pressed(index: int) -> void:
 	if revealed[index]:
 		if not flag_mode and _is_adjacent(player_index, index):
 			player_index = index
+			_mark_explored_around_player()
 			status_label.text = "Açık güvenli zeminde ilerledin."
 			_refresh_board()
 			_save_progress()
+		return
+
+	if not explored[index]:
+		status_label.text = "Sislerin ardındaki kareleri henüz göremiyorsun. Yaklaşman gerekiyor."
 		return
 
 	if flag_mode:
 		flagged[index] = not flagged[index]
 		_save_progress()
 		_refresh_board()
-		return
-
-	if not explored[index]:
-		status_label.text = "Sislerin ardındaki kareleri henüz göremiyorsun. Yaklaşman gerekiyor."
 		return
 
 	if not _is_adjacent(player_index, index):
@@ -290,6 +292,7 @@ func _mark_explored_around_player() -> void:
 			var nc: int = col + dx
 			if nr >= 0 and nr < BOARD_SIZE and nc >= 0 and nc < BOARD_SIZE:
 				explored[nr * BOARD_SIZE + nc] = true
+
 func _count_neighbour_mines(index: int) -> int:
 	var row: int = int(index / BOARD_SIZE)
 	var col: int = index % BOARD_SIZE
