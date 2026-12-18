@@ -11,16 +11,20 @@ Bu dosya tamamlanan kod ile henüz tasarım/plan aşamasındaki özellikleri bir
 - [x] Rastgele harita üreticisi
 - [x] Tahmin yapmadan çıkarım yapan ilk mantık çözücüsü
 - [x] Otomatik harita testi dosyası
-- [ ] Godot üzerinde gerçek derleme ve test sonucu
+- [ ] Godot üzerinde gerçek derleme ve test sonucu (GitHub Actions iş akışı eklendi; henüz çalıştığı doğrulanmadı)
 
 ## Aşama 2 — Doğru parkur ve oyun döngüsü
 - [ ] Harita üreticisinin güvenli ve fiziksel olarak yürünebilir rota üretmesi
 - [ ] Oyuncunun yalnızca kesin güvenli olduğu kanıtlanan komşu karelere ilerleyebilmesi
-- [ ] İki kamp, kamp kaydı ve checkpoint'ten devam
+- [x] İlk 7×7 bölüm için iki sabit güvenli kamp konumu
+- [x] Son kampı checkpoint olarak kaydetme ve cihazda sürümlü yerel kayıt
+- [x] İki can bitince son kampta iki canla devam etme ve deneme puanının yarısını kaybetme
+- [ ] Kamp/ölüm akışının Godot üzerinde çalıştırılarak doğrulanması
 - [ ] İkinci can kaybında son kampta yeniden doğma
 - [ ] Yalnızca o denemede kazanılan puanların yarısının kaybı
 - [ ] Zirve hedefi ve seviye tamamlama
-- [ ] Cihazda kalıcı kayıt ve kayıt bozulmasına karşı güvenlik
+- [x] Temel cihaz içi kayıt ve kayıt sürümü kontrolü
+- [ ] Kayıt bozulması ve sürüm yükseltme senaryolarının cihazda doğrulanması
 
 ## Aşama 3 — İçerik ve ilerleme
 - [ ] Dört dağ ve 40 seviye
