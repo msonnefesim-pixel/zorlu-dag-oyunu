@@ -28,6 +28,9 @@ jobs:
           use-dotnet: false
           include-templates: true
 
+      - name: Generate visible build version
+        run: echo "Y $(git rev-list --count HEAD)" > build_version.txt
+
       - name: Import project
         run: godot --headless --editor --path . --quit
 
