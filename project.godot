@@ -7,6 +7,7 @@ config_version=5
 [application]
 config/name="ZORLU DAĞ - TOUGH MOUNTAIN"
 run/main_scene="res://scenes/main.tscn"
+config/icon="res://assets/zorlu_dag_icon.svg"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [display]
