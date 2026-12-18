@@ -4,6 +4,7 @@ class_name BoardGenerator
 const DEFAULT_BOARD_SIZE: int = 7
 const DEFAULT_MINE_COUNT: int = 7
 const MAX_GENERATION_ATTEMPTS: int = 2500
+const Solver = preload("res://scripts/logic_solver.gd")
 
 # Başlangıç karesi alt sıranın ortasındadır.
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
@@ -30,7 +31,7 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 		for mine_index in range(mine_count):
 			mines[candidates[mine_index]] = true
 
-		if LogicSolver.is_solvable(mines, board_size, start_index):
+		if Solver.is_solvable(mines, board_size, start_index):
 			return {
 				"success": true,
 				"mines": mines,
