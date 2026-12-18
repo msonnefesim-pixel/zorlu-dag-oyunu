@@ -1,0 +1,110 @@
+extends Control
+
+const Progression = preload("res://scripts/progression.gd")
+const Save = preload("res://scripts/local_save.gd")
+const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
+
+var mountain_index: int = 0
+var completed_levels: Array[int] = []
+
+func _ready() -> void:
+	if get_tree().has_meta("selected_mountain_index"):
+		mountain_index = int(get_tree().get_meta("selected_mountain_index"))
+		get_tree().remove_meta("selected_mountain_index")
+	mountain_index = clampi(mountain_index, 0, Progression.MOUNTAIN_NAMES.size() - 1)
+	var data := Save.load_game()
+	for value in data.get("completed_levels", []):
+		var id := int(value)
+		if id >= 0 and id < Progression.TOTAL_LEVELS and not completed_levels.has(id):
+			completed_levels.append(id)
+	_build_screen()
+
+func _build_screen() -> void:
+	draw_background()
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		margin.add_theme_constant_override(side, 20)
+	add_child(margin)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 8)
+	margin.add_child(root)
+
+	var heading := Label.new()
+	heading.text = Progression.MOUNTAIN_NAMES[mountain_index].to_upper()
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	heading.add_theme_color_override("font_color", Color("#f1f3f5"))
+	root.add_child(heading)
+	var subtitle := Label.new()
+	subtitle.text = "Tırmanış rotanı seç  •  Tamamlanan seviyeleri yeniden oynayabilirsin"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 13)
+	subtitle.add_theme_color_override("font_color", Color("#aeb8c2"))
+	root.add_child(subtitle)
+
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	root.add_child(grid)
+
+	for level_number in range(1, Progression.LEVELS_PER_MOUNTAIN + 1):
+		var level_id := Progression.get_level_id(mountain_index, level_number)
+		var unlocked := Progression.is_level_unlocked(level_id, completed_levels)
+		var done := completed_levels.has(level_id)
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(125, 115)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		button.disabled = not unlocked
+		var symbol := "✓" if done else (str(level_number) if unlocked else "🔒")
+		var state := "TAMAMLANDI" if done else ("TIRMAN" if unlocked else "KİLİTLİ")
+		button.text = symbol + "\nSEVİYE " + str(level_number) + "\n" + state
+		button.add_theme_font_size_override("font_size", 16)
+		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#79838d"))
+		button.add_theme_stylebox_override("normal", _button_style(Color("#71313a") if done else (Color("#263640") if unlocked else Color("#171e26"))))
+		button.add_theme_stylebox_override("hover", _button_style(Color("#9a3d49")))
+		button.add_theme_stylebox_override("pressed", _button_style(Color("#bd4a57")))
+		if unlocked:
+			button.pressed.connect(_start_level.bind(level_id))
+		grid.add_child(button)
+
+	var bottom := HBoxContainer.new()
+	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
+	root.add_child(bottom)
+	var back := Button.new()
+	back.text = "DAĞLARA DÖN"
+	back.custom_minimum_size = Vector2(180, 42)
+	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/mountain_map.tscn"))
+	bottom.add_child(back)
+	var count := Progression.get_mountain_completion_count(completed_levels, mountain_index)
+	var progress := Label.new()
+	progress.text = "İLERLEME  %d / 10" % count
+	progress.add_theme_color_override("font_color", Color("#c65a60"))
+	bottom.add_child(progress)
+
+func draw_background() -> void:
+	var background := ColorRect.new()
+	background.color = Color("#0b1017")
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(background)
+
+func _start_level(level_id: int) -> void:
+	get_tree().set_meta("selected_level_id", level_id)
+	get_tree().change_scene_to_packed(GAME_SCENE)
+
+func _button_style(fill: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.corner_radius_top_left = 8
+	style.corner_radius_top_right = 8
+	style.corner_radius_bottom_left = 8
+	style.corner_radius_bottom_right = 8
+	style.border_width_left = 1
+	style.border_width_top = 1
+	style.border_width_right = 1
+	style.border_width_bottom = 1
+	style.border_color = Color("#a84b55")
+	return style
