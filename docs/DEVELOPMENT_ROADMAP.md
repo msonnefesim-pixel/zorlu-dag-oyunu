@@ -27,8 +27,9 @@ Bu dosya tamamlanan kod ile henüz tasarım/plan aşamasındaki özellikleri bir
 - [ ] Kayıt bozulması ve sürüm yükseltme senaryolarının cihazda doğrulanması
 
 ## Aşama 3 — İçerik ve ilerleme
-- [ ] Dört dağ ve 40 seviye
-- [ ] Dağ haritası, kilit açma ve seviye seçimi
+- [x] Dört dağ ve 40 seviye için ilerleme/kilit açma veri modeli
+- [x] Seviye tamamlanınca sıradaki seviyeyi açma ve dağ geçişi mantığı
+- [ ] Dağ haritası, kilit açma animasyonu ve görsel seviye seçimi
 - [ ] Başarımlar, gizli başarımlar ve ödüller
 - [ ] Karakter, kozmetik ve puan mağazası
 - [ ] Profil kartı ve yerel istatistikler
