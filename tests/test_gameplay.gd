@@ -108,7 +108,7 @@ func _run_gameplay_checks() -> void:
 	var overflow_flag_index: int = -1
 	var placed_flags: int = 0
 	for i in range(49):
-		if i == start:
+		if i == start or i == int(game.get("summit_index")):
 			continue
 		if placed_flags < 7:
 			game.call("_on_tile_pressed", i)
