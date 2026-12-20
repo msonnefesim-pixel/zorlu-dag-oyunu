@@ -33,6 +33,7 @@ var lives_label: Label
 var points_label: Label
 var flags_label: Label
 var level_label: Label
+var route_label: Label
 var mode_button: Button
 var attempt_button: Button
 var tile_buttons: Array[Button] = []
@@ -84,6 +85,11 @@ func _build_interface() -> void:
 	level_label.add_theme_font_size_override("font_size", 14)
 	level_label.add_theme_color_override("font_color", Color("#c65a60"))
 	layout.add_child(level_label)
+
+	route_label = _make_label("Zirveye: 6 sıra", 14)
+	route_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
+	layout.add_child(route_label)
 
 	var info := HBoxContainer.new()
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -335,6 +341,11 @@ func _get_lives_for_level(level_id: int) -> int:
 	return 3 if mountain_index == 0 or mountain_index == 1 else 2
 
 func _refresh_header() -> void:
+	if summit_index >= 0 and player_index >= 0:
+		var player_row: int = int(player_index / BOARD_SIZE)
+		var summit_row: int = int(summit_index / BOARD_SIZE)
+		var rows_left: int = maxi(0, player_row - summit_row)
+		route_label.text = "Zirveye ulaştın!" if game_over else "Zirveye: %d sıra" % rows_left
 	lives_label.text = "Can: %d" % lives
 	var flag_count: int = 0
 	for is_flagged in flagged:
