@@ -487,7 +487,7 @@ func _play_flag_block_feedback() -> void:
 
 func _play_step_celebration(clue: int) -> void:
 	var feedback := Label.new()
-	feedback.text = "+10 PUAN • ÇEVREDE %d MAYIN" % clue
+	feedback.text = "+10 PUAN • ÇEVRE TEMİZ" if clue == 0 else "+10 PUAN • ÇEVREDE %d MAYIN" % clue
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(230.0, 38.0)

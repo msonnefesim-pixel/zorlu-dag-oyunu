@@ -184,9 +184,9 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("attempt_points")) == 10, "Güvenli adım 10 deneme puanı vermeli.")
 	var step_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text.begins_with("+10 PUAN") and child.text.contains("ÇEVREDE"):
+		if child is Label and child.text == "+10 PUAN • ÇEVRE TEMİZ":
 			step_feedback_found = true
-	assert(step_feedback_found, "Güvenli adım puanı ve çevredeki mayın sayısı kısa süreli gösterilmeli.")
+	assert(step_feedback_found, "Sıfır komşu mayında temiz çevre bildirimi gösterilmeli.")
 	assert(bool(game.get("tile_buttons")[start].get("climbed_path")), "Oyuncunun geride bıraktığı güvenli taş tırmanış izi olarak işaretlenmeli.")
 	assert(not bool(game.get("tile_buttons")[safe_step].get("climbed_path")), "Oyuncunun bulunduğu taş henüz geride kalmış rota sayılmamalı.")
 	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
