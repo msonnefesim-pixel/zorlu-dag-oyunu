@@ -38,7 +38,12 @@ func _draw() -> void:
 	var shadows := [Color("#303b44"), Color("#293642"), Color("#3d5060"), Color("#354f61")]
 	var snows := [Color("#b9c4cc"), Color("#c4cbd0"), Color("#e2edf2"), Color("#edf7fb")]
 	for i in range(4):
-		_draw_mountain_peak(w * centers[i], h * 0.66, h * heights[i], w * 0.17, bodies[i], shadows[i], snows[i])
+		var mountain_x: float = w * centers[i]
+		var mountain_base: float = h * 0.66
+		var mountain_height: float = h * heights[i]
+		var mountain_width: float = w * 0.17
+		_draw_mountain_peak(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], snows[i])
+		_draw_mountain_details(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], i)
 
 	# Her dağda kamp noktaları ve zirveye çıkan kıvrımlı bir parkur.
 	for i in range(4):
@@ -80,6 +85,39 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		flag_pole_top + Vector2(15, 5),
 		flag_pole_top + Vector2(0, 10)
 	]), Color("#c83c49") if mountain_index == 0 else Color("#9aa7b2"))
+
+
+func _draw_mountain_details(center_x: float, base_y: float, peak_height: float, half_width: float, body: Color, shadow: Color, mountain_index: int) -> void:
+	# Yamaçlara oturan kaya rafları, dağ siluetini daha doğal ve katmanlı gösterir.
+	var ledge_left := Vector2(center_x - half_width * 0.68, base_y - peak_height * 0.29)
+	var ledge_right := Vector2(center_x + half_width * 0.55, base_y - peak_height * 0.38)
+	draw_colored_polygon(PackedVector2Array([
+		ledge_left,
+		ledge_left + Vector2(half_width * 0.34, -peak_height * 0.055),
+		ledge_left + Vector2(half_width * 0.43, peak_height * 0.005),
+		ledge_left + Vector2(half_width * 0.12, peak_height * 0.035)
+	]), body.lightened(0.12))
+	draw_colored_polygon(PackedVector2Array([
+		ledge_right,
+		ledge_right + Vector2(half_width * 0.30, peak_height * 0.045),
+		ledge_right + Vector2(half_width * 0.39, peak_height * 0.09),
+		ledge_right + Vector2(half_width * 0.08, peak_height * 0.075)
+	]), shadow.lightened(0.12))
+	# Dağ eteklerindeki iri taşlar; soğuk dağlarda buzlu, diğerlerinde koyu kaya.
+	var stone_color := Color("#8195a2") if mountain_index >= 2 else Color("#65717a")
+	for side in [-1.0, 1.0]:
+		var stone_x: float = center_x + side * half_width * 0.78
+		var stone_y: float = base_y - peak_height * 0.035
+		var stone_w: float = half_width * 0.11
+		var stone_h: float = peak_height * 0.035
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(stone_x - stone_w, stone_y),
+			Vector2(stone_x - stone_w * 0.35, stone_y - stone_h),
+			Vector2(stone_x + stone_w * 0.55, stone_y - stone_h * 0.72),
+			Vector2(stone_x + stone_w, stone_y),
+			Vector2(stone_x, stone_y + stone_h * 0.18)
+		]), stone_color)
+		draw_line(Vector2(stone_x - stone_w * 0.25, stone_y - stone_h * 0.72), Vector2(stone_x + stone_w * 0.48, stone_y - stone_h * 0.52), Color("#c2cbd1", 0.28), 1.2, true)
 
 func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, half_width: float, body: Color, shadow: Color, snow: Color) -> void:
 	var peak := Vector2(center_x, base_y - peak_height)
