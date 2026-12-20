@@ -9,6 +9,7 @@ const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
+const MountainBoard = preload("res://scripts/mountain_board.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var mines: Array[bool] = []
@@ -28,7 +29,7 @@ var game_over: bool = false
 var completed_levels: Array[int] = []
 var current_level_id: int = 0
 
-var board_grid: GridContainer
+var board_grid: Control
 var status_label: Label
 var lives_label: Label
 var points_label: Label
@@ -106,12 +107,10 @@ func _build_interface() -> void:
 	points_label = _make_label("Puan: 0", 16)
 	info.add_child(points_label)
 
-	board_grid = GridContainer.new()
-	board_grid.columns = BOARD_SIZE
+	board_grid = MountainBoard.new()
 	board_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_grid.add_theme_constant_override("h_separation", 5)
-	board_grid.add_theme_constant_override("v_separation", 5)
+	board_grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	board_grid.custom_minimum_size = Vector2(324, 296)
 	layout.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):

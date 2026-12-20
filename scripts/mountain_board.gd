@@ -1,0 +1,72 @@
+extends Control
+
+const BOARD_SIZE: int = 7
+const TILE_WIDTH: float = 42.0
+const TILE_HEIGHT: float = 38.0
+const STEP_X: float = 46.0
+const STEP_Y: float = 40.0
+
+func _ready() -> void:
+	clip_contents = false
+	queue_redraw()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED:
+		_layout_terrain_tiles()
+
+func _layout_terrain_tiles() -> void:
+	var total_width: float = TILE_WIDTH + STEP_X * float(BOARD_SIZE - 1)
+	var total_height: float = TILE_HEIGHT + STEP_Y * float(BOARD_SIZE - 1)
+	var start_x: float = maxf(0.0, (size.x - total_width) * 0.5)
+	var start_y: float = maxf(0.0, (size.y - total_height) * 0.5)
+	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
+		var row: int = int(i / BOARD_SIZE)
+		var col: int = i % BOARD_SIZE
+		var stagger: float = 3.0 if row % 2 == 0 else -3.0
+		var tile := get_child(i) as Control
+		tile.position = Vector2(start_x + float(col) * STEP_X + stagger, start_y + float(row) * STEP_Y)
+		tile.size = Vector2(TILE_WIDTH, TILE_HEIGHT)
+
+func _draw() -> void:
+	var w: float = size.x
+	var h: float = size.y
+	if w < 20.0 or h < 20.0:
+		return
+	# Taşların arkasında yükselen, katmanlı dağ yamacı.
+	var mountain := PackedVector2Array([
+		Vector2(w * 0.04, h * 0.94),
+		Vector2(w * 0.13, h * 0.76),
+		Vector2(w * 0.22, h * 0.70),
+		Vector2(w * 0.31, h * 0.48),
+		Vector2(w * 0.43, h * 0.39),
+		Vector2(w * 0.51, h * 0.12),
+		Vector2(w * 0.59, h * 0.38),
+		Vector2(w * 0.72, h * 0.50),
+		Vector2(w * 0.81, h * 0.72),
+		Vector2(w * 0.96, h * 0.94)
+	])
+	draw_colored_polygon(mountain, Color("#202c36", 0.92))
+	# Sol ve sağ yamaç yüzleri, yükselti hissi verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.04, h * 0.94), Vector2(w * 0.31, h * 0.48),
+		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.40, h * 0.76),
+		Vector2(w * 0.22, h * 0.91)
+	]), Color("#52616d", 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.72, h * 0.50),
+		Vector2(w * 0.96, h * 0.94), Vector2(w * 0.70, h * 0.82),
+		Vector2(w * 0.58, h * 0.54)
+	]), Color("#0c1721", 0.48))
+	# Yükseklik katmanları: rota taşlarının gerisinde kalan kaya rafları.
+	for row in range(BOARD_SIZE):
+		var y: float = h * 0.18 + float(row) * h * 0.105
+		var inset: float = 0.10 + float(abs(3 - row)) * 0.012
+		draw_line(Vector2(w * inset, y), Vector2(w * (1.0 - inset), y + 5.0), Color("#9aa9b4", 0.16), 2.0, true)
+	# Yamaçtaki küçük kaya çıkıntıları.
+	for i in range(10):
+		var x: float = w * (0.08 + float((i * 29) % 83) / 100.0)
+		var y: float = h * (0.20 + float((i * 17) % 67) / 100.0)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(x, y + 3.0), Vector2(x + 5.0, y - 2.0),
+			Vector2(x + 10.0, y + 2.0), Vector2(x + 4.0, y + 5.0)
+		]), Color("#8997a1", 0.24))
