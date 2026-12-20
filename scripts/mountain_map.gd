@@ -44,6 +44,7 @@ func _draw() -> void:
 		var mountain_width: float = w * 0.17
 		_draw_mountain_peak(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], snows[i])
 		_draw_mountain_details(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], i)
+		_draw_mountain_identity(mountain_x, mountain_base, mountain_height, mountain_width, i)
 
 	# Dağların arasından geçen ince sis şeritleri; parkurların önüne çizilerek görünür kalır.
 	for i in range(4):
@@ -83,6 +84,63 @@ func _draw() -> void:
 
 
 
+
+
+func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
+	# Her zirveye uzaktan bile ayırt edilebilen kendine özgü arazi biçimi.
+	match mountain_index:
+		0:
+			# Kayalık Dağ: iki yanda çıkıntılı, kırık kaya mahmuzları.
+			for side in [-1.0, 1.0]:
+				var x: float = center_x + side * half_width * 0.72
+				var y: float = base_y - peak_height * (0.24 if side < 0.0 else 0.34)
+				var spur := PackedVector2Array([
+					Vector2(x - side * half_width * 0.13, y + peak_height * 0.045),
+					Vector2(x, y - peak_height * 0.10),
+					Vector2(x + side * half_width * 0.16, y - peak_height * 0.015),
+					Vector2(x + side * half_width * 0.10, y + peak_height * 0.055)
+				])
+				draw_colored_polygon(spur, Color("#687078"))
+				draw_line(spur[1], spur[2], Color("#a6afb5", 0.55), 1.5, true)
+		1:
+			# Uçurum Dağı: koyu, dik yarıklar ve keskin uçurum çizgileri.
+			for j in range(3):
+				var x: float = center_x + half_width * (-0.42 + float(j) * 0.39)
+				var y: float = base_y - peak_height * (0.20 + float(j % 2) * 0.12)
+				var drop := PackedVector2Array([
+					Vector2(x, y),
+					Vector2(x + half_width * 0.055, y + peak_height * 0.19),
+					Vector2(x - half_width * 0.015, y + peak_height * 0.28),
+					Vector2(x - half_width * 0.075, y + peak_height * 0.10)
+				])
+				draw_colored_polygon(drop, Color("#202d38", 0.48))
+				draw_line(drop[0], drop[2], Color("#a5b1bb", 0.30), 1.2, true)
+		2:
+			# Karlı Dağ: yamaçlara yayılan geniş kar rafları.
+			for side in [-1.0, 1.0]:
+				var x: float = center_x + side * half_width * 0.39
+				var y: float = base_y - peak_height * (0.31 if side < 0.0 else 0.43)
+				var shelf := PackedVector2Array([
+					Vector2(x - half_width * 0.23, y),
+					Vector2(x + half_width * 0.12, y - peak_height * 0.035),
+					Vector2(x + half_width * 0.27, y + peak_height * 0.025),
+					Vector2(x - half_width * 0.08, y + peak_height * 0.045)
+				])
+				draw_colored_polygon(shelf, Color("#dce9ef", 0.82))
+				draw_line(shelf[0], shelf[1], Color("#f4fbff", 0.72), 1.5, true)
+		3:
+			# Buz Dağı: açık mavi, uzun ve köşeli buz yüzeyleri.
+			for j in range(3):
+				var x: float = center_x + half_width * (-0.48 + float(j) * 0.43)
+				var y: float = base_y - peak_height * (0.22 + float(j % 2) * 0.16)
+				var facet := PackedVector2Array([
+					Vector2(x, y - peak_height * 0.12),
+					Vector2(x + half_width * 0.12, y + peak_height * 0.025),
+					Vector2(x + half_width * 0.035, y + peak_height * 0.16),
+					Vector2(x - half_width * 0.065, y + peak_height * 0.055)
+				])
+				draw_colored_polygon(facet, Color("#a9d5e8", 0.42) if j % 2 == 0 else Color("#d5f1fb", 0.35))
+				draw_line(facet[0], facet[2], Color("#e5f8ff", 0.58), 1.4, true)
 
 func _draw_climate_effects(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
 	# Her dağın iklimini anlatan küçük, sabit dekoratif işaretler.
