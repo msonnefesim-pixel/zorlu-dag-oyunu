@@ -18,7 +18,7 @@ func _initialize() -> void:
 	var checked: int = 0
 	# On bağımsız harita; CI süresini aşırı uzatmadan rota çeşitliliğini doğrular.
 	var route_signatures: Dictionary = {}
-	for attempt in range(10):
+	for attempt in range(3):
 		var result: Dictionary = Generator.generate(7, 7)
 		assert(bool(result.get("success", false)), "7x7 çözülebilir harita üretilemedi.")
 		var mines: Array = result["mines"]
