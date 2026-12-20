@@ -310,6 +310,7 @@ func _on_tile_pressed(index: int) -> void:
 
 	if not _is_adjacent(player_index, index):
 		status_label.text = "Yalnızca bir üst sıradaki komşu kareye tırmanabilirsin."
+		_play_route_block_feedback()
 		return
 
 	if flagged[index]:
@@ -435,6 +436,29 @@ func _play_flag_feedback(placed: bool) -> void:
 	tween.parallel().tween_property(feedback, "modulate:a", 0.0, 0.55)
 	tween.tween_callback(feedback.queue_free)
 
+
+func _play_route_block_feedback() -> void:
+	var feedback := Label.new()
+	feedback.text = "BİR ÜST SIRA • KOMŞU KARE"
+	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	feedback.custom_minimum_size = Vector2(270.0, 38.0)
+	feedback.size = Vector2(270.0, 38.0)
+	feedback.position = Vector2((board_grid.size.x - 270.0) * 0.5, 48.0)
+	feedback.add_theme_font_size_override("font_size", 16)
+	feedback.add_theme_color_override("font_color", Color("#ffb9c1"))
+	feedback.add_theme_color_override("font_shadow_color", Color("#421d28"))
+	feedback.add_theme_constant_override("shadow_offset_x", 1)
+	feedback.add_theme_constant_override("shadow_offset_y", 2)
+	feedback.z_index = 21
+	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(feedback)
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(feedback, "position:y", 28.0, 0.6)
+	tween.parallel().tween_property(feedback, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(feedback.queue_free)
 
 func _play_flag_block_feedback() -> void:
 	var feedback := Label.new()

@@ -157,6 +157,20 @@ func _run_gameplay_checks() -> void:
 	game.call("_refresh_header")
 	game.call("_refresh_board")
 
+	print("OYUN TESTI: rota dışı kare uyarısı")
+	var distant_explored: int = -1
+	for candidate in range(BOARD_SIZE * BOARD_SIZE):
+		if explored[candidate] and candidate != start and not game.call("_is_adjacent", start, candidate):
+			distant_explored = candidate
+			break
+	assert(distant_explored >= 0, "Test için görünen ama komşu olmayan kare bulunmalı.")
+	game.call("_on_tile_pressed", distant_explored)
+	var route_feedback_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "BİR ÜST SIRA • KOMŞU KARE":
+			route_feedback_found = true
+	assert(route_feedback_found, "Rota dışı hamlede görsel yönlendirme gösterilmeli.")
+
 	print("OYUN TESTI: tırmanılabilir kare vurgusu")
 	game.call("_refresh_board")
 	assert(bool(game.get("tile_buttons")[upward[0]].get("climb_target")), "Ulaşılabilir komşu kare vurgulanmalı.")
