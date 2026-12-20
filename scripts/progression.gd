@@ -10,6 +10,15 @@ const MOUNTAIN_NAMES: Array[String] = [
 ]
 const TOTAL_LEVELS: int = 40
 
+
+static func get_lives_for_mountain(mountain_index: int) -> int:
+	if mountain_index < 0 or mountain_index >= MOUNTAIN_NAMES.size():
+		return 0
+	return 3 if mountain_index <= 1 else 2
+
+static func get_lives_for_level(level_id: int) -> int:
+	return get_lives_for_mountain(get_mountain_index(level_id))
+
 static func get_level_id(mountain_index: int, level_number: int) -> int:
 	if mountain_index < 0 or mountain_index >= MOUNTAIN_NAMES.size():
 		return -1

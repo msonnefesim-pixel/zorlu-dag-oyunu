@@ -375,8 +375,7 @@ func _count_neighbour_mines(index: int) -> int:
 	return total
 
 func _get_lives_for_level(level_id: int) -> int:
-	var mountain_index: int = Progression.get_mountain_index(level_id)
-	return 3 if mountain_index == 0 or mountain_index == 1 else 2
+	return Progression.get_lives_for_level(level_id)
 
 func _refresh_header() -> void:
 	if summit_index >= 0 and player_index >= 0:

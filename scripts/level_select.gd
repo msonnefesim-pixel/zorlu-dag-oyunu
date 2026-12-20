@@ -89,7 +89,7 @@ func _build_screen() -> void:
 
 
 func _get_lives_for_mountain(index: int) -> int:
-	return 3 if index == 0 or index == 1 else 2
+	return Progression.get_lives_for_mountain(index)
 
 func draw_background() -> void:
 	var background := Control.new()
