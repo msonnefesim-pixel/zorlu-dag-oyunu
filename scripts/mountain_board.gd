@@ -52,6 +52,18 @@ func _draw() -> void:
 		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.40, h * 0.76),
 		Vector2(w * 0.22, h * 0.91)
 	]), Color("#52616d", 0.30))
+	# Zirve kayasi: ust siradaki taslarin arkasinda kalan karli tepe isigi.
+	var summit_center := Vector2(w * 0.51, h * 0.14)
+	draw_circle(summit_center, minf(w, h) * 0.105, Color("#d8e8f2", 0.055))
+	draw_circle(summit_center, minf(w, h) * 0.072, Color("#e7f3fa", 0.075))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.435, h * 0.285), Vector2(w * 0.485, h * 0.105),
+		Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105),
+		Vector2(w * 0.59, h * 0.30), Vector2(w * 0.535, h * 0.255),
+		Vector2(w * 0.49, h * 0.275)
+	]), Color("#dceaf0", 0.42))
+	draw_line(Vector2(w * 0.485, h * 0.105), Vector2(w * 0.515, h * 0.155), Color("#ffffff", 0.48), 1.4, true)
+	draw_line(Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105), Color("#ffffff", 0.38), 1.2, true)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.72, h * 0.50),
 		Vector2(w * 0.96, h * 0.94), Vector2(w * 0.70, h * 0.82),
