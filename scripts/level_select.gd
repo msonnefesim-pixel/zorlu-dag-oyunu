@@ -53,6 +53,34 @@ func _build_screen() -> void:
 	root.add_child(grid)
 
 	var next_level_id := Progression.get_next_unlocked_level(completed_levels)
+	var mountain_done := Progression.get_mountain_completion_count(completed_levels, mountain_index)
+	var progress_header := Label.new()
+	progress_header.text = "DAĞ İLERLEMESİ  %d / 10" % mountain_done
+	progress_header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progress_header.add_theme_font_size_override("font_size", 17)
+	progress_header.add_theme_color_override("font_color", Color("#f0c5ca"))
+	root.add_child(progress_header)
+	var progress_track := ProgressBar.new()
+	progress_track.min_value = 0
+	progress_track.max_value = Progression.LEVELS_PER_MOUNTAIN
+	progress_track.value = mountain_done
+	progress_track.show_percentage = false
+	progress_track.custom_minimum_size = Vector2(0, 10)
+	var track_style := StyleBoxFlat.new()
+	track_style.bg_color = Color("#27333d")
+	track_style.corner_radius_top_left = 5
+	track_style.corner_radius_top_right = 5
+	track_style.corner_radius_bottom_left = 5
+	track_style.corner_radius_bottom_right = 5
+	progress_track.add_theme_stylebox_override("background", track_style)
+	var fill_style := StyleBoxFlat.new()
+	fill_style.bg_color = Color("#b84452")
+	fill_style.corner_radius_top_left = 5
+	fill_style.corner_radius_top_right = 5
+	fill_style.corner_radius_bottom_left = 5
+	fill_style.corner_radius_bottom_right = 5
+	progress_track.add_theme_stylebox_override("fill", fill_style)
+	root.add_child(progress_track)
 	for level_number in range(1, Progression.LEVELS_PER_MOUNTAIN + 1):
 		var level_id := Progression.get_level_id(mountain_index, level_number)
 		var unlocked := Progression.is_level_unlocked(level_id, completed_levels)

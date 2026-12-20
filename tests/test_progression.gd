@@ -37,6 +37,8 @@ func _initialize() -> void:
 		completed = Progression.complete_level(completed, level_id)
 	assert(completed.size() == 40, "Tüm 40 seviye kaydedilmeli.")
 	assert(Progression.get_next_unlocked_level(completed) == -1, "Tüm seviyeler bitince sıradaki seviye olmamalı.")
+	assert(Progression.get_mountain_completion_count(completed, 0) == 10, "İlk dağın ilerlemesi 10/10 olmalı.")
+	assert(Progression.get_mountain_completion_count([], 2) == 0, "Yeni dağın ilerlemesi sıfır olmalı.")
 	assert(Progression.get_mountain_completion_count(completed, 3) == 10, "Son dağda 10 seviye tamamlanmalı.")
 	print("BAŞARILI: 4 dağ, 40 seviye, kilit açma ve tamamlanma sırası test edildi.")
 	quit(0)
