@@ -13,25 +13,72 @@ func _ready() -> void:
 	VersionBadge.add_to(self)
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0b1017"))
 	var w := size.x
 	var h := size.y
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#101923"))
+
+	# Uzak sırtlar: derinlik hissi veren sakin arka plan.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.55), Vector2(w * 0.13, h * 0.31),
+		Vector2(w * 0.27, h * 0.52), Vector2(w * 0.43, h * 0.28),
+		Vector2(w * 0.61, h * 0.53), Vector2(w * 0.78, h * 0.34),
+		Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)
+	]), Color("#1a2935"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.68), Vector2(w * 0.20, h * 0.48),
+		Vector2(w * 0.38, h * 0.66), Vector2(w * 0.58, h * 0.45),
+		Vector2(w * 0.77, h * 0.65), Vector2(w, h * 0.47),
+		Vector2(w, h), Vector2(0, h)
+	]), Color("#17232d"))
+
+	# Dört dağın her biri kendi iklimine uygun renkte çizilir.
+	var centers := [0.14, 0.39, 0.64, 0.89]
+	var heights := [0.25, 0.32, 0.29, 0.36]
+	var bodies := [Color("#46515a"), Color("#3c4854"), Color("#536575"), Color("#526b7b")]
+	var shadows := [Color("#303b44"), Color("#293642"), Color("#3d5060"), Color("#354f61")]
+	var snows := [Color("#b9c4cc"), Color("#c4cbd0"), Color("#e2edf2"), Color("#edf7fb")]
 	for i in range(4):
-		var x := w * (0.12 + float(i) * 0.24)
-		var base := h * 0.42
-		var peak_h := h * (0.18 + float(i % 2) * 0.045)
-		var peak := Vector2(x, base - peak_h)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x - w * 0.10, base), peak,
-			Vector2(x + w * 0.11, base)
-		]), Color("#27333e") if i == 0 else Color(0.20, 0.25, 0.30, 0.45))
-		draw_line(peak, peak + Vector2(0, -h * 0.055), Color("#b8c1c8") if i == 0 else Color(0.55, 0.60, 0.65, 0.3), 2.0)
-		if i == 0:
-			draw_colored_polygon(PackedVector2Array([
-				peak + Vector2(1, -h * 0.05),
-				peak + Vector2(w * 0.035, -h * 0.04),
-				peak + Vector2(1, -h * 0.03)
-			]), Color("#c83c49"))
+		_draw_mountain_peak(w * centers[i], h * 0.66, h * heights[i], w * 0.17, bodies[i], shadows[i], snows[i])
+
+	# İlk dağın üzerindeki kırmızı rota ve zirve bayrağı.
+	var route_start := Vector2(w * 0.025, h * 0.65)
+	var route_mid := Vector2(w * 0.105, h * 0.54)
+	var route_high := Vector2(w * 0.13, h * 0.47)
+	var route_top := Vector2(w * 0.14, h * 0.41)
+	draw_line(route_start, route_mid, Color("#a9434d", 0.9), 3.0, true)
+	draw_line(route_mid, route_high, Color("#a9434d", 0.9), 3.0, true)
+	draw_line(route_high, route_top, Color("#a9434d", 0.9), 3.0, true)
+	draw_line(route_top, route_top + Vector2(0, -h * 0.055), Color("#d5dce1"), 2.0)
+	draw_colored_polygon(PackedVector2Array([
+		route_top + Vector2(0, -h * 0.052),
+		route_top + Vector2(w * 0.035, -h * 0.042),
+		route_top + Vector2(0, -h * 0.03)
+	]), Color("#c83c49"))
+
+	# Ufukta hafif bulutlar.
+	for cloud in [Vector2(w * 0.28, h * 0.20), Vector2(w * 0.72, h * 0.17)]:
+		draw_circle(cloud, w * 0.012, Color("#9eabb5", 0.12))
+		draw_circle(cloud + Vector2(w * 0.014, h * 0.004), w * 0.016, Color("#9eabb5", 0.10))
+
+func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, half_width: float, body: Color, shadow: Color, snow: Color) -> void:
+	var peak := Vector2(center_x, base_y - peak_height)
+	var left := Vector2(center_x - half_width, base_y)
+	var right := Vector2(center_x + half_width, base_y)
+	draw_colored_polygon(PackedVector2Array([left, peak, right]), body)
+	draw_colored_polygon(PackedVector2Array([
+		peak, Vector2(center_x + half_width * 0.12, base_y - peak_height * 0.12),
+		right, Vector2(center_x + half_width * 0.10, base_y - peak_height * 0.40)
+	]), shadow)
+	draw_colored_polygon(PackedVector2Array([
+		peak,
+		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56),
+		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62),
+		Vector2(center_x + half_width * 0.10, base_y - peak_height * 0.49),
+		Vector2(center_x + half_width * 0.20, base_y - peak_height * 0.58),
+		Vector2(center_x + half_width * 0.31, base_y - peak_height * 0.36),
+		Vector2(center_x + half_width * 0.08, base_y - peak_height * 0.40)
+	]), snow)
+	draw_line(peak, Vector2(center_x - half_width * 0.42, base_y - peak_height * 0.12), Color("#d5dce1", 0.30), 2.0, true)
 
 func _build_screen() -> void:
 	var data := Save.load_game()
