@@ -45,6 +45,7 @@ func _draw() -> void:
 		_draw_mountain_peak(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], snows[i])
 		_draw_mountain_details(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], i)
 		_draw_mountain_identity(mountain_x, mountain_base, mountain_height, mountain_width, i)
+		_draw_scree_slopes(mountain_x, mountain_base, mountain_height, mountain_width, i)
 
 	# Dağların arasından geçen ince sis şeritleri; parkurların önüne çizilerek görünür kalır.
 	for i in range(4):
@@ -85,6 +86,23 @@ func _draw() -> void:
 
 
 
+
+
+func _draw_scree_slopes(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
+	# Yamaç diplerinde biriken küçük taş döküntüleri dağın eteğini doğal gösterir.
+	var scree_color := Color("#b7c5cd", 0.48) if mountain_index >= 2 else Color("#a2aab0", 0.42)
+	var dark_scree := Color("#263540", 0.62)
+	for side in [-1.0, 1.0]:
+		var origin := Vector2(center_x + side * half_width * 0.48, base_y - peak_height * 0.16)
+		for pebble in range(6):
+			var travel: float = float(pebble) / 5.0
+			var point := origin + Vector2(side * half_width * (0.10 + travel * 0.30), peak_height * (0.055 + travel * 0.16))
+			var radius: float = 1.0 + float((pebble + mountain_index) % 3) * 0.65
+			draw_circle(point + Vector2(1.0, 1.0), radius + 0.5, dark_scree)
+			draw_circle(point, radius, scree_color)
+		var streak_start := origin + Vector2(side * half_width * 0.10, peak_height * 0.08)
+		var streak_end := origin + Vector2(side * half_width * 0.38, peak_height * 0.23)
+		draw_line(streak_start, streak_end, Color("#d0d9df", 0.18), 1.2, true)
 
 func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
 	# Her zirveye uzaktan bile ayırt edilebilen kendine özgü arazi biçimi.
