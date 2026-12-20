@@ -138,6 +138,16 @@ func _run_gameplay_checks() -> void:
 	game.call("_refresh_header")
 	game.call("_refresh_board")
 
+	print("OYUN TESTI: guvenli adim bildirimi")
+	var safe_step: int = upward[0]
+	game.call("_on_tile_pressed", safe_step)
+	assert(int(game.get("attempt_points")) == 10, "Güvenli adım 10 deneme puanı vermeli.")
+	var step_feedback_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "+10 GÜVENLİ ADIM":
+			step_feedback_found = true
+	assert(step_feedback_found, "Güvenli adım puanı ekranda kısa süreli gösterilmeli.")
+
 	print("OYUN TESTI: yeniden baslatma onayi")
 	# İlerleme varken yeni deneme isteği onay istemeli ve puanları korumalı.
 	game.set("attempt_points", 30)

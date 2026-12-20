@@ -348,6 +348,7 @@ func _on_tile_pressed(index: int) -> void:
 			_play_summit_celebration()
 		else:
 			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
+			_play_step_celebration()
 
 	_refresh_header()
 	_refresh_board()
@@ -381,6 +382,28 @@ func _play_summit_celebration() -> void:
 	tween.tween_interval(0.9)
 	tween.tween_property(celebration, "modulate:a", 0.0, 0.38)
 	tween.tween_callback(celebration.queue_free)
+
+
+func _play_step_celebration() -> void:
+	var feedback := Label.new()
+	feedback.text = "+10 GÜVENLİ ADIM"
+	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	feedback.custom_minimum_size = Vector2(230.0, 38.0)
+	feedback.size = Vector2(230.0, 38.0)
+	feedback.position = Vector2((board_grid.size.x - 230.0) * 0.5, 12.0)
+	feedback.add_theme_font_size_override("font_size", 17)
+	feedback.add_theme_color_override("font_color", Color("#d9f0e3"))
+	feedback.add_theme_color_override("font_shadow_color", Color("#172b28"))
+	feedback.add_theme_constant_override("shadow_offset_x", 1)
+	feedback.add_theme_constant_override("shadow_offset_y", 2)
+	feedback.z_index = 19
+	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(feedback)
+	var tween := create_tween()
+	tween.tween_property(feedback, "position:y", -8.0, 0.55)
+	tween.parallel().tween_property(feedback, "modulate:a", 0.0, 0.55)
+	tween.tween_callback(feedback.queue_free)
 
 
 func _play_camp_celebration() -> void:
