@@ -53,11 +53,21 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 			safe_set[cell] = true
 
 		var candidates: Array[int] = []
+		var straight_lane_cells: Array[int] = []
+		var center_col: int = int(board_size / 2)
+		# Başlangıç ve zirve arasındaki düz merkez koridoru en az iki mayınla
+		# kesilir; böylece oyuncu yalnızca dümdüz çıkarak seviyeyi bitiremez.
+		for row in range(1, board_size - 1):
+			var lane_cell: int = row * board_size + center_col
+			if not safe_set.has(lane_cell):
+				straight_lane_cells.append(lane_cell)
 		for cell in range(total_cells):
 			if not safe_set.has(cell):
 				candidates.append(cell)
 		if mine_count > candidates.size():
 			return {"success": false, "reason": "Mayın sayısı güvenli rota için fazla."}
+		if straight_lane_cells.size() < 2:
+			continue
 
 		candidates.shuffle()
 		var mines: Array = []
@@ -65,6 +75,13 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 			mines.append(false)
 		for mine_index in range(mine_count):
 			mines[candidates[mine_index]] = true
+
+		var straight_lane_mines: int = 0
+		for lane_cell in straight_lane_cells:
+			if bool(mines[lane_cell]):
+				straight_lane_mines += 1
+		if straight_lane_mines < 2:
+			continue
 
 		if Solver.is_solvable(mines, board_size, start_index):
 			return {
