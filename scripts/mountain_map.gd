@@ -249,8 +249,14 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		var level_id: int = mountain_index * Progression.LEVELS_PER_MOUNTAIN + level_number
 		var level_position: Vector2 = _route_position(route, float(level_number) / float(Progression.LEVELS_PER_MOUNTAIN - 1))
 		var is_completed: bool = completed_levels.has(level_id)
-		draw_circle(level_position, 4.0, Color("#101923", 0.9))
-		draw_circle(level_position, 2.5, Color("#e28a83") if is_completed else Color("#8d9aa5", 0.82))
+		var is_next_target: bool = level_id == Progression.get_next_unlocked_level(completed_levels)
+		if is_next_target:
+			draw_circle(level_position, 8.0, Color("#d94b56", 0.22))
+			draw_circle(level_position, 5.5, Color("#e65b66"))
+			draw_circle(level_position, 2.0, Color("#fff0ef"))
+		else:
+			draw_circle(level_position, 4.0, Color("#101923", 0.9))
+			draw_circle(level_position, 2.5, Color("#e28a83") if is_completed else Color("#8d9aa5", 0.82))
 	# Zirve işareti: uzaktan seçilen yumuşak ışık halesi ve kısa ışınlar.
 	var summit_glow := Color("#e6edf2", 0.11) if mountain_index >= 2 else Color("#d98b83", 0.10)
 	draw_circle(Vector2(center_x, peak_y - 2.0), 15.0, summit_glow)
