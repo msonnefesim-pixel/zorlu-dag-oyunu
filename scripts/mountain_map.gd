@@ -85,11 +85,32 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 	var peak := Vector2(center_x, base_y - peak_height)
 	var left := Vector2(center_x - half_width, base_y)
 	var right := Vector2(center_x + half_width, base_y)
-	draw_colored_polygon(PackedVector2Array([left, peak, right]), body)
+	# Işık alan sol yüz ve gölgede kalan sağ yüz, zirveye hacim kazandırır.
 	draw_colored_polygon(PackedVector2Array([
-		peak, Vector2(center_x + half_width * 0.12, base_y - peak_height * 0.12),
-		right, Vector2(center_x + half_width * 0.10, base_y - peak_height * 0.40)
-	]), shadow)
+		left, peak, Vector2(center_x, base_y)
+	]), body.lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		peak, right, Vector2(center_x, base_y)
+	]), shadow.darkened(0.04))
+	# Büyük kaya yüzeyleri: üçgenler dağa izometrik/fasetli bir görünüm verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(center_x - half_width * 0.82, base_y - peak_height * 0.22),
+		Vector2(center_x - half_width * 0.18, base_y - peak_height * 0.48),
+		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.12),
+		Vector2(center_x - half_width * 0.54, base_y - peak_height * 0.06)
+	]), body.lightened(0.18))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(center_x + half_width * 0.12, base_y - peak_height * 0.43),
+		Vector2(center_x + half_width * 0.82, base_y - peak_height * 0.18),
+		Vector2(center_x + half_width * 0.50, base_y - peak_height * 0.06),
+		Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.16)
+	]), shadow.lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(center_x - half_width * 0.64, base_y - peak_height * 0.36),
+		Vector2(center_x - half_width * 0.30, base_y - peak_height * 0.42),
+		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.27)
+	]), body.lightened(0.22))
+	# Kar ve buz zirvelerinde kırık yüzeyli, katmanlı kar başlığı.
 	draw_colored_polygon(PackedVector2Array([
 		peak,
 		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56),
@@ -99,7 +120,16 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 		Vector2(center_x + half_width * 0.31, base_y - peak_height * 0.36),
 		Vector2(center_x + half_width * 0.08, base_y - peak_height * 0.40)
 	]), snow)
-	draw_line(peak, Vector2(center_x - half_width * 0.42, base_y - peak_height * 0.12), Color("#d5dce1", 0.30), 2.0, true)
+	draw_colored_polygon(PackedVector2Array([
+		peak,
+		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56),
+		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62),
+		Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.48)
+	]), snow.lightened(0.12))
+	# İnce kaya çatlakları ve sırt çizgileri.
+	draw_line(peak, Vector2(center_x - half_width * 0.42, base_y - peak_height * 0.12), Color("#d5dce1", 0.34), 2.0, true)
+	draw_line(Vector2(center_x - half_width * 0.54, base_y - peak_height * 0.06), Vector2(center_x - half_width * 0.18, base_y - peak_height * 0.48), Color("#101923", 0.28), 1.5, true)
+	draw_line(Vector2(center_x + half_width * 0.12, base_y - peak_height * 0.43), Vector2(center_x + half_width * 0.50, base_y - peak_height * 0.06), Color("#101923", 0.30), 1.5, true)
 
 func _build_screen() -> void:
 	var data := Save.load_game()
