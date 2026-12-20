@@ -41,6 +41,11 @@ func _draw() -> void:
 	])
 	var shadow := terrain_color.darkened(0.48)
 	var highlight := terrain_color.lightened(0.22)
+	# Kaya plakalarının alt yüzü: zeminden hafifçe yükselmiş görünür.
+	var depth_points := PackedVector2Array()
+	for point in points:
+		depth_points.append(point + Vector2(0.0, 3.2))
+	draw_colored_polygon(depth_points, shadow.darkened(0.18))
 	draw_colored_polygon(points, shadow)
 	var inner := PackedVector2Array([
 		Vector2(w * 0.15, h * 0.10),

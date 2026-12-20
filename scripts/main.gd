@@ -182,6 +182,8 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 		if next_level >= 0:
 			current_level_id = next_level
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
+	for i in range(tile_buttons.size()):
+		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
 	if not bool(generated.get("success", false)):
 		status_label.text = "Çözülebilir rota üretilemedi. Yeniden deneyebilirsin."
@@ -510,6 +512,8 @@ func _load_saved_game() -> bool:
 		_mark_explored_around_player()
 	flag_mode = false
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
+	for i in range(tile_buttons.size()):
+		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	mode_button.text = "Bayrak: Kapalı"
 	status_label.text = "Kayıtlı tırmanışın geri yüklendi."
 	_refresh_header()
