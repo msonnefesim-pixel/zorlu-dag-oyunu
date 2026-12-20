@@ -88,9 +88,10 @@ func _build_screen() -> void:
 	bottom.add_child(progress)
 
 func draw_background() -> void:
-	var background := ColorRect.new()
-	background.color = Color("#0b1017")
+	var background := Control.new()
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.set_script(load("res://scripts/mountain_backdrop.gd"))
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
 
 func _start_level(level_id: int) -> void:
