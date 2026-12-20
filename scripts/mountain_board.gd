@@ -7,6 +7,8 @@ const STEP_X: float = 60.0
 const STEP_Y: float = 50.0
 
 var ambience_time: float = 0.0
+var redraw_accumulator: float = 0.0
+const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 15.0
 
 func _ready() -> void:
 	clip_contents = false
@@ -15,7 +17,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	ambience_time = fmod(ambience_time + delta, 120.0)
-	queue_redraw()
+	redraw_accumulator += delta
+	if redraw_accumulator >= AMBIENCE_REDRAW_INTERVAL:
+		redraw_accumulator = fmod(redraw_accumulator, AMBIENCE_REDRAW_INTERVAL)
+		queue_redraw()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
