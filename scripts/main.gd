@@ -292,42 +292,12 @@ func _on_tile_pressed(index: int) -> void:
 				status_label.text = "ZİRVE SENİN! +500 puan. Sonraki: %s" % Progression.get_level_display(next_level)
 			else:
 				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
-			_play_summit_celebration()
 		else:
 			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
 
 	_refresh_header()
 	_refresh_board()
 	_save_progress()
-
-func _play_summit_celebration() -> void:
-	var celebration := Label.new()
-	celebration.text = "ZİRVE SENİN!"
-	celebration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	celebration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	celebration.custom_minimum_size = Vector2(270.0, 52.0)
-	celebration.size = Vector2(270.0, 52.0)
-	celebration.position = (board_grid.size - celebration.size) * 0.5
-	celebration.add_theme_font_size_override("font_size", 25)
-	celebration.add_theme_color_override("font_color", Color("#fff1e8"))
-	celebration.add_theme_color_override("font_shadow_color", Color("#8f2635"))
-	celebration.add_theme_constant_override("shadow_offset_x", 2)
-	celebration.add_theme_constant_override("shadow_offset_y", 3)
-	celebration.z_index = 20
-	celebration.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	board_grid.add_child(celebration)
-	celebration.pivot_offset = celebration.size * 0.5
-	celebration.scale = Vector2(0.72, 0.72)
-	celebration.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_BACK)
-	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(celebration, "modulate:a", 1.0, 0.22)
-	tween.parallel().tween_property(celebration, "scale", Vector2(1.12, 1.12), 0.32)
-	tween.tween_property(celebration, "scale", Vector2.ONE, 0.16)
-	tween.tween_interval(0.9)
-	tween.tween_property(celebration, "modulate:a", 0.0, 0.38)
-	tween.tween_callback(celebration.queue_free)
 
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index

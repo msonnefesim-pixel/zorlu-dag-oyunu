@@ -87,6 +87,12 @@ func _run_gameplay_checks() -> void:
 	game.set("attempt_points", 25)
 	game.call("_on_tile_pressed", summit)
 	assert(bool(game.get("game_over")), "Zirveye ulaşınca seviye tamamlanmalı.")
+	var celebration_found: bool = false
+	var board: Control = game.get("board_grid")
+	for child in board.get_children():
+		if child is Label and child.text == "ZİRVE SENİN!":
+			celebration_found = true
+	assert(celebration_found, "Zirveye varınca kutlama animasyonu oluşturulmalı.")
 	assert(game.get("completed_levels").has(0), "İlk seviye tamamlandı olarak kaydedilmeli.")
 	assert(int(game.get("banked_points")) == 685, "Zirve ödülü ve güvenli adım puanı doğru eklenmeli.")
 	var next_button: Button = game.get("attempt_button")
