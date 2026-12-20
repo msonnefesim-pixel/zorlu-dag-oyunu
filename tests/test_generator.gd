@@ -15,19 +15,30 @@ func _initialize() -> void:
 		var route: Array = result["safe_route"]
 		assert(mines.size() == 49, "Harita 49 kare olmalı.")
 		assert(int(result["mine_count"]) == 7, "Haritada tam 7 mayın olmalı.")
+		var actual_mine_count: int = 0
+		for is_mine in mines:
+			if bool(is_mine):
+				actual_mine_count += 1
+		assert(actual_mine_count == 7, "Mayın dizisinde gerçekten tam 7 mayın bulunmalı.")
 		assert(not bool(mines[start_index]), "Başlangıç karesi güvenli olmalı.")
+		assert(not bool(mines[int(result["summit_index"])]), "Zirve karesi güvenli olmalı.")
 		assert(camps.size() == 2, "İlk bölümde tam iki kamp olmalı.")
 		assert(route.size() == 7, "Ana rota yedi kare olmalı.")
 		assert(int(route[0]) == start_index, "Rota başlangıç karesinden başlamalı.")
 		assert(int(route[route.size() - 1]) == int(result["summit_index"]), "Rota zirvede bitmeli.")
+		var unique_route_cells: Dictionary = {}
 		for route_index in range(route.size()):
 			var cell: int = int(route[route_index])
+			assert(cell >= 0 and cell < 49, "Rota hücreleri tahta sınırları içinde olmalı.")
+			assert(not unique_route_cells.has(cell), "Ana rota aynı kareyi iki kez kullanmamalı.")
+			unique_route_cells[cell] = true
 			assert(not bool(mines[cell]), "Ana tırmanış rotası güvenli olmalı.")
 			if route_index > 0:
 				var previous: int = int(route[route_index - 1])
 				var row_gap: int = abs(int(previous / 7) - int(cell / 7))
 				var col_gap: int = abs((previous % 7) - (cell % 7))
 				assert(row_gap == 1 and col_gap <= 1, "Rota kareleri komşu olmalı.")
+		assert(int(camps[0]) != int(camps[1]), "İki kamp farklı karelerde olmalı.")
 		for camp in camps:
 			assert(route.has(int(camp)), "Kamp ana rota üzerinde olmalı.")
 			assert(not bool(mines[int(camp)]), "Kamp karesi güvenli olmalı.")
