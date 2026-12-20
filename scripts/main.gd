@@ -201,7 +201,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	lives = _get_lives_for_level(current_level_id)
 	attempt_points = 0
 	game_over = false
-	status_label.text = "Yeni rota hazır (%d üretim denemesi). Komşu bir kare seç." % int(generated["attempts"])
+	status_label.text = "Yeni rota hazır (%d denemede üretildi). Bir üst sıradaki güvenli kareye tırman." % int(generated["attempts"])
 	mode_button.text = "Bayrak: Kapalı"
 	_refresh_header()
 	_refresh_board()
@@ -238,7 +238,7 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if not _is_adjacent(player_index, index):
-		status_label.text = "Oraya henüz ulaşamazsın. Önce komşu bir kareyi keşfet."
+		status_label.text = "Yalnızca bir üst sıradaki komşu kareye tırmanabilirsin."
 		return
 
 	if flagged[index]:
@@ -297,7 +297,7 @@ func _is_adjacent(from_index: int, to_index: int) -> bool:
 	var from_col: int = from_index % BOARD_SIZE
 	var to_row: int = int(to_index / BOARD_SIZE)
 	var to_col: int = to_index % BOARD_SIZE
-	return abs(from_row - to_row) <= 1 and abs(from_col - to_col) <= 1
+	return from_row - to_row == 1 and abs(from_col - to_col) <= 1
 
 func _mark_explored_around_player() -> void:
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE:
