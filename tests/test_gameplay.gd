@@ -131,12 +131,20 @@ func _run_gameplay_checks() -> void:
 
 	game.set("current_level_id", 30)
 	game.set("lives", 2)
+	flagged[0] = true
+	explored[0] = false
 	game.call("_save_progress")
 	var restored := GAME_SCENE.instantiate()
 	root.add_child(restored)
 	await process_frame
 	assert(int(restored.get("current_level_id")) == 30, "Kayıtlı Buz Dağı seviyesi korunmalı.")
 	assert(int(restored.get("lives")) == 2, "Kayıtlı Buz Dağı iki canı korunmalı.")
+	assert(int(restored.get("player_index")) == summit, "Oyuncunun son konumu korunmalı.")
+	assert(int(restored.get("banked_points")) == 685, "Bankaya aktarılan puan korunmalı.")
+	assert(bool(restored.get("flagged")[0]), "Konulan bayrak kayıt sonrası korunmalı.")
+	assert(not bool(restored.get("explored")[0]), "Henüz keşfedilmemiş sis alanı korunmalı.")
+	assert(restored.get("reached_camps").has(camp), "Ulaşılan kamp bilgisi korunmalı.")
+	assert(restored.get("completed_levels").has(0), "Tamamlanan seviye listesi korunmalı.")
 	restored.queue_free()
 	await process_frame
 
