@@ -383,6 +383,36 @@ func _play_summit_celebration() -> void:
 	tween.tween_callback(celebration.queue_free)
 
 
+func _play_camp_celebration() -> void:
+	var celebration := Label.new()
+	celebration.text = "KAMP GÜVENDE! +100"
+	celebration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	celebration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	celebration.custom_minimum_size = Vector2(270.0, 48.0)
+	celebration.size = Vector2(270.0, 48.0)
+	celebration.position = (board_grid.size - celebration.size) * 0.5
+	celebration.add_theme_font_size_override("font_size", 20)
+	celebration.add_theme_color_override("font_color", Color("#ffe8c7"))
+	celebration.add_theme_color_override("font_shadow_color", Color("#71313a"))
+	celebration.add_theme_constant_override("shadow_offset_x", 2)
+	celebration.add_theme_constant_override("shadow_offset_y", 2)
+	celebration.z_index = 20
+	celebration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(celebration)
+	celebration.pivot_offset = celebration.size * 0.5
+	celebration.scale = Vector2(0.78, 0.78)
+	celebration.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(celebration, "modulate:a", 1.0, 0.2)
+	tween.parallel().tween_property(celebration, "scale", Vector2(1.08, 1.08), 0.28)
+	tween.tween_property(celebration, "scale", Vector2.ONE, 0.14)
+	tween.tween_interval(0.65)
+	tween.tween_property(celebration, "modulate:a", 0.0, 0.32)
+	tween.tween_callback(celebration.queue_free)
+
+
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index
 	if not reached_camps.has(index):
@@ -390,6 +420,7 @@ func _reach_camp(index: int) -> void:
 		banked_points += attempt_points + 100
 		attempt_points = 0
 		status_label.text = "KAMPA ULAŞTIN! +100 kamp ödülü. İlerlemen güvenceye alındı."
+		_play_camp_celebration()
 	else:
 		status_label.text = "Kamp noktasına döndün. Burası yeni kontrol noktan."
 

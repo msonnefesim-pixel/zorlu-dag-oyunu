@@ -183,6 +183,12 @@ func _run_gameplay_checks() -> void:
 	assert(reached_camps.has(camp), "Ulaşılan kamp kaydedilmeli.")
 	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
+	var camp_celebration_found: bool = false
+	var camp_board: Control = game.get("board_grid")
+	for child in camp_board.get_children():
+		if child is Label and child.text == "KAMP GÜVENDE! +100":
+			camp_celebration_found = true
+	assert(camp_celebration_found, "İlk kez kampa ulaşınca ödül kutlaması gösterilmeli.")
 
 	print("OYUN TESTI: zirve ve seviye tamamlama")
 	var summit: int = camp - 7
