@@ -83,12 +83,13 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 		if straight_lane_mines < 2:
 			continue
 
-		if Solver.is_solvable(mines, board_size, start_index):
+		var camp_indices: Array[int] = get_camp_indices(safe_route)
+		if Solver.is_solvable(mines, board_size, start_index, camp_indices):
 			return {
 				"success": true,
 				"mines": mines,
 				"start_index": start_index,
-				"camp_indices": get_camp_indices(safe_route),
+				"camp_indices": camp_indices,
 				"summit_index": get_summit_index(board_size),
 				"safe_route": safe_route,
 				"attempts": attempt,
