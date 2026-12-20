@@ -673,7 +673,7 @@ func _count_neighbour_mines(index: int) -> int:
 func _get_mine_count_for_level(level_id: int) -> int:
 	var mountain_index: int = Progression.get_mountain_index(level_id)
 	var level_number: int = Progression.get_level_number(level_id)
-	return clampi(BASE_MINE_COUNT + mountain_index + int((level_number - 1) / 5), BASE_MINE_COUNT + 1, 12)
+	return clampi(BASE_MINE_COUNT + 1 + mountain_index + int((level_number - 1) / 5), BASE_MINE_COUNT + 1, 12)
 
 func _get_lives_for_level(level_id: int) -> int:
 	return Progression.get_lives_for_level(level_id)
