@@ -52,6 +52,8 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 
 	var start: int = int(game.get("player_index"))
+	game.call("_refresh_board")
+	assert(str(game.get("tile_buttons")[start].text) == str(game.call("_count_neighbour_mines", start)), "Oyuncunun bulunduğu karede de standart komşu mayın sayısı görünmeli.")
 	var upward := _upward_neighbors(start)
 	assert(upward.size() == 3, "Başlangıçtan üç yukarı tırmanış seçeneği olmalı.")
 	assert(bool(game.call("_is_adjacent", start, upward[0])), "Bir üst sıradaki çapraz kareye izin verilmeli.")
@@ -184,9 +186,9 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("attempt_points")) == 10, "Güvenli adım 10 deneme puanı vermeli.")
 	var step_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "+10 PUAN • ÇEVRE TEMİZ":
+		if child is Label and child.text == "+10 PUAN":
 			step_feedback_found = true
-	assert(step_feedback_found, "Sıfır komşu mayında temiz çevre bildirimi gösterilmeli.")
+	assert(step_feedback_found, "Güvenli adım puanı gösterilmeli; ek ipucu metni verilmemeli.")
 	assert(bool(game.get("tile_buttons")[start].get("climbed_path")), "Oyuncunun geride bıraktığı güvenli taş tırmanış izi olarak işaretlenmeli.")
 	assert(not bool(game.get("tile_buttons")[safe_step].get("climbed_path")), "Oyuncunun bulunduğu taş henüz geride kalmış rota sayılmamalı.")
 	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
