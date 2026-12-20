@@ -8,6 +8,7 @@ const Progression = preload("res://scripts/progression.gd")
 const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
+const TerrainTile = preload("res://scripts/terrain_tile.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var mines: Array[bool] = []
@@ -114,7 +115,7 @@ func _build_interface() -> void:
 	layout.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
-		var tile := Button.new()
+		var tile: Button = TerrainTile.new()
 		tile.custom_minimum_size = Vector2(42, 38)
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -373,7 +374,7 @@ func _refresh_board() -> void:
 				camp_markers[i].visible = false
 				tile.modulate = Color("#ff7777")
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
-				tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
+				tile.call("set_terrain_color", Color("#642d35"))
 				continue
 			var clue: String = str(_count_neighbour_mines(i))
 			if i == summit_index:
@@ -386,9 +387,9 @@ func _refresh_board() -> void:
 			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.modulate = Color("#9aa5ae")
 			tile.add_theme_color_override("font_color", _clue_color(_count_neighbour_mines(i)))
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
+			tile.call("set_terrain_color", Color("#bdc7cd"))
 			if i == player_index:
-				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
+				tile.call("set_terrain_color", Color("#a84b52"))
 				tile.add_theme_color_override("font_color", Color("#ffffff"))
 		elif camp_indices.has(i) and explored[i]:
 			climber_markers[i].visible = false
@@ -397,32 +398,32 @@ func _refresh_board() -> void:
 			tile.text = ""
 			tile.modulate = Color("#d3b58a")
 			tile.add_theme_color_override("font_color", Color("#352c22"))
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#8d7557")))
+			tile.call("set_terrain_color", Color("#8d7557"))
 		elif i == summit_index and explored[i]:
 			climber_markers[i].visible = false
 			camp_markers[i].visible = false
 			tile.text = "⚑"
 			tile.modulate = Color("#ff9292")
 			tile.add_theme_color_override("font_color", Color("#ffffff"))
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#71313a")))
+			tile.call("set_terrain_color", Color("#71313a"))
 		elif flagged[i] and explored[i]:
 			climber_markers[i].visible = false
 			tile.text = "⚑"
 			tile.modulate = Color("#ff7777")
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
+			tile.call("set_terrain_color", Color("#642d35"))
 		elif explored[i]:
 			climber_markers[i].visible = false
 			camp_markers[i].visible = false
 			tile.text = "·"
 			tile.modulate = Color("#aab4bd")
 			tile.add_theme_color_override("font_color", Color("#d1d7dc"))
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#46515c")))
+			tile.call("set_terrain_color", Color("#46515c"))
 		else:
 			climber_markers[i].visible = false
 			camp_markers[i].visible = false
 			tile.text = ""
 			tile.modulate = Color("#58616b")
-			tile.add_theme_stylebox_override("normal", _tile_style(Color("#151d26")))
+			tile.call("set_terrain_color", Color("#151d26"))
 
 func _save_progress() -> void:
 	if mines.size() != BOARD_SIZE * BOARD_SIZE:
@@ -528,16 +529,3 @@ func _clue_color(count: int) -> Color:
 		_:
 			return Color("#a32636")
 
-func _tile_style(fill: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.corner_radius_top_left = 5
-	style.corner_radius_top_right = 5
-	style.corner_radius_bottom_left = 5
-	style.corner_radius_bottom_right = 5
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.border_color = Color("#596572")
-	return style
