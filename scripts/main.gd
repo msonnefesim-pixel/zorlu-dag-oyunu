@@ -65,62 +65,146 @@ func _build_interface() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 10)
-	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 8)
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		margin.add_theme_constant_override(side, 14)
 	add_child(margin)
 
-	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 6)
-	margin.add_child(layout)
+	var screen := HBoxContainer.new()
+	screen.add_theme_constant_override("separation", 16)
+	margin.add_child(screen)
+
+	# Sol bilgi paneli: başlık, durum, canlar ve kontroller.
+	var left_panel := PanelContainer.new()
+	left_panel.custom_minimum_size = Vector2(258, 0)
+	left_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("#111a24", 0.94)
+	panel_style.border_color = Color("#71343e")
+	panel_style.set_border_width_all(1)
+	panel_style.corner_radius_top_left = 12
+	panel_style.corner_radius_top_right = 12
+	panel_style.corner_radius_bottom_left = 12
+	panel_style.corner_radius_bottom_right = 12
+	panel_style.content_margin_left = 14
+	panel_style.content_margin_right = 14
+	panel_style.content_margin_top = 14
+	panel_style.content_margin_bottom = 14
+	left_panel.add_theme_stylebox_override("panel", panel_style)
+	screen.add_child(left_panel)
+
+	var left := VBoxContainer.new()
+	left.add_theme_constant_override("separation", 9)
+	left_panel.add_child(left)
 
 	var title := Label.new()
-	title.text = "ZORLU DAĞ  •  TOUGH MOUNTAIN"
+	title.text = "ZORLU DAĞ"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 21)
+	title.add_theme_font_size_override("font_size", 27)
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
-	layout.add_child(title)
+	left.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "TOUGH MOUNTAIN  •  YaPaYCiN"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 11)
+	subtitle.add_theme_color_override("font_color", Color("#c65a60"))
+	left.add_child(subtitle)
+
+	var divider := ColorRect.new()
+	divider.color = Color("#87343e")
+	divider.custom_minimum_size = Vector2(0, 2)
+	left.add_child(divider)
 
 	level_label = Label.new()
-	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
+	level_label.text = Progression.get_level_display(current_level_id)
 	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	level_label.add_theme_font_size_override("font_size", 14)
-	level_label.add_theme_color_override("font_color", Color("#c65a60"))
-	layout.add_child(level_label)
+	level_label.add_theme_font_size_override("font_size", 16)
+	level_label.add_theme_color_override("font_color", Color("#f0c5c7"))
+	left.add_child(level_label)
 
-	route_label = _make_label("Zirveye: 6 sıra", 14)
+	route_label = _make_label("ZİRVEYE  •  6 SIRA", 14)
 	route_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
-	layout.add_child(route_label)
+	left.add_child(route_label)
 
-	var info := HBoxContainer.new()
-	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	info.add_theme_constant_override("separation", 14)
-	layout.add_child(info)
+	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 14)
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.custom_minimum_size = Vector2(0, 62)
+	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	left.add_child(status_label)
 
-	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 15)
-	info.add_child(status_label)
-	lives_label = _make_label("Can: 3", 16)
-	info.add_child(lives_label)
-	flags_label = _make_label("Bayrak: 0", 16)
-	info.add_child(flags_label)
-	points_label = _make_label("Puan: 0", 16)
-	info.add_child(points_label)
+	var stat_grid := GridContainer.new()
+	stat_grid.columns = 2
+	stat_grid.add_theme_constant_override("h_separation", 8)
+	stat_grid.add_theme_constant_override("v_separation", 8)
+	left.add_child(stat_grid)
+
+	lives_label = _make_label("Can: 3", 15)
+	flags_label = _make_label("Bayrak: 0", 15)
+	points_label = _make_label("Puan: 0", 15)
+	for stat in [lives_label, flags_label, points_label]:
+		stat.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stat.add_theme_color_override("font_color", Color("#f0d9d9"))
+		stat_grid.add_child(stat)
+
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	left.add_child(spacer)
+
+	mode_button = Button.new()
+	mode_button.text = "BAYRAK MODU: KAPALI"
+	mode_button.custom_minimum_size = Vector2(0, 46)
+	mode_button.pressed.connect(_toggle_flag_mode)
+	left.add_child(mode_button)
+	_apply_flag_mode_style()
+
+	attempt_button = Button.new()
+	attempt_button.text = "YENİ DENEME"
+	attempt_button.custom_minimum_size = Vector2(0, 46)
+	attempt_button.pressed.connect(_request_new_attempt)
+	left.add_child(attempt_button)
+
+	restart_confirmation = ConfirmationDialog.new()
+	restart_confirmation.title = "Yeni tırmanış"
+	restart_confirmation.dialog_text = "Mevcut harita ve bu denemenin puanları kaybolacak. Yeni deneme başlatılsın mı?"
+	restart_confirmation.ok_button_text = "YENİDEN BAŞLAT"
+	restart_confirmation.cancel_button_text = "VAZGEÇ"
+	restart_confirmation.confirmed.connect(_new_attempt)
+	add_child(restart_confirmation)
+
+	var menu_button := Button.new()
+	menu_button.text = "ANA MENÜ"
+	menu_button.custom_minimum_size = Vector2(0, 42)
+	menu_button.pressed.connect(_return_to_menu)
+	left.add_child(menu_button)
+
+	# Sağ taraf artık ekranın ana odağı: büyük dağ yamacı ve tırmanış tahtası.
+	var play_area := VBoxContainer.new()
+	play_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	play_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	play_area.add_theme_constant_override("separation", 4)
+	screen.add_child(play_area)
+
+	var board_heading := Label.new()
+	board_heading.text = "DAĞ ROTASI"
+	board_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	board_heading.add_theme_font_size_override("font_size", 17)
+	board_heading.add_theme_color_override("font_color", Color("#e8edf1"))
+	play_area.add_child(board_heading)
 
 	board_grid = MountainBoard.new()
-	board_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	board_grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	board_grid.custom_minimum_size = Vector2(340, 296)
-	layout.add_child(board_grid)
+	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	board_grid.custom_minimum_size = Vector2(450, 390)
+	play_area.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		var tile: Button = TerrainTile.new()
-		tile.custom_minimum_size = Vector2(44, 38)
+		tile.custom_minimum_size = Vector2(56, 46)
 		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tile.add_theme_font_size_override("font_size", 15)
+		tile.add_theme_font_size_override("font_size", 17)
 		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
 		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
 		tile.pressed.connect(_on_tile_pressed.bind(i))
@@ -136,45 +220,13 @@ func _build_interface() -> void:
 		camp_marker.call("set_reached", false)
 		camp_markers.append(camp_marker)
 
-	var controls := HBoxContainer.new()
-	controls.alignment = BoxContainer.ALIGNMENT_CENTER
-	controls.add_theme_constant_override("separation", 12)
-	layout.add_child(controls)
-
-	mode_button = Button.new()
-	mode_button.text = "Bayrak: Kapalı"
-	mode_button.custom_minimum_size = Vector2(145, 40)
-	mode_button.pressed.connect(_toggle_flag_mode)
-	controls.add_child(mode_button)
-	_apply_flag_mode_style()
-
-	attempt_button = Button.new()
-	attempt_button.text = "YENİ DENEME"
-	attempt_button.custom_minimum_size = Vector2(145, 40)
-	attempt_button.pressed.connect(_request_new_attempt)
-	controls.add_child(attempt_button)
-
-	restart_confirmation = ConfirmationDialog.new()
-	restart_confirmation.title = "Yeni tırmanış"
-	restart_confirmation.dialog_text = "Mevcut harita ve bu denemenin puanları kaybolacak. Yeni deneme başlatılsın mı?"
-	restart_confirmation.ok_button_text = "YENİDEN BAŞLAT"
-	restart_confirmation.cancel_button_text = "VAZGEÇ"
-	restart_confirmation.confirmed.connect(_new_attempt)
-	add_child(restart_confirmation)
-
-	var menu_button := Button.new()
-	menu_button.text = "Ana Menü"
-	menu_button.custom_minimum_size = Vector2(110, 40)
-	menu_button.pressed.connect(_return_to_menu)
-	controls.add_child(menu_button)
-
 	var note := Label.new()
-	note.text = "Kareler arasında yalnızca komşu adımlar atılır. Çadırlar ilerlemeni kaydeder; zirveye ulaş."
+	note.text = "GÜVENLİ ADIMLARLA ZİRVEYE TIRMAN  •  ÇADIRLAR KONTROL NOKTANDIR"
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 10)
-	note.add_theme_color_override("font_color", Color("#aab2bd"))
-	layout.add_child(note)
+	note.add_theme_color_override("font_color", Color("#aab8c3"))
+	play_area.add_child(note)
 
 func _request_new_attempt() -> void:
 	if game_over:
