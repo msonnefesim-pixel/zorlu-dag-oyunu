@@ -57,10 +57,14 @@ func _initialize() -> void:
 		for camp in camps:
 			assert(route.has(int(camp)), "Kamp ana rota üzerinde olmalı.")
 			assert(not bool(mines[int(camp)]), "Kamp karesi güvenli olmalı.")
-		# Guvenli rotanin her karesi sifir ipucu vermeli; bu, sonraki rota
-		# adimlarinin tahminsiz olarak mantiken acilabildigini dogrular.
+		# Rota güvenli kalmalı ancak çevresi mayınlardan arındırılmamalı.
+		# Böylece standart komşu sayı ipuçları gerçek karar vermeyi gerektirir.
+		var route_clue_values: Dictionary = {}
 		for route_cell in route:
-			assert(Solver._count_mines(mines, 7, int(route_cell)) == 0, "Ana rotadaki her kare sifir ipucu vermeli.")
+			var clue: int = Solver._count_mines(mines, 7, int(route_cell))
+			route_clue_values[clue] = true
+		assert(route_clue_values.size() > 1 or not route_clue_values.has(0), "Rota tek tip sıfır ipuçlu koridora dönüşmemeli.")
+		assert(Solver.is_solvable(mines, 7, start_index, camps), "Üretilen harita standart sayı mantığıyla tahminsiz çözülebilmeli.")
 		route_signatures[str(route)] = true
 		checked += 1
 	# Tek harita uretim kontrolunden bagimsiz olarak rota cesitliligini sinariz.
