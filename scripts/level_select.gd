@@ -97,9 +97,10 @@ func _build_screen() -> void:
 		button.add_theme_font_size_override("font_size", 16)
 		button.add_theme_color_override("font_color", Color("#fff1f2") if is_next_target else (Color("#f1f3f5") if unlocked else Color("#79838d")))
 		var normal_fill := Color("#9b3544") if is_next_target else (Color("#71313a") if done else (Color("#263640") if unlocked else Color("#171e26")))
-		button.add_theme_stylebox_override("normal", _button_style(normal_fill))
-		button.add_theme_stylebox_override("hover", _button_style(Color("#ad4653")))
-		button.add_theme_stylebox_override("pressed", _button_style(Color("#bd4a57")))
+		button.add_theme_stylebox_override("normal", _button_style(normal_fill, is_next_target, done))
+		button.add_theme_stylebox_override("hover", _button_style(Color("#ad4653"), is_next_target, done))
+		button.add_theme_stylebox_override("pressed", _button_style(Color("#bd4a57"), is_next_target, done))
+		button.add_theme_stylebox_override("focus", _button_style(Color("#9f414d"), is_next_target, done))
 		if unlocked:
 			button.pressed.connect(_start_level.bind(level_id))
 		grid.add_child(button)
@@ -128,16 +129,24 @@ func _start_level(level_id: int) -> void:
 	get_tree().set_meta("selected_level_id", level_id)
 	get_tree().change_scene_to_packed(GAME_SCENE)
 
-func _button_style(fill: Color) -> StyleBoxFlat:
+func _button_style(fill: Color, is_target: bool = false, is_done: bool = false) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_left = 8
-	style.corner_radius_bottom_right = 8
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.border_color = Color("#a84b55")
+	style.corner_radius_top_left = 10
+	style.corner_radius_top_right = 10
+	style.corner_radius_bottom_left = 10
+	style.corner_radius_bottom_right = 10
+	var border_width := 2 if is_target else 1
+	style.border_width_left = border_width
+	style.border_width_top = border_width
+	style.border_width_right = border_width
+	style.border_width_bottom = border_width
+	style.border_color = Color("#ff9aa1") if is_target else (Color("#789b8c") if is_done else Color("#a84b55"))
+	if is_target:
+		style.shadow_color = Color("#d94b56", 0.42)
+		style.shadow_size = 8
+		style.shadow_offset = Vector2(0, 2)
+	elif is_done:
+		style.shadow_color = Color("#172d2a", 0.55)
+		style.shadow_size = 3
 	return style
