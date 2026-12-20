@@ -145,6 +145,7 @@ func _build_interface() -> void:
 	mode_button.custom_minimum_size = Vector2(145, 40)
 	mode_button.pressed.connect(_toggle_flag_mode)
 	controls.add_child(mode_button)
+	_apply_flag_mode_style()
 
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
@@ -215,6 +216,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	game_over = false
 	status_label.text = "Yeni rota hazır (%d denemede üretildi). Bir üst sıradaki güvenli kareye tırman." % int(generated["attempts"])
 	mode_button.text = "Bayrak: Kapalı"
+	_apply_flag_mode_style()
 	_refresh_header()
 	_refresh_board()
 	_save_progress()
@@ -224,7 +226,28 @@ func _toggle_flag_mode() -> void:
 		return
 	flag_mode = not flag_mode
 	mode_button.text = "Bayrak: " + ("Açık" if flag_mode else "Kapalı")
+	_apply_flag_mode_style()
 	status_label.text = "Bayrak koyma modu." if flag_mode else "Tırmanış moduna döndün."
+
+
+func _apply_flag_mode_style() -> void:
+	var fill := Color("#963744") if flag_mode else Color("#263640")
+	var hover := Color("#b24755") if flag_mode else Color("#354956")
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = fill if state != "hover" else hover
+		style.corner_radius_top_left = 8
+		style.corner_radius_top_right = 8
+		style.corner_radius_bottom_left = 8
+		style.corner_radius_bottom_right = 8
+		style.border_width_left = 2 if flag_mode else 1
+		style.border_width_top = 2 if flag_mode else 1
+		style.border_width_right = 2 if flag_mode else 1
+		style.border_width_bottom = 2 if flag_mode else 1
+		style.border_color = Color("#f0a0a5") if flag_mode else Color("#60717e")
+		mode_button.add_theme_stylebox_override(state, style)
+	mode_button.add_theme_color_override("font_color", Color("#fff1f2") if flag_mode else Color("#e5ebef"))
+
 
 func _on_tile_pressed(index: int) -> void:
 	if game_over:
