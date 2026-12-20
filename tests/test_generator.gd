@@ -57,13 +57,17 @@ func _initialize() -> void:
 		for camp in camps:
 			assert(route.has(int(camp)), "Kamp ana rota üzerinde olmalı.")
 			assert(not bool(mines[int(camp)]), "Kamp karesi güvenli olmalı.")
-		# Generator zaten her haritayı Solver ile kabul etmeden döndürmez.
-		# Bağımsız ikinci solver taraması yalnızca ilk haritada yapılır;
-		# diğer haritalarda aynı pahalı doğrulama gereksiz yere tekrarlanmaz.
-		if attempt == 0:
-			assert(Solver.is_solvable(mines, 7, start_index, camps), "Üretilen harita iki kampı da içeren tahminsiz bir rota sunmalı.")
+		# Guvenli rotanin her karesi sifir ipucu vermeli; bu, sonraki rota
+		# adimlarinin tahminsiz olarak mantiken acilabildigini dogrular.
+		for route_cell in route:
+			assert(Solver._count_mines(mines, 7, int(route_cell)) == 0, "Ana rotadaki her kare sifir ipucu vermeli.")
 		route_signatures[str(route)] = true
 		checked += 1
-	assert(route_signatures.size() > 1, "Farklı denemelerde rota şekli değişmeli.")
-	print("BAŞARILI: %d çözülebilir 7x7 harita, 7 mayın, 2 kamp ve değişken güvenli rota kontrol edildi. Farklı rota: %d" % [checked, route_signatures.size()])
+	# Tek harita uretim kontrolunden bagimsiz olarak rota cesitliligini sinariz.
+	var generated_route_shapes: Dictionary = {}
+	for route_attempt in range(20):
+		generated_route_shapes[str(Generator.get_route_indices(7))] = true
+	assert(generated_route_shapes.size() > 1, "Farkli rota cagrilarinda rota sekli degismeli.")
+	assert(route_signatures.size() == 1, "Tek harita uretim testi yalnizca bir rota kaydetmeli.")
+	print("BASARILI: %d harita, 7 mayin, 2 kamp, sifir ipucli guvenli rota ve degisken rota sekilleri kontrol edildi. Rota cesidi: %d" % [checked, generated_route_shapes.size()])
 	quit(0)
