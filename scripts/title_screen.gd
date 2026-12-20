@@ -39,6 +39,25 @@ func _draw() -> void:
 		peak + Vector2(1, -h * 0.10), peak + Vector2(w * 0.055, -h * 0.085),
 		peak + Vector2(1, -h * 0.065)
 	]), Color("#c83c49"))
+
+	# A visible climbing route gives the title screen a sense of journey.
+	var route := [
+		Vector2(w * 0.88, h * 0.91),
+		Vector2(w * 0.84, h * 0.80),
+		Vector2(w * 0.89, h * 0.70),
+		Vector2(w * 0.83, h * 0.60),
+		Vector2(w * 0.86, h * 0.53),
+		Vector2(w * 0.78, h * 0.43),
+		peak
+	]
+	for i in range(route.size() - 1):
+		draw_line(route[i], route[i + 1], Color("#171e26"), 7.0, true)
+		draw_line(route[i], route[i + 1], Color("#b94752"), 3.0, true)
+	var climber := Vector2(w * 0.83, h * 0.60)
+	draw_circle(climber + Vector2(0, 5), 7.0, Color(0, 0, 0, 0.35))
+	draw_circle(climber, 5.0, Color("#d15b65"))
+	draw_arc(climber, 8.0, PI, TAU, 18, Color("#e5e9ed"), 2.0)
+
 	for i in range(5):
 		var y := h * (0.73 + float(i) * 0.055)
 		draw_line(Vector2(w * 0.46, y), Vector2(w, y - h * 0.025), Color(0.66, 0.72, 0.78, 0.045), 18.0)
