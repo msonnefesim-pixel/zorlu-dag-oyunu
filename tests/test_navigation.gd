@@ -1,9 +1,12 @@
 extends SceneTree
 
+const Save = preload("res://scripts/local_save.gd")
+
 func _initialize() -> void:
 	call_deferred("_run_navigation_checks")
 
 func _run_navigation_checks() -> void:
+	Save.clear_save()
 	var mountain_scene: PackedScene = load("res://scenes/mountain_map.tscn")
 	assert(mountain_scene != null, "Dağ seçimi sahnesi yüklenmeli.")
 	var mountain_screen := mountain_scene.instantiate()
@@ -22,5 +25,9 @@ func _run_navigation_checks() -> void:
 	await process_frame
 	var level_buttons := level_screen.find_children("*", "Button", true, false)
 	assert(level_buttons.size() == 11, "Seviye ekranında on seviye ve geri düğmesi olmalı.")
+	assert(not level_buttons[0].disabled, "İlk seviye yeni oyuncuya açık olmalı.")
+	assert(level_buttons[0].text.contains("3 CAN"), "Kayalık Dağ seviyesi 3 can göstermeli.")
+	for index in range(1, 10):
+		assert(level_buttons[index].disabled, "Önceki seviye tamamlanmadan sonraki seviye kilitli olmalı.")
 	print("BAŞARILI: Dağ ve seviye seçim ekranları açıldı; 4 dağ ve 10 seviye düğmesi doğrulandı.")
 	quit(0)
