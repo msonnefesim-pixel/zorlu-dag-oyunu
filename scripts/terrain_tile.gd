@@ -23,6 +23,10 @@ func set_terrain_color(value: Color) -> void:
 	terrain_color = value
 	queue_redraw()
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_MOUSE_ENTER or what == NOTIFICATION_MOUSE_EXIT or what == NOTIFICATION_FOCUS_ENTER or what == NOTIFICATION_FOCUS_EXIT:
+		queue_redraw()
+
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
@@ -65,6 +69,19 @@ func _draw() -> void:
 	draw_line(Vector2(w * 0.42, h * 0.48), Vector2(w * 0.36, h * 0.64), shadow, 1.0, true)
 	draw_line(Vector2(w * 0.42, h * 0.48), Vector2(w * 0.57, h * 0.53), shadow, 1.0, true)
 	draw_line(points[0], points[1], highlight.lightened(0.08), 1.0, true)
+
+	# Dokunulan veya klavyeyle odaklanan taş, çevresindeki ince ışıkla belirginleşir.
+	if is_hovered() or has_focus():
+		var focus_color := Color("#f0a0a0", 0.92) if mountain_style < 2 else Color("#d9f3ff", 0.95)
+		draw_polyline(PackedVector2Array([
+			points[0], points[1], points[2], points[3],
+			points[4], points[5], points[6], points[7], points[0]
+		]), focus_color, 2.0, true)
+	elif button_pressed:
+		draw_polyline(PackedVector2Array([
+			points[0], points[1], points[2], points[3],
+			points[4], points[5], points[6], points[7], points[0]
+		]), Color("#d4dce2", 0.48), 1.2, true)
 
 	_draw_surface_detail(w, h)
 
