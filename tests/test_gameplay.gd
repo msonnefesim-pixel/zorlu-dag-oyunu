@@ -157,6 +157,13 @@ func _run_gameplay_checks() -> void:
 	game.call("_refresh_header")
 	game.call("_refresh_board")
 
+	print("OYUN TESTI: tırmanılabilir kare vurgusu")
+	game.call("_refresh_board")
+	assert(bool(game.get("tile_buttons")[upward[0]].get("climb_target")), "Ulaşılabilir komşu kare vurgulanmalı.")
+	game.call("_toggle_flag_mode")
+	assert(not bool(game.get("tile_buttons")[upward[0]].get("climb_target")), "Bayrak modunda tırmanış hedefi vurgusu kapanmalı.")
+	game.call("_toggle_flag_mode")
+
 	print("OYUN TESTI: guvenli adim bildirimi")
 	var safe_step: int = upward[0]
 	game.call("_on_tile_pressed", safe_step)

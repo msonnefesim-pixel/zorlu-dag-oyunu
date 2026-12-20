@@ -4,10 +4,17 @@ var terrain_color := Color("#46515c")
 
 var mountain_style: int = 0
 var tile_seed: int = 0
+var climb_target: bool = false
 
 func set_mountain_style(style: int, seed_value: int) -> void:
 	mountain_style = clampi(style, 0, 3)
 	tile_seed = seed_value
+	queue_redraw()
+
+func set_climb_target(value: bool) -> void:
+	if climb_target == value:
+		return
+	climb_target = value
 	queue_redraw()
 
 func _ready() -> void:
@@ -82,6 +89,14 @@ func _draw() -> void:
 			points[0], points[1], points[2], points[3],
 			points[4], points[5], points[6], points[7], points[0]
 		]), Color("#d4dce2", 0.48), 1.2, true)
+
+	if climb_target:
+		var target_color := Color("#ff9aa5", 0.95) if mountain_style < 2 else Color("#c9f2ff", 0.98)
+		draw_polyline(PackedVector2Array([
+			points[0], points[1], points[2], points[3],
+			points[4], points[5], points[6], points[7], points[0]
+		]), target_color, 2.4, true)
+		draw_circle(Vector2(w * 0.5, h * 0.5), 2.2, target_color)
 
 	_draw_surface_detail(w, h)
 
