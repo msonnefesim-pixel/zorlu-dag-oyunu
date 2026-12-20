@@ -3,7 +3,8 @@ class_name BoardGenerator
 
 const DEFAULT_BOARD_SIZE: int = 7
 const DEFAULT_MINE_COUNT: int = 7
-const MAX_GENERATION_ATTEMPTS: int = 500
+const Solver = preload("res://scripts/logic_solver.gd")
+const MAX_GENERATION_ATTEMPTS: int = 120
 
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return (board_size - 1) * board_size + int(board_size / 2)
@@ -45,17 +46,15 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 
 	for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
 		var safe_route: Array[int] = get_route_indices(board_size)
-		# Rotanın bir kare çevresini güvenli tutuyoruz. Böylece başlangıçtan
-		# itibaren sıfır ipuçları tırmanış adımlarını mantıksal olarak açar.
-		var protected: Dictionary = {}
+		# Yalnızca tırmanış adımları güvenlidir. Komşu kareler özellikle
+		# mayın adayı olarak kalır; böylece rota sıfır ipuçlu koridora dönüşmez.
+		var route_cells: Dictionary = {}
 		for route_cell in safe_route:
-			protected[int(route_cell)] = true
-			for neighbor in _neighbors(board_size, int(route_cell)):
-				protected[neighbor] = true
+			route_cells[int(route_cell)] = true
 
 		var candidates: Array[int] = []
 		for cell in range(total_cells):
-			if not protected.has(cell):
+			if not route_cells.has(cell):
 				candidates.append(cell)
 		if candidates.size() < mine_count:
 			continue
@@ -68,8 +67,12 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 			mines[candidates[mine_index]] = true
 
 		var camp_indices: Array[int] = get_camp_indices(safe_route)
-		# Rota ve komsu halkasi mayin adaylarindan cikarildigi icin her rota
-		# karesi sifir ipucudur. Pahali dallanan solver aramasi gerekmez.
+		# Çözücü yalnızca üretim sırasında kullanılır; oyuncuya rota veya
+		# güvenli kare bilgisi gösterilmez. Harita, standart sayı ipuçlarıyla
+		# kamp ve zirveye tahminsiz ulaşılabildiğinde kabul edilir.
+		if not Solver.is_solvable(mines, board_size, start_index, camp_indices):
+			continue
+
 		return {
 				"success": true,
 				"mines": mines,
