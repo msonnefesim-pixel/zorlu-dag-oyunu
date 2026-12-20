@@ -10,7 +10,8 @@ const ACHIEVEMENTS: Array[Dictionary] = [
 	{"id": "rocky_peak", "title": "KAYALIK DAĞ FATİHİ", "description": "Kayalık Dağ'daki 10 seviyeyi bitir.", "required": 10},
 	{"id": "cliff_peak", "title": "UÇURUMU AŞAN", "description": "Uçurum Dağı'ndaki 10 seviyeyi bitir.", "required": 20},
 	{"id": "snow_peak", "title": "KARLARIN EFENDİSİ", "description": "Karlı Dağ'daki 10 seviyeyi bitir.", "required": 30},
-	{"id": "ice_peak", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40}
+	{"id": "ice_peak", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40},
+	{"id": "point_hunter", "title": "PUAN AVCISI", "description": "Biriktirdiğin puanları 1.000'e ulaştır.", "required": 1000, "metric": "points"}
 ]
 
 func _ready() -> void:
@@ -49,9 +50,10 @@ func _build_screen() -> void:
 		if level_id >= 0 and level_id < Progression.TOTAL_LEVELS and not completed.has(level_id):
 			completed.append(level_id)
 	var total := completed.size()
+	var banked_points := maxi(0, int(data.get("banked_points", 0)))
 
 	var summary := Label.new()
-	summary.text = "Açılan başarımlar: %d / %d" % [_count_unlocked(total), ACHIEVEMENTS.size()]
+	summary.text = "Açılan başarımlar: %d / %d" % [_count_unlocked(total, banked_points), ACHIEVEMENTS.size()]
 	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	summary.add_theme_font_size_override("font_size", 16)
 	summary.add_theme_color_override("font_color", Color("#f0c5ca"))
@@ -63,7 +65,9 @@ func _build_screen() -> void:
 	layout.add_child(list)
 	for achievement in ACHIEVEMENTS:
 		var required := int(achievement["required"])
-		var unlocked := total >= required
+		var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else total
+		var progress_amount := mini(progress_value, required)
+		var unlocked := progress_value >= required
 		var card := PanelContainer.new()
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("#38252d") if unlocked else Color("#202b36")
@@ -105,7 +109,7 @@ func _build_screen() -> void:
 		progress_column.add_theme_constant_override("separation", 3)
 		row.add_child(progress_column)
 		var state := Label.new()
-		state.text = "AÇILDI" if unlocked else "%d/%d" % [mini(total, required), required]
+		state.text = "AÇILDI" if unlocked else "%d/%d" % [progress_amount, required]
 		state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		state.add_theme_font_size_override("font_size", 10)
 		state.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#aeb8c2"))
@@ -113,7 +117,7 @@ func _build_screen() -> void:
 		var progress := ProgressBar.new()
 		progress.min_value = 0
 		progress.max_value = required
-		progress.value = mini(total, required)
+		progress.value = progress_amount
 		progress.show_percentage = false
 		progress.custom_minimum_size = Vector2(54, 7)
 		var track := StyleBoxFlat.new()
@@ -132,9 +136,10 @@ func _build_screen() -> void:
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	layout.add_child(back)
 
-func _count_unlocked(completed_count: int) -> int:
+func _count_unlocked(completed_count: int, banked_points: int) -> int:
 	var count := 0
 	for achievement in ACHIEVEMENTS:
-		if completed_count >= int(achievement["required"]):
+		var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else completed_count
+		if progress_value >= int(achievement["required"]):
 			count += 1
 	return count

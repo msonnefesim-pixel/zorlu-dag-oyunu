@@ -19,34 +19,37 @@ func _run_checks() -> void:
 	root.add_child(screen)
 	await process_frame
 	var texts := _texts(screen)
-	assert(texts.has("Açılan başarımlar: 0 / 6"), "Yeni oyuncunun tüm başarımları kilitli olmalı.")
-	assert(texts.has("İLK ZİRVE") and texts.has("BUZLARIN EFSANESİ"), "Başarım listesi tüm hedefleri içermeli.")
+	assert(texts.has("Açılan başarımlar: 0 / 7"), "Yeni oyuncunun tüm başarımları kilitli olmalı.")
+	assert(texts.has("İLK ZİRVE") and texts.has("BUZLARIN EFSANESİ") and texts.has("PUAN AVCISI"), "Başarım listesi tüm hedefleri içermeli.")
+	assert(texts.has("0/1000"), "Puan başarımı başlangıçta sıfır ilerleme göstermeli.")
 	screen.queue_free()
 	await process_frame
 
 	var completed: Array[int] = []
 	for level_id in range(10):
 		completed.append(level_id)
-	assert(Save.save_game({"completed_levels": completed}), "Başarım test kaydı yazılmalı.")
+	assert(Save.save_game({"completed_levels": completed, "banked_points": 650}), "Başarım test kaydı yazılmalı.")
 	screen = scene.instantiate()
 	root.add_child(screen)
 	await process_frame
 	texts = _texts(screen)
-	assert(texts.has("Açılan başarımlar: 3 / 6"), "İlk dağ tamamlanınca üç başarım açılmalı.")
+	assert(texts.has("Açılan başarımlar: 3 / 7"), "İlk dağ tamamlanınca üç başarım açılmalı.")
 	assert(texts.has("KAYALIK DAĞ FATİHİ") and texts.has("AÇILDI"), "İlk dağ başarımı açılmalı.")
 	assert(texts.has("10/20"), "İkinci dağın başarımı 10/20 ilerleme göstermeli.")
+	assert(texts.has("650/1000"), "Puan başarımı biriken puanı doğru göstermeli.")
 	screen.queue_free()
 	await process_frame
 
 	completed.clear()
 	for level_id in range(40):
 		completed.append(level_id)
-	assert(Save.save_game({"completed_levels": completed}), "Tamamlanmış oyun kaydı yazılmalı.")
+	assert(Save.save_game({"completed_levels": completed, "banked_points": 1200}), "Tamamlanmış oyun kaydı yazılmalı.")
 	screen = scene.instantiate()
 	root.add_child(screen)
 	await process_frame
 	texts = _texts(screen)
-	assert(texts.has("Açılan başarımlar: 6 / 6"), "40 seviye tamamlanınca tüm başarımlar açılmalı.")
+	assert(texts.has("Açılan başarımlar: 7 / 7"), "40 seviye tamamlanınca tüm başarımlar açılmalı.")
+	assert(texts.has("PUAN AVCISI") and texts.has("AÇILDI"), "1.000 puan başarımı açılmalı.")
 	Save.clear_save()
 	screen.queue_free()
 	await process_frame
