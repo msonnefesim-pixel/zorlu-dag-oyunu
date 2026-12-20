@@ -2,6 +2,14 @@ extends Button
 
 var terrain_color := Color("#46515c")
 
+var mountain_style: int = 0
+var tile_seed: int = 0
+
+func set_mountain_style(style: int, seed_value: int) -> void:
+	mountain_style = clampi(style, 0, 3)
+	tile_seed = seed_value
+	queue_redraw()
+
 func _ready() -> void:
 	flat = true
 	add_theme_stylebox_override("normal", _empty_style())
@@ -52,6 +60,40 @@ func _draw() -> void:
 	draw_line(Vector2(w * 0.42, h * 0.48), Vector2(w * 0.36, h * 0.64), shadow, 1.0, true)
 	draw_line(Vector2(w * 0.42, h * 0.48), Vector2(w * 0.57, h * 0.53), shadow, 1.0, true)
 	draw_line(points[0], points[1], highlight.lightened(0.08), 1.0, true)
+
+	_draw_surface_detail(w, h)
+
+func _draw_surface_detail(w: float, h: float) -> void:
+	# Küçük ayrıntılar her taşta farklı ama sabit kalır; kayıt yüklenince görünüm değişmez.
+	var seed := tile_seed * 37 + 11
+	var pebble_x := w * (0.22 + float(seed % 53) / 100.0)
+	var pebble_y := h * (0.24 + float((seed * 3) % 41) / 100.0)
+	match mountain_style:
+		0:
+			# Kuru kayalık zemin: ufak taş taneleri ve çatlaklar.
+			draw_circle(Vector2(pebble_x, pebble_y), 1.1, Color("#d0b18a", 0.58))
+			draw_circle(Vector2(w * 0.72, h * 0.70), 0.8, Color("#d0b18a", 0.42))
+			draw_line(Vector2(w * 0.58, h * 0.28), Vector2(w * 0.66, h * 0.39), Color("#202b32", 0.45), 1.0, true)
+		1:
+			# Uçurum kayası: bir kenarda koyu düşüş gölgesi.
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(w * 0.70, h * 0.12), Vector2(w * 0.91, h * 0.20),
+				Vector2(w * 0.88, h * 0.84), Vector2(w * 0.75, h * 0.72)
+			]), Color("#17232d", 0.38))
+			draw_line(Vector2(w * 0.73, h * 0.25), Vector2(w * 0.79, h * 0.63), Color("#b2c0c9", 0.35), 1.0, true)
+		2:
+			# Karlı zemin: taşın üst kenarında ince kar birikintisi.
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(w * 0.15, h * 0.15), Vector2(w * 0.48, h * 0.11),
+				Vector2(w * 0.72, h * 0.15), Vector2(w * 0.84, h * 0.22),
+				Vector2(w * 0.55, h * 0.20), Vector2(w * 0.25, h * 0.23)
+			]), Color("#e8f3f7", 0.78))
+			draw_circle(Vector2(pebble_x, pebble_y), 0.9, Color("#f4fbff", 0.72))
+		3:
+			# Buz zemini: soğuk kristal çizgileri.
+			draw_line(Vector2(w * 0.24, h * 0.26), Vector2(w * 0.38, h * 0.42), Color("#d9f5ff", 0.72), 1.2, true)
+			draw_line(Vector2(w * 0.38, h * 0.42), Vector2(w * 0.34, h * 0.59), Color("#d9f5ff", 0.58), 1.0, true)
+			draw_circle(Vector2(pebble_x, pebble_y), 1.0, Color("#eafaff", 0.68))
 
 func _empty_style() -> StyleBoxEmpty:
 	return StyleBoxEmpty.new()
