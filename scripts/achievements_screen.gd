@@ -59,10 +59,17 @@ func _build_screen() -> void:
 	summary.add_theme_color_override("font_color", Color("#f0c5ca"))
 	layout.add_child(summary)
 
+	var achievement_scroll := ScrollContainer.new()
+	achievement_scroll.name = "AchievementScroll"
+	achievement_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	achievement_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	achievement_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	layout.add_child(achievement_scroll)
+
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
-	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	layout.add_child(list)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	achievement_scroll.add_child(list)
 	for achievement in ACHIEVEMENTS:
 		var required := int(achievement["required"])
 		var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else total

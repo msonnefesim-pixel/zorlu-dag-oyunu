@@ -19,6 +19,9 @@ func _run_checks() -> void:
 	root.add_child(screen)
 	await process_frame
 	var texts := _texts(screen)
+	var scrolls := screen.find_children("AchievementScroll", "ScrollContainer", true, false)
+	assert(scrolls.size() == 1, "Başarım listesi telefonda kaydırılabilir olmalı.")
+	assert((scrolls[0] as ScrollContainer).horizontal_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "Yatay kaydırma kapalı olmalı.")
 	assert(texts.has("Açılan başarımlar: 0 / 7"), "Yeni oyuncunun tüm başarımları kilitli olmalı.")
 	assert(texts.has("İLK ZİRVE") and texts.has("BUZLARIN EFSANESİ") and texts.has("PUAN AVCISI"), "Başarım listesi tüm hedefleri içermeli.")
 	assert(texts.has("0/1000"), "Puan başarımı başlangıçta sıfır ilerleme göstermeli.")
