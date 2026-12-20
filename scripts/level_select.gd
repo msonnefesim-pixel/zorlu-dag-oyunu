@@ -50,7 +50,6 @@ func _build_screen() -> void:
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
-	root.add_child(grid)
 
 	var next_level_id := Progression.get_next_unlocked_level(completed_levels)
 	var mountain_done := Progression.get_mountain_completion_count(completed_levels, mountain_index)
@@ -81,6 +80,7 @@ func _build_screen() -> void:
 	fill_style.corner_radius_bottom_right = 5
 	progress_track.add_theme_stylebox_override("fill", fill_style)
 	root.add_child(progress_track)
+	root.add_child(grid)
 	for level_number in range(1, Progression.LEVELS_PER_MOUNTAIN + 1):
 		var level_id := Progression.get_level_id(mountain_index, level_number)
 		var unlocked := Progression.is_level_unlocked(level_id, completed_levels)
@@ -112,11 +112,6 @@ func _build_screen() -> void:
 	back.custom_minimum_size = Vector2(180, 42)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/mountain_map.tscn"))
 	bottom.add_child(back)
-	var count := Progression.get_mountain_completion_count(completed_levels, mountain_index)
-	var progress := Label.new()
-	progress.text = "İLERLEME  %d / 10" % count
-	progress.add_theme_color_override("font_color", Color("#c65a60"))
-	bottom.add_child(progress)
 
 
 func _get_lives_for_mountain(index: int) -> int:
