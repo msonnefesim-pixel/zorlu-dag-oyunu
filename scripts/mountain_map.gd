@@ -59,6 +59,45 @@ func _draw() -> void:
 		draw_circle(cloud, w * 0.012, Color("#9eabb5", 0.12))
 		draw_circle(cloud + Vector2(w * 0.014, h * 0.004), w * 0.016, Color("#9eabb5", 0.10))
 
+	# Ön planda küçük çam kümeleri; dağ eteklerine ölçek ve derinlik katar.
+	for i in range(13):
+		var tree_x: float = w * (0.025 + float(i) * 0.079)
+		var tree_base: float = h * (0.91 + float(i % 3) * 0.018)
+		var tree_height: float = h * (0.045 + float(i % 4) * 0.009)
+		var tree_width: float = tree_height * 0.34
+		_draw_pine_tree(Vector2(tree_x, tree_base), tree_height, tree_width, i % 2 == 0)
+
+	# Dağ eteklerinde dağınık taş kümeleri.
+	for i in range(9):
+		var rock_x: float = w * (0.06 + float(i) * 0.108)
+		var rock_y: float = h * (0.84 + float(i % 3) * 0.035)
+		_draw_foothill_rocks(Vector2(rock_x, rock_y), w * 0.018, h * 0.012, i % 2 == 0)
+
+
+func _draw_pine_tree(base: Vector2, tree_height: float, tree_width: float, lit_side: bool) -> void:
+	var trunk_top := base - Vector2(0, tree_height * 0.24)
+	draw_line(base, trunk_top, Color("#302f31"), maxf(tree_width * 0.12, 1.0), true)
+	for tier in range(3):
+		var tier_y: float = base.y - tree_height * (0.30 + float(tier) * 0.23)
+		var tier_width: float = tree_width * (1.0 - float(tier) * 0.22)
+		var tier_height: float = tree_height * 0.43
+		var left := Vector2(base.x - tier_width, tier_y + tier_height)
+		var tip := Vector2(base.x, tier_y - tier_height * 0.12)
+		var right := Vector2(base.x + tier_width, tier_y + tier_height)
+		draw_colored_polygon(PackedVector2Array([left, tip, right, Vector2(base.x, tier_y + tier_height * 0.62)]), Color("#203b37") if lit_side else Color("#142c2b"))
+		draw_line(tip, Vector2(base.x - tier_width * 0.12, tier_y + tier_height * 0.68), Color("#6b8b7c", 0.24), 1.0, true)
+
+func _draw_foothill_rocks(center: Vector2, rock_width: float, rock_height: float, lighter: bool) -> void:
+	var rock := Color("#596873") if lighter else Color("#303f4a")
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-rock_width, rock_height * 0.35),
+		center + Vector2(-rock_width * 0.35, -rock_height),
+		center + Vector2(rock_width * 0.55, -rock_height * 0.72),
+		center + Vector2(rock_width, rock_height * 0.30),
+		center + Vector2(rock_width * 0.12, rock_height * 0.68)
+	]), rock)
+	draw_line(center + Vector2(-rock_width * 0.28, -rock_height * 0.72), center + Vector2(rock_width * 0.35, -rock_height * 0.54), Color("#c2cbd1", 0.22), 1.0, true)
+
 func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_width: float, mountain_index: int) -> void:
 	var height := base_y - peak_y
 	var route := PackedVector2Array([
