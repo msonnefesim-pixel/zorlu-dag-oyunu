@@ -75,6 +75,20 @@ func _run_gameplay_checks() -> void:
 	camp_indices.clear()
 	reached_camps.clear()
 
+	# Bayrak modu: aç/kapat, bayrak koy/kaldır ve canı koru.
+	var lives_before_flagging: int = int(game.get("lives"))
+	game.call("_toggle_flag_mode")
+	assert(bool(game.get("flag_mode")), "Bayrak düğmesi modu açmalı.")
+	assert(str(game.get("mode_button").text) == "Bayrak: Açık", "Açık mod düğmede görünmeli.")
+	game.call("_on_tile_pressed", upward[0])
+	assert(bool(flagged[upward[0]]), "Bayrak modunda seçilen kare işaretlenmeli.")
+	assert(int(game.get("lives")) == lives_before_flagging, "Bayrak koymak can kaybettirmemeli.")
+	game.call("_on_tile_pressed", upward[0])
+	assert(not bool(flagged[upward[0]]), "Aynı kareye tekrar basmak bayrağı kaldırmalı.")
+	game.call("_toggle_flag_mode")
+	assert(not bool(game.get("flag_mode")), "Bayrak düğmesi modu kapatmalı.")
+	assert(str(game.get("mode_button").text) == "Bayrak: Kapalı", "Kapalı mod düğmede görünmeli.")
+
 	var first_mine: int = upward[0]
 	var second_mine: int = upward[1]
 	var third_mine: int = upward[2]
