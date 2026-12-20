@@ -91,6 +91,15 @@ func _run_gameplay_checks() -> void:
 			flag_feedback_found = true
 	assert(flag_feedback_found, "Bayrak koyunca kısa bildirim gösterilmeli.")
 	assert(int(game.get("lives")) == lives_before_flagging, "Bayrak koymak can kaybettirmemeli.")
+	game.call("_toggle_flag_mode")
+	game.call("_on_tile_pressed", upward[0])
+	assert(str(game.get("status_label").text).contains("bayrağını kaldır"), "Bayraklı kareye tırmanmadan önce bayrak kaldırılmalı.")
+	var blocked_flag_feedback_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "BAYRAĞI KALDIR":
+			blocked_flag_feedback_found = true
+	assert(blocked_flag_feedback_found, "Bayraklı kareye tıklanınca belirgin uyarı gösterilmeli.")
+	game.call("_toggle_flag_mode")
 	game.call("_on_tile_pressed", upward[0])
 	assert(not bool(flagged[upward[0]]), "Aynı kareye tekrar basmak bayrağı kaldırmalı.")
 	var unflag_feedback_found: bool = false
