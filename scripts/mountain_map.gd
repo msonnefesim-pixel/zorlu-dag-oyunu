@@ -240,6 +240,15 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		draw_circle(camp + Vector2(0, 3), 6.0, Color("#101923", 0.7))
 		draw_circle(camp, 4.0, Color("#d16a62") if mountain_index == 0 else Color("#aab6bf"))
 		draw_circle(camp, 1.5, Color("#f0d7c8"))
+	# Zirve işareti: uzaktan seçilen yumuşak ışık halesi ve kısa ışınlar.
+	var summit_glow := Color("#e6edf2", 0.11) if mountain_index >= 2 else Color("#d98b83", 0.10)
+	draw_circle(Vector2(center_x, peak_y - 2.0), 15.0, summit_glow)
+	draw_circle(Vector2(center_x, peak_y - 2.0), 8.0, summit_glow.lightened(0.12))
+	for ray in range(8):
+		var angle: float = TAU * float(ray) / 8.0
+		var ray_start := Vector2(center_x, peak_y - 2.0) + Vector2(cos(angle), sin(angle)) * 10.0
+		var ray_end := Vector2(center_x, peak_y - 2.0) + Vector2(cos(angle), sin(angle)) * 17.0
+		draw_line(ray_start, ray_end, Color("#e5edf2", 0.22), 1.0, true)
 	var flag_pole_top := Vector2(center_x, peak_y - 13.0)
 	draw_line(Vector2(center_x, peak_y), flag_pole_top, Color("#d5dce1"), 2.0)
 	draw_colored_polygon(PackedVector2Array([
