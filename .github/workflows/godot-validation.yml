@@ -44,6 +44,9 @@ jobs:
       - name: Run local statistics screen tests
         run: godot --headless --path . --script tests/test_statistics.gd
 
+      - name: Run local achievement screen tests
+        run: godot --headless --path . --script tests/test_achievements.gd
+
       - name: Run fog of war tests
         run: godot --headless --path . --script tests/test_fog.gd
 
