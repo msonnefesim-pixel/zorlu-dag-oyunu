@@ -54,7 +54,7 @@ func _initialize() -> void:
 		for camp in camps:
 			assert(route.has(int(camp)), "Kamp ana rota üzerinde olmalı.")
 			assert(not bool(mines[int(camp)]), "Kamp karesi güvenli olmalı.")
-		assert(Solver.is_solvable(mines, 7, start_index), "Üretilen harita tahminsiz çözülebilir olmalı.")
+		assert(Solver.is_solvable(mines, 7, start_index, camps), "Üretilen harita iki kampı da içeren tahminsiz bir rota sunmalı.")
 		route_signatures[str(route)] = true
 		checked += 1
 	assert(route_signatures.size() > 1, "Farklı denemelerde rota şekli değişmeli.")
