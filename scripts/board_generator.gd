@@ -9,8 +9,6 @@ const Solver = preload("res://scripts/logic_solver.gd")
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return (board_size - 1) * board_size + int(board_size / 2)
 
-# Her haritada aynı başlangıç ve zirve korunur; aradaki güvenli rota değişir.
-# Her adım bir üst sıraya ve en fazla bir sütun yana ilerler.
 static func get_route_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int]:
 	var center_col: int = int(board_size / 2)
 	var current_col: int = center_col
@@ -48,46 +46,27 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 
 	for attempt in range(1, MAX_GENERATION_ATTEMPTS + 1):
 		var safe_route: Array[int] = get_route_indices(board_size)
-		var safe_set: Dictionary = {}
-		for cell in safe_route:
-			safe_set[cell] = true
+		# Rotanın bir kare çevresini güvenli tutuyoruz. Böylece başlangıçtan
+		# itibaren sıfır ipuçları tırmanış adımlarını mantıksal olarak açar.
+		var protected: Dictionary = {}
+		for route_cell in safe_route:
+			protected[int(route_cell)] = true
+			for neighbor in _neighbors(board_size, int(route_cell)):
+				protected[neighbor] = true
 
 		var candidates: Array[int] = []
-		var straight_lane_cells: Array[int] = []
-		var center_col: int = int(board_size / 2)
-		# Başlangıç ve zirve arasındaki düz merkez koridoru en az iki mayınla
-		# kesilir; böylece oyuncu yalnızca dümdüz çıkarak seviyeyi bitiremez.
-		for row in range(1, board_size - 1):
-			var lane_cell: int = row * board_size + center_col
-			if not safe_set.has(lane_cell):
-				straight_lane_cells.append(lane_cell)
 		for cell in range(total_cells):
-			if not safe_set.has(cell):
+			if not protected.has(cell):
 				candidates.append(cell)
-		if mine_count > candidates.size():
-			return {"success": false, "reason": "Mayın sayısı güvenli rota için fazla."}
-		if straight_lane_cells.size() < 2:
+		if candidates.size() < mine_count:
 			continue
 
-		# Merkez koridorundaki iki mayını rastgele dağılımdan sonra
-		# kontrol edip adayı çöpe atmak yerine baştan yerleştiriyoruz.
-		# Böylece her deneme gerçekten solver'a gönderilebilecek bir adaydır.
 		candidates.shuffle()
-		straight_lane_cells.shuffle()
 		var mines: Array = []
 		for cell in range(total_cells):
 			mines.append(false)
-		mines[straight_lane_cells[0]] = true
-		mines[straight_lane_cells[1]] = true
-		var placed_mines: int = 2
-		for candidate in candidates:
-			if placed_mines >= mine_count:
-				break
-			if not bool(mines[candidate]):
-				mines[candidate] = true
-				placed_mines += 1
-		if placed_mines != mine_count:
-			continue
+		for mine_index in range(mine_count):
+			mines[candidates[mine_index]] = true
 
 		var camp_indices: Array[int] = get_camp_indices(safe_route)
 		if Solver.is_solvable(mines, board_size, start_index, camp_indices):
@@ -105,6 +84,20 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 
 	return {
 		"success": false,
-		"reason": "Tahminsiz ve güvenli adımlarla çözülebilir harita bulunamadı.",
+		"reason": "Tahminsiz ve güvenli adımlarla çözülebilir harita üretilemedi.",
 		"attempts": MAX_GENERATION_ATTEMPTS
 	}
+
+static func _neighbors(board_size: int, cell: int) -> Array[int]:
+	var result: Array[int] = []
+	var row: int = int(cell / board_size)
+	var col: int = cell % board_size
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if dx == 0 and dy == 0:
+				continue
+			var next_row: int = row + dy
+			var next_col: int = col + dx
+			if next_row >= 0 and next_row < board_size and next_col >= 0 and next_col < board_size:
+				result.append(next_row * board_size + next_col)
+	return result
