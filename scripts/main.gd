@@ -289,6 +289,9 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if flag_mode:
+		if camp_indices.has(index) or index == summit_index:
+			status_label.text = "Kamp ve zirve güvenli noktalar; bayrak koyamazsın."
+			return
 		if not flagged[index]:
 			var current_flag_count: int = 0
 			for is_flagged in flagged:
