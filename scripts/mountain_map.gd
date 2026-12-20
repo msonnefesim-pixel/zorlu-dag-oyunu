@@ -237,6 +237,9 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 	var mountain_unlocked: bool = Progression.is_level_unlocked(mountain_first_level, completed_levels)
 	var route_color := Color("#d45a63") if mountain_completed == Progression.LEVELS_PER_MOUNTAIN else (Color("#b94752") if mountain_unlocked else Color("#8997a3", 0.72))
 	for i in range(route.size() - 1):
+		if mountain_unlocked:
+			# Açık rotanın çevresindeki hafif kızıl hale, yolu dağ yüzeyinden ayırır.
+			draw_line(route[i], route[i + 1], Color("#d94b56", 0.13), 10.0, true)
 		draw_line(route[i], route[i + 1], Color("#101923", 0.9), 6.0, true)
 		draw_line(route[i], route[i + 1], route_color, 2.8, true)
 	var completed_on_mountain: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
