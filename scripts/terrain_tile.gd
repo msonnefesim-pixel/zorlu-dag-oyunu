@@ -103,7 +103,13 @@ func _draw() -> void:
 			points[0], points[1], points[2], points[3],
 			points[4], points[5], points[6], points[7], points[0]
 		]), trail_color, 1.8, true)
-		draw_circle(Vector2(w * 0.5, h * 0.5), 2.0, trail_color)
+		# Küçük ayak izleri yalnızca gerçekten geçilmiş güvenli taşlarda görünür.
+		var first_step := Vector2(w * 0.34, h * 0.70)
+		var second_step := Vector2(w * 0.50, h * 0.79)
+		draw_circle(first_step, 1.8, trail_color)
+		draw_circle(first_step + Vector2(1.2, -1.0), 0.8, trail_color)
+		draw_circle(second_step, 1.8, trail_color)
+		draw_circle(second_step + Vector2(1.2, -1.0), 0.8, trail_color)
 
 	if climb_target:
 		var target_color := Color("#ff9aa5", 0.95) if mountain_style < 2 else Color("#c9f2ff", 0.98)
