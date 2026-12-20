@@ -1,62 +1,62 @@
 # ZORLU DAĞ – TOUGH MOUNTAIN
 **YaPaYCiN sunar**
 
-Android için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
+Android ve web için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
 
-## Proje durumu
+## Mevcut oyun özellikleri
 
-Bu depo, oyunun erken oynanabilir 7×7 prototipini ve temel ilerleme motorunu içerir. Godot 4.4.1 ile otomatik doğrulama çalışır. Android debug APK üretim hattı kurulmuştur; son başarılı paket Actions içindeki **ZORLU-DAG-Android-Debug** artifact'idir.
+- 7×7 tahta ve 7 mayın; ilk kare güvenlidir.
+- Sekiz komşudaki mayın sayısı ipucu olarak gösterilir.
+- Bayrak modu ve canlı bayrak sayacı.
+- Tahmin gerektirmeyen, çözülebilir harita üretimi.
+- Her denemede değişen güvenli tırmanış rotası.
+- Oyuncu yalnızca bir üst sıradaki komşu kareye ilerler.
+- Sis sistemi: oyuncunun çevresindeki alan keşfedilir ve keşif kalıcıdır.
+- İki kamp kontrol noktası; kamp ilerlemeyi güvenceye alır.
+- Mayına basınca bir can kaybedilir; aynı patlamış mayın tekrar can götürmez.
+- Canlar biterse son kampa dönülür, dağın can hakkı yenilenir ve yalnızca o denemenin puanının yarısı kaybedilir.
+- Dört dağ ve 40 seviye: Kayalık, Uçurum, Karlı ve Buz Dağı.
+- İlk iki dağda 3, son iki dağda 2 can.
+- Seviye kilitleri, zirve tamamlama ve sonraki seviyeye geçiş.
+- Cihazda tutulan yerel kayıt; tahta, sis, bayraklar, oyuncu konumu, can ve puanlar korunur.
+- Ana menü, dağ seçimi, seviye seçimi ve oyun içi rehber.
+- Web sürümü Chrome üzerinden oynanabilir; Android debug APK otomatik üretilir.
 
-## Şu anda kodda bulunanlar
+## Geliştirme aşamasında
 
-- 7×7 tahta ve 7 mayın.
-- İlk kare güvenli.
-- Sekiz komşudaki mayın sayısı ipucu.
-- Bayrak modu; yanlış bayrağa ceza yok.
-- Tahmin yapmadan çözülebilen harita doğrulaması.
-- Her yeni denemede farklı güvenli ana rota.
-- İlk bölüm için iki güvenli kamp ve zirve noktası.
-- İki can; iki can bitince son kamp noktasına dönüş.
-- Yalnızca mevcut denemede kazanılan puanın yarısı kaybedilir.
-- Cihazda sürümlü yerel kayıt; harita, sis keşfi ve oyuncu konumu korunur.
-- Oyuncunun çevresindeki iki karelik keşif alanı; keşfedilen bölgeler kalıcı olarak açık kalır.
-- Dört dağ / 40 seviye ilerleme modeli ve seviye kilidi açma.
-- Ana menüden dört dağ seçimine, oradan 10 seviyelik dağ rotasına geçiş.
-- Tamamlanan seviyeler yeniden oynanabilir; kilitli dağ ve seviyeler seçilemez.
-- Yatay telefon ekranlarına uyarlanmış 7×7 prototip arayüzü.
-
-## Henüz yapılacaklar
-
-- İzometrik 3B dağ dünya haritası ve görsel rota/harita sanat çalışması.
-- Gerçek tırmanıcı ve kamp animasyonları.
-- İzometrik 3B dağ ortamı.
-- Başarımlar, gizli başarımlar, karakter ve kozmetik sistemi.
+- İzometrik dağ dünya haritası ve daha zengin dağ ortamları.
+- Tırmanıcı ve kamp animasyonları, çevre efektleri.
+- Başarımlar, gizli başarımlar ve yerel oyuncu istatistikleri.
+- Karakter görünümü ve kozmetik sistemi.
 - Ses efektleri, ayarlar ve erişilebilirlik.
-- Gerçek Android cihazında dokunmatik kullanım ve performans testi.
+- Telefon ekranlarında kapsamlı okunabilirlik ve dokunmatik düzen iyileştirmesi.
+- Gerçek Android cihazında son performans ve dokunmatik testleri.
 - Google Play için üretim imzası, gizlilik ve yayın kontrolleri.
 
 ## Kod yapısı
 
 - `project.godot`: Godot ve Android ayarları.
-- `scenes/main.tscn`: Ana oyun sahnesi.
-- `scripts/main.gd`: Oynanabilir 7×7 prototip ve oyun döngüsü.
-- `scripts/board_generator.gd`: Rastgele harita, değişken güvenli rota ve kamp üretimi.
-- `scripts/logic_solver.gd`: Kesin çıkarımlarla çalışan mantık çözücüsü.
+- `scenes/`: Ana menü, dağ/seviye seçimi ve oyun sahneleri.
+- `scripts/main.gd`: Oynanabilir 7×7 oyun döngüsü.
+- `scripts/board_generator.gd`: Rastgele harita, güvenli rota ve kamp üretimi.
+- `scripts/logic_solver.gd`: Mantıksal çözülebilirlik doğrulaması.
 - `scripts/local_save.gd`: Cihaz içi yerel kayıt.
-- `scripts/progression.gd`: Dört dağ ve 40 seviye ilerleme/kilit sistemi.
-- `tests/`: Harita, kayıt ve ilerleme otomatik testleri.
-- `docs/DEVELOPMENT_ROADMAP.md`: Tam geliştirme yol haritası.
+- `scripts/progression.gd`: Dört dağ ve 40 seviye ilerleme sistemi.
+- `tests/`: Harita, kayıt, sis, gezinme, ilerleme ve oyun döngüsü testleri.
+- `docs/DEVELOPMENT_ROADMAP.md`: Geliştirme yol haritası.
 
-## Otomatik kontroller ve Android test paketi
+## Otomatik kontroller ve test paketleri
 
-[GitHub Actions](https://github.com/msonnefesim-pixel/zorlu-dag-oyunu/actions) sayfasında:
+[GitHub Actions](https://github.com/msonnefesim-pixel/zorlu-dag-oyunu/actions) sayfasında üç iş akışı bulunur:
 
-1. **Godot validation** iş akışı; proje açılışını, 7×7 harita testlerini, yerel kayıt testlerini, 40 seviye ilerleme testlerini ve ana sahnenin açılmasını kontrol eder.
-2. **Android debug APK** iş akışı; Android test APK'sını üretir.
-3. **Web game deploy** iş akışı; Godot Web sürümünü üretir ve GitHub Pages'e yayınlar. Chrome üzerinden açılabilir; PWA kurulumu desteklenir.
-4. Başarılı Android iş akışında **Artifacts** bölümünden `ZORLU-DAG-Android-Debug` paketini indir.
+1. **Godot validation:** Proje açılışını ve otomatik oyun testlerini çalıştırır.
+2. **Android debug APK:** Android test paketini üretir.
+3. **Web game deploy:** Web sürümünü GitHub Pages'e yayınlar.
 
-Bu debug APK yalnızca test içindir; Google Play'e yüklenmeye hazır üretim paketi değildir.
+- [Oyunu tarayıcıda aç](https://msonnefesim-pixel.github.io/zorlu-dag-oyunu/)
+- [GitHub Actions sonuçları](https://github.com/msonnefesim-pixel/zorlu-dag-oyunu/actions)
+
+Android debug APK test içindir; Google Play'e yüklenmeye hazır üretim paketi değildir.
 
 ## Değişmez ürün kuralları
 
@@ -64,8 +64,9 @@ Bu debug APK yalnızca test içindir; Google Play'e yüklenmeye hazır üretim p
 - Oyun kayıtları cihazda tutulur.
 - Ücretli API, sunucu, bulut aboneliği veya zorunlu satın alma yoktur.
 - Gerçek para ile oyun içi güç/avantaj satılmaz.
+- Kozmetik/satın alma fikirleri oyunun temel geliştirmesi tamamlandıktan sonra ele alınır.
 - Bir derleme veya test çalıştırılmadan başarılı olduğu söylenmez.
 
 ## Godot
 
-Godot 4.4.1 ile açılacak proje. Ana sahne: `res://scenes/main.tscn`.
+Godot 4.4.1 ile açılır. Ana sahne: `res://scenes/main.tscn`.

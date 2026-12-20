@@ -1,50 +1,53 @@
 # ZORLU DAĞ – Geliştirme Yol Haritası
 
-Bu dosya tamamlanan kod ile henüz tasarım/plan aşamasındaki özellikleri birbirinden ayırır.
+Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinden ayırır.
 
 ## Aşama 1 — 7×7 mantık prototipi
 - [x] 7×7 temel tahta arayüzü
 - [x] Yedi mayın ve ilk başlangıç karesinin güvenli olması
-- [x] Sekiz komşu kare ipucu
-- [x] Bayrak modu
-- [x] İki canlık temel sayaç
+- [x] Sekiz komşu kare ipucu ve renkli sayı gösterimi
+- [x] Bayrak modu ve canlı bayrak sayacı
 - [x] Rastgele harita üreticisi
-- [x] Tahmin yapmadan çıkarım yapan ilk mantık çözücüsü
-- [x] Otomatik harita testi dosyası
-- [ ] Godot üzerinde gerçek derleme ve test sonucu (GitHub Actions iş akışı eklendi; henüz çalıştığı doğrulanmadı)
+- [x] Tahmin yapmadan çıkarım yapan mantık çözücüsü
+- [x] Otomatik harita ve oyun testleri
+- [x] Godot 4.4.1 otomatik doğrulama iş akışı
 
 ## Aşama 2 — Doğru parkur ve oyun döngüsü
-- [ ] Harita üreticisinin güvenli ve fiziksel olarak yürünebilir rota üretmesi
-- [ ] Oyuncunun yalnızca kesin güvenli olduğu kanıtlanan komşu karelere ilerleyebilmesi
-- [x] İlk 7×7 bölüm için iki sabit güvenli kamp konumu
-- [x] Son kampı checkpoint olarak kaydetme ve cihazda sürümlü yerel kayıt
-- [x] İki can bitince son kampta iki canla devam etme ve deneme puanının yarısını kaybetme
-- [ ] Kamp/ölüm akışının Godot üzerinde çalıştırılarak doğrulanması
-- [ ] İkinci can kaybında son kampta yeniden doğma
-- [ ] Yalnızca o denemede kazanılan puanların yarısının kaybı
-- [ ] Zirve hedefi ve seviye tamamlama
-- [x] Temel cihaz içi kayıt ve kayıt sürümü kontrolü
-- [ ] Kayıt bozulması ve sürüm yükseltme senaryolarının cihazda doğrulanması
+- [x] Her denemede değişen, güvenli ve fiziksel olarak yürünebilir rota
+- [x] Oyuncunun yalnızca bir üst sıradaki komşu kareye ilerlemesi
+- [x] Sis ve kalıcı keşif sistemi
+- [x] İki güvenli kamp konumu ve son kampı kontrol noktası olarak kaydetme
+- [x] Dağa göre can kuralı: ilk iki dağ 3, son iki dağ 2 can
+- [x] Can bitince son kampta yeniden doğma ve deneme puanının yarısını kaybetme
+- [x] Patlamış mayının tekrar can götürmesini engelleme
+- [x] Zirve hedefi, puan ödülü ve seviye tamamlama
+- [x] Cihaz içi kayıt ve kayıtlı oyunu geri yükleme
+- [ ] Kayıt bozulması ve eski kayıt sürümü yükseltme senaryolarını genişletme
 
 ## Aşama 3 — İçerik ve ilerleme
 - [x] Dört dağ ve 40 seviye için ilerleme/kilit açma veri modeli
 - [x] Seviye tamamlanınca sıradaki seviyeyi açma ve dağ geçişi mantığı
-- [ ] Dağ haritası, kilit açma animasyonu ve görsel seviye seçimi
+- [x] Ana menü, dağ seçimi ve seviye seçimi
+- [x] Oyun içi temel rehber
+- [ ] Dağ haritası için izometrik/2.5D görsel dünya ve kilit açma animasyonları
 - [ ] Başarımlar, gizli başarımlar ve ödüller
 - [ ] Karakter, kozmetik ve puan mağazası
 - [ ] Profil kartı ve yerel istatistikler
 
 ## Aşama 4 — Sunum ve Android
-- [ ] İzometrik 3B dağ ortamı ve sis
+- [ ] İzometrik dağ ortamı, katmanlı sis ve çevre detayları
 - [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
 - [ ] Müziksiz ortam sesleri ve ayarları
-- [ ] Dokunmatik kontroller, farklı ekran oranları ve erişilebilirlik
-- [ ] Android dışa aktarma, imzalama ve cihaz testi
-- [ ] Google Play öncesi gizlilik, performans ve çökme kontrolleri
+- [ ] Telefon ekranlarında büyük yazılar, rahat dokunma alanları ve erişilebilirlik
+- [x] Android debug APK otomatik derleme hattı
+- [x] Web sürümü otomatik yayın hattı
+- [ ] Gerçek Android cihazında son dokunmatik kullanım ve performans testi
+- [ ] Google Play üretim imzası, gizlilik ve yayın kontrolleri
 
 ## Değişmez ürün kuralları
 - Tek oyunculu ve çevrimdışı.
 - Oyun kayıtları cihazda tutulur.
 - Ücretli API, sunucu, bulut aboneliği veya zorunlu satın alma yoktur.
 - Gerçek para ile oyun içi güç/avantaj satılmaz.
+- Kozmetik paketler ve geliştirici destek satın alımı ancak oyun tamamlandıktan sonra değerlendirilir.
 - Godot veya Android derlemesi çalıştırılmadan başarılı olduğu söylenmez.
