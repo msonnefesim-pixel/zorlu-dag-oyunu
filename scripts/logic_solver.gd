@@ -23,6 +23,7 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 	revealed[start_index] = true
 	known_safe[start_index] = true
 
+	var current_position: int = start_index
 	var iteration: int = 0
 	while iteration < total_cells * 3:
 		iteration += 1
@@ -79,23 +80,22 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 					mines, board_size, revealed, known_safe, known_mines
 				)
 
-		# Açılmış güvenli kareler arasında geri dönülebilir; bu nedenle
-		# herhangi bir açılmış güvenli karenin komşusu olan kanıtlı kare erişilebilirdir.
+		# Yalnızca oyuncunun mevcut konumundan bir üst sıraya atabileceği
+		# komşu kareler erişilebilir kabul edilir; uzaktaki güvenli kareler
+		# oyuncunun yerine geçerek doğrulamayı yanıltamaz.
 		var next_safe: int = -1
 		for cell in range(total_cells):
-			if known_safe[cell] and not revealed[cell] and _touches_revealed(cell, revealed, board_size):
+			if known_safe[cell] and not revealed[cell] and _is_next_climb_step(cell, current_position, board_size):
 				next_safe = cell
 				break
 
 		if next_safe == -1:
-			for cell in range(total_cells):
-				if not bool(mines[cell]) and not revealed[cell]:
-					return false
-			return true
+			return current_position == int(board_size / 2)
 
 		if bool(mines[next_safe]):
 			return false
 		revealed[next_safe] = true
+		current_position = next_safe
 
 	return false
 
@@ -135,11 +135,12 @@ static func _difference(large: Array, small: Array) -> Array[int]:
 			result.append(int(value))
 	return result
 
-static func _touches_revealed(cell: int, revealed: Array[bool], board_size: int) -> bool:
-	for neighbor in _neighbors(board_size, cell):
-		if revealed[neighbor]:
-			return true
-	return false
+static func _is_next_climb_step(cell: int, current_position: int, board_size: int) -> bool:
+	var from_row: int = int(current_position / board_size)
+	var from_col: int = current_position % board_size
+	var to_row: int = int(cell / board_size)
+	var to_col: int = cell % board_size
+	return from_row - to_row == 1 and abs(from_col - to_col) <= 1
 
 static func _count_mines(mines: Array, board_size: int, cell: int) -> int:
 	var count: int = 0
