@@ -3,7 +3,7 @@ class_name BoardGenerator
 
 const DEFAULT_BOARD_SIZE: int = 7
 const DEFAULT_MINE_COUNT: int = 7
-const MAX_GENERATION_ATTEMPTS: int = 2500
+const MAX_GENERATION_ATTEMPTS: int = 4000
 const Solver = preload("res://scripts/logic_solver.gd")
 
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
