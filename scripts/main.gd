@@ -31,6 +31,7 @@ var board_grid: GridContainer
 var status_label: Label
 var lives_label: Label
 var points_label: Label
+var flags_label: Label
 var level_label: Label
 var mode_button: Button
 var attempt_button: Button
@@ -93,6 +94,8 @@ func _build_interface() -> void:
 	info.add_child(status_label)
 	lives_label = _make_label("Can: 3", 16)
 	info.add_child(lives_label)
+	flags_label = _make_label("Bayrak: 0", 16)
+	info.add_child(flags_label)
 	points_label = _make_label("Puan: 0", 16)
 	info.add_child(points_label)
 
@@ -233,6 +236,7 @@ func _on_tile_pressed(index: int) -> void:
 
 	if flag_mode:
 		flagged[index] = not flagged[index]
+		_refresh_header()
 		_save_progress()
 		_refresh_board()
 		return
@@ -332,6 +336,11 @@ func _get_lives_for_level(level_id: int) -> int:
 
 func _refresh_header() -> void:
 	lives_label.text = "Can: %d" % lives
+	var flag_count: int = 0
+	for is_flagged in flagged:
+		if is_flagged:
+			flag_count += 1
+	flags_label.text = "Bayrak: %d/%d" % [flag_count, MINE_COUNT]
 	points_label.text = "Puan: %d" % (banked_points + attempt_points)
 	if game_over:
 		attempt_button.text = "SONRAKİ SEVİYE" if Progression.get_next_unlocked_level(completed_levels) >= 0 else "TEKRAR TIRMAN"
