@@ -29,6 +29,9 @@ jobs:
       - name: Check project opens
         run: godot --headless --editor --path . --quit
 
+      - name: Run movement edge-case tests
+        run: godot --headless --path . --script tests/test_movement.gd
+
       - name: Run 7x7 generator tests
         run: godot --headless --path . --script tests/test_generator.gd
 

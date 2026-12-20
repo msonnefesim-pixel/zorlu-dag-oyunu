@@ -1,0 +1,21 @@
+extends SceneTree
+
+const MainGame = preload("res://scripts/main.gd")
+
+func _initialize() -> void:
+	var game = MainGame.new()
+	game.summit_index = 3
+	# Eski kayıt üst sıranın kenarında kaldıysa zirveye doğru ilerleyebilmeli.
+	assert(game._is_adjacent(1, 2), "Üst sıradaki dağcı zirveye doğru yana ilerleyebilmeli.")
+	assert(not game._is_adjacent(1, 0), "Üst sıradaki dağcı zirveden uzaklaşmamalı.")
+	# Kamp koşulu henüz tamamlanmadıysa bilinen güvenli alt kareye dönebilmeli.
+	game.revealed.resize(49)
+	game.mines.resize(49)
+	game.revealed[10] = true
+	assert(game._is_adjacent(3, 10), "Üst sıradaki dağcı bilinen güvenli alt kareye dönebilmeli.")
+	assert(not game._is_adjacent(3, 11), "Dağcı bilinmeyen alt kareye geri dönememeli.")
+	# Normal tırmanışta yalnızca zirve karesine üst sıradan çıkılabilmeli.
+	assert(game._is_adjacent(10, 3), "Zirveye doğru son adım açık olmalı.")
+	assert(not game._is_adjacent(10, 2), "Zirve dışındaki üst kenar karesi kilitlenmeye yol açmamalı.")
+	print("BAŞARILI: Üst sıra hareketi ve güvenli geri çekilme kontrolleri geçti.")
+	quit(0)

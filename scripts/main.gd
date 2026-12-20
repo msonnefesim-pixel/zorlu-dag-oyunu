@@ -637,11 +637,22 @@ func _reach_camp(index: int) -> void:
 		_play_checkpoint_return_feedback()
 
 func _is_adjacent(from_index: int, to_index: int) -> bool:
+	if from_index < 0 or from_index >= BOARD_SIZE * BOARD_SIZE or to_index < 0 or to_index >= BOARD_SIZE * BOARD_SIZE:
+		return false
 	var from_row: int = int(from_index / BOARD_SIZE)
 	var from_col: int = from_index % BOARD_SIZE
 	var to_row: int = int(to_index / BOARD_SIZE)
 	var to_col: int = to_index % BOARD_SIZE
-	return from_row - to_row == 1 and abs(from_col - to_col) <= 1
+	# Zirvenin yanındaki üst sıra karelerine girilerek oyuncunun kenarda
+	# kilitlenmesini önle. Eski kayıtlar için üst sırada zirveye doğru
+	# yana ilerleme ve bilinen güvenli zemine geri çekilme desteği ver.
+	if from_row == 0:
+		if to_row == 0:
+			return abs(to_col - from_col) == 1 and abs(to_col - int(BOARD_SIZE / 2)) < abs(from_col - int(BOARD_SIZE / 2))
+		if to_row == 1:
+			return abs(to_col - from_col) <= 1 and revealed[to_index] and not mines[to_index]
+		return false
+	return from_row - to_row == 1 and abs(from_col - to_col) <= 1 and (to_row > 0 or to_index == summit_index)
 
 func _mark_explored_around_player() -> void:
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE:
