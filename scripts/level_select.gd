@@ -52,22 +52,25 @@ func _build_screen() -> void:
 	grid.add_theme_constant_override("v_separation", 10)
 	root.add_child(grid)
 
+	var next_level_id := Progression.get_next_unlocked_level(completed_levels)
 	for level_number in range(1, Progression.LEVELS_PER_MOUNTAIN + 1):
 		var level_id := Progression.get_level_id(mountain_index, level_number)
 		var unlocked := Progression.is_level_unlocked(level_id, completed_levels)
 		var done := completed_levels.has(level_id)
+		var is_next_target := level_id == next_level_id
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(125, 115)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.disabled = not unlocked
 		var symbol := "✓" if done else (str(level_number) if unlocked else "🔒")
-		var state := "TAMAMLANDI" if done else ("TIRMAN" if unlocked else "KİLİTLİ")
+		var state := "TAMAMLANDI" if done else ("SIRADAKİ HEDEF" if is_next_target else ("TIRMAN" if unlocked else "KİLİTLİ"))
 		button.text = symbol + "\nSEVİYE " + str(level_number) + "\n" + state + "\n♥ %d CAN" % _get_lives_for_mountain(mountain_index)
 		button.add_theme_font_size_override("font_size", 16)
-		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#79838d"))
-		button.add_theme_stylebox_override("normal", _button_style(Color("#71313a") if done else (Color("#263640") if unlocked else Color("#171e26"))))
-		button.add_theme_stylebox_override("hover", _button_style(Color("#9a3d49")))
+		button.add_theme_color_override("font_color", Color("#fff1f2") if is_next_target else (Color("#f1f3f5") if unlocked else Color("#79838d")))
+		var normal_fill := Color("#9b3544") if is_next_target else (Color("#71313a") if done else (Color("#263640") if unlocked else Color("#171e26")))
+		button.add_theme_stylebox_override("normal", _button_style(normal_fill))
+		button.add_theme_stylebox_override("hover", _button_style(Color("#ad4653")))
 		button.add_theme_stylebox_override("pressed", _button_style(Color("#bd4a57")))
 		if unlocked:
 			button.pressed.connect(_start_level.bind(level_id))
