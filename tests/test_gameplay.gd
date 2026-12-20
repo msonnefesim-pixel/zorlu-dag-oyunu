@@ -118,6 +118,13 @@ func _run_gameplay_checks() -> void:
 	game.call("_refresh_header")
 	game.call("_refresh_board")
 
+	# İlerleme varken yeni deneme isteği onay istemeli ve puanları korumalı.
+	game.set("attempt_points", 30)
+	game.call("_request_new_attempt")
+	assert(bool(game.get("restart_confirmation").visible), "İlerleme varken yeniden başlatma onayı açılmalı.")
+	assert(int(game.get("attempt_points")) == 30, "Onay verilmeden deneme puanı silinmemeli.")
+	game.get("restart_confirmation").hide()
+
 	var first_mine: int = upward[0]
 	var second_mine: int = upward[1]
 	var third_mine: int = upward[2]

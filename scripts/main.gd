@@ -38,6 +38,7 @@ var level_label: Label
 var route_label: Label
 var mode_button: Button
 var attempt_button: Button
+var restart_confirmation: ConfirmationDialog
 var tile_buttons: Array[Button] = []
 var climber_markers: Array[Control] = []
 var camp_markers: Array[Control] = []
@@ -150,8 +151,16 @@ func _build_interface() -> void:
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
 	attempt_button.custom_minimum_size = Vector2(145, 40)
-	attempt_button.pressed.connect(_new_attempt)
+	attempt_button.pressed.connect(_request_new_attempt)
 	controls.add_child(attempt_button)
+
+	restart_confirmation = ConfirmationDialog.new()
+	restart_confirmation.title = "Yeni tırmanış"
+	restart_confirmation.dialog_text = "Mevcut harita ve bu denemenin puanları kaybolacak. Yeni deneme başlatılsın mı?"
+	restart_confirmation.ok_button_text = "YENİDEN BAŞLAT"
+	restart_confirmation.cancel_button_text = "VAZGEÇ"
+	restart_confirmation.confirmed.connect(_new_attempt)
+	add_child(restart_confirmation)
 
 	var menu_button := Button.new()
 	menu_button.text = "Ana Menü"
@@ -166,6 +175,16 @@ func _build_interface() -> void:
 	note.add_theme_font_size_override("font_size", 10)
 	note.add_theme_color_override("font_color", Color("#aab2bd"))
 	layout.add_child(note)
+
+func _request_new_attempt() -> void:
+	if game_over:
+		_new_attempt()
+		return
+	var has_progress: bool = attempt_points > 0 or reached_camps.size() > 0 or player_index != checkpoint_index or lives < _get_lives_for_level(current_level_id) or flagged.has(true)
+	if has_progress:
+		restart_confirmation.popup_centered()
+		return
+	_new_attempt()
 
 func _return_to_menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
