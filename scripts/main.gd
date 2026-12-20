@@ -1,7 +1,8 @@
 extends Control
 
 const BOARD_SIZE: int = 7
-const MINE_COUNT: int = 7
+const BASE_MINE_COUNT: int = 7
+var mine_count_current: int = BASE_MINE_COUNT
 const Generator = preload("res://scripts/board_generator.gd")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
@@ -261,11 +262,13 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
-	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
+	var level_mine_count: int = _get_mine_count_for_level(current_level_id)
+	var generated: Dictionary = Generator.generate(BOARD_SIZE, level_mine_count)
 	if not bool(generated.get("success", false)):
 		status_label.text = "Çözülebilir rota üretilemedi. Yeniden deneyebilirsin."
 		return
 
+	mine_count_current = level_mine_count
 	mines.clear()
 	revealed.clear()
 	explored.clear()
@@ -355,8 +358,8 @@ func _on_tile_pressed(index: int) -> void:
 			for is_flagged in flagged:
 				if is_flagged:
 					current_flag_count += 1
-			if current_flag_count >= MINE_COUNT:
-				status_label.text = "En fazla %d bayrak koyabilirsin." % MINE_COUNT
+			if current_flag_count >= mine_count_current:
+				status_label.text = "En fazla %d bayrak koyabilirsin." % mine_count_current
 				return
 		flagged[index] = not flagged[index]
 		_play_flag_feedback(flagged[index])
@@ -373,6 +376,10 @@ func _on_tile_pressed(index: int) -> void:
 	if flagged[index]:
 		status_label.text = "Önce bu karenin bayrağını kaldır."
 		_play_flag_block_feedback()
+		return
+
+	if index == summit_index and reached_camps.size() < camp_indices.size():
+		status_label.text = "Zirve yolu kapalı! Önce iki ara kampın ikisine de ulaşmalısın."
 		return
 
 	if mines[index]:
@@ -663,6 +670,11 @@ func _count_neighbour_mines(index: int) -> int:
 					total += 1
 	return total
 
+func _get_mine_count_for_level(level_id: int) -> int:
+	var mountain_index: int = Progression.get_mountain_index(level_id)
+	var level_number: int = Progression.get_level_number(level_id)
+	return clampi(BASE_MINE_COUNT + mountain_index + int((level_number - 1) / 5), BASE_MINE_COUNT + 1, 12)
+
 func _get_lives_for_level(level_id: int) -> int:
 	return Progression.get_lives_for_level(level_id)
 
@@ -681,7 +693,7 @@ func _refresh_header() -> void:
 	for is_flagged in flagged:
 		if is_flagged:
 			flag_count += 1
-	flags_label.text = "Bayrak: %d/%d" % [flag_count, MINE_COUNT]
+	flags_label.text = "Bayrak: %d/%d" % [flag_count, mine_count_current]
 	points_label.text = "Puan: %d" % (banked_points + attempt_points)
 	if game_over:
 		attempt_button.text = "SONRAKİ SEVİYE" if Progression.get_next_unlocked_level(completed_levels) >= 0 else "TEKRAR TIRMAN"
@@ -767,7 +779,7 @@ func _save_progress() -> void:
 		explored_bytes.append(1 if explored[i] else 0)
 	Save.save_game({
 		"board_size": BOARD_SIZE,
-		"mine_count": MINE_COUNT,
+		"mine_count": mine_count_current,
 		"mines": mine_bytes,
 		"revealed": revealed_bytes,
 		"explored": explored_bytes,
@@ -797,8 +809,10 @@ func _load_saved_game() -> bool:
 		return false
 	if saved_mines.size() != BOARD_SIZE * BOARD_SIZE or saved_revealed.size() != BOARD_SIZE * BOARD_SIZE or saved_flagged.size() != BOARD_SIZE * BOARD_SIZE:
 		return false
-	if int(data.get("mine_count", 0)) != MINE_COUNT or saved_mines.count(1) != MINE_COUNT:
+	var saved_mine_count: int = int(data.get("mine_count", BASE_MINE_COUNT))
+	if saved_mine_count < BASE_MINE_COUNT or saved_mine_count > 12 or saved_mines.count(1) != saved_mine_count:
 		return false
+	mine_count_current = saved_mine_count
 
 	mines.clear()
 	revealed.clear()
