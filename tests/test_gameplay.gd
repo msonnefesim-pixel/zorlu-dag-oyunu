@@ -189,6 +189,18 @@ func _run_gameplay_checks() -> void:
 		if child is Label and child.text == "KAMP GÜVENDE! +100":
 			camp_celebration_found = true
 	assert(camp_celebration_found, "İlk kez kampa ulaşınca ödül kutlaması gösterilmeli.")
+	var celebration_count_before_return: int = 0
+	for child in camp_board.get_children():
+		if child is Label and child.text == "KAMP GÜVENDE! +100":
+			celebration_count_before_return += 1
+	game.call("_reach_camp", camp)
+	var celebration_count_after_return: int = 0
+	for child in camp_board.get_children():
+		if child is Label and child.text == "KAMP GÜVENDE! +100":
+			celebration_count_after_return += 1
+	assert(int(game.get("banked_points")) == 150, "Aynı kampa dönmek ikinci kez ödül vermemeli.")
+	assert(celebration_count_after_return == celebration_count_before_return, "Kampa dönüşte ödül kutlaması tekrarlanmamalı.")
+	assert(str(game.get("status_label").text).contains("döndün"), "Kampa dönüş mesajı gösterilmeli.")
 
 	print("OYUN TESTI: zirve ve seviye tamamlama")
 	var summit: int = camp - 7
