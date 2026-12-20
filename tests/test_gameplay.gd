@@ -129,6 +129,11 @@ func _run_gameplay_checks() -> void:
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")
 	assert(Progression.get_next_unlocked_level(game.get("completed_levels")) == 1, "İlk seviye sonrası ikinci seviye sıradaki olmalı.")
 
+	# Kayıt bütünlüğü kontrolü için test tahtasını yedi mayına tamamla.
+	# Oyun döngüsü sırasında geçici olarak yalnızca üç mayın kullanılmıştı.
+	mines.fill(false)
+	for i in range(7):
+		mines[i] = true
 	game.set("current_level_id", 30)
 	game.set("lives", 2)
 	flagged[0] = true
