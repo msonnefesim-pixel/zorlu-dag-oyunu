@@ -25,9 +25,9 @@ func _run_navigation_checks() -> void:
 	await process_frame
 	var level_buttons := level_screen.find_children("*", "Button", true, false)
 	assert(level_buttons.size() == 11, "Seviye ekranında on seviye ve geri düğmesi olmalı.")
-	assert(not level_buttons[0].disabled, "İlk seviye yeni oyuncuya açık olmalı.")
-	assert(level_buttons[0].text.contains("3 CAN"), "Kayalık Dağ seviyesi 3 can göstermeli.")
+	assert(not (level_buttons[0] as Button).disabled, "İlk seviye yeni oyuncuya açık olmalı.")
+	assert((level_buttons[0] as Button).text.contains("3 CAN"), "Kayalık Dağ seviyesi 3 can göstermeli.")
 	for index in range(1, 10):
-		assert(level_buttons[index].disabled, "Önceki seviye tamamlanmadan sonraki seviye kilitli olmalı.")
+		assert((level_buttons[index] as Button).disabled, "Önceki seviye tamamlanmadan sonraki seviye kilitli olmalı.")
 	print("BAŞARILI: Dağ ve seviye seçim ekranları açıldı; 4 dağ ve 10 seviye düğmesi doğrulandı.")
 	quit(0)
