@@ -246,6 +246,7 @@ func _toggle_flag_mode() -> void:
 	flag_mode = not flag_mode
 	mode_button.text = "Bayrak: " + ("Açık" if flag_mode else "Kapalı")
 	_apply_flag_mode_style()
+	_refresh_board()
 	status_label.text = "Bayrak koyma modu." if flag_mode else "Tırmanış moduna döndün."
 
 
