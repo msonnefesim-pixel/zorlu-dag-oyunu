@@ -60,6 +60,7 @@ func _ready() -> void:
 
 func _build_interface() -> void:
 	var background := Backdrop.new()
+	background.set_mountain_style(Progression.get_mountain_index(current_level_id))
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 

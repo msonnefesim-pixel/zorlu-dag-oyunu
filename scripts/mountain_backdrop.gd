@@ -1,5 +1,22 @@
 extends Control
 
+var mountain_style: int = 0
+
+func set_mountain_style(style: int) -> void:
+	mountain_style = clampi(style, 0, 3)
+	queue_redraw()
+
+func _palette() -> Dictionary:
+	match mountain_style:
+		0:
+			return {"sky": Color("#111923"), "glow": Color("#a94445", 0.16), "far": Color("#27313a"), "near": Color("#151d25"), "ridge": Color("#a66c55", 0.11), "peak": Color("#d9b9a0")}
+		1:
+			return {"sky": Color("#0c121d"), "glow": Color("#6b3448", 0.15), "far": Color("#202b39"), "near": Color("#101925"), "ridge": Color("#8394a8", 0.12), "peak": Color("#b8c5d4")}
+		2:
+			return {"sky": Color("#101c2b"), "glow": Color("#a8d9ef", 0.14), "far": Color("#344958"), "near": Color("#192b38"), "ridge": Color("#d8edf5", 0.18), "peak": Color("#f0fbff")}
+		_:
+			return {"sky": Color("#091725"), "glow": Color("#65b8d8", 0.18), "far": Color("#263f52"), "near": Color("#102638"), "ridge": Color("#9eddf2", 0.20), "peak": Color("#e2f8ff")}
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -11,9 +28,11 @@ func _notification(what: int) -> void:
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0b1119"))
-	var glow := Color(0.48, 0.13, 0.19, 0.10)
-	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.48, glow)
+	var palette := _palette()
+	draw_rect(Rect2(Vector2.ZERO, size), palette["sky"])
+	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.48, palette["glow"])
+	# Uzak gökyüzünde dağın mevsimine göre değişen yumuşak ışık.
+	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.19, Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.035))
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
 		var y := fmod(float(i * 83 + 17), maxf(h * 0.60, 1.0))
@@ -25,17 +44,17 @@ func _draw() -> void:
 		Vector2(w * 0.88, h * 0.66), Vector2(w, h * 0.51),
 		Vector2(w, h), Vector2(0, h)
 	])
-	draw_colored_polygon(far, Color("#1b2732"))
+	draw_colored_polygon(far, palette["far"])
 	var near := PackedVector2Array([
 		Vector2(0, h * 0.86), Vector2(w * 0.17, h * 0.67),
 		Vector2(w * 0.31, h * 0.78), Vector2(w * 0.49, h * 0.58),
 		Vector2(w * 0.65, h * 0.80), Vector2(w * 0.82, h * 0.61),
 		Vector2(w, h * 0.77), Vector2(w, h), Vector2(0, h)
 	])
-	draw_colored_polygon(near, Color("#111a23"))
+	draw_colored_polygon(near, palette["near"])
 	for i in range(5):
 		var y := h * (0.73 + float(i) * 0.045)
-		draw_line(Vector2(0, y), Vector2(w, y - h * 0.035), Color(0.72, 0.79, 0.85, 0.035), 17.0)
+		draw_line(Vector2(0, y), Vector2(w, y - h * 0.035), palette["ridge"], 17.0)
 	for i in range(10):
 		var x := w * (0.035 + float(i) * 0.105)
 		var base := h * (0.88 + float(i % 3) * 0.025)
