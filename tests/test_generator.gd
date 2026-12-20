@@ -4,6 +4,17 @@ const Generator = preload("res://scripts/board_generator.gd")
 const Solver = preload("res://scripts/logic_solver.gd")
 
 func _initialize() -> void:
+	# Geçersiz ayarlar kontrollü biçimde reddedilmeli; test akışı çökmemeli.
+	var invalid_cases: Array[Dictionary] = [
+		{"board_size": 4, "mine_count": 7},
+		{"board_size": 7, "mine_count": 0},
+		{"board_size": 7, "mine_count": 42}
+	]
+	for invalid_case in invalid_cases:
+		var rejected: Dictionary = Generator.generate(int(invalid_case["board_size"]), int(invalid_case["mine_count"]))
+		assert(not bool(rejected.get("success", false)), "Geçersiz tahta ayarı reddedilmeli.")
+		assert(not str(rejected.get("reason", "")).is_empty(), "Geçersiz ayar için açıklayıcı hata nedeni dönmeli.")
+	print("BAŞARILI: Geçersiz harita ayarları güvenli biçimde reddedildi.")
 	var checked: int = 0
 	var route_signatures: Dictionary = {}
 	for attempt in range(50):
