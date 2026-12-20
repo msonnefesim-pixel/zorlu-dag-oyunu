@@ -454,21 +454,23 @@ func _load_saved_game() -> bool:
 	for camp in data.get("reached_camps", []):
 		reached_camps.append(int(camp))
 
+	var saved_level_id: int = int(data.get("current_level_id", 0))
+	if saved_level_id < 0 or saved_level_id >= Progression.TOTAL_LEVELS:
+		return false
+	current_level_id = saved_level_id
 	player_index = int(data.get("player_index", -1))
 	checkpoint_index = int(data.get("checkpoint_index", -1))
 	summit_index = int(data.get("summit_index", -1))
-	lives = clampi(int(data.get("lives", _get_lives_for_level(current_level_id))), 1, _get_lives_for_level(current_level_id))
+	var level_lives: int = _get_lives_for_level(current_level_id)
+	lives = clampi(int(data.get("lives", level_lives)), 1, level_lives)
 	attempt_points = maxi(0, int(data.get("attempt_points", 0)))
 	banked_points = maxi(0, int(data.get("banked_points", 0)))
 	game_over = bool(data.get("game_over", false))
-	current_level_id = int(data.get("current_level_id", 0))
 	completed_levels.clear()
 	for completed in data.get("completed_levels", []):
 		var completed_id: int = int(completed)
 		if completed_id >= 0 and completed_id < Progression.TOTAL_LEVELS and not completed_levels.has(completed_id):
 			completed_levels.append(completed_id)
-	if current_level_id < 0 or current_level_id >= Progression.TOTAL_LEVELS:
-		return false
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
 		return false
 	if not explored.has(true):

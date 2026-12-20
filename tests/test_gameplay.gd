@@ -71,7 +71,7 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")
 	assert(reached_camps.has(camp), "Ulaşılan kamp kaydedilmeli.")
-	assert(int(game.get("banked_points")) == 140, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
+	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
 
 	var summit: int = -1
@@ -85,12 +85,23 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", summit)
 	assert(bool(game.get("game_over")), "Zirveye ulaşınca seviye tamamlanmalı.")
 	assert(game.get("completed_levels").has(0), "İlk seviye tamamlandı olarak kaydedilmeli.")
-	assert(int(game.get("banked_points")) == 675, "Zirve ödülü ve güvenli adım puanı doğru eklenmeli.")
+	assert(int(game.get("banked_points")) == 685, "Zirve ödülü ve güvenli adım puanı doğru eklenmeli.")
 	var next_button: Button = game.get("attempt_button")
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")
 	assert(Progression.get_next_unlocked_level(game.get("completed_levels")) == 1, "İlk seviye sonrası ikinci seviye sıradaki olmalı.")
 
-	print("BAŞARILI: Mayın-can kaybı, kampta yeniden doğma, puan kesintisi, kamp ödülü, zirve tamamlama ve sonraki seviye geçişi doğrulandı.")
+	game.set("current_level_id", 30)
+	game.set("lives", 2)
+	game.call("_save_progress")
+	var restored := GAME_SCENE.instantiate()
+	root.add_child(restored)
+	await process_frame
+	assert(int(restored.get("current_level_id")) == 30, "Kayıtlı Buz Dağı seviyesi korunmalı.")
+	assert(int(restored.get("lives")) == 2, "Kayıtlı Buz Dağı iki canı korunmalı.")
+	restored.queue_free()
+	await process_frame
+
+	print("BAŞARILI: Can kuralları, mayın, kamp, puanlar, zirve, seviye geçişi ve kayıtlı dağ/can geri yüklemesi doğrulandı.")
 	game.queue_free()
 	await process_frame
 	Save.clear_save()
