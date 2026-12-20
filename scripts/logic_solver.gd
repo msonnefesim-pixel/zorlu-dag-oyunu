@@ -2,8 +2,8 @@ extends RefCounted
 class_name LogicSolver
 
 # Oyuncunun güvenli adımlarla ilerleyebildiği, tahmin yapmayan doğrulayıcı.
-# Yalnızca kesin çıkarımları kullanır; simülasyonda da yalnızca mevcut konumun
-# komşusu olan kanıtlanmış güvenli kareye ilerler.
+# Birden fazla kesin güvenli hamle varsa her olasılığı dener; ilk hamleye
+# körü körüne bağlanıp kamp rotasını kaçırmaz.
 
 static func is_solvable(mines: Array, board_size: int, start_index: int, required_checkpoints: Array = []) -> bool:
 	var total_cells: int = board_size * board_size
@@ -19,95 +19,144 @@ static func is_solvable(mines: Array, board_size: int, start_index: int, require
 		revealed.append(false)
 		known_safe.append(false)
 		known_mines.append(false)
-
 	revealed[start_index] = true
 	known_safe[start_index] = true
 
-	var current_position: int = start_index
-	var reached_required: Dictionary = {}
-	var iteration: int = 0
-	while iteration < total_cells * 3:
-		iteration += 1
-		var constraints: Array[Dictionary] = _build_constraints(
-			mines, board_size, revealed, known_safe, known_mines
-		)
-		var deduction_changed: bool = true
-		var deduction_pass: int = 0
+	return _search_climb(
+		mines, board_size, start_index, revealed, known_safe, known_mines,
+		{}, required_checkpoints, 0
+	)
 
-		while deduction_changed and deduction_pass < total_cells:
-			deduction_changed = false
-			deduction_pass += 1
+static func _search_climb(
+	mines: Array,
+	board_size: int,
+	current_position: int,
+	revealed: Array[bool],
+	known_safe: Array[bool],
+	known_mines: Array[bool],
+	reached_required: Dictionary,
+	required_checkpoints: Array,
+	depth: int
+) -> bool:
+	var total_cells: int = board_size * board_size
+	if depth >= board_size:
+		return false
 
-			for constraint in constraints:
-				var cells: Array = constraint["cells"]
-				var remaining: int = int(constraint["mines"])
-				if cells.is_empty():
+	var constraints: Array[Dictionary] = _build_constraints(
+		mines, board_size, revealed, known_safe, known_mines
+	)
+	var deduction_changed: bool = true
+	var deduction_pass: int = 0
+	while deduction_changed and deduction_pass < total_cells:
+		deduction_changed = false
+		deduction_pass += 1
+		for constraint in constraints:
+			var cells: Array = constraint["cells"]
+			var remaining: int = int(constraint["mines"])
+			if cells.is_empty():
+				continue
+			if remaining == 0:
+				for cell in cells:
+					if known_mines[cell]:
+						return false
+					if not known_safe[cell]:
+						known_safe[cell] = true
+						deduction_changed = true
+			elif remaining == cells.size():
+				for cell in cells:
+					if known_safe[cell]:
+						return false
+					if not known_mines[cell]:
+						known_mines[cell] = true
+						deduction_changed = true
+
+		for first_index in range(constraints.size()):
+			for second_index in range(constraints.size()):
+				if first_index == second_index:
 					continue
-				if remaining == 0:
-					for cell in cells:
-						if not known_safe[cell]:
-							known_safe[cell] = true
-							deduction_changed = true
-				elif remaining == cells.size():
-					for cell in cells:
-						if not known_mines[cell]:
-							known_mines[cell] = true
-							deduction_changed = true
+				var first_cells: Array = constraints[first_index]["cells"]
+				var second_cells: Array = constraints[second_index]["cells"]
+				if first_cells.size() >= second_cells.size():
+					continue
+				if _is_subset(first_cells, second_cells):
+					var difference: Array[int] = _difference(second_cells, first_cells)
+					var difference_mines: int = int(constraints[second_index]["mines"]) - int(constraints[first_index]["mines"])
+					if difference_mines < 0 or difference_mines > difference.size():
+						return false
+					if difference_mines == 0:
+						for cell in difference:
+							if known_mines[cell]:
+								return false
+							if not known_safe[cell]:
+								known_safe[cell] = true
+								deduction_changed = true
+					elif difference_mines == difference.size():
+						for cell in difference:
+							if known_safe[cell]:
+								return false
+							if not known_mines[cell]:
+								known_mines[cell] = true
+								deduction_changed = true
+		if deduction_changed:
+			constraints = _build_constraints(
+				mines, board_size, revealed, known_safe, known_mines
+			)
 
-			for first_index in range(constraints.size()):
-				for second_index in range(constraints.size()):
-					if first_index == second_index:
-						continue
-					var first_cells: Array = constraints[first_index]["cells"]
-					var second_cells: Array = constraints[second_index]["cells"]
-					if first_cells.size() >= second_cells.size():
-						continue
-					if _is_subset(first_cells, second_cells):
-						var difference: Array[int] = _difference(second_cells, first_cells)
-						var difference_mines: int = int(constraints[second_index]["mines"]) - int(constraints[first_index]["mines"])
-						if difference_mines == 0:
-							for cell in difference:
-								if not known_safe[cell]:
-									known_safe[cell] = true
-									deduction_changed = true
-						elif difference_mines == difference.size():
-							for cell in difference:
-								if not known_mines[cell]:
-									known_mines[cell] = true
-									deduction_changed = true
-
-			if deduction_changed:
-				constraints = _build_constraints(
-					mines, board_size, revealed, known_safe, known_mines
-				)
-
-		# Yalnızca oyuncunun mevcut konumundan bir üst sıraya atabileceği
-		# komşu kareler erişilebilir kabul edilir; uzaktaki güvenli kareler
-		# oyuncunun yerine geçerek doğrulamayı yanıltamaz.
-		var all_checkpoints_reached: bool = true
-		for checkpoint in required_checkpoints:
-			if not reached_required.has(int(checkpoint)):
-				all_checkpoints_reached = false
-				break
-		var next_safe: int = -1
-		for cell in range(total_cells):
-			if not known_safe[cell] or revealed[cell] or not _is_next_climb_step(cell, current_position, board_size):
-				continue
-			if cell == int(board_size / 2) and not all_checkpoints_reached:
-				continue
-			next_safe = cell
+	var all_checkpoints_reached: bool = true
+	for checkpoint in required_checkpoints:
+		if not reached_required.has(int(checkpoint)):
+			all_checkpoints_reached = false
 			break
+	var summit_index: int = int(board_size / 2)
+	if current_position == summit_index:
+		return all_checkpoints_reached
 
-		if next_safe == -1:
-			return current_position == int(board_size / 2) and all_checkpoints_reached
+	# Önce kesin olarak bilinen, erişilebilir güvenli hamleleri topla.
+	# Kamp karesi varsa onu önce denemek gereksiz geri dönüşleri azaltır.
+	var next_candidates: Array[int] = []
+	for cell in range(total_cells):
+		if not known_safe[cell] or revealed[cell]:
+			continue
+		if not _is_next_climb_step(cell, current_position, board_size):
+			continue
+		if cell == summit_index and not all_checkpoints_reached:
+			continue
+		next_candidates.append(cell)
 
-		if bool(mines[next_safe]):
-			return false
-		revealed[next_safe] = true
-		current_position = next_safe
-		if required_checkpoints.has(next_safe):
-			reached_required[next_safe] = true
+	if next_candidates.is_empty():
+		return false
 
+	for checkpoint in required_checkpoints:
+		var checkpoint_cell: int = int(checkpoint)
+		if next_candidates.has(checkpoint_cell):
+			var checkpoint_revealed: Array[bool] = revealed.duplicate()
+			var checkpoint_safe: Array[bool] = known_safe.duplicate()
+			var checkpoint_mines: Array[bool] = known_mines.duplicate()
+			var checkpoint_reached: Dictionary = reached_required.duplicate()
+			checkpoint_revealed[checkpoint_cell] = true
+			checkpoint_safe[checkpoint_cell] = true
+			checkpoint_reached[checkpoint_cell] = true
+			if _search_climb(
+				mines, board_size, checkpoint_cell, checkpoint_revealed,
+				checkpoint_safe, checkpoint_mines, checkpoint_reached,
+				required_checkpoints, depth + 1
+			):
+				return true
+
+	for next_cell in next_candidates:
+		if required_checkpoints.has(next_cell):
+			continue
+		var next_revealed: Array[bool] = revealed.duplicate()
+		var next_safe: Array[bool] = known_safe.duplicate()
+		var next_mines: Array[bool] = known_mines.duplicate()
+		var next_reached: Dictionary = reached_required.duplicate()
+		next_revealed[next_cell] = true
+		next_safe[next_cell] = true
+		if _search_climb(
+			mines, board_size, next_cell, next_revealed, next_safe,
+			next_mines, next_reached, required_checkpoints, depth + 1
+		):
+			return true
 	return false
 
 static func _build_constraints(
