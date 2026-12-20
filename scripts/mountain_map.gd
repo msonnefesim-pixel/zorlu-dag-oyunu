@@ -399,15 +399,18 @@ func _build_screen() -> void:
 		var first_level := i * Progression.LEVELS_PER_MOUNTAIN
 		var unlocked := Progression.is_level_unlocked(first_level, completed_levels)
 		var finished := Progression.get_mountain_completion_count(completed_levels, i)
+		var is_current := int(current_level_id / Progression.LEVELS_PER_MOUNTAIN) == i and finished < Progression.LEVELS_PER_MOUNTAIN
 		var button := Button.new()
 		button.custom_minimum_size = Vector2(190, 190)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.disabled = not unlocked
-		button.text = ("▲\n" if unlocked else "🔒\n") + Progression.MOUNTAIN_NAMES[i] + "\n" + ("%d / 10 SEVİYE" % finished if unlocked else "KİLİTLİ")
+		var mountain_state := "TIRMANIŞIN BURADA" if is_current else ("ZİRVE TAMAMLANDI" if finished == Progression.LEVELS_PER_MOUNTAIN else ("%d / 10 SEVİYE" % finished if unlocked else "KİLİTLİ"))
+		button.text = ("▲\n" if unlocked else "🔒\n") + Progression.MOUNTAIN_NAMES[i] + "\n" + mountain_state
 		button.add_theme_font_size_override("font_size", 19)
 		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#818b95"))
-		button.add_theme_stylebox_override("normal", _card_style(Color("#26323d") if unlocked else Color("#171e26")))
+		var card_fill := Color("#71313a") if is_current else (Color("#26323d") if unlocked else Color("#171e26"))
+		button.add_theme_stylebox_override("normal", _card_style(card_fill))
 		button.add_theme_stylebox_override("hover", _card_style(Color("#344451")))
 		button.add_theme_stylebox_override("pressed", _card_style(Color("#8f303b")))
 		if unlocked:
@@ -440,9 +443,10 @@ func _card_style(fill: Color) -> StyleBoxFlat:
 	style.corner_radius_top_right = 10
 	style.corner_radius_bottom_left = 10
 	style.corner_radius_bottom_right = 10
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.border_color = Color("#8f3a45") if fill.r > 0.1 else Color("#3b4650")
+	var highlighted := fill.g < 0.25 and fill.r > 0.3
+	style.border_width_left = 2 if highlighted else 1
+	style.border_width_top = 2 if highlighted else 1
+	style.border_width_right = 2 if highlighted else 1
+	style.border_width_bottom = 2 if highlighted else 1
+	style.border_color = Color("#d66a72") if highlighted else (Color("#8f3a45") if fill.r > 0.1 else Color("#3b4650"))
 	return style
