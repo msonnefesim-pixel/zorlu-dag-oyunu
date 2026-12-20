@@ -40,25 +40,46 @@ func _draw() -> void:
 	for i in range(4):
 		_draw_mountain_peak(w * centers[i], h * 0.66, h * heights[i], w * 0.17, bodies[i], shadows[i], snows[i])
 
-	# İlk dağın üzerindeki kırmızı rota ve zirve bayrağı.
-	var route_start := Vector2(w * 0.025, h * 0.65)
-	var route_mid := Vector2(w * 0.105, h * 0.54)
-	var route_high := Vector2(w * 0.13, h * 0.47)
-	var route_top := Vector2(w * 0.14, h * 0.41)
-	draw_line(route_start, route_mid, Color("#a9434d", 0.9), 3.0, true)
-	draw_line(route_mid, route_high, Color("#a9434d", 0.9), 3.0, true)
-	draw_line(route_high, route_top, Color("#a9434d", 0.9), 3.0, true)
-	draw_line(route_top, route_top + Vector2(0, -h * 0.055), Color("#d5dce1"), 2.0)
-	draw_colored_polygon(PackedVector2Array([
-		route_top + Vector2(0, -h * 0.052),
-		route_top + Vector2(w * 0.035, -h * 0.042),
-		route_top + Vector2(0, -h * 0.03)
-	]), Color("#c83c49"))
+	# Her dağda kamp noktaları ve zirveye çıkan kıvrımlı bir parkur.
+	for i in range(4):
+		var center_x: float = w * centers[i]
+		var base_y: float = h * 0.66
+		var peak_y: float = base_y - h * heights[i]
+		_draw_climbing_route(center_x, base_y, peak_y, w * 0.17, i)
+
+
 
 	# Ufukta hafif bulutlar.
 	for cloud in [Vector2(w * 0.28, h * 0.20), Vector2(w * 0.72, h * 0.17)]:
 		draw_circle(cloud, w * 0.012, Color("#9eabb5", 0.12))
 		draw_circle(cloud + Vector2(w * 0.014, h * 0.004), w * 0.016, Color("#9eabb5", 0.10))
+
+func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_width: float, mountain_index: int) -> void:
+	var height := base_y - peak_y
+	var route := PackedVector2Array([
+		Vector2(center_x - half_width * 0.78, base_y - height * 0.08),
+		Vector2(center_x - half_width * 0.34, base_y - height * 0.27),
+		Vector2(center_x + half_width * 0.12, base_y - height * 0.40),
+		Vector2(center_x - half_width * 0.05, base_y - height * 0.59),
+		Vector2(center_x + half_width * 0.36, base_y - height * 0.76),
+		Vector2(center_x, peak_y)
+	])
+	var route_color := Color("#b94752") if mountain_index == 0 else Color("#8997a3", 0.72)
+	for i in range(route.size() - 1):
+		draw_line(route[i], route[i + 1], Color("#101923", 0.9), 6.0, true)
+		draw_line(route[i], route[i + 1], route_color, 2.8, true)
+	for i in range(1, route.size() - 1, 2):
+		var camp := route[i]
+		draw_circle(camp + Vector2(0, 3), 6.0, Color("#101923", 0.7))
+		draw_circle(camp, 4.0, Color("#d16a62") if mountain_index == 0 else Color("#aab6bf"))
+		draw_circle(camp, 1.5, Color("#f0d7c8"))
+	var flag_pole_top := Vector2(center_x, peak_y - 13.0)
+	draw_line(Vector2(center_x, peak_y), flag_pole_top, Color("#d5dce1"), 2.0)
+	draw_colored_polygon(PackedVector2Array([
+		flag_pole_top,
+		flag_pole_top + Vector2(15, 5),
+		flag_pole_top + Vector2(0, 10)
+	]), Color("#c83c49") if mountain_index == 0 else Color("#9aa7b2"))
 
 func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, half_width: float, body: Color, shadow: Color, snow: Color) -> void:
 	var peak := Vector2(center_x, base_y - peak_height)
