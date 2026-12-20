@@ -6,8 +6,15 @@ const TILE_HEIGHT: float = 38.0
 const STEP_X: float = 46.0
 const STEP_Y: float = 40.0
 
+var ambience_time: float = 0.0
+
 func _ready() -> void:
 	clip_contents = false
+	set_process(true)
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	ambience_time = fmod(ambience_time + delta, 120.0)
 	queue_redraw()
 
 func _notification(what: int) -> void:
@@ -69,6 +76,22 @@ func _draw() -> void:
 		Vector2(w * 0.96, h * 0.94), Vector2(w * 0.70, h * 0.82),
 		Vector2(w * 0.58, h * 0.54)
 	]), Color("#0c1721", 0.48))
+	# Yamaç boyunca ağır ağır kayan ince sis bulutları; oyun alanına derinlik katar.
+	for cloud_index in range(3):
+		var cloud_y: float = h * (0.31 + float(cloud_index) * 0.19)
+		var cloud_width: float = w * (0.17 + float(cloud_index % 2) * 0.06)
+		var travel: float = fposmod(ambience_time * (7.0 + float(cloud_index) * 2.2) + float(cloud_index) * w * 0.39, w + cloud_width * 2.0)
+		var cloud_x: float = travel - cloud_width
+		var cloud_alpha: float = 0.055 if cloud_index == 1 else 0.038
+		for puff in range(5):
+			var puff_x: float = cloud_x + float(puff) * cloud_width * 0.19
+			var puff_y: float = cloud_y + sin(ambience_time * 0.42 + float(puff) * 0.8 + float(cloud_index)) * 2.5
+			draw_circle(Vector2(puff_x, puff_y), 5.0 + float(puff % 3) * 2.0, Color(0.77, 0.84, 0.90, cloud_alpha))
+	# Uzak yamaçta rüzgârın taşıdığı ince sis çizgileri.
+	for streak in range(4):
+		var streak_y: float = h * (0.27 + float(streak) * 0.14)
+		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
+		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(0.79, 0.86, 0.92, 0.10), 1.2, true)
 	# Tırmanış rotası: taşların arasından kıvrılarak yükselen doğal patika.
 	var route_columns := [3, 2, 3, 4, 3, 4, 3]
 	var route_points := PackedVector2Array()
