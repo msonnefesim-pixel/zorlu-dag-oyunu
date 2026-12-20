@@ -1,9 +1,9 @@
 extends Control
 
 const BOARD_SIZE: int = 7
-const TILE_WIDTH: float = 42.0
+const TILE_WIDTH: float = 44.0
 const TILE_HEIGHT: float = 38.0
-const STEP_X: float = 46.0
+const STEP_X: float = 48.0
 const STEP_Y: float = 40.0
 
 var ambience_time: float = 0.0

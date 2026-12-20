@@ -110,16 +110,16 @@ func _build_interface() -> void:
 	board_grid = MountainBoard.new()
 	board_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	board_grid.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	board_grid.custom_minimum_size = Vector2(324, 296)
+	board_grid.custom_minimum_size = Vector2(340, 296)
 	layout.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		var tile: Button = TerrainTile.new()
-		tile.custom_minimum_size = Vector2(42, 38)
+		tile.custom_minimum_size = Vector2(44, 38)
 		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tile.add_theme_font_size_override("font_size", 16)
+		tile.add_theme_font_size_override("font_size", 17)
 		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
 		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
 		tile.pressed.connect(_on_tile_pressed.bind(i))
