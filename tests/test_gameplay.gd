@@ -220,6 +220,7 @@ func _run_gameplay_checks() -> void:
 	print("OYUN TESTI: mayin ve can dongusu")
 	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
+	assert(str(game.get("lives_label").text) == "Can: ♥♥♡", "Bir can kaybında iki dolu, bir boş kalp görünmeli.")
 	var life_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
 		if child is Label and child.text == "-1 CAN":
@@ -302,6 +303,7 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 	assert(int(restored.get("current_level_id")) == 30, "Kayıtlı Buz Dağı seviyesi korunmalı.")
 	assert(int(restored.get("lives")) == 2, "Kayıtlı Buz Dağı iki canı korunmalı.")
+	assert(str(restored.get("lives_label").text) == "Can: ♥♥", "Buz Dağı iki canı iki kalp olarak görünmeli.")
 	assert(int(restored.get("player_index")) == summit, "Oyuncunun son konumu korunmalı.")
 	assert(int(restored.get("banked_points")) == 685, "Bankaya aktarılan puan korunmalı.")
 	assert(bool(restored.get("flagged")[0]), "Konulan bayrak kayıt sonrası korunmalı.")

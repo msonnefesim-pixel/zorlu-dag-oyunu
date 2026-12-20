@@ -593,7 +593,8 @@ func _refresh_header() -> void:
 		var mountain_index: int = Progression.get_mountain_index(current_level_id)
 		var mountain_progress: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
 		route_label.text = "%s  •  Dağ: %d/10" % [summit_text, mountain_progress]
-	lives_label.text = "Can: %d" % lives
+	var maximum_lives: int = _get_lives_for_level(current_level_id)
+	lives_label.text = "Can: " + "♥".repeat(lives) + "♡".repeat(maximum_lives - lives)
 	var flag_count: int = 0
 	for is_flagged in flagged:
 		if is_flagged:
