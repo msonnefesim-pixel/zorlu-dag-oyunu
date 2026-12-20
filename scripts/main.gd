@@ -362,7 +362,7 @@ func _refresh_board() -> void:
 			camp_markers[i].visible = camp_indices.has(i) and i != player_index
 			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.modulate = Color("#9aa5ae")
-			tile.add_theme_color_override("font_color", Color("#17202a"))
+			tile.add_theme_color_override("font_color", _clue_color(_count_neighbour_mines(i)))
 			tile.add_theme_stylebox_override("normal", _tile_style(Color("#bdc7cd")))
 			if i == player_index:
 				tile.add_theme_stylebox_override("normal", _tile_style(Color("#a84b52")))
@@ -491,6 +491,19 @@ func _load_saved_game() -> bool:
 	_refresh_header()
 	_refresh_board()
 	return true
+
+func _clue_color(count: int) -> Color:
+	match count:
+		0:
+			return Color("#52606d")
+		1:
+			return Color("#1769aa")
+		2:
+			return Color("#147d64")
+		3:
+			return Color("#b85c20")
+		_:
+			return Color("#a32636")
 
 func _tile_style(fill: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
