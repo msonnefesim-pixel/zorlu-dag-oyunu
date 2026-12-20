@@ -319,6 +319,7 @@ func _on_tile_pressed(index: int) -> void:
 		if player_index >= 0 and player_index < climber_markers.size():
 			climber_markers[player_index].call("play_hit_effect")
 		lives -= 1
+		_play_life_loss_feedback()
 		if lives <= 0:
 			attempt_points = int(floor(float(attempt_points) * 0.5))
 			player_index = checkpoint_index
@@ -382,6 +383,30 @@ func _play_summit_celebration() -> void:
 	tween.tween_interval(0.9)
 	tween.tween_property(celebration, "modulate:a", 0.0, 0.38)
 	tween.tween_callback(celebration.queue_free)
+
+
+func _play_life_loss_feedback() -> void:
+	var feedback := Label.new()
+	feedback.text = "-1 CAN"
+	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	feedback.custom_minimum_size = Vector2(180.0, 42.0)
+	feedback.size = Vector2(180.0, 42.0)
+	feedback.position = Vector2((board_grid.size.x - 180.0) * 0.5, 54.0)
+	feedback.add_theme_font_size_override("font_size", 22)
+	feedback.add_theme_color_override("font_color", Color("#ffb4b4"))
+	feedback.add_theme_color_override("font_shadow_color", Color("#541c27"))
+	feedback.add_theme_constant_override("shadow_offset_x", 2)
+	feedback.add_theme_constant_override("shadow_offset_y", 2)
+	feedback.z_index = 21
+	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(feedback)
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_CUBIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(feedback, "position:y", 34.0, 0.65)
+	tween.parallel().tween_property(feedback, "modulate:a", 0.0, 0.65)
+	tween.tween_callback(feedback.queue_free)
 
 
 func _play_step_celebration() -> void:
