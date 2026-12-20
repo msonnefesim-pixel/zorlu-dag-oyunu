@@ -5,7 +5,7 @@ class_name LogicSolver
 # Yalnızca kesin çıkarımları kullanır; simülasyonda da yalnızca mevcut konumun
 # komşusu olan kanıtlanmış güvenli kareye ilerler.
 
-static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool:
+static func is_solvable(mines: Array, board_size: int, start_index: int, required_checkpoints: Array = []) -> bool:
 	var total_cells: int = board_size * board_size
 	if board_size < 2 or mines.size() != total_cells:
 		return false
@@ -24,6 +24,7 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 	known_safe[start_index] = true
 
 	var current_position: int = start_index
+	var reached_required: Dictionary = {}
 	var iteration: int = 0
 	while iteration < total_cells * 3:
 		iteration += 1
@@ -83,19 +84,29 @@ static func is_solvable(mines: Array, board_size: int, start_index: int) -> bool
 		# Yalnızca oyuncunun mevcut konumundan bir üst sıraya atabileceği
 		# komşu kareler erişilebilir kabul edilir; uzaktaki güvenli kareler
 		# oyuncunun yerine geçerek doğrulamayı yanıltamaz.
+		var all_checkpoints_reached: bool = true
+		for checkpoint in required_checkpoints:
+			if not reached_required.has(int(checkpoint)):
+				all_checkpoints_reached = false
+				break
 		var next_safe: int = -1
 		for cell in range(total_cells):
-			if known_safe[cell] and not revealed[cell] and _is_next_climb_step(cell, current_position, board_size):
-				next_safe = cell
-				break
+			if not known_safe[cell] or revealed[cell] or not _is_next_climb_step(cell, current_position, board_size):
+				continue
+			if cell == int(board_size / 2) and not all_checkpoints_reached:
+				continue
+			next_safe = cell
+			break
 
 		if next_safe == -1:
-			return current_position == int(board_size / 2)
+			return current_position == int(board_size / 2) and all_checkpoints_reached
 
 		if bool(mines[next_safe]):
 			return false
 		revealed[next_safe] = true
 		current_position = next_safe
+		if required_checkpoints.has(next_safe):
+			reached_required[next_safe] = true
 
 	return false
 
