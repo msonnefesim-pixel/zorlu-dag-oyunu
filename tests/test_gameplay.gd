@@ -92,6 +92,8 @@ func _run_gameplay_checks() -> void:
 	assert(not bool(game.get("flag_mode")), "Bayrak düğmesi modu kapatmalı.")
 	assert(str(game.get("mode_button").text) == "Bayrak: Kapalı", "Kapalı mod düğmede görünmeli.")
 
+	# Güvenli nokta engelleri yalnızca bayrak modunda uygulanır.
+	game.call("_toggle_flag_mode")
 	# Kamp ve zirve bilinen güvenli noktalardır; bayrak hakkı harcatmamalı.
 	var known_camp: int = upward[1]
 	camp_indices.append(known_camp)
@@ -104,6 +106,7 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", upward[2])
 	assert(not bool(flagged[upward[2]]), "Zirve karesine bayrak koyulmamalı.")
 	game.set("summit_index", saved_summit)
+	game.call("_toggle_flag_mode")
 
 	print("OYUN TESTI: bayrak limiti")
 	# Bayrak sayısı mayın sayısını aşmamalı; sayaç koyma/kaldırmada güncellenmeli.
