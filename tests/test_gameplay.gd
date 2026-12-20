@@ -159,7 +159,7 @@ func _run_gameplay_checks() -> void:
 
 	print("OYUN TESTI: rota dışı kare uyarısı")
 	var distant_explored: int = -1
-	for candidate in range(BOARD_SIZE * BOARD_SIZE):
+	for candidate in range(49):
 		if explored[candidate] and candidate != start and not game.call("_is_adjacent", start, candidate):
 			distant_explored = candidate
 			break
