@@ -2,8 +2,8 @@ extends RefCounted
 class_name LogicSolver
 
 # Oyuncunun güvenli adımlarla ilerleyebildiği, tahmin yapmayan doğrulayıcı.
-# Birden fazla kesin güvenli hamle varsa her olasılığı dener; ilk hamleye
-# körü körüne bağlanıp kamp rotasını kaçırmaz.
+# Arama bütçesi her aday harita için sınırlıdır; çözücü zorlayıcı bir haritada
+# üstel sayıda dal deneyerek harita üretimini kilitlemez.
 
 static func is_solvable(mines: Array, board_size: int, start_index: int, required_checkpoints: Array = []) -> bool:
 	var total_cells: int = board_size * board_size
@@ -22,9 +22,11 @@ static func is_solvable(mines: Array, board_size: int, start_index: int, require
 	revealed[start_index] = true
 	known_safe[start_index] = true
 
+	var search_budget: Array[int] = [48]
+	var visited: Dictionary = {}
 	return _search_climb(
 		mines, board_size, start_index, revealed, known_safe, known_mines,
-		{}, required_checkpoints, 0
+		{}, required_checkpoints, 0, search_budget, visited
 	)
 
 static func _search_climb(
@@ -36,11 +38,19 @@ static func _search_climb(
 	known_mines: Array[bool],
 	reached_required: Dictionary,
 	required_checkpoints: Array,
-	depth: int
+	depth: int,
+	search_budget: Array[int],
+	visited: Dictionary
 ) -> bool:
 	var total_cells: int = board_size * board_size
-	if depth >= board_size:
+	if depth >= board_size or search_budget[0] <= 0:
 		return false
+
+	var state_key: String = str(current_position) + ":" + str(revealed) + ":" + str(reached_required)
+	if visited.has(state_key):
+		return false
+	visited[state_key] = true
+	search_budget[0] -= 1
 
 	var constraints: Array[Dictionary] = _build_constraints(
 		mines, board_size, revealed, known_safe, known_mines
@@ -71,16 +81,23 @@ static func _search_climb(
 						deduction_changed = true
 
 		for first_index in range(constraints.size()):
-			for second_index in range(constraints.size()):
-				if first_index == second_index:
-					continue
+			for second_index in range(first_index + 1, constraints.size()):
 				var first_cells: Array = constraints[first_index]["cells"]
 				var second_cells: Array = constraints[second_index]["cells"]
-				if first_cells.size() >= second_cells.size():
+				if first_cells.size() == second_cells.size():
 					continue
-				if _is_subset(first_cells, second_cells):
-					var difference: Array[int] = _difference(second_cells, first_cells)
-					var difference_mines: int = int(constraints[second_index]["mines"]) - int(constraints[first_index]["mines"])
+				var small_cells: Array = first_cells
+				var large_cells: Array = second_cells
+				var small_mines: int = int(constraints[first_index]["mines"])
+				var large_mines: int = int(constraints[second_index]["mines"])
+				if first_cells.size() > second_cells.size():
+					small_cells = second_cells
+					large_cells = first_cells
+					small_mines = int(constraints[second_index]["mines"])
+					large_mines = int(constraints[first_index]["mines"])
+				if _is_subset(small_cells, large_cells):
+					var difference: Array[int] = _difference(large_cells, small_cells)
+					var difference_mines: int = large_mines - small_mines
 					if difference_mines < 0 or difference_mines > difference.size():
 						return false
 					if difference_mines == 0:
@@ -111,8 +128,6 @@ static func _search_climb(
 	if current_position == summit_index:
 		return all_checkpoints_reached
 
-	# Önce kesin olarak bilinen, erişilebilir güvenli hamleleri topla.
-	# Kamp karesi varsa onu önce denemek gereksiz geri dönüşleri azaltır.
 	var next_candidates: Array[int] = []
 	for cell in range(total_cells):
 		if not known_safe[cell] or revealed[cell]:
@@ -139,7 +154,7 @@ static func _search_climb(
 			if _search_climb(
 				mines, board_size, checkpoint_cell, checkpoint_revealed,
 				checkpoint_safe, checkpoint_mines, checkpoint_reached,
-				required_checkpoints, depth + 1
+				required_checkpoints, depth + 1, search_budget, visited
 			):
 				return true
 
@@ -154,7 +169,8 @@ static func _search_climb(
 		next_safe[next_cell] = true
 		if _search_climb(
 			mines, board_size, next_cell, next_revealed, next_safe,
-			next_mines, next_reached, required_checkpoints, depth + 1
+			next_mines, next_reached, required_checkpoints, depth + 1,
+			search_budget, visited
 		):
 			return true
 	return false
