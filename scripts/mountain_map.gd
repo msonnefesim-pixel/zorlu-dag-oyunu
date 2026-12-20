@@ -7,6 +7,7 @@ const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var completed_levels: Array[int] = []
 var mountain_buttons: Array[Button] = []
+var current_level_id: int = 0
 
 func _ready() -> void:
 	_build_screen()
@@ -249,6 +250,13 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		var ray_start := Vector2(center_x, peak_y - 2.0) + Vector2(cos(angle), sin(angle)) * 10.0
 		var ray_end := Vector2(center_x, peak_y - 2.0) + Vector2(cos(angle), sin(angle)) * 17.0
 		draw_line(ray_start, ray_end, Color("#e5edf2", 0.22), 1.0, true)
+	# Kayıtlı tırmanışın konumu, seçili dağın parkuru üzerinde küçük bir işaretle gösterilir.
+	if int(current_level_id / Progression.LEVELS_PER_MOUNTAIN) == mountain_index:
+		var progress: float = float(current_level_id % Progression.LEVELS_PER_MOUNTAIN) / float(Progression.LEVELS_PER_MOUNTAIN - 1)
+		var route_position: Vector2 = _route_position(route, progress)
+		draw_circle(route_position, 9.0, Color("#0b1118", 0.82))
+		draw_circle(route_position, 6.5, Color("#d94b56"))
+		draw_circle(route_position + Vector2(-1.8, -1.8), 2.0, Color("#ffe5e4", 0.95))
 	var flag_pole_top := Vector2(center_x, peak_y - 13.0)
 	draw_line(Vector2(center_x, peak_y), flag_pole_top, Color("#d5dce1"), 2.0)
 	draw_colored_polygon(PackedVector2Array([
@@ -257,6 +265,12 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		flag_pole_top + Vector2(0, 10)
 	]), Color("#c83c49") if mountain_index == 0 else Color("#9aa7b2"))
 
+func _route_position(route: PackedVector2Array, progress: float) -> Vector2:
+	if route.size() < 2:
+		return Vector2.ZERO
+	var scaled: float = clampf(progress, 0.0, 1.0) * float(route.size() - 1)
+	var segment: int = mini(int(floor(scaled)), route.size() - 2)
+	return route[segment].lerp(route[segment + 1], scaled - float(segment))
 
 func _draw_mountain_details(center_x: float, base_y: float, peak_height: float, half_width: float, body: Color, shadow: Color, mountain_index: int) -> void:
 	# Yamaçlara oturan kaya rafları, dağ siluetini daha doğal ve katmanlı gösterir.
@@ -335,6 +349,7 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 
 func _build_screen() -> void:
 	var data := Save.load_game()
+	current_level_id = clampi(int(data.get("current_level_id", 0)), 0, Progression.TOTAL_LEVELS - 1)
 	for value in data.get("completed_levels", []):
 		var id := int(value)
 		if id >= 0 and id < Progression.TOTAL_LEVELS and not completed_levels.has(id):
