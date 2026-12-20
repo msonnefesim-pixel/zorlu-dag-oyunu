@@ -147,6 +147,12 @@ func _run_gameplay_checks() -> void:
 		if child is Label and child.text == "+10 GÜVENLİ ADIM":
 			step_feedback_found = true
 	assert(step_feedback_found, "Güvenli adım puanı ekranda kısa süreli gösterilmeli.")
+	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
+	game.set("player_index", start)
+	revealed[safe_step] = false
+	game.set("attempt_points", 0)
+	game.call("_mark_explored_around_player")
+	game.call("_refresh_board")
 
 	print("OYUN TESTI: yeniden baslatma onayi")
 	# İlerleme varken yeni deneme isteği onay istemeli ve puanları korumalı.
