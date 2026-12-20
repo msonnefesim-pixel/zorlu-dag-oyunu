@@ -17,6 +17,12 @@ func _run_navigation_checks() -> void:
 	set_meta("selected_mountain_index", 0)
 	var level_scene: PackedScene = load("res://scenes/level_select.tscn")
 	assert(level_scene != null, "Seviye seçimi sahnesi yüklenmeli.")
+	var level_logic = load("res://scripts/level_select.gd").new()
+	assert(int(level_logic.call("_get_lives_for_mountain", 0)) == 3, "Kayalık Dağ seviyeleri 3 can göstermeli.")
+	assert(int(level_logic.call("_get_lives_for_mountain", 1)) == 3, "Uçurum Dağı seviyeleri 3 can göstermeli.")
+	assert(int(level_logic.call("_get_lives_for_mountain", 2)) == 2, "Karlı Dağ seviyeleri 2 can göstermeli.")
+	assert(int(level_logic.call("_get_lives_for_mountain", 3)) == 2, "Buz Dağı seviyeleri 2 can göstermeli.")
+	level_logic.free()
 	var level_screen := level_scene.instantiate()
 	root.add_child(level_screen)
 	await process_frame

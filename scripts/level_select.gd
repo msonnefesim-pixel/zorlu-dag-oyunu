@@ -39,7 +39,7 @@ func _build_screen() -> void:
 	heading.add_theme_color_override("font_color", Color("#f1f3f5"))
 	root.add_child(heading)
 	var subtitle := Label.new()
-	subtitle.text = "Tırmanış rotanı seç  •  Tamamlanan seviyeleri yeniden oynayabilirsin"
+	subtitle.text = "Tırmanış rotanı seç  •  Bu dağda her denemede %d canın var" % _get_lives_for_mountain(mountain_index)
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 13)
 	subtitle.add_theme_color_override("font_color", Color("#aeb8c2"))
@@ -63,7 +63,7 @@ func _build_screen() -> void:
 		button.disabled = not unlocked
 		var symbol := "✓" if done else (str(level_number) if unlocked else "🔒")
 		var state := "TAMAMLANDI" if done else ("TIRMAN" if unlocked else "KİLİTLİ")
-		button.text = symbol + "\nSEVİYE " + str(level_number) + "\n" + state
+		button.text = symbol + "\nSEVİYE " + str(level_number) + "\n" + state + "\n♥ %d CAN" % _get_lives_for_mountain(mountain_index)
 		button.add_theme_font_size_override("font_size", 16)
 		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#79838d"))
 		button.add_theme_stylebox_override("normal", _button_style(Color("#71313a") if done else (Color("#263640") if unlocked else Color("#171e26"))))
@@ -86,6 +86,10 @@ func _build_screen() -> void:
 	progress.text = "İLERLEME  %d / 10" % count
 	progress.add_theme_color_override("font_color", Color("#c65a60"))
 	bottom.add_child(progress)
+
+
+func _get_lives_for_mountain(index: int) -> int:
+	return 3 if index == 0 or index == 1 else 2
 
 func draw_background() -> void:
 	var background := Control.new()
