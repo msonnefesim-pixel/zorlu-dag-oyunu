@@ -8,6 +8,7 @@ func _initialize() -> void:
 	call_deferred("_run_gameplay_checks")
 
 func _run_gameplay_checks() -> void:
+	print("OYUN TESTI: can kurallari")
 	var rules := GAME_SCENE.instantiate()
 	assert(int(rules.call("_get_lives_for_level", 0)) == 3, "Kayalık Dağ 3 can vermeli.")
 	assert(int(rules.call("_get_lives_for_level", 10)) == 3, "Uçurum Dağı 3 can vermeli.")
@@ -45,6 +46,7 @@ func _run_gameplay_checks() -> void:
 		"current_level_id": 0,
 		"completed_levels": []
 	})
+	print("OYUN TESTI: kayitli oyun sahnesi yukleniyor")
 	var game := GAME_SCENE.instantiate()
 	root.add_child(game)
 	await process_frame
@@ -75,6 +77,7 @@ func _run_gameplay_checks() -> void:
 	camp_indices.clear()
 	reached_camps.clear()
 
+	print("OYUN TESTI: bayrak modu")
 	# Bayrak modu: aç/kapat, bayrak koy/kaldır ve canı koru.
 	var lives_before_flagging: int = int(game.get("lives"))
 	game.call("_toggle_flag_mode")
@@ -102,6 +105,7 @@ func _run_gameplay_checks() -> void:
 	assert(not bool(flagged[upward[2]]), "Zirve karesine bayrak koyulmamalı.")
 	game.set("summit_index", saved_summit)
 
+	print("OYUN TESTI: bayrak limiti")
 	# Bayrak sayısı mayın sayısını aşmamalı; sayaç koyma/kaldırmada güncellenmeli.
 	game.call("_toggle_flag_mode")
 	var first_flag_index: int = -1
@@ -131,6 +135,7 @@ func _run_gameplay_checks() -> void:
 	game.call("_refresh_header")
 	game.call("_refresh_board")
 
+	print("OYUN TESTI: yeniden baslatma onayi")
 	# İlerleme varken yeni deneme isteği onay istemeli ve puanları korumalı.
 	game.set("attempt_points", 30)
 	game.call("_request_new_attempt")
@@ -151,6 +156,7 @@ func _run_gameplay_checks() -> void:
 	game.set("banked_points", 0)
 	game.set("game_over", false)
 
+	print("OYUN TESTI: mayin ve can dongusu")
 	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
 	assert(int(game.get("player_index")) == start, "İlk mayında oyuncu yerinde kalmalı.")
@@ -164,6 +170,7 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("player_index")) == start, "Oyuncu son kontrol noktasına dönmeli.")
 	assert(int(game.get("attempt_points")) == 40, "Deneme puanının yalnızca yarısı kalmalı.")
 
+	print("OYUN TESTI: kamp kontrol noktasi")
 	mines[second_mine] = false
 	revealed[second_mine] = false
 	var camp: int = second_mine
@@ -174,6 +181,7 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
 
+	print("OYUN TESTI: zirve ve seviye tamamlama")
 	var summit: int = camp - 7
 	assert(summit >= 0 and not bool(mines[summit]), "Kampın bir üst sırasında güvenli zirve test karesi bulunmalı.")
 	game.set("summit_index", summit)
@@ -193,6 +201,7 @@ func _run_gameplay_checks() -> void:
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")
 	assert(Progression.get_next_unlocked_level(game.get("completed_levels")) == 1, "İlk seviye sonrası ikinci seviye sıradaki olmalı.")
 
+	print("OYUN TESTI: kayit geri yukleme")
 	# Kayıt bütünlüğü kontrolü için test tahtasını yedi mayına tamamla.
 	# Oyun döngüsü sırasında geçici olarak yalnızca üç mayın kullanılmıştı.
 	mines.fill(false)
@@ -203,6 +212,7 @@ func _run_gameplay_checks() -> void:
 	flagged[0] = true
 	explored[0] = false
 	game.call("_save_progress")
+	print("OYUN TESTI: ikinci oyun sahnesi aciliyor")
 	var restored := GAME_SCENE.instantiate()
 	root.add_child(restored)
 	await process_frame
