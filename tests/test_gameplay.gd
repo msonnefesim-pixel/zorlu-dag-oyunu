@@ -154,9 +154,9 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("attempt_points")) == 10, "Güvenli adım 10 deneme puanı vermeli.")
 	var step_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "+10 GÜVENLİ ADIM":
+		if child is Label and child.text.begins_with("+10 PUAN") and child.text.contains("ÇEVREDE"):
 			step_feedback_found = true
-	assert(step_feedback_found, "Güvenli adım puanı ekranda kısa süreli gösterilmeli.")
+	assert(step_feedback_found, "Güvenli adım puanı ve çevredeki mayın sayısı kısa süreli gösterilmeli.")
 	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
 	game.set("player_index", start)
 	revealed[safe_step] = false

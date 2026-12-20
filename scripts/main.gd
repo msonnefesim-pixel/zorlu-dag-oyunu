@@ -120,7 +120,7 @@ func _build_interface() -> void:
 		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tile.add_theme_font_size_override("font_size", 17)
+		tile.add_theme_font_size_override("font_size", 15)
 		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
 		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
 		tile.pressed.connect(_on_tile_pressed.bind(i))
@@ -350,7 +350,7 @@ func _on_tile_pressed(index: int) -> void:
 			_play_summit_celebration()
 		else:
 			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
-			_play_step_celebration()
+			_play_step_celebration(clue)
 
 	_refresh_header()
 	_refresh_board()
@@ -415,9 +415,9 @@ func _play_flag_feedback(placed: bool) -> void:
 	feedback.text = "+1 BAYRAK" if placed else "BAYRAK KALDIRILDI"
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	feedback.custom_minimum_size = Vector2(230.0, 38.0)
+	feedback.custom_minimum_size = Vector2(270.0, 38.0)
 	feedback.size = Vector2(230.0, 38.0)
-	feedback.position = Vector2((board_grid.size.x - 230.0) * 0.5, 12.0)
+	feedback.position = Vector2((board_grid.size.x - 270.0) * 0.5, 12.0)
 	feedback.add_theme_font_size_override("font_size", 18)
 	feedback.add_theme_color_override("font_color", Color("#ffc0c8") if placed else Color("#d7e0e7"))
 	feedback.add_theme_color_override("font_shadow_color", Color("#321d26"))
@@ -434,9 +434,9 @@ func _play_flag_feedback(placed: bool) -> void:
 	tween.tween_callback(feedback.queue_free)
 
 
-func _play_step_celebration() -> void:
+func _play_step_celebration(clue: int) -> void:
 	var feedback := Label.new()
-	feedback.text = "+10 GÜVENLİ ADIM"
+	feedback.text = "+10 PUAN • ÇEVREDE %d MAYIN" % clue
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(230.0, 38.0)
