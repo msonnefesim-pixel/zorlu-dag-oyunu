@@ -382,7 +382,10 @@ func _refresh_header() -> void:
 		var player_row: int = int(player_index / BOARD_SIZE)
 		var summit_row: int = int(summit_index / BOARD_SIZE)
 		var rows_left: int = maxi(0, player_row - summit_row)
-		route_label.text = "Zirveye ulaştın!" if game_over else "Zirveye: %d sıra" % rows_left
+		var summit_text := "Zirveye ulaştın!" if game_over else "Zirveye: %d sıra" % rows_left
+		var mountain_index: int = Progression.get_mountain_index(current_level_id)
+		var mountain_progress: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
+		route_label.text = "%s  •  Dağ: %d/10" % [summit_text, mountain_progress]
 	lives_label.text = "Can: %d" % lives
 	var flag_count: int = 0
 	for is_flagged in flagged:
