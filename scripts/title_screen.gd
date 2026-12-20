@@ -141,6 +141,13 @@ func _build_menu() -> void:
 	how_to.pressed.connect(_show_how_to_play)
 	panel.add_child(how_to)
 
+	var stats := Button.new()
+	stats.text = "İSTATİSTİKLERİM"
+	stats.custom_minimum_size = Vector2(280, 46)
+	stats.add_theme_font_size_override("font_size", 17)
+	stats.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/statistics.tscn"))
+	panel.add_child(stats)
+
 	var foot := Label.new()
 	foot.text = "4 DAĞ  •  40 SEVİYE  •  ÇEVRİMDIŞI"
 	foot.add_theme_font_size_override("font_size", 12)

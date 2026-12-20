@@ -32,7 +32,7 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [ ] Dağ haritası için izometrik/2.5D görsel dünya ve kilit açma animasyonları
 - [ ] Başarımlar, gizli başarımlar ve ödüller
 - [ ] Karakter, kozmetik ve puan mağazası
-- [ ] Profil kartı ve yerel istatistikler
+- [x] Yerel istatistikler ekranı (tamamlanan seviyeler, dağ ilerlemesi ve biriken puan)
 
 ## Aşama 4 — Sunum ve Android
 - [ ] İzometrik dağ ortamı, katmanlı sis ve çevre detayları
