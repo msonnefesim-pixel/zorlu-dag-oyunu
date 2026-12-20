@@ -114,23 +114,7 @@ func _draw() -> void:
 		var streak_y: float = h * (0.27 + float(streak) * 0.14)
 		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
 		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, 0.10), 1.2, true)
-	# Tırmanış rotası: taşların arasından kıvrılarak yükselen doğal patika.
-	var route_columns := [3, 2, 3, 4, 3, 4, 3]
-	var route_points := PackedVector2Array()
-	var route_start_x: float = maxf(0.0, (w - (TILE_WIDTH + STEP_X * float(BOARD_SIZE - 1))) * 0.5)
-	var route_start_y: float = maxf(0.0, (h - (TILE_HEIGHT + STEP_Y * float(BOARD_SIZE - 1))) * 0.5)
-	for row in range(BOARD_SIZE):
-		var stagger: float = 3.0 if row % 2 == 0 else -3.0
-		var px: float = route_start_x + float(route_columns[row]) * STEP_X + stagger + TILE_WIDTH * 0.5
-		var py: float = route_start_y + float(row) * STEP_Y + TILE_HEIGHT * 0.5
-		route_points.append(Vector2(px, py))
-	if route_points.size() > 1:
-		draw_polyline(route_points, Color("#111820", 0.88), 9.0, true)
-		draw_polyline(route_points, Color("#a34a43", 0.78), 3.0, true)
-		for i in range(route_points.size() - 1):
-			var midpoint: Vector2 = (route_points[i] + route_points[i + 1]) * 0.5
-			draw_circle(midpoint, 2.0, Color("#d28a76", 0.62))
-	# Yükseklik katmanları: rota taşlarının gerisinde kalan kaya rafları.
+	# Yükseklik katmanları: dağ yamacındaki doğal kaya rafları.
 	for row in range(BOARD_SIZE):
 		var y: float = h * 0.18 + float(row) * h * 0.105
 		var inset: float = 0.10 + float(abs(3 - row)) * 0.012
