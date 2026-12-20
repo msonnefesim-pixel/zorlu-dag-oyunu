@@ -99,12 +99,32 @@ func _build_screen() -> void:
 		description.add_theme_color_override("font_color", Color("#b7c0c8"))
 		text_column.add_child(description)
 
+		var progress_column := VBoxContainer.new()
+		progress_column.custom_minimum_size = Vector2(58, 0)
+		progress_column.alignment = BoxContainer.ALIGNMENT_CENTER
+		progress_column.add_theme_constant_override("separation", 3)
+		row.add_child(progress_column)
 		var state := Label.new()
-		state.text = "AÇILDI" if unlocked else "KİLİTLİ"
-		state.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		state.add_theme_font_size_override("font_size", 11)
-		state.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#87939e"))
-		row.add_child(state)
+		state.text = "AÇILDI" if unlocked else "%d/%d" % [mini(total, required), required]
+		state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		state.add_theme_font_size_override("font_size", 10)
+		state.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#aeb8c2"))
+		progress_column.add_child(state)
+		var progress := ProgressBar.new()
+		progress.min_value = 0
+		progress.max_value = required
+		progress.value = mini(total, required)
+		progress.show_percentage = false
+		progress.custom_minimum_size = Vector2(54, 7)
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color("#111a22")
+		track.set_corner_radius_all(3)
+		progress.add_theme_stylebox_override("background", track)
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color("#b94b59") if unlocked else Color("#667784")
+		fill.set_corner_radius_all(3)
+		progress.add_theme_stylebox_override("fill", fill)
+		progress_column.add_child(progress)
 
 	var back := Button.new()
 	back.text = "ANA MENÜYE DÖN"

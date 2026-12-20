@@ -34,6 +34,7 @@ func _run_checks() -> void:
 	texts = _texts(screen)
 	assert(texts.has("Açılan başarımlar: 3 / 6"), "İlk dağ tamamlanınca üç başarım açılmalı.")
 	assert(texts.has("KAYALIK DAĞ FATİHİ") and texts.has("AÇILDI"), "İlk dağ başarımı açılmalı.")
+	assert(texts.has("10/20"), "İkinci dağın başarımı 10/20 ilerleme göstermeli.")
 	screen.queue_free()
 	await process_frame
 
