@@ -17,41 +17,46 @@ func _ready() -> void:
 func _draw() -> void:
 	var cx := size.x * 0.5
 	var cy := size.y * 0.53
-	# Zemindeki kamp gölgesi
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 14.0, cy + 8.0), Vector2(cx - 9.0, cy + 5.0), Vector2(cx + 10.0, cy + 5.0), Vector2(cx + 14.0, cy + 8.0), Vector2(cx + 9.0, cy + 12.0), Vector2(cx - 9.0, cy + 12.0)]), Color("#171c20"))
-	# Ulaşılan kampta taş halkası ve daha parlak ışık
+	var tent_top := Vector2(cx, cy - 14.0)
+	var tent_left := Vector2(cx - 16.0, cy + 7.0)
+	var tent_right := Vector2(cx + 16.0, cy + 7.0)
+	# Kamp noktası uzaktan seçilsin diye önce yumuşak bir ışık ve koyu dış siluet.
 	if reached:
-		draw_arc(Vector2(cx, cy + 5.0), 15.0, PI, TAU, 24, Color("#d9a46b"), 1.8)
-		draw_circle(Vector2(cx + 13.0, cy - 4.0), 9.0, Color(1.0, 0.48, 0.18, 0.13))
-	# Kamp çevresindeki doğal zemin: taşlar ve kısa, soğuk tonlu kaya çizgileri.
-	var ground_tone := Color("#b8a28a", 0.46) if reached else Color("#65717a", 0.42)
+		draw_circle(Vector2(cx, cy - 1.0), 21.0, Color(1.0, 0.43, 0.16, 0.13))
+		draw_arc(Vector2(cx, cy + 5.0), 18.0, PI, TAU, 28, Color("#f0bd79"), 2.4, true)
+	else:
+		draw_circle(Vector2(cx, cy - 1.0), 18.0, Color(0.55, 0.20, 0.24, 0.10))
+	# Zemindeki gölge ve taşlar.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(cx - 18.0, cy + 9.0), Vector2(cx - 13.0, cy + 5.0),
-		Vector2(cx - 8.0, cy + 8.0), Vector2(cx - 11.0, cy + 12.0)
+		Vector2(cx - 19.0, cy + 9.0), Vector2(cx - 12.0, cy + 5.0),
+		Vector2(cx + 12.0, cy + 5.0), Vector2(cx + 19.0, cy + 9.0),
+		Vector2(cx + 11.0, cy + 13.0), Vector2(cx - 11.0, cy + 13.0)
+	]), Color("#171c20"))
+	var ground_tone := Color("#c8a47b", 0.72) if reached else Color("#87939b", 0.62)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(cx - 19.0, cy + 9.0), Vector2(cx - 14.0, cy + 4.0),
+		Vector2(cx - 8.0, cy + 9.0), Vector2(cx - 12.0, cy + 13.0)
 	]), ground_tone)
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(cx + 7.0, cy + 9.0), Vector2(cx + 12.0, cy + 5.0),
-		Vector2(cx + 18.0, cy + 8.0), Vector2(cx + 13.0, cy + 12.0)
-	]), ground_tone.darkened(0.18))
-	draw_line(Vector2(cx - 17.0, cy + 3.0), Vector2(cx - 12.0, cy + 1.0), ground_tone.lightened(0.18), 1.0, true)
-	draw_line(Vector2(cx + 8.0, cy + 2.0), Vector2(cx + 16.0, cy + 4.0), ground_tone.lightened(0.12), 1.0, true)
-	# Çadır gövdesi
-	var tent := PackedVector2Array([
-		Vector2(cx - 13.0, cy + 7.0),
-		Vector2(cx, cy - 10.0),
-		Vector2(cx + 13.0, cy + 7.0)
-	])
-	draw_colored_polygon(tent, Color("#9b3d46"))
-	draw_line(Vector2(cx, cy - 10.0), Vector2(cx, cy + 7.0), Color("#e4b8a0"), 1.5)
-	draw_line(Vector2(cx - 13.0, cy + 7.0), Vector2(cx + 13.0, cy + 7.0), Color("#d7c4ad"), 1.5)
-	# Çadır girişi
+		Vector2(cx + 8.0, cy + 9.0), Vector2(cx + 14.0, cy + 4.0),
+		Vector2(cx + 19.0, cy + 9.0), Vector2(cx + 12.0, cy + 13.0)
+	]), ground_tone.darkened(0.22))
+	# Çadırın açık renkli dış kenarı koyu kayalardan ayrılmasını sağlar.
+	draw_colored_polygon(PackedVector2Array([tent_left + Vector2(-1.5, 1.0), tent_top + Vector2(0.0, -1.5), tent_right + Vector2(1.5, 1.0)]), Color("#f0d7bd"))
+	# Kırmızı ana tente ve aydınlık yan yüzey.
+	draw_colored_polygon(PackedVector2Array([tent_left, tent_top, tent_right]), Color("#8f303d"))
+	draw_colored_polygon(PackedVector2Array([tent_left, tent_top, Vector2(cx, cy + 7.0)]), Color("#c45159"))
+	draw_line(tent_top, Vector2(cx, cy + 7.0), Color("#f5d9c7"), 1.8, true)
+	draw_line(tent_left, tent_right, Color("#f0d7bd"), 1.8, true)
+	# Belirgin karanlık giriş.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(cx - 4.0, cy + 7.0),
-		Vector2(cx, cy - 1.0),
-		Vector2(cx + 4.0, cy + 7.0)
-	]), Color("#342b2b"))
-	# Fener ve yumuşak ışık halesi
-	draw_circle(Vector2(cx + 13.0, cy - 4.0), 6.0, Color(1.0, 0.62, 0.32, 0.28 if reached else 0.16))
-	draw_line(Vector2(cx + 13.0, cy - 9.0), Vector2(cx + 13.0, cy - 7.0), Color("#d7c4ad"), 1.4)
-	draw_rect(Rect2(cx + 10.5, cy - 7.0, 5.0, 8.0), Color("#d99a55"))
-	draw_line(Vector2(cx + 13.0, cy - 5.0), Vector2(cx + 13.0, cy - 1.0), Color("#ffe0a0"), 1.2)
+		Vector2(cx - 5.0, cy + 7.0), Vector2(cx, cy - 3.0),
+		Vector2(cx + 5.0, cy + 7.0)
+	]), Color("#241f25"))
+	# Fener direği, büyük sıcak ışık ve parlak merkez.
+	var lantern := Vector2(cx + 17.0, cy - 5.0)
+	draw_line(lantern + Vector2(0.0, -7.0), lantern + Vector2(0.0, 7.0), Color("#d9c7b4"), 2.0, true)
+	draw_circle(lantern, 9.0 if reached else 7.0, Color(1.0, 0.48, 0.12, 0.18 if reached else 0.10))
+	draw_rect(Rect2(lantern.x - 3.0, lantern.y - 4.0, 6.0, 9.0), Color("#f1a34e"))
+	draw_rect(Rect2(lantern.x - 1.2, lantern.y - 2.5, 2.4, 5.5), Color("#fff0b2"))
+	draw_line(lantern + Vector2(-4.0, -5.0), lantern + Vector2(4.0, -5.0), Color("#f2d8b5"), 1.5, true)
