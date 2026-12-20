@@ -239,11 +239,17 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 	for i in range(route.size() - 1):
 		draw_line(route[i], route[i + 1], Color("#101923", 0.9), 6.0, true)
 		draw_line(route[i], route[i + 1], route_color, 2.8, true)
+	var completed_on_mountain: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
 	for i in range(1, route.size() - 1, 2):
 		var camp := route[i]
+		var camp_unlocked: bool = completed_on_mountain >= (3 if i == 1 else 6)
 		draw_circle(camp + Vector2(0, 3), 6.0, Color("#101923", 0.7))
-		draw_circle(camp, 4.0, Color("#d16a62") if mountain_index == 0 else Color("#aab6bf"))
-		draw_circle(camp, 1.5, Color("#f0d7c8"))
+		if camp_unlocked:
+			draw_circle(camp, 8.0, Color("#e45a62", 0.18))
+			draw_circle(camp, 4.8, Color("#d75b62"))
+		else:
+			draw_circle(camp, 4.0, Color("#d16a62") if mountain_index == 0 else Color("#aab6bf"))
+		draw_circle(camp, 1.5, Color("#fff0df") if camp_unlocked else Color("#f0d7c8"))
 	# Her seviyenin küçük düğümü parkurda görünür; tamamlananlar daha aydınlıktır.
 	for level_number in range(Progression.LEVELS_PER_MOUNTAIN):
 		var level_id: int = mountain_index * Progression.LEVELS_PER_MOUNTAIN + level_number
