@@ -3,7 +3,7 @@ class_name BoardGenerator
 
 const DEFAULT_BOARD_SIZE: int = 7
 const DEFAULT_MINE_COUNT: int = 7
-const MAX_GENERATION_ATTEMPTS: int = 4000
+const MAX_GENERATION_ATTEMPTS: int = 240
 const Solver = preload("res://scripts/logic_solver.gd")
 
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
@@ -69,18 +69,24 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 		if straight_lane_cells.size() < 2:
 			continue
 
+		# Merkez koridorundaki iki mayını rastgele dağılımdan sonra
+		# kontrol edip adayı çöpe atmak yerine baştan yerleştiriyoruz.
+		# Böylece her deneme gerçekten solver'a gönderilebilecek bir adaydır.
 		candidates.shuffle()
+		straight_lane_cells.shuffle()
 		var mines: Array = []
 		for cell in range(total_cells):
 			mines.append(false)
-		for mine_index in range(mine_count):
-			mines[candidates[mine_index]] = true
-
-		var straight_lane_mines: int = 0
-		for lane_cell in straight_lane_cells:
-			if bool(mines[lane_cell]):
-				straight_lane_mines += 1
-		if straight_lane_mines < 2:
+		mines[straight_lane_cells[0]] = true
+		mines[straight_lane_cells[1]] = true
+		var placed_mines: int = 2
+		for candidate in candidates:
+			if placed_mines >= mine_count:
+				break
+			if not bool(mines[candidate]):
+				mines[candidate] = true
+				placed_mines += 1
+		if placed_mines != mine_count:
 			continue
 
 		var camp_indices: Array[int] = get_camp_indices(safe_route)
