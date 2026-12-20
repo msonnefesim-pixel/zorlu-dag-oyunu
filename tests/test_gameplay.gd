@@ -265,6 +265,11 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("banked_points")) == 150, "Aynı kampa dönmek ikinci kez ödül vermemeli.")
 	assert(celebration_count_after_return == celebration_count_before_return, "Kampa dönüşte ödül kutlaması tekrarlanmamalı.")
 	assert(str(game.get("status_label").text).contains("döndün"), "Kampa dönüş mesajı gösterilmeli.")
+	var return_feedback_found: bool = false
+	for child in camp_board.get_children():
+		if child is Label and child.text == "KONTROL NOKTASI":
+			return_feedback_found = true
+	assert(return_feedback_found, "Kampa geri dönünce kontrol noktası görsel bildirimi gösterilmeli.")
 
 	print("OYUN TESTI: zirve ve seviye tamamlama")
 	var summit: int = camp - 7

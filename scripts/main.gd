@@ -536,6 +536,29 @@ func _play_camp_celebration() -> void:
 	tween.tween_callback(celebration.queue_free)
 
 
+func _play_checkpoint_return_feedback() -> void:
+	var label := Label.new()
+	label.text = "KONTROL NOKTASI"
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.custom_minimum_size = Vector2(250.0, 42.0)
+	label.size = Vector2(250.0, 42.0)
+	label.position = (board_grid.size - label.size) * 0.5
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", Color("#f2d8c8"))
+	label.add_theme_color_override("font_shadow_color", Color("#351d20"))
+	label.add_theme_constant_override("shadow_offset_x", 2)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	label.z_index = 20
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(label)
+	var tween := create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.12)
+	tween.tween_interval(0.55)
+	tween.tween_property(label, "modulate:a", 0.0, 0.3)
+	tween.tween_callback(label.queue_free)
+
+
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index
 	if not reached_camps.has(index):
@@ -546,6 +569,7 @@ func _reach_camp(index: int) -> void:
 		_play_camp_celebration()
 	else:
 		status_label.text = "Kamp noktasına döndün. Burası yeni kontrol noktan."
+		_play_checkpoint_return_feedback()
 
 func _is_adjacent(from_index: int, to_index: int) -> bool:
 	var from_row: int = int(from_index / BOARD_SIZE)
