@@ -23,6 +23,18 @@ func _draw() -> void:
 	if reached:
 		draw_arc(Vector2(cx, cy + 5.0), 15.0, PI, TAU, 24, Color("#d9a46b"), 1.8)
 		draw_circle(Vector2(cx + 13.0, cy - 4.0), 9.0, Color(1.0, 0.48, 0.18, 0.13))
+	# Kamp çevresindeki doğal zemin: taşlar ve kısa, soğuk tonlu kaya çizgileri.
+	var ground_tone := Color("#b8a28a", 0.46) if reached else Color("#65717a", 0.42)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(cx - 18.0, cy + 9.0), Vector2(cx - 13.0, cy + 5.0),
+		Vector2(cx - 8.0, cy + 8.0), Vector2(cx - 11.0, cy + 12.0)
+	]), ground_tone)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(cx + 7.0, cy + 9.0), Vector2(cx + 12.0, cy + 5.0),
+		Vector2(cx + 18.0, cy + 8.0), Vector2(cx + 13.0, cy + 12.0)
+	]), ground_tone.darkened(0.18))
+	draw_line(Vector2(cx - 17.0, cy + 3.0), Vector2(cx - 12.0, cy + 1.0), ground_tone.lightened(0.18), 1.0, true)
+	draw_line(Vector2(cx + 8.0, cy + 2.0), Vector2(cx + 16.0, cy + 4.0), ground_tone.lightened(0.12), 1.0, true)
 	# Çadır gövdesi
 	var tent := PackedVector2Array([
 		Vector2(cx - 13.0, cy + 7.0),
