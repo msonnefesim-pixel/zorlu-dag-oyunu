@@ -148,6 +148,13 @@ func _build_menu() -> void:
 	stats.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/statistics.tscn"))
 	panel.add_child(stats)
 
+	var achievements := Button.new()
+	achievements.text = "BAŞARIMLARIM"
+	achievements.custom_minimum_size = Vector2(280, 46)
+	achievements.add_theme_font_size_override("font_size", 17)
+	achievements.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
+	panel.add_child(achievements)
+
 	var foot := Label.new()
 	foot.text = "4 DAĞ  •  40 SEVİYE  •  ÇEVRİMDIŞI"
 	foot.add_theme_font_size_override("font_size", 12)

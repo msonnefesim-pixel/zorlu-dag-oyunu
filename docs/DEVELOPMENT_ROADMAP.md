@@ -30,7 +30,8 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Ana menü, dağ seçimi ve seviye seçimi
 - [x] Oyun içi temel rehber
 - [ ] Dağ haritası için izometrik/2.5D görsel dünya ve kilit açma animasyonları
-- [ ] Başarımlar, gizli başarımlar ve ödüller
+- [x] Temel başarımlar ve dağ tamamlama rozetleri (cihaz içi ilerlemeden türetilir; ayrı sunucu/kayıt gerektirmez)
+- [ ] Gizli başarımlar ve ödüller
 - [ ] Karakter, kozmetik ve puan mağazası
 - [x] Yerel istatistikler ekranı (tamamlanan seviyeler, dağ ilerlemesi ve biriken puan)
 

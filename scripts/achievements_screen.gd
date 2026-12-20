@@ -1,0 +1,120 @@
+extends Control
+
+const Save = preload("res://scripts/local_save.gd")
+const Progression = preload("res://scripts/progression.gd")
+const VersionBadge = preload("res://scripts/version_badge.gd")
+
+const ACHIEVEMENTS: Array[Dictionary] = [
+	{"id": "first_summit", "title": "İLK ZİRVE", "description": "İlk seviyeni tamamla.", "required": 1},
+	{"id": "five_steps", "title": "İSTİKRARLI TIRMANIŞ", "description": "Toplam 5 seviyeyi tamamla.", "required": 5},
+	{"id": "rocky_peak", "title": "KAYALIK DAĞ FATİHİ", "description": "Kayalık Dağ'daki 10 seviyeyi bitir.", "required": 10},
+	{"id": "cliff_peak", "title": "UÇURUMU AŞAN", "description": "Uçurum Dağı'ndaki 10 seviyeyi bitir.", "required": 20},
+	{"id": "snow_peak", "title": "KARLARIN EFENDİSİ", "description": "Karlı Dağ'daki 10 seviyeyi bitir.", "required": 30},
+	{"id": "ice_peak", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40}
+]
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_screen()
+	VersionBadge.add_to(self)
+
+func _build_screen() -> void:
+	var background := Control.new()
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.set_script(load("res://scripts/mountain_backdrop.gd"))
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
+		margin.add_theme_constant_override(side, 22)
+	add_child(margin)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	margin.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "BAŞARIMLARIM"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 28)
+	heading.add_theme_color_override("font_color", Color("#f1f3f5"))
+	layout.add_child(heading)
+
+	var data: Dictionary = Save.load_game()
+	var completed: Array[int] = []
+	for value in data.get("completed_levels", []):
+		var level_id := int(value)
+		if level_id >= 0 and level_id < Progression.TOTAL_LEVELS and not completed.has(level_id):
+			completed.append(level_id)
+	var total := completed.size()
+
+	var summary := Label.new()
+	summary.text = "Açılan başarımlar: %d / %d" % [_count_unlocked(total), ACHIEVEMENTS.size()]
+	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	summary.add_theme_font_size_override("font_size", 16)
+	summary.add_theme_color_override("font_color", Color("#f0c5ca"))
+	layout.add_child(summary)
+
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 8)
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	layout.add_child(list)
+	for achievement in ACHIEVEMENTS:
+		var required := int(achievement["required"])
+		var unlocked := total >= required
+		var card := PanelContainer.new()
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#38252d") if unlocked else Color("#202b36")
+		style.border_color = Color("#b94b59") if unlocked else Color("#46515c")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(8)
+		card.add_theme_stylebox_override("panel", style)
+		list.add_child(card)
+
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		card.add_child(row)
+		var mark := Label.new()
+		mark.text = "★" if unlocked else "◇"
+		mark.custom_minimum_size = Vector2(28, 0)
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mark.add_theme_font_size_override("font_size", 24)
+		mark.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#87939e"))
+		row.add_child(mark)
+
+		var text_column := VBoxContainer.new()
+		text_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text_column)
+		var name_label := Label.new()
+		name_label.text = str(achievement["title"])
+		name_label.add_theme_font_size_override("font_size", 15)
+		name_label.add_theme_color_override("font_color", Color("#fff1f2") if unlocked else Color("#c0c8cf"))
+		text_column.add_child(name_label)
+		var description := Label.new()
+		description.text = str(achievement["description"])
+		description.add_theme_font_size_override("font_size", 12)
+		description.add_theme_color_override("font_color", Color("#b7c0c8"))
+		text_column.add_child(description)
+
+		var state := Label.new()
+		state.text = "AÇILDI" if unlocked else "KİLİTLİ"
+		state.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		state.add_theme_font_size_override("font_size", 11)
+		state.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#87939e"))
+		row.add_child(state)
+
+	var back := Button.new()
+	back.text = "ANA MENÜYE DÖN"
+	back.custom_minimum_size = Vector2(0, 44)
+	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	layout.add_child(back)
+
+func _count_unlocked(completed_count: int) -> int:
+	var count := 0
+	for achievement in ACHIEVEMENTS:
+		if completed_count >= int(achievement["required"]):
+			count += 1
+	return count

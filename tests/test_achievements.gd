@@ -1,0 +1,53 @@
+extends SceneTree
+
+const Save = preload("res://scripts/local_save.gd")
+
+func _initialize() -> void:
+	call_deferred("_run_checks")
+
+func _texts(screen: Node) -> Array[String]:
+	var result: Array[String] = []
+	for node in screen.find_children("*", "Label", true, false):
+		result.append((node as Label).text)
+	return result
+
+func _run_checks() -> void:
+	Save.clear_save()
+	var scene: PackedScene = load("res://scenes/achievements.tscn")
+	assert(scene != null, "Başarımlar ekranı yüklenmeli.")
+	var screen := scene.instantiate()
+	root.add_child(screen)
+	await process_frame
+	var texts := _texts(screen)
+	assert(texts.has("Açılan başarımlar: 0 / 6"), "Yeni oyuncunun tüm başarımları kilitli olmalı.")
+	assert(texts.has("İLK ZİRVE") and texts.has("BUZLARIN EFSANESİ"), "Başarım listesi tüm hedefleri içermeli.")
+	screen.queue_free()
+	await process_frame
+
+	var completed: Array[int] = []
+	for level_id in range(10):
+		completed.append(level_id)
+	assert(Save.save_game({"completed_levels": completed}), "Başarım test kaydı yazılmalı.")
+	screen = scene.instantiate()
+	root.add_child(screen)
+	await process_frame
+	texts = _texts(screen)
+	assert(texts.has("Açılan başarımlar: 3 / 6"), "İlk dağ tamamlanınca üç başarım açılmalı.")
+	assert(texts.has("KAYALIK DAĞ FATİHİ") and texts.has("AÇILDI"), "İlk dağ başarımı açılmalı.")
+	screen.queue_free()
+	await process_frame
+
+	completed.clear()
+	for level_id in range(40):
+		completed.append(level_id)
+	assert(Save.save_game({"completed_levels": completed}), "Tamamlanmış oyun kaydı yazılmalı.")
+	screen = scene.instantiate()
+	root.add_child(screen)
+	await process_frame
+	texts = _texts(screen)
+	assert(texts.has("Açılan başarımlar: 6 / 6"), "40 seviye tamamlanınca tüm başarımlar açılmalı.")
+	Save.clear_save()
+	screen.queue_free()
+	await process_frame
+	print("BAŞARILI: Başarımlar boş, ilk dağ ve 40 seviye kayıtlarıyla doğrulandı.")
+	quit(0)
