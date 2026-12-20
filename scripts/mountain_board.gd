@@ -7,6 +7,22 @@ const STEP_X: float = 60.0
 const STEP_Y: float = 50.0
 
 var ambience_time: float = 0.0
+var mountain_style: int = 0
+
+func set_mountain_style(style: int) -> void:
+	mountain_style = clampi(style, 0, 3)
+	queue_redraw()
+
+func _palette() -> Dictionary:
+	match mountain_style:
+		0:
+			return {"base": Color("#3a3030"), "face": Color("#a35e48", 0.28), "shadow": Color("#1b1518", 0.48), "glow": Color("#d47b59", 0.08), "snow": Color("#d7c4b0", 0.26), "cloud": Color(0.86, 0.72, 0.65, 0.055), "ridge": Color("#c18a70", 0.18), "rock": Color("#c18a70", 0.24)}
+		1:
+			return {"base": Color("#26313c"), "face": Color("#8494a5", 0.24), "shadow": Color("#0c141e", 0.55), "glow": Color("#9aaec5", 0.07), "snow": Color("#cbd7e1", 0.22), "cloud": Color(0.72, 0.80, 0.89, 0.055), "ridge": Color("#9baaba", 0.17), "rock": Color("#8c9aaa", 0.22)}
+		2:
+			return {"base": Color("#405767"), "face": Color("#c5e0eb", 0.30), "shadow": Color("#172b3b", 0.42), "glow": Color("#c4efff", 0.11), "snow": Color("#f0fbff", 0.62), "cloud": Color(0.86, 0.94, 1.0, 0.075), "ridge": Color("#d9f2fb", 0.24), "rock": Color("#d7edf5", 0.32)}
+		_:
+			return {"base": Color("#203f52"), "face": Color("#82c6df", 0.28), "shadow": Color("#071b2b", 0.58), "glow": Color("#71d5f5", 0.12), "snow": Color("#e3faff", 0.72), "cloud": Color(0.66, 0.88, 1.0, 0.08), "ridge": Color("#a8e6f8", 0.24), "rock": Color("#8bd4ed", 0.34)}
 var redraw_accumulator: float = 0.0
 const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 15.0
 
@@ -42,6 +58,7 @@ func _layout_terrain_tiles() -> void:
 func _draw() -> void:
 	var w: float = size.x
 	var h: float = size.y
+	var palette := _palette()
 	if w < 20.0 or h < 20.0:
 		return
 	# Taşların arkasında yükselen, katmanlı dağ yamacı.
@@ -57,30 +74,30 @@ func _draw() -> void:
 		Vector2(w * 0.81, h * 0.72),
 		Vector2(w * 0.96, h * 0.94)
 	])
-	draw_colored_polygon(mountain, Color("#202c36", 0.92))
+	draw_colored_polygon(mountain, Color(palette["base"].r, palette["base"].g, palette["base"].b, 0.92))
 	# Sol ve sağ yamaç yüzleri, yükselti hissi verir.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.04, h * 0.94), Vector2(w * 0.31, h * 0.48),
 		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.40, h * 0.76),
 		Vector2(w * 0.22, h * 0.91)
-	]), Color("#52616d", 0.30))
+	]), palette["face"])
 	# Zirve kayasi: ust siradaki taslarin arkasinda kalan karli tepe isigi.
 	var summit_center := Vector2(w * 0.51, h * 0.14)
-	draw_circle(summit_center, minf(w, h) * 0.105, Color("#d8e8f2", 0.055))
-	draw_circle(summit_center, minf(w, h) * 0.072, Color("#e7f3fa", 0.075))
+	draw_circle(summit_center, minf(w, h) * 0.105, palette["glow"])
+	draw_circle(summit_center, minf(w, h) * 0.072, Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.075))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.435, h * 0.285), Vector2(w * 0.485, h * 0.105),
 		Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105),
 		Vector2(w * 0.59, h * 0.30), Vector2(w * 0.535, h * 0.255),
 		Vector2(w * 0.49, h * 0.275)
-	]), Color("#dceaf0", 0.42))
-	draw_line(Vector2(w * 0.485, h * 0.105), Vector2(w * 0.515, h * 0.155), Color("#ffffff", 0.48), 1.4, true)
-	draw_line(Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105), Color("#ffffff", 0.38), 1.2, true)
+	]), palette["snow"])
+	draw_line(Vector2(w * 0.485, h * 0.105), Vector2(w * 0.515, h * 0.155), Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.48), 1.4, true)
+	draw_line(Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105), Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.38), 1.2, true)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.72, h * 0.50),
 		Vector2(w * 0.96, h * 0.94), Vector2(w * 0.70, h * 0.82),
 		Vector2(w * 0.58, h * 0.54)
-	]), Color("#0c1721", 0.48))
+	]), palette["shadow"])
 	# Yamaç boyunca ağır ağır kayan ince sis bulutları; oyun alanına derinlik katar.
 	for cloud_index in range(3):
 		var cloud_y: float = h * (0.31 + float(cloud_index) * 0.19)
@@ -91,12 +108,12 @@ func _draw() -> void:
 		for puff in range(5):
 			var puff_x: float = cloud_x + float(puff) * cloud_width * 0.19
 			var puff_y: float = cloud_y + sin(ambience_time * 0.42 + float(puff) * 0.8 + float(cloud_index)) * 2.5
-			draw_circle(Vector2(puff_x, puff_y), 5.0 + float(puff % 3) * 2.0, Color(0.77, 0.84, 0.90, cloud_alpha))
+			draw_circle(Vector2(puff_x, puff_y), 5.0 + float(puff % 3) * 2.0, Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, cloud_alpha))
 	# Uzak yamaçta rüzgârın taşıdığı ince sis çizgileri.
 	for streak in range(4):
 		var streak_y: float = h * (0.27 + float(streak) * 0.14)
 		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
-		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(0.79, 0.86, 0.92, 0.10), 1.2, true)
+		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, 0.10), 1.2, true)
 	# Tırmanış rotası: taşların arasından kıvrılarak yükselen doğal patika.
 	var route_columns := [3, 2, 3, 4, 3, 4, 3]
 	var route_points := PackedVector2Array()
@@ -117,7 +134,7 @@ func _draw() -> void:
 	for row in range(BOARD_SIZE):
 		var y: float = h * 0.18 + float(row) * h * 0.105
 		var inset: float = 0.10 + float(abs(3 - row)) * 0.012
-		draw_line(Vector2(w * inset, y), Vector2(w * (1.0 - inset), y + 5.0), Color("#9aa9b4", 0.16), 2.0, true)
+		draw_line(Vector2(w * inset, y), Vector2(w * (1.0 - inset), y + 5.0), palette["ridge"], 2.0, true)
 	# Yamaçtaki küçük kaya çıkıntıları.
 	for i in range(10):
 		var x: float = w * (0.08 + float((i * 29) % 83) / 100.0)
@@ -125,4 +142,4 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(x, y + 3.0), Vector2(x + 5.0, y - 2.0),
 			Vector2(x + 10.0, y + 2.0), Vector2(x + 4.0, y + 5.0)
-		]), Color("#8997a1", 0.24))
+		]), palette["rock"])

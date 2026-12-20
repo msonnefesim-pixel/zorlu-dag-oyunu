@@ -195,6 +195,7 @@ func _build_interface() -> void:
 	play_area.add_child(board_heading)
 
 	board_grid = MountainBoard.new()
+	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board_grid.custom_minimum_size = Vector2(450, 390)
@@ -257,6 +258,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 			current_level_id = next_level
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mountain_background.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	var generated: Dictionary = Generator.generate(BOARD_SIZE, MINE_COUNT)
