@@ -85,9 +85,19 @@ func _run_gameplay_checks() -> void:
 	assert(str(game.get("mode_button").text) == "Bayrak: Açık", "Açık mod düğmede görünmeli.")
 	game.call("_on_tile_pressed", upward[0])
 	assert(bool(flagged[upward[0]]), "Bayrak modunda seçilen kare işaretlenmeli.")
+	var flag_feedback_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "+1 BAYRAK":
+			flag_feedback_found = true
+	assert(flag_feedback_found, "Bayrak koyunca kısa bildirim gösterilmeli.")
 	assert(int(game.get("lives")) == lives_before_flagging, "Bayrak koymak can kaybettirmemeli.")
 	game.call("_on_tile_pressed", upward[0])
 	assert(not bool(flagged[upward[0]]), "Aynı kareye tekrar basmak bayrağı kaldırmalı.")
+	var unflag_feedback_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "BAYRAK KALDIRILDI":
+			unflag_feedback_found = true
+	assert(unflag_feedback_found, "Bayrak kaldırınca kısa bildirim gösterilmeli.")
 	game.call("_toggle_flag_mode")
 	assert(not bool(game.get("flag_mode")), "Bayrak düğmesi modu kapatmalı.")
 	assert(str(game.get("mode_button").text) == "Bayrak: Kapalı", "Kapalı mod düğmede görünmeli.")
