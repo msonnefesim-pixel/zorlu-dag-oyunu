@@ -501,6 +501,8 @@ func _load_saved_game() -> bool:
 		return false
 	if saved_mines.size() != BOARD_SIZE * BOARD_SIZE or saved_revealed.size() != BOARD_SIZE * BOARD_SIZE or saved_flagged.size() != BOARD_SIZE * BOARD_SIZE:
 		return false
+	if int(data.get("mine_count", 0)) != MINE_COUNT or saved_mines.count(1) != MINE_COUNT:
+		return false
 
 	mines.clear()
 	revealed.clear()
