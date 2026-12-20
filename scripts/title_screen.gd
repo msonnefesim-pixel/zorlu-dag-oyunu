@@ -134,11 +134,25 @@ func _build_menu() -> void:
 	start.pressed.connect(_start_climb)
 	panel.add_child(start)
 
+	var how_to := Button.new()
+	how_to.text = "NASIL OYNANIR?"
+	how_to.custom_minimum_size = Vector2(280, 46)
+	how_to.add_theme_font_size_override("font_size", 17)
+	how_to.pressed.connect(_show_how_to_play)
+	panel.add_child(how_to)
+
 	var foot := Label.new()
 	foot.text = "4 DAĞ  •  40 SEVİYE  •  ÇEVRİMDIŞI"
 	foot.add_theme_font_size_override("font_size", 12)
 	foot.add_theme_color_override("font_color", Color("#8d99a5"))
 	panel.add_child(foot)
+
+func _show_how_to_play() -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "TIRMANIŞ REHBERİ"
+	dialog.dialog_text = "• 7×7 haritada güvenli rotayı bul. İlk hamlen güvenlidir.\n\n• Yalnızca bir üst sıradaki komşu kareye ilerleyebilirsin. Sayılar çevredeki mayınları gösterir.\n\n• Bayrak moduyla şüphelendiğin mayınları işaretle. Sisleri aşmak için yaklaştıkça çevren açılır.\n\n• Çadırlı kamplar kontrol noktandır. Canların biterse son kampa dönersin; deneme puanının yarısını kaybedersin.\n\n• Zirveye ulaş, seviyeyi tamamla ve sonraki dağı aç!"
+	add_child(dialog)
+	dialog.popup_centered(Vector2i(500, 360))
 
 func _start_climb() -> void:
 	get_tree().change_scene_to_packed(MOUNTAIN_SCENE)
