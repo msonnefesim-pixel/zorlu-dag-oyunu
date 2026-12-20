@@ -60,8 +60,7 @@ func _draw() -> void:
 		var base_y: float = h * 0.66
 		var peak_y: float = base_y - h * heights[i]
 		_draw_climbing_route(center_x, base_y, peak_y, w * 0.17, i)
-
-
+		_draw_climate_effects(center_x, base_y, h * heights[i], w * 0.17, i)
 
 	# Ufukta hafif bulutlar.
 	for cloud in [Vector2(w * 0.28, h * 0.20), Vector2(w * 0.72, h * 0.17)]:
@@ -83,6 +82,32 @@ func _draw() -> void:
 		_draw_foothill_rocks(Vector2(rock_x, rock_y), w * 0.018, h * 0.012, i % 2 == 0)
 
 
+
+
+func _draw_climate_effects(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
+	# Her dağın iklimini anlatan küçük, sabit dekoratif işaretler.
+	for i in range(11):
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var x: float = center_x + side * half_width * (0.62 + float(i % 4) * 0.16)
+		var y: float = base_y - peak_height * (0.20 + float((i * 3) % 7) * 0.085)
+		var point := Vector2(x, y)
+		match mountain_index:
+			0:
+				# Kayalık Dağ: kuru toz ve ufak taş parçacıkları.
+				draw_circle(point, 1.2 + float(i % 3) * 0.45, Color("#b49b7c", 0.30))
+				draw_line(point, point + Vector2(side * 5.0, 1.0), Color("#c0a88a", 0.22), 1.0, true)
+			1:
+				# Uçurum Dağı: yamaç boyunca uzanan rüzgâr izleri.
+				draw_line(point, point + Vector2(side * (9.0 + float(i % 3) * 4.0), -2.0), Color("#a9b8c4", 0.22), 1.3, true)
+			2:
+				# Karlı Dağ: küçük kar taneleri.
+				draw_line(point + Vector2(-2, 0), point + Vector2(2, 0), Color("#e6f1f6", 0.58), 1.2, true)
+				draw_line(point + Vector2(0, -2), point + Vector2(0, 2), Color("#e6f1f6", 0.48), 1.0, true)
+			3:
+				# Buz Dağı: keskin buz kristali parıltıları.
+				draw_line(point + Vector2(-3, 0), point + Vector2(3, 0), Color("#d9f4ff", 0.48), 1.5, true)
+				draw_line(point + Vector2(0, -4), point + Vector2(0, 4), Color("#d9f4ff", 0.40), 1.2, true)
+				draw_circle(point, 1.2, Color("#f0fbff", 0.55))
 
 func _draw_fog_bank(center: Vector2, fog_width: float, fog_height: float, tint: Color) -> void:
 	# Üst üste binen yumuşak oval katmanlar sis bulutu etkisi verir.
