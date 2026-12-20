@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: godot-validation-${{ github.ref }}
+  group: godot-validation-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -45,7 +45,7 @@ jobs:
         run: godot --headless --path . --script tests/test_fog.gd
 
       - name: Run full gameplay loop tests
-        run: godot --headless --path . --script tests/test_gameplay.gd
+        run: timeout 180s godot --headless --path . --script tests/test_gameplay.gd
 
       - name: Launch game scene smoke test
         run: godot --headless --path . --quit-after 5
