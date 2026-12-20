@@ -46,7 +46,11 @@ func _run_gameplay_checks() -> void:
 	reached_camps.clear()
 
 	var first_mine: int = upward[0]
+	var second_mine: int = upward[1]
+	var third_mine: int = upward[2]
 	mines[first_mine] = true
+	mines[second_mine] = true
+	mines[third_mine] = true
 	game.set("player_index", start)
 	game.set("checkpoint_index", start)
 	game.set("lives", 3)
@@ -57,15 +61,19 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
 	assert(int(game.get("player_index")) == start, "İlk mayında oyuncu yerinde kalmalı.")
-
+	assert(bool(revealed[first_mine]), "Patlayan mayın tekrar basılmaması için açılmalı.")
 	game.call("_on_tile_pressed", first_mine)
-	assert(int(game.get("lives")) == 1, "İkinci mayında bir can kalmalı.")
-	game.call("_on_tile_pressed", first_mine)
-	assert(int(game.get("lives")) == 3, "Üç can bitince seviye can sayısı yenilenmeli.")
+	assert(int(game.get("lives")) == 2, "Aynı patlamış mayına tekrar basmak can götürmemeli.")
+	game.call("_on_tile_pressed", second_mine)
+	assert(int(game.get("lives")) == 1, "Farklı mayında bir can daha kalmalı.")
+	game.call("_on_tile_pressed", third_mine)
+	assert(int(game.get("lives")) == 3, "Üç ayrı mayın sonrası seviye can sayısı yenilenmeli.")
 	assert(int(game.get("player_index")) == start, "Oyuncu son kontrol noktasına dönmeli.")
 	assert(int(game.get("attempt_points")) == 40, "Deneme puanının yalnızca yarısı kalmalı.")
 
-	var camp: int = upward[1]
+	mines[second_mine] = false
+	revealed[second_mine] = false
+	var camp: int = second_mine
 	camp_indices.append(camp)
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")

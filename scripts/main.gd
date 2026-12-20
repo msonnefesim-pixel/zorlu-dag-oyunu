@@ -228,6 +228,9 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if revealed[index]:
+		if mines[index]:
+			status_label.text = "Bu mayın zaten patladı; aynı kareden tekrar can kaybedemezsin."
+			return
 		if not flag_mode and _is_adjacent(player_index, index):
 			player_index = index
 			_mark_explored_around_player()
@@ -256,6 +259,7 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if mines[index]:
+		revealed[index] = true
 		if player_index >= 0 and player_index < climber_markers.size():
 			climber_markers[player_index].call("play_hit_effect")
 		lives -= 1
@@ -363,6 +367,14 @@ func _refresh_board() -> void:
 		var tile: Button = tile_buttons[i]
 		tile.disabled = game_over or not explored[i]
 		if revealed[i]:
+			if mines[i]:
+				tile.text = "✹"
+				climber_markers[i].visible = false
+				camp_markers[i].visible = false
+				tile.modulate = Color("#ff7777")
+				tile.add_theme_color_override("font_color", Color("#ffffff"))
+				tile.add_theme_stylebox_override("normal", _tile_style(Color("#642d35")))
+				continue
 			var clue: String = str(_count_neighbour_mines(i))
 			if i == summit_index:
 				clue = "⚑ " + clue
