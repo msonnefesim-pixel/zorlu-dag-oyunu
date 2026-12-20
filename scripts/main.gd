@@ -270,6 +270,14 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if flag_mode:
+		if not flagged[index]:
+			var current_flag_count: int = 0
+			for is_flagged in flagged:
+				if is_flagged:
+					current_flag_count += 1
+			if current_flag_count >= MINE_COUNT:
+				status_label.text = "En fazla %d bayrak koyabilirsin." % MINE_COUNT
+				return
 		flagged[index] = not flagged[index]
 		_refresh_header()
 		_save_progress()

@@ -89,6 +89,35 @@ func _run_gameplay_checks() -> void:
 	assert(not bool(game.get("flag_mode")), "Bayrak düğmesi modu kapatmalı.")
 	assert(str(game.get("mode_button").text) == "Bayrak: Kapalı", "Kapalı mod düğmede görünmeli.")
 
+	# Bayrak sayısı mayın sayısını aşmamalı; sayaç koyma/kaldırmada güncellenmeli.
+	game.call("_toggle_flag_mode")
+	var first_flag_index: int = -1
+	var overflow_flag_index: int = -1
+	var placed_flags: int = 0
+	for i in range(49):
+		if i == start:
+			continue
+		if placed_flags < 7:
+			game.call("_on_tile_pressed", i)
+			assert(bool(flagged[i]), "İlk yedi bayrak yerleştirilebilmeli.")
+			if first_flag_index < 0:
+				first_flag_index = i
+			placed_flags += 1
+		else:
+			overflow_flag_index = i
+			break
+	assert(placed_flags == 7 and overflow_flag_index >= 0, "Test yedi bayrak ve bir taşma karesi hazırlamalı.")
+	game.call("_on_tile_pressed", overflow_flag_index)
+	assert(not bool(flagged[overflow_flag_index]), "Sekizinci bayrak engellenmeli.")
+	assert(str(game.get("flags_label").text) == "Bayrak: 7/7", "Bayrak sayacı yedi sınırını göstermeli.")
+	game.call("_on_tile_pressed", first_flag_index)
+	assert(not bool(flagged[first_flag_index]), "Bir bayrak kaldırılabilmeli.")
+	assert(str(game.get("flags_label").text) == "Bayrak: 6/7", "Bayrak kaldırılınca sayaç azalmalı.")
+	game.call("_toggle_flag_mode")
+	flagged.fill(false)
+	game.call("_refresh_header")
+	game.call("_refresh_board")
+
 	var first_mine: int = upward[0]
 	var second_mine: int = upward[1]
 	var third_mine: int = upward[2]
