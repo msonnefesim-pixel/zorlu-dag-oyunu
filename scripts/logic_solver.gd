@@ -63,7 +63,11 @@ static func _search_climb(
 		for constraint in constraints:
 			var cells: Array = constraint["cells"]
 			var remaining: int = int(constraint["mines"])
+			if remaining < 0 or remaining > cells.size():
+				return false
 			if cells.is_empty():
+				if remaining != 0:
+					return false
 				continue
 			if remaining == 0:
 				for cell in cells:
@@ -85,6 +89,8 @@ static func _search_climb(
 				var first_cells: Array = constraints[first_index]["cells"]
 				var second_cells: Array = constraints[second_index]["cells"]
 				if first_cells.size() == second_cells.size():
+					if _is_subset(first_cells, second_cells) and int(constraints[first_index]["mines"]) != int(constraints[second_index]["mines"]):
+						return false
 					continue
 				var small_cells: Array = first_cells
 				var large_cells: Array = second_cells
@@ -194,8 +200,8 @@ static func _build_constraints(
 			elif not known_safe[neighbor] and not revealed[neighbor]:
 				unknown.append(neighbor)
 		var required: int = _count_mines(mines, board_size, cell) - flagged_count
-		if not unknown.is_empty() and required >= 0 and required <= unknown.size():
-			constraints.append({"cells": unknown, "mines": required})
+		# Tutarsız sayı denklemleri de çözücüye iletilir; sessizce atlanmaz.
+		constraints.append({"cells": unknown, "mines": required})
 	return constraints
 
 static func _is_subset(small: Array, large: Array) -> bool:
