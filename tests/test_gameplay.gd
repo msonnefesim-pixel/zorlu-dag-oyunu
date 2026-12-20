@@ -15,6 +15,36 @@ func _run_gameplay_checks() -> void:
 	assert(int(rules.call("_get_lives_for_level", 30)) == 2, "Buz Dağı 2 can vermeli.")
 	rules.free()
 	Save.clear_save()
+	# Test sahnesi açılırken rastgele harita üretimini çalıştırma.
+	# Bu testin amacı oyun döngüsünü doğrulamak; harita üretimi ayrı testte 50 kez sınanıyor.
+	var seed_mines := PackedByteArray()
+	var seed_revealed := PackedByteArray()
+	var seed_explored := PackedByteArray()
+	var seed_flagged := PackedByteArray()
+	for i in range(49):
+		seed_mines.append(0)
+		seed_revealed.append(1 if i == 45 else 0)
+		seed_explored.append(1)
+		seed_flagged.append(0)
+	Save.save_game({
+		"board_size": 7,
+		"mine_count": 7,
+		"mines": seed_mines,
+		"revealed": seed_revealed,
+		"explored": seed_explored,
+		"flagged": seed_flagged,
+		"camp_indices": [],
+		"reached_camps": [],
+		"player_index": 45,
+		"checkpoint_index": 45,
+		"summit_index": 3,
+		"lives": 3,
+		"attempt_points": 0,
+		"banked_points": 0,
+		"game_over": false,
+		"current_level_id": 0,
+		"completed_levels": []
+	})
 	var game := GAME_SCENE.instantiate()
 	root.add_child(game)
 	await process_frame
