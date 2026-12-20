@@ -292,22 +292,15 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 		Vector2(center_x - half_width * 0.30, base_y - peak_height * 0.42),
 		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.27)
 	]), body.lightened(0.22))
-	# Kar ve buz zirvelerinde kırık yüzeyli, katmanlı kar başlığı.
-	draw_colored_polygon(PackedVector2Array([
-		peak,
-		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56),
-		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62),
-		Vector2(center_x + half_width * 0.10, base_y - peak_height * 0.49),
-		Vector2(center_x + half_width * 0.20, base_y - peak_height * 0.58),
-		Vector2(center_x + half_width * 0.31, base_y - peak_height * 0.36),
-		Vector2(center_x + half_width * 0.08, base_y - peak_height * 0.40)
-	]), snow)
-	draw_colored_polygon(PackedVector2Array([
-		peak,
-		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56),
-		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62),
-		Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.48)
-	]), snow.lightened(0.12))
+	# Kar başlığını üçgen yüzeylere ayır: her parça basit ve güvenli çizilir.
+	var left_snow := Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.56)
+	var snow_notch := Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62)
+	var snow_center := Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.48)
+	var right_snow := Vector2(center_x + half_width * 0.31, base_y - peak_height * 0.36)
+	draw_colored_polygon(PackedVector2Array([peak, left_snow, snow_center]), snow)
+	draw_colored_polygon(PackedVector2Array([left_snow, snow_notch, snow_center]), snow.lightened(0.08))
+	draw_colored_polygon(PackedVector2Array([peak, snow_center, right_snow]), snow)
+	draw_colored_polygon(PackedVector2Array([peak, left_snow, snow_notch]), snow.lightened(0.12))
 	# İnce kaya çatlakları ve sırt çizgileri.
 	draw_line(peak, Vector2(center_x - half_width * 0.42, base_y - peak_height * 0.12), Color("#d5dce1", 0.34), 2.0, true)
 	draw_line(Vector2(center_x - half_width * 0.54, base_y - peak_height * 0.06), Vector2(center_x - half_width * 0.18, base_y - peak_height * 0.48), Color("#101923", 0.28), 1.5, true)
