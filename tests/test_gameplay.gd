@@ -236,6 +236,11 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("lives")) == 3, "Üç ayrı mayın sonrası seviye can sayısı yenilenmeli.")
 	assert(int(game.get("player_index")) == start, "Oyuncu son kontrol noktasına dönmeli.")
 	assert(int(game.get("attempt_points")) == 40, "Deneme puanının yalnızca yarısı kalmalı.")
+	var checkpoint_return_found: bool = false
+	for child in game.get("board_grid").get_children():
+		if child is Label and child.text == "KONTROL NOKTASI":
+			checkpoint_return_found = true
+	assert(checkpoint_return_found, "Canlar bitince kontrol noktasına dönüş bildirimi gösterilmeli.")
 
 	print("OYUN TESTI: kamp kontrol noktasi")
 	mines[second_mine] = false

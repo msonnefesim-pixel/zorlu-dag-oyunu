@@ -330,6 +330,7 @@ func _on_tile_pressed(index: int) -> void:
 			_mark_explored_around_player()
 			lives = _get_lives_for_level(current_level_id)
 			status_label.text = "Canların tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
+			_play_checkpoint_return_feedback()
 		else:
 			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
 	else:
