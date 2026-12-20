@@ -417,7 +417,7 @@ func _on_tile_pressed(index: int) -> void:
 				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
 			_play_summit_celebration()
 		else:
-			status_label.text = "Güvenli adım! Çevrede %d mayın var." % clue
+			status_label.text = "Güvenli adım."
 			_play_step_celebration(clue)
 
 	_refresh_header()
@@ -551,7 +551,7 @@ func _play_flag_block_feedback() -> void:
 
 func _play_step_celebration(clue: int) -> void:
 	var feedback := Label.new()
-	feedback.text = "+10 PUAN • ÇEVRE TEMİZ" if clue == 0 else "+10 PUAN • ÇEVREDE %d MAYIN" % clue
+	feedback.text = "+10 PUAN"
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(230.0, 38.0)
@@ -732,7 +732,9 @@ func _refresh_board() -> void:
 				clue = "⚑ " + clue
 			if i == player_index:
 				clue = "◆ " + clue
-			tile.text = "" if i == player_index else clue
+			# Oyuncunun bulunduğu kare de standart komşu mayın sayısını
+			# göstermeli; çözücü ile oyuncunun gördüğü bilgiler aynı olmalı.
+			tile.text = clue
 			climber_markers[i].visible = i == player_index
 			camp_markers[i].visible = camp_indices.has(i) and i != player_index
 			camp_markers[i].call("set_reached", reached_camps.has(i))
