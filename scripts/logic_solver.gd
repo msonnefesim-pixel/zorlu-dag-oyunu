@@ -22,7 +22,7 @@ static func is_solvable(mines: Array, board_size: int, start_index: int, require
 	revealed[start_index] = true
 	known_safe[start_index] = true
 
-	var search_budget: Array[int] = [48]
+	var search_budget: Array[int] = [12]
 	var visited: Dictionary = {}
 	return _search_climb(
 		mines, board_size, start_index, revealed, known_safe, known_mines,
