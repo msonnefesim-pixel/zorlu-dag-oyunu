@@ -20,8 +20,11 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 
 	var start: int = int(game.get("player_index"))
-	var adjacent := _neighbors(start)
-	assert(adjacent.size() >= 4, "Başlangıç karesinde en az dört komşu olmalı.")
+	var upward := _upward_neighbors(start)
+	assert(upward.size() == 3, "Başlangıçtan üç yukarı tırmanış seçeneği olmalı.")
+	assert(bool(game.call("_is_adjacent", start, upward[0])), "Bir üst sıradaki çapraz kareye izin verilmeli.")
+	assert(not bool(game.call("_is_adjacent", start, start - 1)), "Aynı sırada yana ilerlemeye izin verilmemeli.")
+	assert(not bool(game.call("_is_adjacent", start, start + 7)), "Aşağı inmeye izin verilmemeli.")
 
 	var mines: Array = game.get("mines")
 	var revealed: Array = game.get("revealed")
@@ -42,12 +45,8 @@ func _run_gameplay_checks() -> void:
 	camp_indices.clear()
 	reached_camps.clear()
 
-	var first_mine: int = adjacent[0]
-	var second_mine: int = adjacent[1]
-	var third_mine: int = adjacent[2]
+	var first_mine: int = upward[0]
 	mines[first_mine] = true
-	mines[second_mine] = true
-	mines[third_mine] = true
 	game.set("player_index", start)
 	game.set("checkpoint_index", start)
 	game.set("lives", 3)
@@ -59,14 +58,14 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
 	assert(int(game.get("player_index")) == start, "İlk mayında oyuncu yerinde kalmalı.")
 
-	game.call("_on_tile_pressed", second_mine)
+	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 1, "İkinci mayında bir can kalmalı.")
-	game.call("_on_tile_pressed", third_mine)
+	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 3, "Üç can bitince seviye can sayısı yenilenmeli.")
 	assert(int(game.get("player_index")) == start, "Oyuncu son kontrol noktasına dönmeli.")
 	assert(int(game.get("attempt_points")) == 40, "Deneme puanının yalnızca yarısı kalmalı.")
 
-	var camp: int = adjacent[3]
+	var camp: int = upward[1]
 	camp_indices.append(camp)
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")
@@ -74,12 +73,8 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
 
-	var summit: int = -1
-	for candidate in _neighbors(camp):
-		if candidate != start and candidate != camp and not bool(mines[candidate]):
-			summit = candidate
-			break
-	assert(summit >= 0, "Kamp çevresinde güvenli zirve test karesi bulunmalı.")
+	var summit: int = camp - 7
+	assert(summit >= 0 and not bool(mines[summit]), "Kampın bir üst sırasında güvenli zirve test karesi bulunmalı.")
 	game.set("summit_index", summit)
 	game.set("attempt_points", 25)
 	game.call("_on_tile_pressed", summit)
@@ -107,16 +102,14 @@ func _run_gameplay_checks() -> void:
 	Save.clear_save()
 	quit(0)
 
-func _neighbors(index: int) -> Array[int]:
+func _upward_neighbors(index: int) -> Array[int]:
 	var result: Array[int] = []
 	var row: int = int(index / 7)
 	var col: int = index % 7
-	for dy in range(-1, 2):
-		for dx in range(-1, 2):
-			if dx == 0 and dy == 0:
-				continue
-			var nr: int = row + dy
-			var nc: int = col + dx
-			if nr >= 0 and nr < 7 and nc >= 0 and nc < 7:
-				result.append(nr * 7 + nc)
+	if row <= 0:
+		return result
+	for dx in range(-1, 2):
+		var nc: int = col + dx
+		if nc >= 0 and nc < 7:
+			result.append((row - 1) * 7 + nc)
 	return result
