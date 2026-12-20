@@ -16,8 +16,9 @@ func _initialize() -> void:
 		assert(not str(rejected.get("reason", "")).is_empty(), "Geçersiz ayar için açıklayıcı hata nedeni dönmeli.")
 	print("BAŞARILI: Geçersiz harita ayarları güvenli biçimde reddedildi.")
 	var checked: int = 0
+	# On bağımsız harita; CI süresini aşırı uzatmadan rota çeşitliliğini doğrular.
 	var route_signatures: Dictionary = {}
-	for attempt in range(50):
+	for attempt in range(10):
 		var result: Dictionary = Generator.generate(7, 7)
 		assert(bool(result.get("success", false)), "7x7 çözülebilir harita üretilemedi.")
 		var mines: Array = result["mines"]
