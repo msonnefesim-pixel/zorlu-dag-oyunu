@@ -45,6 +45,15 @@ func _draw() -> void:
 		_draw_mountain_peak(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], snows[i])
 		_draw_mountain_details(mountain_x, mountain_base, mountain_height, mountain_width, bodies[i], shadows[i], i)
 
+	# Dağların arasından geçen ince sis şeritleri; parkurların önüne çizilerek görünür kalır.
+	for i in range(4):
+		var fog_x: float = w * centers[i]
+		var fog_y: float = h * (0.49 + float(i % 2) * 0.075)
+		var fog_width: float = w * (0.105 + float(i % 2) * 0.012)
+		var fog_tint := Color("#c1cbd2", 0.075) if i < 2 else Color("#d5e1e8", 0.095)
+		_draw_fog_bank(Vector2(fog_x, fog_y), fog_width, h * 0.022, fog_tint)
+	_draw_fog_bank(Vector2(w * 0.50, h * 0.59), w * 0.30, h * 0.018, Color("#b5c2cc", 0.045))
+
 	# Her dağda kamp noktaları ve zirveye çıkan kıvrımlı bir parkur.
 	for i in range(4):
 		var center_x: float = w * centers[i]
@@ -73,6 +82,19 @@ func _draw() -> void:
 		var rock_y: float = h * (0.84 + float(i % 3) * 0.035)
 		_draw_foothill_rocks(Vector2(rock_x, rock_y), w * 0.018, h * 0.012, i % 2 == 0)
 
+
+
+func _draw_fog_bank(center: Vector2, fog_width: float, fog_height: float, tint: Color) -> void:
+	# Üst üste binen yumuşak oval katmanlar sis bulutu etkisi verir.
+	for puff in range(5):
+		var offset_x: float = fog_width * (-0.72 + float(puff) * 0.36)
+		var puff_width: float = fog_width * (0.42 if puff % 2 == 0 else 0.34)
+		var puff_height: float = fog_height * (0.78 if puff % 2 == 0 else 1.0)
+		var points := PackedVector2Array()
+		for point_index in range(20):
+			var angle: float = TAU * float(point_index) / 20.0
+			points.append(center + Vector2(offset_x + cos(angle) * puff_width, sin(angle) * puff_height))
+		draw_colored_polygon(points, tint)
 
 func _draw_pine_tree(base: Vector2, tree_height: float, tree_width: float, lit_side: bool) -> void:
 	var trunk_top := base - Vector2(0, tree_height * 0.24)
