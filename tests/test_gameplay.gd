@@ -22,7 +22,7 @@ func _run_gameplay_checks() -> void:
 	var seed_explored := PackedByteArray()
 	var seed_flagged := PackedByteArray()
 	for i in range(49):
-		seed_mines.append(0)
+		seed_mines.append(1 if i < 7 else 0)
 		seed_revealed.append(1 if i == 45 else 0)
 		seed_explored.append(1)
 		seed_flagged.append(0)
