@@ -32,14 +32,16 @@ func _draw() -> void:
 	center.y += hit_recoil * 2.4
 	var motion_strength: float = 1.0 if climbing else 0.18
 	var climb_phase: float = sin(animation_time)
-	var left_reach: float = maxf(0.0, climb_phase) * 10.0 * motion_strength * s
-	var right_reach: float = maxf(0.0, -climb_phase) * 10.0 * motion_strength * s
-	var reach: float = climb_phase * 5.0 * motion_strength * s
-	var leg_swing: float = sin(animation_time + PI * 0.65) * (5.0 if climbing else 0.7) * s
-	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.65) * s
-	var body_sway: float = sin(animation_time * 0.5) * (2.2 if climbing else 0.35) * s
+	var left_reach: float = maxf(0.0, climb_phase) * 13.0 * motion_strength * s
+	var right_reach: float = maxf(0.0, -climb_phase) * 13.0 * motion_strength * s
+	var reach: float = climb_phase * 6.0 * motion_strength * s
+	var pull_phase: float = maxf(0.0, sin(animation_time * 0.5 + 0.35))
+	var body_pull: float = pull_phase * (4.2 if climbing else 0.35) * s
+	var leg_swing: float = sin(animation_time + PI * 0.65) * (6.0 if climbing else 0.7) * s
+	var body_bob: float = sin(animation_time * 2.0) * (1.4 if climbing else 0.45) * s
+	var body_sway: float = sin(animation_time * 0.5) * (2.5 if climbing else 0.35) * s
 	center.x += body_sway
-	center.y += body_bob
+	center.y += body_bob - body_pull
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
 	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
@@ -57,8 +59,8 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (5.5 if climbing else 0.4)
-	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (5.5 if climbing else 0.4)
+	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (7.0 if climbing else 0.4)
+	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (7.0 if climbing else 0.4)
 	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25) * s
 	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25) * s
 	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18, 4 - lift_left * 0.72) * s
