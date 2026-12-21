@@ -73,6 +73,16 @@ func _draw() -> void:
 	]), Color("#233943"))
 	draw_line(center + Vector2(-13, -3) * s, center + Vector2(-8, 5) * s, Color("#a9b5b8"), 1.2 * s, true)
 	draw_circle(center + Vector2(-13, 4) * s, 2.0 * s, Color("#b94b53"))
+	# Sirt cantasina sabitlenmis buz kazmasi: metal baslik, govde ve kavrama bandi.
+	draw_line(center + Vector2(-14, 7) * s, center + Vector2(-7, -13) * s, Color("#111a20"), 3.0 * s, true)
+	draw_line(center + Vector2(-14, 7) * s, center + Vector2(-7, -13) * s, Color("#9aa8b0"), 1.35 * s, true)
+	draw_line(center + Vector2(-7, -13) * s, center + Vector2(-12, -16) * s, Color("#aeb9bf"), 2.0 * s, true)
+	draw_line(center + Vector2(-12, -16) * s, center + Vector2(-17, -14) * s, Color("#aeb9bf"), 1.7 * s, true)
+	draw_line(center + Vector2(-11, -2) * s, center + Vector2(-9, -6) * s, Color("#a83f4c"), 2.1 * s, true)
+	draw_arc(center + Vector2(-14, 7) * s, 2.2 * s, 0.0, TAU, 12, Color("#d6c49d"), 1.0 * s)
+	# Cantanin ust cebindeki kapak ve sikistirma tokalari.
+	draw_line(center + Vector2(-14, -6) * s, center + Vector2(-7, -8) * s, Color("#82939c"), 1.0 * s, true)
+	draw_rect(Rect2(center + Vector2(-12, -5) * s, Vector2(2.0, 1.6) * s), Color("#d7c39d"))
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
