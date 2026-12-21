@@ -468,8 +468,15 @@ func _run_gameplay_checks() -> void:
 	assert(summit >= 0 and not bool(mines[summit]), "Kampın bir üst sırasında güvenli zirve test karesi bulunmalı.")
 	game.set("summit_index", summit)
 	game.set("attempt_points", 25)
+	var second_required_camp: int = camp + 1 if camp < 48 else camp - 1
+	camp_indices.append(second_required_camp)
 	game.call("_on_tile_pressed", summit)
-	assert(bool(game.get("game_over")), "Zirveye ulaşınca seviye tamamlanmalı.")
+	assert(not bool(game.get("game_over")), "İkinci kampa ulaşılmadan zirve tamamlanmamalı.")
+	assert(int(game.get("player_index")) == camp, "İkinci kamp eksikken dağcı zirveye ilerlememeli.")
+	assert(str(game.get("status_label").text).contains("iki ara kamp"), "Kapalı zirve iki kamp gereksinimini açıklamalı.")
+	reached_camps.append(second_required_camp)
+	game.call("_on_tile_pressed", summit)
+	assert(bool(game.get("game_over")), "İki kamp da tamamlanınca zirve seviyesi tamamlanmalı.")
 	var celebration_found: bool = false
 	var board: Control = game.get("board_grid")
 	for child in board.get_children():
