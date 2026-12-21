@@ -164,7 +164,7 @@ func _build_menu() -> void:
 func _show_how_to_play() -> void:
 	var dialog := AcceptDialog.new()
 	dialog.title = "TIRMANIŞ REHBERİ"
-	dialog.dialog_text = "• 7×7 haritada güvenli rotayı bul. İlk hamlen güvenlidir.\n\n• Yalnızca bir üst sıradaki komşu kareye ilerleyebilirsin. Sayılar çevredeki mayınları gösterir.\n\n• Bayrak moduyla şüphelendiğin mayınları işaretle. Sisleri aşmak için yaklaştıkça çevren açılır.\n\n• Çadırlı kamplar kontrol noktandır. Canların biterse son kampa dönersin; deneme puanının yarısını kaybedersin.\n\n• Zirveye ulaş, seviyeyi tamamla ve sonraki dağı aç!"
+	dialog.dialog_text = "• Dik dağ yamacında kaya çıkıntılarına tutunarak zirveye tırman. Başlangıç noktan güvenlidir.\n\n• Yalnızca erişebildiğin üst kaya tutamaklarına ilerleyebilirsin. Kayalardaki sayılar çevredeki gizli patlayıcı tuzakları gösterir.\n\n• İşaretleme moduyla şüphelendiğin tuzakları işaretle. Sisleri aşmak için yaklaştıkça çevren açılır.\n\n• Dağ kampları kontrol noktandır. Canların biterse son kampa dönersin; deneme puanının yarısını kaybedersin.\n\n• Zirveye ulaş, seviyeyi tamamla ve sonraki dağı aç!"
 	add_child(dialog)
 	dialog.popup_centered(Vector2i(500, 360))
 
