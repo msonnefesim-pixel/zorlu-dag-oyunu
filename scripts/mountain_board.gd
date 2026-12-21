@@ -9,6 +9,7 @@ var rockfall_active: bool = false
 var snow_active: bool = false
 var camera_row: int = BOARD_SIZE - 1
 var camera_offset: float = 0.0
+var camera_tween: Tween
 var redraw_accumulator: float = 0.0
 const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 20.0
 
@@ -28,10 +29,23 @@ func set_snow_active(value: bool) -> void:
 	snow_active = value
 	queue_redraw()
 
-func set_camera_row(player_row: int) -> void:
+func get_camera_offset() -> float:
+	return camera_offset
+
+func animate_camera_to_row(player_row: int, duration: float) -> float:
 	camera_row = clampi(player_row, 0, BOARD_SIZE - 1)
 	var step_y: float = size.y * 0.126
-	camera_offset = float(BOARD_SIZE - 1 - camera_row) * step_y * 0.45
+	var target_offset: float = float(BOARD_SIZE - 1 - camera_row) * step_y * 0.45
+	if camera_tween != null and camera_tween.is_running():
+		camera_tween.kill()
+	camera_tween = create_tween()
+	camera_tween.set_trans(Tween.TRANS_CUBIC)
+	camera_tween.set_ease(Tween.EASE_IN_OUT)
+	camera_tween.tween_method(Callable(self, "_set_camera_offset"), camera_offset, target_offset, duration)
+	return target_offset
+
+func _set_camera_offset(value: float) -> void:
+	camera_offset = value
 	_layout_terrain_tiles()
 	queue_redraw()
 
