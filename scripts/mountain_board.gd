@@ -34,6 +34,10 @@ func get_camera_offset() -> float:
 
 func set_camera_row(player_row: int) -> void:
 	var target_row: int = clampi(player_row, 0, BOARD_SIZE - 1)
+	# _animate_climber_move kamera hedefini önceden ayarlar. Aynı hedefle
+	# gelen _refresh_board çağrısı devam eden yumuşak kamera tween'ini kesmemeli.
+	if target_row == camera_row:
+		return
 	camera_row = target_row
 	var step_y: float = size.y * 0.126
 	var target_offset: float = float(BOARD_SIZE - 1 - target_row) * step_y * 0.45
