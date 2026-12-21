@@ -1,6 +1,11 @@
 extends Control
 
 var motion_time: float = 0.0
+var danger_lane: int = 2
+
+func set_danger_lane(value: int) -> void:
+	danger_lane = clampi(value, 0, 2)
+	queue_redraw()
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -31,9 +36,11 @@ func _draw() -> void:
 	draw_polyline(coil, Color("#657d43"), 13.0 * s, true)
 	draw_polyline(coil, Color("#9eae61", 0.92), 3.2 * s, true)
 	# Raised neck and head sway as the creature watches the climber.
-	var neck_base := origin + Vector2(76, -12) * s
-	var neck_mid := origin + Vector2(88 + sway, -40) * s
-	var head := origin + Vector2(91 + sway, -54) * s
+	var facing: float = -1.0 if danger_lane == 0 else 1.0
+	var head_x: float = [-86.0, 0.0, 91.0][danger_lane]
+	var neck_base := origin + Vector2(head_x * 0.82, -12) * s
+	var neck_mid := origin + Vector2(head_x + sway * facing, -40) * s
+	var head := origin + Vector2(head_x + sway * facing, -54) * s
 	draw_line(neck_base, neck_mid, Color("#17251f"), 17.0 * s, true)
 	draw_line(neck_base, neck_mid, Color("#718747"), 12.0 * s, true)
 	draw_line(neck_base + Vector2(-2, -3) * s, neck_mid + Vector2(-2, -2) * s, Color("#b4bd70", 0.72), 2.0 * s, true)
@@ -42,18 +49,18 @@ func _draw() -> void:
 	# Scales and brow ridge.
 	for i in range(5):
 		draw_arc(origin + Vector2(38 + float(i) * 8, -6) * s, 5.0 * s, 0.2, 2.7, 12, Color("#c2c77d", 0.62), 1.0 * s)
-	draw_line(head + Vector2(-7, -5) * s, head + Vector2(7, -7) * s, Color("#29351e"), 3.0 * s, true)
+	draw_line(head + Vector2(-7 * facing, -5) * s, head + Vector2(7 * facing, -7) * s, Color("#29351e"), 3.0 * s, true)
 	# Eyes and slit pupils.
-	draw_circle(head + Vector2(5, -4) * s, 3.2 * s, Color("#f2c35e"))
-	draw_line(head + Vector2(5, -6) * s, head + Vector2(5, -2) * s, Color("#151914"), 1.5 * s, true)
-	draw_circle(head + Vector2(14, 1) * s, 1.5 * s, Color("#d9d6a2"))
+	draw_circle(head + Vector2(5 * facing, -4) * s, 3.2 * s, Color("#f2c35e"))
+	draw_line(head + Vector2(5 * facing, -6) * s, head + Vector2(5 * facing, -2) * s, Color("#151914"), 1.5 * s, true)
+	draw_circle(head + Vector2(14 * facing, 1) * s, 1.5 * s, Color("#d9d6a2"))
 	# Forked tongue flicks in and out.
 	if sin(motion_time * 5.0) > 0.35:
-		var tongue_start := head + Vector2(15, 5) * s
-		var tongue_end := tongue_start + Vector2(15, 3) * s
+		var tongue_start := head + Vector2(15 * facing, 5) * s
+		var tongue_end := tongue_start + Vector2(15 * facing, 3) * s
 		draw_line(tongue_start, tongue_end, Color("#d65a64"), 1.8 * s, true)
-		draw_line(tongue_end, tongue_end + Vector2(5, -3) * s, Color("#d65a64"), 1.1 * s, true)
-		draw_line(tongue_end, tongue_end + Vector2(5, 3) * s, Color("#d65a64"), 1.1 * s, true)
+		draw_line(tongue_end, tongue_end + Vector2(5 * facing, -3) * s, Color("#d65a64"), 1.1 * s, true)
+		draw_line(tongue_end, tongue_end + Vector2(5 * facing, 3) * s, Color("#d65a64"), 1.1 * s, true)
 
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
