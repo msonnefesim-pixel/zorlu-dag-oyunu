@@ -92,13 +92,13 @@ func _notification(what: int) -> void:
 func _layout_terrain_tiles() -> void:
 	# Arrange climbing holds like a broken natural cliff face, not horizontal
 	# rows. Logical indices remain unchanged for the Minesweeper solver.
-	var base_w: float = clampf(size.x * 0.078, 42.0, 70.0)
-	var base_h: float = clampf(size.y * 0.125, 36.0, 54.0)
+	var base_w: float = clampf(size.x * 0.068, 38.0, 62.0)
+	var base_h: float = clampf(size.y * 0.105, 32.0, 48.0)
 	var center_x: float = size.x * 0.5
 	var start_y: float = size.y * 0.075
 	# The route is now a narrow chain of real footholds on the exposed face;
 	# more of the mountain and both drop-offs remain visible around it.
-	var horizontal_span: float = size.x * 0.68
+	var horizontal_span: float = size.x * 0.76
 	var vertical_span: float = size.y * 0.84
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
@@ -151,16 +151,30 @@ func _draw() -> void:
 		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h)
 	])
 	draw_colored_polygon(cliff, p["rock"])
-	# Genis on kaya duzlemi: zirveden ekranin altina kadar uzanan, tek bir
-	# ince kontur yerine agir ve katmanli dag govdesi hissi veren ana yuzey.
+	# ANA DAG GOVDESI: genis, kesintisiz ve belirgin kaya duvari.
+	# Saydam bir leke yerine uc buyuk, opak kaya duzlugu kullanilir.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.10, h), Vector2(w * 0.17, h * 0.76), Vector2(w * 0.13, h * 0.60),
-		Vector2(w * 0.27, h * 0.43), Vector2(w * 0.36, h * 0.30), Vector2(w * 0.47, h * 0.055),
-		Vector2(w * 0.56, h * 0.23), Vector2(w * 0.72, h * 0.34), Vector2(w * 0.83, h * 0.57),
-		Vector2(w * 0.91, h * 0.78), Vector2(w * 0.94, h), Vector2(w * 0.61, h),
-		Vector2(w * 0.57, h * 0.72), Vector2(w * 0.50, h * 0.48), Vector2(w * 0.41, h * 0.70),
-		Vector2(w * 0.43, h)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.43))
+		Vector2(w * 0.075, h), Vector2(w * 0.14, h * 0.72),
+		Vector2(w * 0.12, h * 0.57), Vector2(w * 0.29, h * 0.39),
+		Vector2(w * 0.405, h * 0.19), Vector2(w * 0.47, h * 0.045),
+		Vector2(w * 0.50, h * 0.10), Vector2(w * 0.43, h * 0.48),
+		Vector2(w * 0.37, h * 0.72), Vector2(w * 0.42, h)
+	]), p["face"].lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.50, h * 0.10), Vector2(w * 0.57, h * 0.21),
+		Vector2(w * 0.73, h * 0.31), Vector2(w * 0.84, h * 0.52),
+		Vector2(w * 0.94, h * 0.78), Vector2(w * 0.97, h),
+		Vector2(w * 0.58, h), Vector2(w * 0.61, h * 0.72),
+		Vector2(w * 0.55, h * 0.49), Vector2(w * 0.50, h * 0.10)
+	]), p["rock"].darkened(0.16))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.19), Vector2(w * 0.47, h * 0.045),
+		Vector2(w * 0.50, h * 0.10), Vector2(w * 0.43, h * 0.48),
+		Vector2(w * 0.37, h * 0.72), Vector2(w * 0.29, h * 0.39)
+	]), p["ridge"].darkened(0.12))
+	# Isik alan zirve omzu ve derin kaya kirigi.
+	draw_line(Vector2(w * 0.47, h * 0.06), Vector2(w * 0.39, h * 0.40), p["ridge"].lightened(0.18), w * 0.012, true)
+	draw_line(Vector2(w * 0.58, h * 0.25), Vector2(w * 0.77, h * 0.61), p["shadow"].darkened(0.10), w * 0.025, true)
 	# Buyuk kaya omuzlari ve derin yariklar, dag yuzeyini bolumlere ayirir.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.12, h * 0.56), Vector2(w * 0.28, h * 0.42), Vector2(w * 0.39, h * 0.47),
@@ -242,8 +256,8 @@ func _draw() -> void:
 		Vector2(w * 0.67, h), Vector2(w * 0.63, h * 0.61), Vector2(w * 0.56, h * 0.39)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
 	# Deep cliff cuts are drawn as layered strokes to avoid invalid polygon meshes.
-	draw_line(Vector2(w * 0.025, h * 0.30), Vector2(w * 0.18, h), Color("#080f17", 0.82), w * 0.12, true)
-	draw_line(Vector2(w * 0.975, h * 0.28), Vector2(w * 0.86, h), Color("#080f17", 0.86), w * 0.12, true)
+	draw_line(Vector2(w * 0.025, h * 0.30), Vector2(w * 0.12, h), Color("#080f17", 0.82), w * 0.045, true)
+	draw_line(Vector2(w * 0.975, h * 0.28), Vector2(w * 0.90, h), Color("#080f17", 0.86), w * 0.045, true)
 	draw_line(Vector2(w * 0.035, h * 0.34), Vector2(w * 0.17, h * 0.94), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), w * 0.035, true)
 	draw_line(Vector2(w * 0.965, h * 0.33), Vector2(w * 0.87, h * 0.94), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), w * 0.035, true)
 	for cut in range(5):
