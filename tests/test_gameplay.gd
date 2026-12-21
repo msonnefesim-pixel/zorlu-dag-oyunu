@@ -491,6 +491,8 @@ func _run_gameplay_checks() -> void:
 		mines[i] = true
 	game.set("current_level_id", 30)
 	game.set("lives", 2)
+	game.set("snake_encounter_completed", true)
+	game.set("rockfall_encounter_completed", true)
 	flagged[0] = true
 	explored[0] = false
 	game.call("_save_progress")
@@ -507,6 +509,8 @@ func _run_gameplay_checks() -> void:
 	assert(not bool(restored.get("explored")[0]), "Henüz keşfedilmemiş sis alanı korunmalı.")
 	assert(restored.get("reached_camps").has(camp), "Ulaşılan kamp bilgisi korunmalı.")
 	assert(restored.get("completed_levels").has(0), "Tamamlanan seviye listesi korunmalı.")
+	assert(bool(restored.get("snake_encounter_completed")), "Yılan karşılaşmasının tamamlandı bilgisi kayıt sonrası korunmalı.")
+	assert(bool(restored.get("rockfall_encounter_completed")), "Kaya düşmesi karşılaşmasının tamamlandı bilgisi kayıt sonrası korunmalı.")
 	restored.queue_free()
 	await process_frame
 
