@@ -953,6 +953,7 @@ func _update_climber_arc(progress: float, start: Vector2, control: Vector2, fini
 	if climber_actor == null:
 		return
 	var inverse: float = 1.0 - progress
+	climber_actor.call("set_climb_progress", progress)
 	var center: Vector2 = inverse * inverse * start + 2.0 * inverse * progress * control + progress * progress * finish
 	# A small outward swing and inward pull make the body feel attached to a wall.
 	var travel: Vector2 = finish - start

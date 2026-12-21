@@ -20,9 +20,15 @@ func play_hit_reaction() -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	animation_time += delta * (4.4 if climbing else 1.2)
+	# Tırmanış pozu ana hareket eğrisiyle senkronlanır; boşta hafif nefes animasyonu sürer.
+	if not climbing:
+		animation_time += delta * 1.2
 	hit_recoil = maxf(0.0, hit_recoil - delta * 2.8)
 	rotation = sin(animation_time * 7.0) * hit_recoil * 0.08
+	queue_redraw()
+
+func set_climb_progress(progress: float) -> void:
+	animation_time = clampf(progress, 0.0, 1.0) * TAU
 	queue_redraw()
 
 func _draw() -> void:
