@@ -92,12 +92,14 @@ func _notification(what: int) -> void:
 func _layout_terrain_tiles() -> void:
 	# Arrange climbing holds like a broken natural cliff face, not horizontal
 	# rows. Logical indices remain unchanged for the Minesweeper solver.
-	var base_w: float = clampf(size.x * 0.092, 46.0, 84.0)
-	var base_h: float = clampf(size.y * 0.142, 38.0, 58.0)
+	var base_w: float = clampf(size.x * 0.078, 42.0, 70.0)
+	var base_h: float = clampf(size.y * 0.125, 36.0, 54.0)
 	var center_x: float = size.x * 0.5
-	var start_y: float = size.y * 0.105
-	var horizontal_span: float = size.x * 0.73
-	var vertical_span: float = size.y * 0.76
+	var start_y: float = size.y * 0.075
+	# The route is now a narrow chain of real footholds on the exposed face;
+	# more of the mountain and both drop-offs remain visible around it.
+	var horizontal_span: float = size.x * 0.61
+	var vertical_span: float = size.y * 0.84
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
@@ -404,6 +406,55 @@ func _draw() -> void:
 		var cloud_y: float = h * (0.31 + float(cloud % 2) * 0.20)
 		for puff in range(5):
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.18, cloud_y + sin(ambience_time * 0.6 + float(puff)) * 2.0), 7.0 + float(puff % 2) * 3.0, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.08))
+	# THE GREAT DROP: two sheer, near-black ravines frame a tall central peak.
+	# This high-contrast foreground silhouette makes the mountain read as a
+	# towering vertical wall instead of a flat puzzle surface.
+	var left_drop := PackedVector2Array([
+		Vector2(0, h * 0.10), Vector2(w * 0.075, h * 0.16),
+		Vector2(w * 0.115, h * 0.34), Vector2(w * 0.075, h * 0.49),
+		Vector2(w * 0.145, h * 0.68), Vector2(w * 0.105, h * 0.86),
+		Vector2(w * 0.18, h), Vector2(0, h)
+	])
+	var right_drop := PackedVector2Array([
+		Vector2(w, h * 0.08), Vector2(w * 0.925, h * 0.16),
+		Vector2(w * 0.89, h * 0.34), Vector2(w * 0.94, h * 0.51),
+		Vector2(w * 0.875, h * 0.69), Vector2(w * 0.92, h * 0.87),
+		Vector2(w * 0.82, h), Vector2(w, h)
+	])
+	draw_colored_polygon(left_drop, Color("#050b12", 0.90))
+	draw_colored_polygon(right_drop, Color("#050b12", 0.92))
+	# Bright fractured lips show exactly where the rock ends and the abyss begins.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.075, h * 0.16), Vector2(w * 0.115, h * 0.34),
+		Vector2(w * 0.075, h * 0.49), Vector2(w * 0.145, h * 0.68),
+		Vector2(w * 0.105, h * 0.86)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.78), 3.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.925, h * 0.16), Vector2(w * 0.89, h * 0.34),
+		Vector2(w * 0.94, h * 0.51), Vector2(w * 0.875, h * 0.69),
+		Vector2(w * 0.92, h * 0.87)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.68), 3.0, true)
+	# A steep central spine climbs toward a sharp, unmistakable summit.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.22, h), Vector2(w * 0.30, h * 0.73),
+		Vector2(w * 0.37, h * 0.51), Vector2(w * 0.43, h * 0.31),
+		Vector2(w * 0.50, h * 0.025), Vector2(w * 0.57, h * 0.25),
+		Vector2(w * 0.68, h * 0.48), Vector2(w * 0.77, h * 0.75),
+		Vector2(w * 0.84, h), Vector2(w * 0.22, h)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.18))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.30, h * 0.73), Vector2(w * 0.37, h * 0.51),
+		Vector2(w * 0.43, h * 0.31), Vector2(w * 0.50, h * 0.025),
+		Vector2(w * 0.57, h * 0.25), Vector2(w * 0.68, h * 0.48),
+		Vector2(w * 0.77, h * 0.75)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.82), 3.6, true)
+	if mountain_style >= 2:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.405, h * 0.34), Vector2(w * 0.50, h * 0.025),
+			Vector2(w * 0.59, h * 0.30), Vector2(w * 0.54, h * 0.24),
+			Vector2(w * 0.50, h * 0.14), Vector2(w * 0.46, h * 0.25)
+		]), Color("#f2fbff", 0.92))
+		draw_line(Vector2(w * 0.50, h * 0.04), Vector2(w * 0.62, h * 0.34), Color("#ffffff", 0.88), 3.0, true)
 	if snake_active:
 		_draw_cliff_serpent(w, h)
 	if rockfall_active:
