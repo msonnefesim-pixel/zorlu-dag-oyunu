@@ -32,12 +32,12 @@ func _draw() -> void:
 	center.y += hit_recoil * 2.4
 	var motion_strength: float = 1.0 if climbing else 0.18
 	var climb_phase: float = sin(animation_time)
-	var left_reach: float = pow(maxf(0.0, climb_phase), 0.72) * 16.0 * motion_strength * s
-	var right_reach: float = pow(maxf(0.0, -climb_phase), 0.72) * 16.0 * motion_strength * s
+	var left_reach: float = pow(maxf(0.0, climb_phase), 0.68) * 20.0 * motion_strength * s
+	var right_reach: float = pow(maxf(0.0, -climb_phase), 0.68) * 20.0 * motion_strength * s
 	var reach: float = climb_phase * 6.0 * motion_strength * s
 	var pull_phase: float = pow(maxf(0.0, sin(animation_time * 0.5 + 0.35)), 1.35)
-	var body_pull: float = pull_phase * (5.5 if climbing else 0.35) * s
-	var leg_swing: float = sin(animation_time + PI * 0.65) * (7.0 if climbing else 0.7) * s
+	var body_pull: float = pull_phase * (7.2 if climbing else 0.35) * s
+	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 0.7) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.45) * s
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.35) * s
 	center.x += body_sway
@@ -59,8 +59,8 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (9.0 if climbing else 0.4)
-	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (7.0 if climbing else 0.4)
+	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (12.0 if climbing else 0.4)
+	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (10.0 if climbing else 0.4)
 	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25) * s
 	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25) * s
 	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18, 4 - lift_left * 0.72) * s
@@ -95,10 +95,14 @@ func _draw() -> void:
 	draw_line(elbow_left, hand_left, Color("#dfb99e"), 3.0 * s, true)
 	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 4.0 * s, true)
 	draw_line(elbow_right, hand_right, Color("#dfb99e"), 3.0 * s, true)
-	draw_circle(hand_left, 2.2 * s, Color("#e4c2a7"))
-	draw_circle(hand_left + Vector2(-1.8, 0.8) * s, 1.1 * s, Color("#f0d2ba"))
-	draw_circle(hand_right, 2.2 * s, Color("#e4c2a7"))
-	draw_circle(hand_right + Vector2(1.8, 0.8) * s, 1.1 * s, Color("#f0d2ba"))
+	var grip_close: float = 0.5 + 0.5 * sin(animation_time * 1.8 + 0.7)
+	var finger_tuck: float = (1.0 - grip_close) * 1.6 * s
+	draw_circle(hand_left, 2.5 * s, Color("#b77c61"))
+	draw_line(hand_left + Vector2(-1.0, 0.8) * s, hand_left + Vector2(-3.0, 2.2 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
+	draw_line(hand_left + Vector2(0.0, 1.2) * s, hand_left + Vector2(-1.0, 3.0 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
+	draw_circle(hand_right, 2.5 * s, Color("#b77c61"))
+	draw_line(hand_right + Vector2(1.0, 0.8) * s, hand_right + Vector2(3.0, 2.2 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
+	draw_line(hand_right + Vector2(0.0, 1.2) * s, hand_right + Vector2(1.0, 3.0 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
 	# Face, helmet shell, rim and headlamp.
 	draw_circle(center + Vector2(0, -20) * s, 5.2 * s, Color("#d9ad91"))
 	draw_colored_polygon(PackedVector2Array([
