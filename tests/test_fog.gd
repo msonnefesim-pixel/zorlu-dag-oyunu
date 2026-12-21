@@ -7,6 +7,7 @@ func _initialize() -> void:
 	call_deferred("_run_fog_checks")
 
 func _run_fog_checks() -> void:
+	var checks_passed := true
 	Save.clear_save()
 	var game := GAME_SCENE.instantiate()
 	root.add_child(game)
@@ -22,8 +23,12 @@ func _run_fog_checks() -> void:
 		var row: int = int(i / 7)
 		var col: int = i % 7
 		var expected_visible: bool = abs(row - player_row) <= 2 and abs(col - player_col) <= 2
-		assert(bool(explored[i]) == expected_visible, "Başlangıçta yalnızca iki karelik sis alanı keşfedilmeli.")
-		assert(bool(game.get("tile_buttons")[i].visible) == expected_visible, "Sis arkasındaki kaya tutamakları görünmemeli.")
+		if bool(explored[i]) != expected_visible:
+			push_error("Başlangıçta yalnızca iki karelik sis alanı keşfedilmeli.")
+			checks_passed = false
+		if bool(game.get("tile_buttons")[i].visible) != expected_visible:
+			push_error("Sis arkasındaki kaya tutamakları görünmemeli.")
+			checks_passed = false
 		if bool(explored[i]):
 			visible_count += 1
 
@@ -36,7 +41,13 @@ func _run_fog_checks() -> void:
 			if abs(row - player_row) <= 1 and abs(col - player_col) <= 1:
 				next_safe = i
 				break
-	assert(next_safe >= 0, "Başlangıç çevresinde en az bir güvenli komşu kare olmalı.")
+	if next_safe < 0:
+		push_error("Başlangıç çevresinde en az bir güvenli komşu kare olmalı.")
+		checks_passed = false
+		game.queue_free()
+		Save.clear_save()
+		quit(1)
+		return
 	game.call("_on_tile_pressed", next_safe)
 	await process_frame
 
@@ -45,13 +56,20 @@ func _run_fog_checks() -> void:
 	for value in explored_after:
 		if bool(value):
 			after_count += 1
-	assert(after_count > visible_count, "Dağcı ilerleyince sis alanı genişlemeli.")
+	if after_count <= visible_count:
+		push_error("Dağcı ilerleyince sis alanı genişlemeli.")
+		checks_passed = false
 
 	var saved: Dictionary = Save.load_game()
-	assert(saved.has("explored"), "Sis keşfi yerel kayda yazılmalı.")
-	assert(saved["explored"] is PackedByteArray and saved["explored"].size() == 49, "49 karelik sis verisi kaydedilmeli.")
-	print("BAŞARILI: İki karelik sis alanı, hareketle genişleme ve yerel kayıt doğrulandı.")
+	if not saved.has("explored"):
+		push_error("Sis keşfi yerel kayda yazılmalı.")
+		checks_passed = false
+	elif not (saved["explored"] is PackedByteArray and saved["explored"].size() == 49):
+		push_error("49 karelik sis verisi kaydedilmeli.")
+		checks_passed = false
+	if checks_passed:
+		print("BAŞARILI: İki karelik sis alanı, hareketle genişleme ve yerel kayıt doğrulandı.")
 	game.queue_free()
 	await process_frame
 	Save.clear_save()
-	quit(0)
+	quit(0 if checks_passed else 1)
