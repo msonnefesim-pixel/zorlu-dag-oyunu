@@ -3,6 +3,7 @@ extends Control
 var climbing: bool = false
 var animation_time: float = 0.0
 var hit_recoil: float = 0.0
+var climb_progress_driven: bool = false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -13,6 +14,8 @@ func set_climbing(value: bool) -> void:
 	if climbing == value:
 		return
 	climbing = value
+	if not value:
+		climb_progress_driven = false
 	queue_redraw()
 
 func play_hit_reaction() -> void:
@@ -20,14 +23,15 @@ func play_hit_reaction() -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	# Tırmanış pozu ana hareket eğrisiyle senkronlanır; boşta hafif nefes animasyonu sürer.
-	if not climbing:
-		animation_time += delta * 1.2
+	# Ana hareket eğrisi pozu sürmüyorsa karakterin kol-bacak animasyonu akmaya devam eder.
+	if not climb_progress_driven:
+		animation_time += delta * (1.2 if not climbing else 2.4)
 	hit_recoil = maxf(0.0, hit_recoil - delta * 2.8)
 	rotation = sin(animation_time * 7.0) * hit_recoil * 0.08
 	queue_redraw()
 
 func set_climb_progress(progress: float) -> void:
+	climb_progress_driven = true
 	animation_time = clampf(progress, 0.0, 1.0) * TAU
 	queue_redraw()
 
