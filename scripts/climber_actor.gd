@@ -151,6 +151,29 @@ func _draw() -> void:
 	# Reinforced boot toes and visible sole edges.
 	draw_line(boot_left + Vector2(-1, 1.0) * s, boot_left + Vector2(-5.2, 1.8) * s, Color("#69737a"), 1.0 * s, true)
 	draw_line(boot_right + Vector2(1, 1.0) * s, boot_right + Vector2(5.2, 1.8) * s, Color("#69737a"), 1.0 * s, true)
+	# Kaya basan burun korumalari, kalin taban ve kucuk taban disleri.
+	var left_toe := boot_left + Vector2(-2.8, 0.5 - lift_left * 0.12) * s
+	var right_toe := boot_right + Vector2(2.8, 0.5 - lift_right * 0.12) * s
+	draw_colored_polygon(PackedVector2Array([
+		left_toe + Vector2(2.0, -2.0) * s,
+		left_toe + Vector2(-2.8, -1.6) * s,
+		left_toe + Vector2(-5.0, 0.2) * s,
+		left_toe + Vector2(-3.2, 2.0) * s,
+		left_toe + Vector2(2.2, 1.8) * s
+	]), Color("#202a32"))
+	draw_colored_polygon(PackedVector2Array([
+		right_toe + Vector2(-2.0, -2.0) * s,
+		right_toe + Vector2(2.8, -1.6) * s,
+		right_toe + Vector2(5.0, 0.2) * s,
+		right_toe + Vector2(3.2, 2.0) * s,
+		right_toe + Vector2(-2.2, 1.8) * s
+	]), Color("#202a32"))
+	draw_line(left_toe + Vector2(-4.2, 1.8) * s, left_toe + Vector2(2.0, 2.0) * s, Color("#080e13"), 1.5 * s, true)
+	draw_line(right_toe + Vector2(-2.0, 2.0) * s, right_toe + Vector2(4.2, 1.8) * s, Color("#080e13"), 1.5 * s, true)
+	for tread in range(3):
+		var tread_y: float = float(tread - 1) * 1.25
+		draw_line(left_toe + Vector2(-3.0, tread_y) * s, left_toe + Vector2(-1.8, tread_y + 0.4) * s, Color("#87939a"), 0.65 * s, true)
+		draw_line(right_toe + Vector2(3.0, tread_y) * s, right_toe + Vector2(1.8, tread_y + 0.4) * s, Color("#87939a"), 0.65 * s, true)
 	# Climbing harness thigh loops and chest strap.
 	draw_line(center + Vector2(-7, 5) * s, center + Vector2(-10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
 	draw_line(center + Vector2(7, 5) * s, center + Vector2(10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
