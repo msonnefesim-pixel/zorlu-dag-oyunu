@@ -26,7 +26,10 @@ func _test_snake_logic() -> void:
 			for truth in truths:
 				if truth:
 					truth_count += 1
-		assert(truth_count == (1 if lane == int(order[2]) else 2), "Yılan yazıları her permütasyonda tek güvenli geçidi mantıksal olarak göstermeli.")
+		var expected_truth_count: int = 2
+		if lane == int(order[2]):
+			expected_truth_count = 1
+		assert(truth_count == expected_truth_count, "Yılan yazıları her permütasyonda tek güvenli geçidi mantıksal olarak göstermeli.")
 		var outcomes: Array[bool] = []
 		encounter.resolved.connect(func(success: bool, _message: String) -> void:
 			outcomes.append(success)
