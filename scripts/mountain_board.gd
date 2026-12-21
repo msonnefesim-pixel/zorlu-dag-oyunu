@@ -34,9 +34,12 @@ func get_camera_offset() -> float:
 
 func set_camera_row(player_row: int) -> void:
 	var target_row: int = clampi(player_row, 0, BOARD_SIZE - 1)
-	if target_row == camera_row:
-		return
-	animate_camera_to_row(target_row, 0.0)
+	camera_row = target_row
+	var step_y: float = size.y * 0.126
+	var target_offset: float = float(BOARD_SIZE - 1 - target_row) * step_y * 0.45
+	if camera_tween != null and camera_tween.is_running():
+		camera_tween.kill()
+	_set_camera_offset(target_offset)
 
 func animate_camera_to_row(player_row: int, duration: float) -> float:
 	camera_row = clampi(player_row, 0, BOARD_SIZE - 1)
