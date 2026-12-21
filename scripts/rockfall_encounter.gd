@@ -58,7 +58,7 @@ func _build_panel() -> void:
 	var scene := RockfallVisual.new()
 	scene.custom_minimum_size = Vector2(0, 112)
 	scene.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scene.set_scenario(safe_lane * 31 + 7)
+	scene.set_safe_lane(safe_lane)
 	content.add_child(scene)
 
 	var description := Label.new()
