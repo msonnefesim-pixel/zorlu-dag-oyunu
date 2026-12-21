@@ -32,6 +32,12 @@ func set_snow_active(value: bool) -> void:
 func get_camera_offset() -> float:
 	return camera_offset
 
+func set_camera_row(player_row: int) -> void:
+	var target_row: int = clampi(player_row, 0, BOARD_SIZE - 1)
+	if target_row == camera_row:
+		return
+	animate_camera_to_row(target_row, 0.0)
+
 func animate_camera_to_row(player_row: int, duration: float) -> float:
 	camera_row = clampi(player_row, 0, BOARD_SIZE - 1)
 	var step_y: float = size.y * 0.126
