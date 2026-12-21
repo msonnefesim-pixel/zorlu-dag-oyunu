@@ -43,17 +43,24 @@ func _notification(what: int) -> void:
 		_layout_terrain_tiles()
 
 func _layout_terrain_tiles() -> void:
-	var total_width: float = TILE_WIDTH + STEP_X * float(BOARD_SIZE - 1)
-	var total_height: float = TILE_HEIGHT + STEP_Y * float(BOARD_SIZE - 1)
+	# Tahta kullanılabilir alanı ölçer; hücreleri telefon ekranına göre büyütür.
+	var tile_width: float = clampf((size.x - 48.0) / 7.6, 54.0, 116.0)
+	var tile_height: float = clampf((size.y - 24.0) / 7.6, 34.0, 54.0)
+	var step_x: float = tile_width * 1.10
+	var step_y: float = tile_height * 1.10
+	var total_width: float = tile_width + step_x * float(BOARD_SIZE - 1)
+	var total_height: float = tile_height + step_y * float(BOARD_SIZE - 1)
 	var start_x: float = maxf(0.0, (size.x - total_width) * 0.5)
 	var start_y: float = maxf(0.0, (size.y - total_height) * 0.5)
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
-		var stagger: float = 3.0 if row % 2 == 0 else -3.0
+		var stagger: float = tile_height * 0.045 if row % 2 == 0 else -tile_height * 0.045
 		var tile := get_child(i) as Control
-		tile.position = Vector2(start_x + float(col) * STEP_X + stagger, start_y + float(row) * STEP_Y)
-		tile.size = Vector2(TILE_WIDTH, TILE_HEIGHT)
+		tile.position = Vector2(start_x + float(col) * step_x + stagger, start_y + float(row) * step_y)
+		tile.size = Vector2(tile_width, tile_height)
+		tile.custom_minimum_size = Vector2(tile_width, tile_height)
+		tile.add_theme_font_size_override("font_size", int(clampf(tile_height * 0.53, 18.0, 28.0)))
 
 func _draw() -> void:
 	var w: float = size.x
