@@ -937,13 +937,15 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	# The climber first leans away from the wall, reaches upward, then pulls
 	# inward onto the next hold. This keeps the puzzle destination unchanged.
 	var travel: Vector2 = finish - start
-	var lift: float = -maxf(28.0, absf(travel.y) * (0.58 if returning else 0.54))
-	var lateral_sway: float = travel.x * 0.18
+	var lift: float = -maxf(34.0, absf(travel.y) * (0.64 if returning else 0.62))
+	var lateral_sway: float = travel.x * 0.24
 	var control: Vector2 = (start + finish) * 0.5 + Vector2(lateral_sway, lift)
 	climber_tween = create_tween()
 	climber_tween.set_trans(Tween.TRANS_CUBIC)
 	climber_tween.set_ease(Tween.EASE_IN_OUT)
-	var duration: float = 1.12 if returning else 1.02
+	# Give the reach-and-pull movement enough screen time to read as climbing,
+	# rather than a quick hop between two logical puzzle holds.
+	var duration: float = 1.38 if returning else 1.28
 	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish), 0.0, 1.0, duration)
 	climber_tween.finished.connect(Callable(self, "_on_climber_tween_finished").bind(to_index))
 func _update_climber_arc(progress: float, start: Vector2, control: Vector2, finish: Vector2) -> void:
