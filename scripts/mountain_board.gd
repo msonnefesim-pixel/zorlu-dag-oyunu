@@ -277,6 +277,7 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
+	_draw_wind_particles(w, h)
 	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
 	for i in range(11):
 		var tx: float = w * (0.025 + float(i) * 0.094)
@@ -346,3 +347,25 @@ func _draw_snowfall(w: float, h: float) -> void:
 		var y: float = fposmod(float(i) * 43.0 + ambience_time * (speed * 1.35), h)
 		var length: float = 2.0 + float(i % 3) * 1.4
 		draw_line(Vector2(x, y), Vector2(x - 1.8, y + length), Color("#e5f4fb", 0.42 + float(i % 3) * 0.08), 1.0, true)
+
+
+func _draw_wind_particles(w: float, h: float) -> void:
+	# Wind direction and strength shift with the mountain's climate.
+	var wind_strength: float = [18.0, 27.0, 38.0, 52.0][mountain_style]
+	var gust: float = 0.72 + 0.28 * sin(ambience_time * 0.9)
+	var particle_color: Color = Color("#c9a17c", 0.34) if mountain_style == 0 else Color("#b8c7d2", 0.30)
+	if mountain_style == 2:
+		particle_color = Color("#e8f7ff", 0.48)
+	elif mountain_style == 3:
+		particle_color = Color("#a8e6f8", 0.58)
+	for i in range(22):
+		var speed: float = wind_strength * (0.65 + float(i % 5) * 0.16) * gust
+		var travel: float = fposmod(float(i) * 53.0 + ambience_time * speed, w + 36.0)
+		var x: float = travel - 18.0
+		var y: float = fposmod(float(i) * 37.0 + ambience_time * (7.0 + float(i % 4) * 2.0), h)
+		var streak: float = 3.0 + float(i % 4) * (1.4 if mountain_style < 2 else 2.2)
+		var drift: float = -streak * (0.45 + gust * 0.55)
+		if mountain_style == 0:
+			draw_circle(Vector2(x, y), 1.0 + float(i % 2) * 0.45, particle_color)
+		else:
+			draw_line(Vector2(x, y), Vector2(x + drift, y + streak * 0.18), particle_color, 1.0 if mountain_style < 3 else 1.4, true)
