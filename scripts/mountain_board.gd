@@ -485,20 +485,39 @@ func _draw() -> void:
 		Vector2(w * 0.94, h * 0.51), Vector2(w * 0.875, h * 0.69),
 		Vector2(w * 0.92, h * 0.87)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.68), 3.0, true)
-	# A steep central spine climbs toward a sharp, unmistakable summit.
+	# Solid, broad central mountain mass, clearly visible at phone size.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.22, h), Vector2(w * 0.30, h * 0.73),
-		Vector2(w * 0.37, h * 0.51), Vector2(w * 0.43, h * 0.31),
-		Vector2(w * 0.50, h * 0.025), Vector2(w * 0.57, h * 0.25),
-		Vector2(w * 0.68, h * 0.48), Vector2(w * 0.77, h * 0.75),
-		Vector2(w * 0.84, h), Vector2(w * 0.22, h)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.18))
+		Vector2(w * 0.13, h), Vector2(w * 0.22, h * 0.76),
+		Vector2(w * 0.29, h * 0.56), Vector2(w * 0.37, h * 0.34),
+		Vector2(w * 0.45, h * 0.12), Vector2(w * 0.50, h * 0.025),
+		Vector2(w * 0.57, h * 0.22), Vector2(w * 0.66, h * 0.43),
+		Vector2(w * 0.77, h * 0.68), Vector2(w * 0.88, h),
+		Vector2(w * 0.13, h)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.88))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.13, h), Vector2(w * 0.22, h * 0.76),
+		Vector2(w * 0.29, h * 0.56), Vector2(w * 0.37, h * 0.34),
+		Vector2(w * 0.45, h * 0.12), Vector2(w * 0.48, h * 0.23),
+		Vector2(w * 0.39, h * 0.56), Vector2(w * 0.34, h)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.50, h * 0.025), Vector2(w * 0.57, h * 0.22),
+		Vector2(w * 0.66, h * 0.43), Vector2(w * 0.77, h * 0.68),
+		Vector2(w * 0.88, h), Vector2(w * 0.58, h),
+		Vector2(w * 0.59, h * 0.65), Vector2(w * 0.53, h * 0.36)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.50))
 	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.30, h * 0.73), Vector2(w * 0.37, h * 0.51),
-		Vector2(w * 0.43, h * 0.31), Vector2(w * 0.50, h * 0.025),
-		Vector2(w * 0.57, h * 0.25), Vector2(w * 0.68, h * 0.48),
-		Vector2(w * 0.77, h * 0.75)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.82), 3.6, true)
+		Vector2(w * 0.22, h * 0.76), Vector2(w * 0.29, h * 0.56),
+		Vector2(w * 0.37, h * 0.34), Vector2(w * 0.45, h * 0.12),
+		Vector2(w * 0.50, h * 0.025), Vector2(w * 0.57, h * 0.22),
+		Vector2(w * 0.66, h * 0.43), Vector2(w * 0.77, h * 0.68)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.92), 5.0, true)
+	# Deep vertical fracture scars across the huge rock face.
+	for scar in range(4):
+		var scar_x: float = w * (0.30 + float(scar) * 0.12)
+		var scar_y: float = h * (0.42 + float(scar % 2) * 0.12)
+		draw_line(Vector2(scar_x, scar_y), Vector2(scar_x - w * 0.035, scar_y + h * 0.19), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.58), 3.2, true)
+		draw_line(Vector2(scar_x + 2.0, scar_y + 2.0), Vector2(scar_x - w * 0.032, scar_y + h * 0.18), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.4, true)
 	if mountain_style >= 2:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(w * 0.405, h * 0.34), Vector2(w * 0.50, h * 0.025),
