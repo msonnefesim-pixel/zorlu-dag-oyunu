@@ -164,6 +164,29 @@ func _draw() -> void:
 		var length: float = w * (0.035 + float(i % 4) * 0.012)
 		draw_line(Vector2(x, y), Vector2(x + length, y - h * 0.018), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.16), 1.4, true)
 		draw_line(Vector2(x + length * 0.35, y), Vector2(x + length * 0.28, y + h * 0.045), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.40), 2.0, true)
+	# Broad broken shelves cast layered shadows across the cliff face.
+	for shelf in range(6):
+		var shelf_x: float = w * (0.12 + float((shelf * 29) % 72) / 100.0)
+		var shelf_y: float = h * (0.29 + float((shelf * 17) % 58) / 100.0)
+		var shelf_width: float = w * (0.10 + float(shelf % 3) * 0.025)
+		var shelf_points := PackedVector2Array([
+			Vector2(shelf_x, shelf_y),
+			Vector2(shelf_x + shelf_width * 0.22, shelf_y - h * 0.012),
+			Vector2(shelf_x + shelf_width, shelf_y + h * 0.008),
+			Vector2(shelf_x + shelf_width * 0.82, shelf_y + h * 0.035),
+			Vector2(shelf_x + shelf_width * 0.12, shelf_y + h * 0.026)
+		])
+		draw_colored_polygon(shelf_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48))
+		draw_line(Vector2(shelf_x + shelf_width * 0.08, shelf_y), Vector2(shelf_x + shelf_width * 0.78, shelf_y + h * 0.006), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.24), 1.6, true)
+	# Branching fractures break up the large rock planes without marking a route.
+	for crack in range(7):
+		var crack_x: float = w * (0.13 + float((crack * 31) % 75) / 100.0)
+		var crack_y: float = h * (0.27 + float((crack * 19) % 56) / 100.0)
+		var crack_drop: float = h * (0.035 + float(crack % 3) * 0.012)
+		var crack_mid := Vector2(crack_x - w * 0.012, crack_y + crack_drop * 0.48)
+		draw_line(Vector2(crack_x, crack_y), crack_mid, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.52), 1.7, true)
+		draw_line(crack_mid, Vector2(crack_x + w * 0.008, crack_y + crack_drop), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.42), 1.3, true)
+		draw_line(crack_mid, crack_mid + Vector2(-w * 0.018, crack_drop * 0.18), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34), 1.0, true)
 	# Snow shelf near the summit changes with the mountain.
 	if mountain_style >= 2:
 		draw_colored_polygon(PackedVector2Array([
