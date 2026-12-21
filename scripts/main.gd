@@ -140,7 +140,7 @@ func _build_interface() -> void:
 	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
 	header_content.add_child(route_label)
 
-	status_label = _make_label("Dağın eteğindesin. Mayınları sayılarla çöz ve zirveye tırman.", 12)
+	status_label = _make_label("Dağın eteğindesin. Kayalıkları incele ve tırmanışına karar ver.", 12)
 	status_label.add_theme_color_override("font_color", Color("#c8d1d9"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	header_content.add_child(status_label)
@@ -285,7 +285,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	attempt_points = 0
 	game_over = false
 	snake_encounter_completed = false
-	status_label.text = "Yeni rota hazır (%d denemede üretildi). Bir üst sıradaki güvenli kareye tırman." % int(generated["attempts"])
+	status_label.text = "Yeni tırmanış rotası hazır. Kayalıklardaki işaretleri incele ve yüksel."
 	mode_button.text = "Bayrak: Kapalı"
 	_apply_flag_mode_style()
 	_refresh_header()
@@ -329,20 +329,20 @@ func _on_tile_pressed(index: int) -> void:
 
 	if revealed[index]:
 		if mines[index]:
-			status_label.text = "Bu mayın zaten patladı; aynı kareden tekrar can kaybedemezsin."
+			status_label.text = "Bu patlayıcı tuzak zaten etkisiz hale geldi."
 			return
 		if not flag_mode and _is_adjacent(player_index, index):
 			var previous_player_index: int = player_index
 			player_index = index
 			_animate_climber_move(previous_player_index, player_index)
 			_mark_explored_around_player()
-			status_label.text = "Açık güvenli zeminde ilerledin."
+			status_label.text = "Kayaya tutundun ve bir basamak yükseldin."
 			_refresh_board()
 			_save_progress()
 		return
 
 	if not explored[index]:
-		status_label.text = "Sislerin ardındaki kareleri henüz göremiyorsun. Yaklaşman gerekiyor."
+		status_label.text = "Yoğun sisin ardındaki kayalıklara henüz ulaşamıyorsun."
 		return
 
 	if flag_mode:
@@ -365,7 +365,7 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if not _is_adjacent(player_index, index):
-		status_label.text = "Yalnızca bir üst sıradaki komşu kareye tırmanabilirsin."
+		status_label.text = "Yalnızca erişebildiğin üst kaya çıkıntısına tutunabilirsin."
 		_play_route_block_feedback()
 		return
 
@@ -394,7 +394,7 @@ func _on_tile_pressed(index: int) -> void:
 			status_label.text = "Canların tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
 			_play_checkpoint_return_feedback()
 		else:
-			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
+			status_label.text = "Gizli patlayıcı tuzak! Bir can kaybettin."
 	else:
 		if _should_trigger_snake_encounter(index):
 			_show_snake_encounter(index)
@@ -420,7 +420,7 @@ func _on_tile_pressed(index: int) -> void:
 				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
 			_play_summit_celebration()
 		else:
-			status_label.text = "Güvenli adım."
+			status_label.text = "Sağlam bir tutamak buldun. Tırmanış sürüyor."
 			_play_step_celebration(clue)
 
 	_refresh_header()

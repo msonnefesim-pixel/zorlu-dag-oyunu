@@ -1,13 +1,11 @@
 extends Control
 
 const BOARD_SIZE: int = 7
-const TILE_WIDTH: float = 56.0
-const TILE_HEIGHT: float = 46.0
-const STEP_X: float = 60.0
-const STEP_Y: float = 50.0
 
 var ambience_time: float = 0.0
 var mountain_style: int = 0
+var redraw_accumulator: float = 0.0
+const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 20.0
 
 func set_mountain_style(style: int) -> void:
 	mountain_style = clampi(style, 0, 3)
@@ -16,15 +14,13 @@ func set_mountain_style(style: int) -> void:
 func _palette() -> Dictionary:
 	match mountain_style:
 		0:
-			return {"base": Color("#3a3030"), "face": Color("#a35e48", 0.28), "shadow": Color("#1b1518", 0.48), "glow": Color("#d47b59", 0.08), "snow": Color("#d7c4b0", 0.26), "cloud": Color(0.86, 0.72, 0.65, 0.055), "ridge": Color("#c18a70", 0.18), "rock": Color("#c18a70", 0.24)}
+			return {"rock": Color("#6f5147"), "face": Color("#9c6b56"), "shadow": Color("#171d25"), "ridge": Color("#c28b70"), "snow": Color("#d6c7bb"), "fog": Color("#b7c3cb")}
 		1:
-			return {"base": Color("#26313c"), "face": Color("#8494a5", 0.24), "shadow": Color("#0c141e", 0.55), "glow": Color("#9aaec5", 0.07), "snow": Color("#cbd7e1", 0.22), "cloud": Color(0.72, 0.80, 0.89, 0.055), "ridge": Color("#9baaba", 0.17), "rock": Color("#8c9aaa", 0.22)}
+			return {"rock": Color("#46515e"), "face": Color("#7c8794"), "shadow": Color("#101923"), "ridge": Color("#aeb9c3"), "snow": Color("#d5e0e8"), "fog": Color("#c3d0d9")}
 		2:
-			return {"base": Color("#405767"), "face": Color("#c5e0eb", 0.30), "shadow": Color("#172b3b", 0.42), "glow": Color("#c4efff", 0.11), "snow": Color("#f0fbff", 0.62), "cloud": Color(0.86, 0.94, 1.0, 0.075), "ridge": Color("#d9f2fb", 0.24), "rock": Color("#d7edf5", 0.32)}
+			return {"rock": Color("#627c8b"), "face": Color("#9ebbc8"), "shadow": Color("#172b3b"), "ridge": Color("#d7edf5"), "snow": Color("#f1fbff"), "fog": Color("#dcecf2")}
 		_:
-			return {"base": Color("#203f52"), "face": Color("#82c6df", 0.28), "shadow": Color("#071b2b", 0.58), "glow": Color("#71d5f5", 0.12), "snow": Color("#e3faff", 0.72), "cloud": Color(0.66, 0.88, 1.0, 0.08), "ridge": Color("#a8e6f8", 0.24), "rock": Color("#8bd4ed", 0.34)}
-var redraw_accumulator: float = 0.0
-const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 15.0
+			return {"rock": Color("#34566b"), "face": Color("#77b5cd"), "shadow": Color("#071b2b"), "ridge": Color("#a8e6f8"), "snow": Color("#e8faff"), "fog": Color("#c8e9f4")}
 
 func _ready() -> void:
 	clip_contents = false
@@ -43,114 +39,102 @@ func _notification(what: int) -> void:
 		_layout_terrain_tiles()
 
 func _layout_terrain_tiles() -> void:
-	# Her sıra dağ yamacında farklı bir kaya rafına oturur; düz satranç tahtası görünümü kırılır.
-	var tile_width: float = clampf((size.x - 72.0) / 8.1, 48.0, 108.0)
-	var tile_height: float = clampf((size.y - 20.0) / 7.35, 27.0, 48.0)
-	var step_x: float = tile_width * 1.06
-	var step_y: float = tile_height * 1.10
-	var row_sway: float = tile_width * 0.34
-	var total_width: float = tile_width + step_x * float(BOARD_SIZE - 1) + row_sway * 2.0
-	var total_height: float = tile_height + step_y * float(BOARD_SIZE - 1)
-	var start_x: float = maxf(0.0, (size.x - total_width) * 0.5 + row_sway)
-	var start_y: float = maxf(0.0, (size.y - total_height) * 0.5)
+	var base_w: float = clampf(size.x * 0.083, 42.0, 76.0)
+	var base_h: float = clampf(size.y * 0.125, 32.0, 48.0)
+	var step_x: float = size.x * 0.122
+	var step_y: float = size.y * 0.126
+	var center_x: float = size.x * 0.5
+	var start_y: float = size.y * 0.105
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
-		var sway: float = sin(float(row) * PI * 0.5) * row_sway
-		var rise: float = sin(float(col) * 0.72 + float(row) * 0.38) * tile_height * 0.035
+		var wave: float = sin(float(row) * 1.17) * size.x * 0.026
+		var sway: float = sin(float(col) * 1.31 + float(row) * 0.83) * size.x * 0.012
+		var jitter_x: float = sin(float(i) * 2.41) * base_w * 0.13
+		var jitter_y: float = cos(float(i) * 1.73) * base_h * 0.12
+		var scale_factor: float = 0.84 + float((i * 7 + row * 3) % 9) * 0.035
 		var tile := get_child(i) as Control
-		tile.position = Vector2(start_x + float(col) * step_x + sway, start_y + float(row) * step_y + rise)
-		tile.size = Vector2(tile_width, tile_height)
-		tile.custom_minimum_size = Vector2(tile_width, tile_height)
-		tile.add_theme_font_size_override("font_size", int(clampf(tile_height * 0.60, 18.0, 27.0)))
+		var tile_w: float = base_w * scale_factor
+		var tile_h: float = base_h * (0.88 + float((i * 5) % 5) * 0.055)
+		var x: float = center_x + (float(col) - 3.0) * step_x + wave + sway + jitter_x
+		var y: float = start_y + float(row) * step_y + jitter_y
+		tile.position = Vector2(x - tile_w * 0.5, y - tile_h * 0.5)
+		tile.size = Vector2(tile_w, tile_h)
+		tile.custom_minimum_size = Vector2(tile_w, tile_h)
+		tile.add_theme_font_size_override("font_size", int(clampf(tile_h * 0.55, 15.0, 25.0)))
 
 func _draw() -> void:
 	var w: float = size.x
 	var h: float = size.y
-	var palette := _palette()
 	if w < 20.0 or h < 20.0:
 		return
-	# Taşların arkasında yükselen, katmanlı dağ yamacı.
-	var mountain := PackedVector2Array([
-		Vector2(w * 0.04, h * 0.94),
-		Vector2(w * 0.13, h * 0.76),
-		Vector2(w * 0.22, h * 0.70),
-		Vector2(w * 0.31, h * 0.48),
-		Vector2(w * 0.43, h * 0.39),
-		Vector2(w * 0.51, h * 0.12),
-		Vector2(w * 0.59, h * 0.38),
-		Vector2(w * 0.72, h * 0.50),
-		Vector2(w * 0.81, h * 0.72),
-		Vector2(w * 0.96, h * 0.94)
+	var p := _palette()
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#101923"))
+	# Distant mountain range and a deep valley establish a wide outdoor scene.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.36), Vector2(w * 0.12, h * 0.13), Vector2(w * 0.25, h * 0.31),
+		Vector2(w * 0.39, h * 0.08), Vector2(w * 0.56, h * 0.32), Vector2(w * 0.73, h * 0.11),
+		Vector2(w, h * 0.35), Vector2(w, h), Vector2(0, h)
+	]), Color("#263746"))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.56), Vector2(w * 0.17, h * 0.34), Vector2(w * 0.31, h * 0.49),
+		Vector2(w * 0.47, h * 0.25), Vector2(w * 0.66, h * 0.51), Vector2(w * 0.83, h * 0.29),
+		Vector2(w, h * 0.53), Vector2(w, h), Vector2(0, h)
+	]), Color("#1b2a36"))
+	# The foreground is a single towering cliff face, not a flat board.
+	var cliff := PackedVector2Array([
+		Vector2(w * 0.06, h), Vector2(w * 0.13, h * 0.79), Vector2(w * 0.09, h * 0.64),
+		Vector2(w * 0.22, h * 0.49), Vector2(w * 0.20, h * 0.34), Vector2(w * 0.37, h * 0.22),
+		Vector2(w * 0.47, h * 0.04), Vector2(w * 0.57, h * 0.20), Vector2(w * 0.75, h * 0.29),
+		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h)
 	])
-	draw_colored_polygon(mountain, Color(palette["base"].r, palette["base"].g, palette["base"].b, 0.92))
-	# Sol ve sağ yamaç yüzleri, yükselti hissi verir.
+	draw_colored_polygon(cliff, p["rock"])
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.04, h * 0.94), Vector2(w * 0.31, h * 0.48),
-		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.40, h * 0.76),
-		Vector2(w * 0.22, h * 0.91)
-	]), palette["face"])
-	# Zirve kayasi: ust siradaki taslarin arkasinda kalan karli tepe isigi.
-	var summit_center := Vector2(w * 0.51, h * 0.14)
-	draw_circle(summit_center, minf(w, h) * 0.105, palette["glow"])
-	draw_circle(summit_center, minf(w, h) * 0.072, Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.075))
+		Vector2(w * 0.06, h), Vector2(w * 0.13, h * 0.79), Vector2(w * 0.09, h * 0.64),
+		Vector2(w * 0.31, h * 0.50), Vector2(w * 0.44, h * 0.28), Vector2(w * 0.48, h * 0.05),
+		Vector2(w * 0.51, h * 0.46), Vector2(w * 0.40, h * 0.72), Vector2(w * 0.43, h)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.435, h * 0.285), Vector2(w * 0.485, h * 0.105),
-		Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105),
-		Vector2(w * 0.59, h * 0.30), Vector2(w * 0.535, h * 0.255),
-		Vector2(w * 0.49, h * 0.275)
-	]), palette["snow"])
-	draw_line(Vector2(w * 0.485, h * 0.105), Vector2(w * 0.515, h * 0.155), Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.48), 1.4, true)
-	draw_line(Vector2(w * 0.515, h * 0.155), Vector2(w * 0.548, h * 0.105), Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.38), 1.2, true)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.51, h * 0.12), Vector2(w * 0.72, h * 0.50),
-		Vector2(w * 0.96, h * 0.94), Vector2(w * 0.70, h * 0.82),
-		Vector2(w * 0.58, h * 0.54)
-	]), palette["shadow"])
-	# Yamaç boyunca ağır ağır kayan ince sis bulutları; oyun alanına derinlik katar.
-	for cloud_index in range(3):
-		var cloud_y: float = h * (0.31 + float(cloud_index) * 0.19)
-		var cloud_width: float = w * (0.17 + float(cloud_index % 2) * 0.06)
-		var travel: float = fposmod(ambience_time * (7.0 + float(cloud_index) * 2.2) + float(cloud_index) * w * 0.39, w + cloud_width * 2.0)
-		var cloud_x: float = travel - cloud_width
-		var cloud_alpha: float = 0.055 if cloud_index == 1 else 0.038
-		for puff in range(5):
-			var puff_x: float = cloud_x + float(puff) * cloud_width * 0.19
-			var puff_y: float = cloud_y + sin(ambience_time * 0.42 + float(puff) * 0.8 + float(cloud_index)) * 2.5
-			draw_circle(Vector2(puff_x, puff_y), 5.0 + float(puff % 3) * 2.0, Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, cloud_alpha))
-	# Uzak yamaçta rüzgârın taşıdığı ince sis çizgileri.
-	for streak in range(4):
-		var streak_y: float = h * (0.27 + float(streak) * 0.14)
-		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
-		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, 0.10), 1.2, true)
-	# Her sıra, uçurum yüzüne oyulmuş ayrı ve kırık bir kaya rafı gibi görünür.
-	for row in range(BOARD_SIZE):
-		var y: float = h * 0.16 + float(row) * h * 0.112
-		var inset: float = 0.075 + float(abs(3 - row)) * 0.016
-		var wave: float = sin(float(row) * 1.7) * w * 0.018
-		var left_x: float = w * inset + wave
-		var right_x: float = w * (1.0 - inset) + wave * 0.45
-		var shelf := PackedVector2Array([
-			Vector2(left_x, y + 7.0), Vector2(left_x + w * 0.12, y + 2.0),
-			Vector2(w * 0.39 + wave, y + 5.0), Vector2(w * 0.55 + wave * 0.3, y - 2.0),
-			Vector2(right_x, y + 1.0), Vector2(right_x - w * 0.035, y + 13.0),
-			Vector2(w * 0.60 + wave, y + 18.0), Vector2(left_x + w * 0.04, y + 16.0)
-		])
-		draw_colored_polygon(shelf, Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.62))
-		draw_polyline(PackedVector2Array([
-			Vector2(left_x, y + 7.0), Vector2(left_x + w * 0.12, y + 2.0),
-			Vector2(w * 0.39 + wave, y + 5.0), Vector2(w * 0.55 + wave * 0.3, y - 2.0),
-			Vector2(right_x, y + 1.0)
-		]), palette["ridge"], 2.8, true)
-		# Rafın altındaki dikey yarıklar, yükseklik ve derinlik hissini artırır.
-		for crack in range(3):
-			var crack_x: float = left_x + w * (0.20 + float(crack) * 0.22) + wave * 0.25
-			draw_line(Vector2(crack_x, y + 13.0), Vector2(crack_x - w * 0.012, y + 25.0 + float((row + crack) % 3) * 4.0), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.52), 2.0, true)
-	# Yamaçtaki küçük kaya çıkıntıları.
-	for i in range(10):
-		var x: float = w * (0.08 + float((i * 29) % 83) / 100.0)
-		var y: float = h * (0.20 + float((i * 17) % 67) / 100.0)
+		Vector2(w * 0.48, h * 0.05), Vector2(w * 0.57, h * 0.20), Vector2(w * 0.75, h * 0.29),
+		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h),
+		Vector2(w * 0.67, h), Vector2(w * 0.63, h * 0.61), Vector2(w * 0.56, h * 0.39)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+	# Broken strata, deep fissures and loose rock give the wall scale.
+	for i in range(15):
+		var x: float = w * (0.06 + float((i * 37) % 88) / 100.0)
+		var y: float = h * (0.18 + float((i * 23) % 73) / 100.0)
+		var length: float = w * (0.035 + float(i % 4) * 0.012)
+		draw_line(Vector2(x, y), Vector2(x + length, y - h * 0.018), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.16), 1.4, true)
+		draw_line(Vector2(x + length * 0.35, y), Vector2(x + length * 0.28, y + h * 0.045), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.40), 2.0, true)
+	# Snow shelf near the summit changes with the mountain.
+	if mountain_style >= 2:
 		draw_colored_polygon(PackedVector2Array([
-			Vector2(x, y + 3.0), Vector2(x + 5.0, y - 2.0),
-			Vector2(x + 10.0, y + 2.0), Vector2(x + 4.0, y + 5.0)
-		]), palette["rock"])
+			Vector2(w * 0.36, h * 0.26), Vector2(w * 0.46, h * 0.07), Vector2(w * 0.49, h * 0.13),
+			Vector2(w * 0.54, h * 0.08), Vector2(w * 0.63, h * 0.27), Vector2(w * 0.54, h * 0.23),
+			Vector2(w * 0.47, h * 0.29)
+		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
+	# Climbing ropes hang naturally from anchors; they are environmental, not a suggested route.
+	for rope in range(3):
+		var anchor_x: float = w * (0.18 + float(rope) * 0.31)
+		var anchor_y: float = h * (0.23 + float(rope % 2) * 0.17)
+		var rope_end := Vector2(anchor_x + w * 0.035, h * 0.94)
+		draw_line(Vector2(anchor_x, anchor_y), rope_end, Color("#161b20", 0.85), 3.2, true)
+		draw_line(Vector2(anchor_x - 1.0, anchor_y), rope_end + Vector2(-1.0, 0), Color("#c5a17d", 0.72), 1.1, true)
+	# Slow cloud banks drift across the open valley.
+	for cloud in range(3):
+		var cloud_w: float = w * 0.22
+		var travel: float = fposmod(ambience_time * (5.0 + float(cloud) * 2.0) + float(cloud) * w * 0.37, w + cloud_w * 2.0)
+		var cloud_x: float = travel - cloud_w
+		var cloud_y: float = h * (0.31 + float(cloud % 2) * 0.20)
+		for puff in range(5):
+			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.18, cloud_y + sin(ambience_time * 0.6 + float(puff)) * 2.0), 7.0 + float(puff % 2) * 3.0, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.08))
+	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
+	for i in range(11):
+		var tx: float = w * (0.025 + float(i) * 0.094)
+		var ty: float = h * (0.91 + float(i % 3) * 0.025)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx, ty), Vector2(tx - 7, ty + 18), Vector2(tx + 7, ty + 18)
+		]), Color("#14251f", 0.92))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9, ty + 23)
+		]), Color("#1b3028", 0.95))
