@@ -2,6 +2,11 @@ extends Control
 
 signal resolved(success: bool, message: String)
 
+var danger_lane: int = 2
+
+func set_scenario(seed_value: int) -> void:
+	danger_lane = abs(seed_value * 19 + 5) % 3
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -51,22 +56,23 @@ func _build_panel() -> void:
 	content.add_child(title)
 
 	var serpent := SnakeVisual.new()
+	serpent.set_danger_lane(danger_lane)
 	serpent.custom_minimum_size = Vector2(0, 94)
 	serpent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(serpent)
 
 	var description := Label.new()
-	description.text = "Dev yılan dar geçidi kapatmış. Başının hareketini, çevredeki kaya çıkıntılarını ve halatının tutunabileceği yerleri incele. Hangi karar seni kurtaracak?"
+	description.text = "Yılanın başı bir geçide dönmüş. Gövdesinin hareketini izle; üç tırmanış seçeneğinden birini seç."
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.add_theme_font_size_override("font_size", 15)
 	description.add_theme_color_override("font_color", Color("#e2e8ed"))
 	content.add_child(description)
 
-	_add_choice(content, "1  •  Yanından hızla koş", false, "Yılan ani hareketini fark etti! Saldırıdan son anda kaçtın ama bir can kaybettin.")
-	_add_choice(content, "2  •  Başını izle, sağ yarıktan geç", true, "Yılan diğer tarafa dönerken yarıktan geçtin. Soğukkanlı kararın seni kurtardı!")
-	_add_choice(content, "3  •  Halatı çatlak kayaya bağla", false, "Çatlak kaya tutunmadı. Sertçe geri çekildin ve bir can kaybettin.")
+	_add_choice(content, "SOL KAYA YARIĞI", 0)
+	_add_choice(content, "ORTA HALAT HATTI", 1)
+	_add_choice(content, "SAĞ KAYA ÇIKINTISI", 2)
 
-func _add_choice(parent: VBoxContainer, caption: String, success: bool, outcome: String) -> void:
+func _add_choice(parent: VBoxContainer, caption: String, lane: int) -> void:
 	var choice := Button.new()
 	choice.text = caption
 	choice.custom_minimum_size = Vector2(0, 52)
@@ -83,9 +89,11 @@ func _add_choice(parent: VBoxContainer, caption: String, success: bool, outcome:
 	var hover := normal.duplicate() as StyleBoxFlat
 	hover.bg_color = Color("#71313b")
 	choice.add_theme_stylebox_override("hover", hover)
-	choice.pressed.connect(_choose.bind(success, outcome))
+	choice.pressed.connect(_choose.bind(lane))
 	parent.add_child(choice)
 
-func _choose(success: bool, outcome: String) -> void:
+func _choose(lane: int) -> void:
+	var success: bool = lane != danger_lane
+	var outcome: String = "Yılanın saldırdığı geçitten uzak durdun ve kayalara tutunarak geçtin!" if success else "Yılan seçtiğin geçide saldırdı. Bir can kaybettin."
 	resolved.emit(success, outcome)
 	queue_free()
