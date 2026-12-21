@@ -934,24 +934,30 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	climber_actor.position = _climber_top_left(start)
 	climber_actor.visible = true
 	climber_actor.call("set_climbing", true)
-	# Give each grid move a longer, flowing rock-to-rock climbing arc.
-	var lift: float = -maxf(22.0, absf(finish.y - start.y) * (0.46 if returning else 0.42))
-	var lateral_sway: float = (finish.x - start.x) * 0.12
+	# The climber first leans away from the wall, reaches upward, then pulls
+	# inward onto the next hold. This keeps the puzzle destination unchanged.
+	var travel: Vector2 = finish - start
+	var lift: float = -maxf(28.0, absf(travel.y) * (0.58 if returning else 0.54))
+	var lateral_sway: float = travel.x * 0.18
 	var control: Vector2 = (start + finish) * 0.5 + Vector2(lateral_sway, lift)
 	climber_tween = create_tween()
 	climber_tween.set_trans(Tween.TRANS_CUBIC)
 	climber_tween.set_ease(Tween.EASE_IN_OUT)
-	var duration: float = 1.05 if returning else 0.92
+	var duration: float = 1.12 if returning else 1.02
 	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish), 0.0, 1.0, duration)
 	climber_tween.finished.connect(Callable(self, "_on_climber_tween_finished").bind(to_index))
-
 func _update_climber_arc(progress: float, start: Vector2, control: Vector2, finish: Vector2) -> void:
 	if climber_actor == null:
 		return
 	var inverse: float = 1.0 - progress
 	var center: Vector2 = inverse * inverse * start + 2.0 * inverse * progress * control + progress * progress * finish
+	# A small outward swing and inward pull make the body feel attached to a wall.
+	var travel: Vector2 = finish - start
+	var grip_sway: float = sin(progress * PI) * sin(progress * TAU) * minf(12.0, absf(travel.x) * 0.16 + 5.0)
+	var wall_clearance: float = sin(progress * PI) * 5.0
+	center += Vector2(grip_sway, -wall_clearance)
 	climber_actor.position = _climber_top_left(center)
-	climber_actor.rotation = sin(progress * PI) * 0.08
+	climber_actor.rotation = sin(progress * PI) * 0.11 - grip_sway * 0.002
 
 func _on_climber_tween_finished(target_index: int) -> void:
 	climber_tween = null
