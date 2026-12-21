@@ -142,6 +142,28 @@ func _draw() -> void:
 		draw_colored_polygon(lip_face, terrain_color.lightened(0.12))
 		draw_line(hold + Vector2(-hold_width * 0.68, -h * 0.052), hold + Vector2(hold_width * 0.62, -h * 0.046), hold_tint, 1.8, true)
 		draw_line(hold + Vector2(-hold_width * 0.52, h * 0.027), hold + Vector2(hold_width * 0.55, h * 0.027), dark, 1.0, true)
+		# Snow or frost clings to the upper lip of exposed handholds in cold zones.
+		if mountain_style >= 2:
+			var frost_alpha: float = 0.54 if mountain_style == 2 else 0.78
+			draw_colored_polygon(PackedVector2Array([
+				hold + Vector2(-hold_width * 0.82, -h * 0.004),
+				hold + Vector2(-hold_width * 0.58, -h * 0.055),
+				hold + Vector2(hold_width * 0.48, -h * 0.049),
+				hold + Vector2(hold_width * 0.90, h * 0.004),
+				hold + Vector2(hold_width * 0.34, h * 0.012)
+			]), Color("#eaf8ff", frost_alpha))
+			draw_line(hold + Vector2(-hold_width * 0.48, -h * 0.044), hold + Vector2(hold_width * 0.44, -h * 0.039), Color("#ffffff", frost_alpha * 0.72), 1.0, true)
+			if mountain_style == 3 and hold_index != 1:
+				var icicle_x: float = hold.x + hold_width * (0.52 if hold_index == 0 else -0.52)
+				draw_colored_polygon(PackedVector2Array([
+					Vector2(icicle_x - 1.2, hold.y + h * 0.045),
+					Vector2(icicle_x + 1.2, hold.y + h * 0.045),
+					Vector2(icicle_x, hold.y + h * 0.095)
+				]), Color("#a8e6f8", 0.72))
+		else:
+			# Small lichen cushions grow in sheltered seams on warmer rock.
+			var lichen_x: float = hold.x + (-hold_width * 0.58 if hold_index % 2 == 0 else hold_width * 0.48)
+			draw_circle(Vector2(lichen_x, hold.y - h * 0.032), 1.5, Color("#8b9869", 0.52 if mountain_style == 0 else 0.30))
 	# Natural cracks and mineral flecks; no tile borders or square-cell styling.
 	draw_line(Vector2(w * 0.36, h * 0.37), Vector2(w * 0.47, h * 0.53), dark, 1.2, true)
 	draw_line(Vector2(w * 0.47, h * 0.53), Vector2(w * 0.41, h * 0.69), dark, 1.0, true)
