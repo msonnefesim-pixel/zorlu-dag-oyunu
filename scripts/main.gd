@@ -389,6 +389,7 @@ func _on_tile_pressed(index: int) -> void:
 	if mines[index]:
 		revealed[index] = true
 		_play_trap_blast(index)
+		_play_climber_hit_reaction()
 		if player_index >= 0 and player_index < climber_markers.size():
 			climber_markers[player_index].call("play_hit_effect")
 		lives -= 1
@@ -466,6 +467,7 @@ func _on_rockfall_encounter_resolved(success: bool, outcome: String, target_inde
 		else:
 			_play_step_celebration(_count_neighbour_mines(target_index))
 	else:
+		_play_climber_hit_reaction()
 		lives -= 1
 		_play_life_loss_feedback()
 		if lives <= 0:
@@ -522,6 +524,10 @@ func _on_snake_encounter_resolved(success: bool, outcome: String, target_index: 
 	_refresh_header()
 	_refresh_board()
 	_save_progress()
+
+func _play_climber_hit_reaction() -> void:
+	if climber_actor != null and is_instance_valid(climber_actor):
+		climber_actor.call("play_hit_reaction")
 
 func _play_trap_blast(index: int) -> void:
 	if index < 0 or index >= tile_buttons.size():
