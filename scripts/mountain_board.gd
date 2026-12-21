@@ -98,15 +98,17 @@ func _layout_terrain_tiles() -> void:
 	var start_y: float = size.y * 0.075
 	# The route is now a narrow chain of real footholds on the exposed face;
 	# more of the mountain and both drop-offs remain visible around it.
-	var horizontal_span: float = size.x * 0.61
+	var horizontal_span: float = size.x * 0.68
 	var vertical_span: float = size.y * 0.84
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
+		# Kareler artik cetvel gibi siralanmaz: dag yuzeyindeki dogal cikintilara
+		# dagilmis tutamaklar gibi saga-sola kirilarak ilerler.
 		var row_phase: float = float(row) * 1.13
 		var col_phase: float = float(col) * 1.47 + row_phase
-		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.035
-		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.018
+		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.075
+		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.035
 		var x_ratio: float = (float(col) - 3.0) / 3.0
 		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
 		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break
@@ -149,11 +151,27 @@ func _draw() -> void:
 		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h)
 	])
 	draw_colored_polygon(cliff, p["rock"])
+	# Genis on kaya duzlemi: zirveden ekranin altina kadar uzanan, tek bir
+	# ince kontur yerine agir ve katmanli dag govdesi hissi veren ana yuzey.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.06, h), Vector2(w * 0.13, h * 0.79), Vector2(w * 0.09, h * 0.64),
-		Vector2(w * 0.31, h * 0.50), Vector2(w * 0.44, h * 0.28), Vector2(w * 0.48, h * 0.05),
-		Vector2(w * 0.51, h * 0.46), Vector2(w * 0.40, h * 0.72), Vector2(w * 0.43, h)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
+		Vector2(w * 0.10, h), Vector2(w * 0.17, h * 0.76), Vector2(w * 0.13, h * 0.60),
+		Vector2(w * 0.27, h * 0.43), Vector2(w * 0.36, h * 0.30), Vector2(w * 0.47, h * 0.055),
+		Vector2(w * 0.56, h * 0.23), Vector2(w * 0.72, h * 0.34), Vector2(w * 0.83, h * 0.57),
+		Vector2(w * 0.91, h * 0.78), Vector2(w * 0.94, h), Vector2(w * 0.61, h),
+		Vector2(w * 0.57, h * 0.72), Vector2(w * 0.50, h * 0.48), Vector2(w * 0.41, h * 0.70),
+		Vector2(w * 0.43, h)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.43))
+	# Buyuk kaya omuzlari ve derin yariklar, dag yuzeyini bolumlere ayirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.12, h * 0.56), Vector2(w * 0.28, h * 0.42), Vector2(w * 0.39, h * 0.47),
+		Vector2(w * 0.31, h * 0.55), Vector2(w * 0.18, h * 0.66)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.22))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.60, h * 0.37), Vector2(w * 0.77, h * 0.43), Vector2(w * 0.88, h * 0.59),
+		Vector2(w * 0.75, h * 0.55), Vector2(w * 0.66, h * 0.48)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.20))
+	draw_line(Vector2(w * 0.34, h * 0.48), Vector2(w * 0.28, h * 0.82), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72), w * 0.018, true)
+	draw_line(Vector2(w * 0.68, h * 0.49), Vector2(w * 0.77, h * 0.88), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68), w * 0.022, true)
 	# Massive side buttresses frame the playable cliff and make the wall feel taller.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(0, h * 0.18), Vector2(w * 0.075, h * 0.11), Vector2(w * 0.145, h * 0.30),
