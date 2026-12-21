@@ -5,6 +5,7 @@ const BOARD_SIZE: int = 7
 var ambience_time: float = 0.0
 var mountain_style: int = 0
 var snake_active: bool = false
+var rockfall_active: bool = false
 var redraw_accumulator: float = 0.0
 const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 20.0
 
@@ -14,6 +15,10 @@ func set_mountain_style(style: int) -> void:
 
 func set_snake_active(value: bool) -> void:
 	snake_active = value
+	queue_redraw()
+
+func set_rockfall_active(value: bool) -> void:
+	rockfall_active = value
 	queue_redraw()
 
 func _palette() -> Dictionary:
@@ -135,6 +140,8 @@ func _draw() -> void:
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.18, cloud_y + sin(ambience_time * 0.6 + float(puff)) * 2.0), 7.0 + float(puff % 2) * 3.0, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.08))
 	if snake_active:
 		_draw_cliff_serpent(w, h)
+	if rockfall_active:
+		_draw_rockfall_ambience(w, h)
 	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
 	for i in range(11):
 		var tx: float = w * (0.025 + float(i) * 0.094)
@@ -179,3 +186,18 @@ func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 		var angle: float = TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
 	draw_colored_polygon(points, color)
+
+func _draw_rockfall_ambience(w: float, h: float) -> void:
+	for i in range(3):
+		var phase: float = fposmod(ambience_time * (0.72 + float(i) * 0.13) + float(i) * 1.25, 4.2) / 4.2
+		var side: float = -1.0 if i % 2 == 0 else 1.0
+		var x: float = w * (0.07 if side < 0.0 else 0.93) + sin(ambience_time * 1.4 + float(i)) * w * 0.012
+		var y: float = h * (0.18 + phase * 0.74)
+		var center := Vector2(x, y)
+		draw_line(center + Vector2(-side * 5.0, -18.0), center + Vector2(-side * 2.0, -4.0), Color("#c9b4a1", 0.28), 2.0, true)
+		draw_circle(center + Vector2(2.0, 3.0), 8.5, Color("#0b1118", 0.55))
+		draw_circle(center, 7.0, Color("#77736e", 0.86))
+		draw_arc(center + Vector2(-1.0, -1.0), 5.0, 0.4, 2.5, 10, Color("#c0b4a7", 0.55), 1.2, true)
+		for fragment in range(3):
+			var dust := center + Vector2(float(fragment - 1) * 9.0, 12.0 + float(fragment) * 4.0)
+			draw_circle(dust, 1.4, Color("#c1a38a", 0.42))

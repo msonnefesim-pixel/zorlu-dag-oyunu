@@ -151,6 +151,7 @@ func _build_interface() -> void:
 	board_grid = MountainBoard.new()
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	board_grid.call("set_snake_active", [4, 14, 24, 34].has(current_level_id))
+	board_grid.call("set_rockfall_active", [1, 11, 21, 31].has(current_level_id))
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board_grid.custom_minimum_size = Vector2(0, 270)
