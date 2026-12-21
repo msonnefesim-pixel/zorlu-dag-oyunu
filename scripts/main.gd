@@ -726,7 +726,7 @@ func _refresh_board() -> void:
 			# Oyuncunun bulunduğu kare de standart komşu mayın sayısını
 			# göstermeli; çözücü ile oyuncunun gördüğü bilgiler aynı olmalı.
 			tile.text = clue
-			climber_markers[i].visible = i == player_index
+			climber_markers[i].visible = false
 			camp_markers[i].visible = camp_indices.has(i) and i != player_index
 			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.modulate = Color("#9aa5ae")
