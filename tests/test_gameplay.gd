@@ -101,6 +101,11 @@ func _run_gameplay_checks() -> void:
 	assert(hold_after_camera > hold_before_camera, "Dağcı yükseldikçe kamera dünyayı aşağı kaydırmalı.")
 	cliff_scene.call("set_camera_row", camera_test_row)
 	assert(game.get("climber_actor").size.x >= 58.0 and game.get("climber_actor").size.y >= 72.0, "Dağcı telefon ekranında daha büyük ve okunaklı görünmeli.")
+	var hit_actor: Control = game.get("climber_actor")
+	hit_actor.call("play_hit_reaction")
+	assert(float(hit_actor.get("hit_recoil")) > 0.0, "Tehlike çarpışmasında dağcı geri tepki animasyonu başlatmalı.")
+	await process_frame
+	assert(float(hit_actor.get("hit_recoil")) < 1.0, "Geri tepki animasyonu zamanla sönümlenmeli.")
 	var climber: Control = game.get("climber_actor")
 	climber.call("set_climbing", true)
 	var climb_animation_before: float = float(climber.get("animation_time"))

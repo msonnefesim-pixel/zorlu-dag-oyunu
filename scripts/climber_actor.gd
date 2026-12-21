@@ -2,6 +2,7 @@ extends Control
 
 var climbing: bool = false
 var animation_time: float = 0.0
+var hit_recoil: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -14,13 +15,21 @@ func set_climbing(value: bool) -> void:
 	climbing = value
 	queue_redraw()
 
+func play_hit_reaction() -> void:
+	hit_recoil = 1.0
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	animation_time += delta * (8.5 if climbing else 1.8)
+	hit_recoil = maxf(0.0, hit_recoil - delta * 2.8)
+	rotation = sin(animation_time * 7.0) * hit_recoil * 0.08
 	queue_redraw()
 
 func _draw() -> void:
 	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.92, 1.38)
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
+	center.x -= sin(animation_time * 7.0) * hit_recoil * 2.8
+	center.y += hit_recoil * 2.4
 	var motion_strength: float = 1.0 if climbing else 0.18
 	var climb_phase: float = sin(animation_time)
 	var left_reach: float = maxf(0.0, climb_phase) * 10.0 * motion_strength * s
