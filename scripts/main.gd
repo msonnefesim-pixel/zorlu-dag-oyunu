@@ -808,6 +808,8 @@ func _refresh_header() -> void:
 		attempt_button.text = "YENİ DENEME"
 
 func _refresh_board() -> void:
+	if player_index >= 0:
+		board_grid.call("set_camera_row", int(player_index / BOARD_SIZE))
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
@@ -902,6 +904,7 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 		return
 	if from_index >= tile_buttons.size() or to_index >= tile_buttons.size():
 		return
+	board_grid.call("set_camera_row", int(to_index / BOARD_SIZE))
 	if climber_tween != null and climber_tween.is_running():
 		climber_tween.kill()
 	var start: Vector2 = _tile_center(from_index)
