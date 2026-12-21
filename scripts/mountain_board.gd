@@ -161,6 +161,32 @@ func _draw() -> void:
 		Vector2(w, h * 0.12), Vector2(w * 0.925, h * 0.20), Vector2(w * 0.875, h * 0.39),
 		Vector2(w * 0.93, h * 0.61), Vector2(w * 0.88, h * 0.83), Vector2(w * 0.96, h), Vector2(w, h)
 	]), p["shadow"].lightened(0.05))
+	# Jagged overhangs bite into both sides of the cliff, framing the climb.
+	# Their lit lips and dark undersides create a stronger sense of vertical depth.
+	for shelf in range(4):
+		var side: float = -1.0 if shelf % 2 == 0 else 1.0
+		var y: float = h * (0.25 + float(shelf) * 0.17)
+		var x: float = w * (0.045 if side < 0.0 else 0.955)
+		var reach: float = w * (0.075 + float(shelf % 3) * 0.018)
+		var ledge := PackedVector2Array([
+			Vector2(x, y - h * 0.018),
+			Vector2(x + side * reach * 0.42, y - h * 0.032),
+			Vector2(x + side * reach, y + h * 0.012),
+			Vector2(x + side * reach * 0.72, y + h * 0.036),
+			Vector2(x + side * reach * 0.18, y + h * 0.021)
+		])
+		draw_colored_polygon(ledge, p["shadow"].lightened(0.10))
+		draw_line(ledge[0], ledge[2], Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.52), 2.2, true)
+		draw_line(ledge[2], ledge[3], Color("#080e14", 0.82), 3.0, true)
+		# Small fractured teeth hang beneath the overhang, not on puzzle holds.
+		for tooth in range(3):
+			var tx: float = x + side * reach * (0.34 + float(tooth) * 0.22)
+			var ty: float = y + h * 0.024
+			var tooth_h: float = h * (0.012 + float((tooth + shelf) % 3) * 0.006)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(tx - 2.5, ty), Vector2(tx + 2.5, ty),
+				Vector2(tx + side * 0.6, ty + tooth_h)
+			]), p["shadow"].darkened(0.18))
 	# Tall exposed ribs catch light along the edges of the mountain wall.
 	for rib in range(4):
 		var rib_y: float = h * (0.24 + float(rib) * 0.17)
