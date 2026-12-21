@@ -172,6 +172,25 @@ func _draw() -> void:
 		Vector2(w * 0.50, h * 0.10), Vector2(w * 0.43, h * 0.48),
 		Vector2(w * 0.37, h * 0.72), Vector2(w * 0.29, h * 0.39)
 	]), p["ridge"].darkened(0.12))
+	# Buyuk dag duzlugu: ekrani kaplayan tek bir duvar degil, zirveden
+	# tabana inen uc okunakli kaya parcasi ve aralarinda derin yariklar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.16, h * 0.98), Vector2(w * 0.22, h * 0.70),
+		Vector2(w * 0.19, h * 0.56), Vector2(w * 0.34, h * 0.39),
+		Vector2(w * 0.43, h * 0.22), Vector2(w * 0.47, h * 0.10),
+		Vector2(w * 0.40, h * 0.51), Vector2(w * 0.34, h * 0.76),
+		Vector2(w * 0.38, h * 0.98)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.72))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.51, h * 0.13), Vector2(w * 0.60, h * 0.29),
+		Vector2(w * 0.78, h * 0.40), Vector2(w * 0.88, h * 0.65),
+		Vector2(w * 0.96, h * 0.98), Vector2(w * 0.63, h * 0.98),
+		Vector2(w * 0.67, h * 0.73), Vector2(w * 0.57, h * 0.48)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.78))
+	# Kaya duvarinin keskin omuzlari ve derin catlaklari.
+	draw_line(Vector2(w * 0.22, h * 0.57), Vector2(w * 0.34, h * 0.43), p["ridge"].lightened(0.08), w * 0.009, true)
+	draw_line(Vector2(w * 0.34, h * 0.43), Vector2(w * 0.43, h * 0.22), p["ridge"].lightened(0.08), w * 0.007, true)
+	draw_line(Vector2(w * 0.61, h * 0.31), Vector2(w * 0.76, h * 0.43), p["shadow"].darkened(0.08), w * 0.018, true)
 	# Isik alan zirve omzu ve derin kaya kirigi.
 	draw_line(Vector2(w * 0.47, h * 0.06), Vector2(w * 0.39, h * 0.40), p["ridge"].lightened(0.18), w * 0.012, true)
 	draw_line(Vector2(w * 0.58, h * 0.25), Vector2(w * 0.77, h * 0.61), p["shadow"].darkened(0.10), w * 0.025, true)
