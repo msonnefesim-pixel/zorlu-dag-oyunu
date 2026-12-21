@@ -334,6 +334,8 @@ func _on_tile_pressed(index: int) -> void:
 		return
 	if snake_encounter != null and is_instance_valid(snake_encounter):
 		return
+	if rockfall_encounter != null and is_instance_valid(rockfall_encounter):
+		return
 
 	if revealed[index]:
 		if mines[index]:

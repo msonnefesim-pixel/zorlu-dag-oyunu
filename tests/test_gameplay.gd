@@ -74,6 +74,10 @@ func _run_gameplay_checks() -> void:
 	rockfall.call("set_scenario", 1234)
 	root.add_child(rockfall)
 	await process_frame
+	game.set("rockfall_encounter", rockfall)
+	game.call("_on_tile_pressed", 38)
+	assert(int(game.get("player_index")) == start and not bool(game.get("revealed")[38]), "Kaya düşmesi kararı açıkken oyuncu tahtada başka hamle yapamamalı.")
+	game.set("rockfall_encounter", null)
 	assert(bool(rockfall.is_inside_tree()), "Kaya düşmesi karşılaşması sahneye eklenebilmeli.")
 	var animated_visual_found: bool = false
 	for child in rockfall.find_children("*", "Control", true, false):
