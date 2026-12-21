@@ -123,16 +123,29 @@ func _draw() -> void:
 		var streak_y: float = h * (0.27 + float(streak) * 0.14)
 		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
 		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, 0.10), 1.2, true)
-	# Her yükseklikte geniş kaya çıkıntıları; kareler bu rafların üzerinde durur.
+	# Her sıra, uçurum yüzüne oyulmuş ayrı ve kırık bir kaya rafı gibi görünür.
 	for row in range(BOARD_SIZE):
 		var y: float = h * 0.16 + float(row) * h * 0.112
-		var inset: float = 0.07 + float(abs(3 - row)) * 0.018
+		var inset: float = 0.075 + float(abs(3 - row)) * 0.016
+		var wave: float = sin(float(row) * 1.7) * w * 0.018
+		var left_x: float = w * inset + wave
+		var right_x: float = w * (1.0 - inset) + wave * 0.45
 		var shelf := PackedVector2Array([
-			Vector2(w * inset, y + 5.0), Vector2(w * (1.0 - inset), y - 1.0),
-			Vector2(w * (1.0 - inset * 0.82), y + 9.0), Vector2(w * (inset * 0.82), y + 15.0)
+			Vector2(left_x, y + 7.0), Vector2(left_x + w * 0.12, y + 2.0),
+			Vector2(w * 0.39 + wave, y + 5.0), Vector2(w * 0.55 + wave * 0.3, y - 2.0),
+			Vector2(right_x, y + 1.0), Vector2(right_x - w * 0.035, y + 13.0),
+			Vector2(w * 0.60 + wave, y + 18.0), Vector2(left_x + w * 0.04, y + 16.0)
 		])
-		draw_colored_polygon(shelf, Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.46))
-		draw_line(Vector2(w * inset, y + 5.0), Vector2(w * (1.0 - inset), y - 1.0), palette["ridge"], 2.2, true)
+		draw_colored_polygon(shelf, Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.62))
+		draw_polyline(PackedVector2Array([
+			Vector2(left_x, y + 7.0), Vector2(left_x + w * 0.12, y + 2.0),
+			Vector2(w * 0.39 + wave, y + 5.0), Vector2(w * 0.55 + wave * 0.3, y - 2.0),
+			Vector2(right_x, y + 1.0)
+		]), palette["ridge"], 2.8, true)
+		# Rafın altındaki dikey yarıklar, yükseklik ve derinlik hissini artırır.
+		for crack in range(3):
+			var crack_x: float = left_x + w * (0.20 + float(crack) * 0.22) + wave * 0.25
+			draw_line(Vector2(crack_x, y + 13.0), Vector2(crack_x - w * 0.012, y + 25.0 + float((row + crack) % 3) * 4.0), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.52), 2.0, true)
 	# Yamaçtaki küçük kaya çıkıntıları.
 	for i in range(10):
 		var x: float = w * (0.08 + float((i * 29) % 83) / 100.0)

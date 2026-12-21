@@ -5,53 +5,94 @@ var animation_time: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_process(false)
+	set_process(true)
 	queue_redraw()
 
 func set_climbing(value: bool) -> void:
 	if climbing == value:
 		return
 	climbing = value
-	set_process(climbing)
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	animation_time += delta * 10.0
+	animation_time += delta * (8.5 if climbing else 1.8)
 	queue_redraw()
 
 func _draw() -> void:
-	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.72, 1.0)
-	var center := Vector2(size.x * 0.5, size.y * 0.56)
-	var swing: float = sin(animation_time) * 3.0 * s if climbing else 0.0
-	# Contact shadow makes the climber sit on the rock rather than float above it.
-	draw_circle(center + Vector2(0.0, 15.0 * s), 5.0 * s, Color("#080d12", 0.22))
-	# Climbing rope, kept subtle so it never resembles a suggested route.
-	draw_line(center + Vector2(2.0 * s, -5.0 * s), center + Vector2(9.0 * s, -22.0 * s), Color("#d6c5a9", 0.72), 1.5 * s, true)
-	# Backpack.
+	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.92, 1.38)
+	var center := Vector2(size.x * 0.5, size.y * 0.57)
+	var reach: float = sin(animation_time) * (5.0 if climbing else 1.2) * s
+	var leg_swing: float = sin(animation_time + PI * 0.65) * (4.0 if climbing else 0.8) * s
+	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.65) * s
+	center.y += body_bob
+	# Strong contact shadow and a small ledge under the boots.
+	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
+	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
+	# Safety rope runs from harness toward an anchor above the climber.
+	draw_line(center + Vector2(1, -1) * s, center + Vector2(12 + reach * 0.35, -31) * s, Color("#181f24"), 3.2 * s, true)
+	draw_line(center + Vector2(1, -1) * s, center + Vector2(12 + reach * 0.35, -31) * s, Color("#dfc9a5"), 1.5 * s, true)
+	# Backpack with straps and side pocket.
 	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(-8.0, -6.0) * s, center + Vector2(-13.0, -3.0) * s,
-		center + Vector2(-12.0, 6.0) * s, center + Vector2(-6.0, 8.0) * s,
-		center + Vector2(-4.0, -3.0) * s
-	]), Color("#293d49"))
-	draw_circle(center + Vector2(-8.0, 0.0) * s, 2.0 * s, Color("#a64a53"))
-	# Legs and boots swing in opposite directions while climbing.
-	draw_line(center + Vector2(-1.0, 5.0) * s, center + Vector2(-5.0 + swing, 12.0) * s, Color("#d8dce0"), 3.2 * s, true)
-	draw_line(center + Vector2(2.0, 5.0) * s, center + Vector2(6.0 - swing, 11.0) * s, Color("#d8dce0"), 3.2 * s, true)
-	draw_line(center + Vector2(-5.0 + swing, 12.0) * s, center + Vector2(-8.0 + swing, 13.0) * s, Color("#222b34"), 3.0 * s, true)
-	draw_line(center + Vector2(6.0 - swing, 11.0) * s, center + Vector2(9.0 - swing, 12.0) * s, Color("#222b34"), 3.0 * s, true)
-	# Jacket and harness.
+		center + Vector2(-8, -9) * s, center + Vector2(-15, -6) * s,
+		center + Vector2(-16, 5) * s, center + Vector2(-10, 10) * s,
+		center + Vector2(-5, 4) * s, center + Vector2(-4, -6) * s
+	]), Color("#233943"))
+	draw_line(center + Vector2(-13, -3) * s, center + Vector2(-8, 5) * s, Color("#a9b5b8"), 1.2 * s, true)
+	draw_circle(center + Vector2(-13, 4) * s, 2.0 * s, Color("#b94b53"))
+	# Legs bend at the knees; boots search for a foothold.
+	var hip_left := center + Vector2(-3, 5) * s
+	var hip_right := center + Vector2(3, 5) * s
+	var knee_left := center + Vector2(-8 + leg_swing, 12) * s
+	var knee_right := center + Vector2(8 - leg_swing, 10) * s
+	var boot_left := knee_left + Vector2(-3, 4) * s
+	var boot_right := knee_right + Vector2(4, 4) * s
+	draw_line(hip_left, knee_left, Color("#d8dce0"), 4.0 * s, true)
+	draw_line(knee_left, boot_left, Color("#343b43"), 3.4 * s, true)
+	draw_line(hip_right, knee_right, Color("#d8dce0"), 4.0 * s, true)
+	draw_line(knee_right, boot_right, Color("#343b43"), 3.4 * s, true)
+	draw_line(boot_left, boot_left + Vector2(-4, 0) * s, Color("#11191f"), 3.2 * s, true)
+	draw_line(boot_right, boot_right + Vector2(4, 0) * s, Color("#11191f"), 3.2 * s, true)
+	# Jacket torso, shoulder panels and waist harness.
 	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(-5.0, -8.0) * s, center + Vector2(5.0, -8.0) * s,
-		center + Vector2(6.0, 4.0) * s, center + Vector2(-5.0, 4.0) * s
+		center + Vector2(-7, -12) * s, center + Vector2(6, -12) * s,
+		center + Vector2(8, 3) * s, center + Vector2(3, 8) * s,
+		center + Vector2(-7, 5) * s, center + Vector2(-9, -3) * s
 	]), Color("#a83f4c"))
-	draw_line(center + Vector2(-4.0, -2.0) * s, center + Vector2(4.0, 3.0) * s, Color("#f0d9c9"), 1.3 * s, true)
-	draw_line(center + Vector2(4.0, -2.0) * s, center + Vector2(-4.0, 3.0) * s, Color("#f0d9c9"), 1.3 * s, true)
-	# Arms reach alternately for the next hold.
-	draw_line(center + Vector2(-4.0, -6.0) * s, center + Vector2(-10.0 - swing, -12.0) * s, Color("#e2c4ae"), 2.8 * s, true)
-	draw_line(center + Vector2(4.0, -6.0) * s, center + Vector2(10.0 + swing, -13.0) * s, Color("#e2c4ae"), 2.8 * s, true)
-	draw_circle(center + Vector2(-10.0 - swing, -12.0) * s, 1.7 * s, Color("#e2c4ae"))
-	draw_circle(center + Vector2(10.0 + swing, -13.0 * s), 1.7 * s, Color("#e2c4ae"))
-	# Head and helmet.
-	draw_circle(center + Vector2(0.0, -13.0) * s, 4.0 * s, Color("#d9ad91"))
-	draw_arc(center + Vector2(0.0, -14.0) * s, 4.2 * s, PI, TAU, 16, Color("#f0c5a5"), 2.1 * s)
-	draw_line(center + Vector2(-4.0, -14.0) * s, center + Vector2(4.0, -14.0) * s, Color("#d5dbe0"), 1.5 * s, true)
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-7, -12) * s, center + Vector2(-2, -11) * s,
+		center + Vector2(-1, 5) * s, center + Vector2(-7, 5) * s
+	]), Color("#d45c64"))
+	draw_line(center + Vector2(-6, 1) * s, center + Vector2(6, 1) * s, Color("#d9c5a8"), 2.0 * s, true)
+	draw_line(center + Vector2(-5, -4) * s, center + Vector2(5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
+	draw_line(center + Vector2(5, -4) * s, center + Vector2(-5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
+	# Arms alternate between a high rock grip and a lower balance hold.
+	var shoulder_left := center + Vector2(-6, -9) * s
+	var shoulder_right := center + Vector2(6, -9) * s
+	var elbow_left := center + Vector2(-12 - reach * 0.35, -14) * s
+	var hand_left := center + Vector2(-15 - reach, -24 - maxf(0.0, reach * 0.35)) * s
+	var elbow_right := center + Vector2(12 + reach * 0.25, -3) * s
+	var hand_right := center + Vector2(17 + reach * 0.45, -9) * s
+	draw_line(shoulder_left, elbow_left, Color("#a83f4c"), 4.0 * s, true)
+	draw_line(elbow_left, hand_left, Color("#dfb99e"), 3.0 * s, true)
+	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 4.0 * s, true)
+	draw_line(elbow_right, hand_right, Color("#dfb99e"), 3.0 * s, true)
+	draw_circle(hand_left, 2.2 * s, Color("#e4c2a7"))
+	draw_circle(hand_right, 2.2 * s, Color("#e4c2a7"))
+	# Face, helmet shell, rim and headlamp.
+	draw_circle(center + Vector2(0, -20) * s, 5.2 * s, Color("#d9ad91"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-6, -21) * s, center + Vector2(-4, -27) * s,
+		center + Vector2(2, -29) * s, center + Vector2(7, -25) * s,
+		center + Vector2(6, -21) * s
+	]), Color("#c7d0d6"))
+	draw_line(center + Vector2(-7, -21) * s, center + Vector2(7, -21) * s, Color("#e8edf0"), 2.0 * s, true)
+	draw_circle(center + Vector2(2, -26) * s, 1.4 * s, Color("#f5d98a"))
+	# Small carabiner and harness buckle.
+	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
+
+func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(25):
+		var angle := TAU * float(i) / 24.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	draw_colored_polygon(points, color)

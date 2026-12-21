@@ -8,6 +8,8 @@ func _ready() -> void:
 	z_index = 100
 	_build_panel()
 
+const SnakeVisual = preload("res://scripts/snake_visual.gd")
+
 func _build_panel() -> void:
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -48,8 +50,13 @@ func _build_panel() -> void:
 	title.add_theme_color_override("font_color", Color("#ffb3b8"))
 	content.add_child(title)
 
+	var serpent := SnakeVisual.new()
+	serpent.custom_minimum_size = Vector2(0, 94)
+	serpent.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(serpent)
+
 	var description := Label.new()
-	description.text = "Dar geçit dev bir yılan tarafından kapatılmış. Yılanın başı soldaki açıklığa dönük. Sağdaki kaya yarığı dar ama boş; halatın bağlanacağı çıkıntı ise çatlak. Ne yapacaksın?"
+	description.text = "Dev yılan dar geçidi kapatmış. Başının hareketini, çevredeki kaya çıkıntılarını ve halatının tutunabileceği yerleri incele. Hangi karar seni kurtaracak?"
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	description.add_theme_font_size_override("font_size", 15)
 	description.add_theme_color_override("font_color", Color("#e2e8ed"))
