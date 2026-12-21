@@ -55,16 +55,15 @@ func _build_panel() -> void:
 	description.add_theme_color_override("font_color", Color("#e2e8ed"))
 	content.add_child(description)
 
-	_add_choice(content, "1  •  Hemen koşup yılanın yanından sıyrıl", false, "Yılan ani hareketini fark etti! Saldırıdan son anda kaçtın ama bir can kaybettin.")
-	_add_choice(content, "2  •  Başını izleyip sağdaki kaya yarığından sessizce geç", true, "Yılan diğer tarafa dönerken yarıktan geçtin. Soğukkanlı kararın seni kurtardı!")
-	_add_choice(content, "3  •  Halatı çatlak çıkıntıya bağlayıp sark", false, "Çatlak kaya tutunmadı. Sertçe geri çekildin ve bir can kaybettin.")
+	_add_choice(content, "1  •  Yanından hızla koş", false, "Yılan ani hareketini fark etti! Saldırıdan son anda kaçtın ama bir can kaybettin.")
+	_add_choice(content, "2  •  Başını izle, sağ yarıktan geç", true, "Yılan diğer tarafa dönerken yarıktan geçtin. Soğukkanlı kararın seni kurtardı!")
+	_add_choice(content, "3  •  Halatı çatlak kayaya bağla", false, "Çatlak kaya tutunmadı. Sertçe geri çekildin ve bir can kaybettin.")
 
 func _add_choice(parent: VBoxContainer, caption: String, success: bool, outcome: String) -> void:
 	var choice := Button.new()
 	choice.text = caption
 	choice.custom_minimum_size = Vector2(0, 52)
 	choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	choice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	choice.add_theme_font_size_override("font_size", 14)
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color("#273541")
