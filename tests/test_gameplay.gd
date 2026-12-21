@@ -3,6 +3,7 @@ extends SceneTree
 const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
+const SnakeVisual = preload("res://scripts/snake_visual.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_gameplay_checks")
@@ -62,6 +63,13 @@ func _run_gameplay_checks() -> void:
 	game.set("current_level_id", saved_level_for_snake_test)
 	assert(game.get("climber_actor") != null, "Oyun sahnesinde bağımsız dağcı karakteri bulunmalı.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıç taşında görünmeli.")
+	assert(game.get("climber_actor").size.x >= 58.0 and game.get("climber_actor").size.y >= 72.0, "Dağcı telefon ekranında daha büyük ve okunaklı görünmeli.")
+	var snake_visual := SnakeVisual.new()
+	snake_visual.size = Vector2(230.0, 100.0)
+	root.add_child(snake_visual)
+	await process_frame
+	assert(bool(snake_visual.is_inside_tree()), "Yılan karşılaşması için animasyonlu görsel sahneye eklenebilmeli.")
+	snake_visual.queue_free()
 	var same_column_above: int = start - 7
 	var start_tile: Control = game.get("tile_buttons")[start]
 	var above_tile: Control = game.get("tile_buttons")[same_column_above]
