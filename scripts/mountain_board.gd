@@ -6,6 +6,8 @@ var ambience_time: float = 0.0
 var mountain_style: int = 0
 var snake_active: bool = false
 var rockfall_active: bool = false
+var camera_row: int = BOARD_SIZE - 1
+var camera_offset: float = 0.0
 var redraw_accumulator: float = 0.0
 const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 20.0
 
@@ -21,6 +23,13 @@ func set_rockfall_active(value: bool) -> void:
 	rockfall_active = value
 	queue_redraw()
 
+func set_camera_row(player_row: int) -> void:
+	camera_row = clampi(player_row, 0, BOARD_SIZE - 1)
+	var step_y: float = size.y * 0.126
+	camera_offset = float(BOARD_SIZE - 1 - camera_row) * step_y * 0.45
+	_layout_terrain_tiles()
+	queue_redraw()
+
 func _palette() -> Dictionary:
 	match mountain_style:
 		0:
@@ -33,7 +42,7 @@ func _palette() -> Dictionary:
 			return {"rock": Color("#34566b"), "face": Color("#77b5cd"), "shadow": Color("#071b2b"), "ridge": Color("#a8e6f8"), "snow": Color("#e8faff"), "fog": Color("#c8e9f4")}
 
 func _ready() -> void:
-	clip_contents = false
+	clip_contents = true
 	set_process(true)
 	queue_redraw()
 
@@ -67,7 +76,7 @@ func _layout_terrain_tiles() -> void:
 		var tile_w: float = base_w * scale_factor
 		var tile_h: float = base_h * (0.88 + float((i * 5) % 5) * 0.055)
 		var x: float = center_x + (float(col) - 3.0) * step_x + wave + sway + jitter_x
-		var y: float = start_y + float(row) * step_y + jitter_y
+		var y: float = start_y + float(row) * step_y + jitter_y + camera_offset
 		tile.position = Vector2(x - tile_w * 0.5, y - tile_h * 0.5)
 		tile.size = Vector2(tile_w, tile_h)
 		tile.custom_minimum_size = Vector2(tile_w, tile_h)
@@ -80,6 +89,7 @@ func _draw() -> void:
 		return
 	var p := _palette()
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#101923"))
+	draw_set_transform(Vector2(0.0, camera_offset * 0.24), 0.0, Vector2.ONE)
 	# Distant mountain range and a deep valley establish a wide outdoor scene.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(0, h * 0.36), Vector2(w * 0.12, h * 0.13), Vector2(w * 0.25, h * 0.31),
@@ -142,6 +152,7 @@ func _draw() -> void:
 		_draw_cliff_serpent(w, h)
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
 	for i in range(11):
 		var tx: float = w * (0.025 + float(i) * 0.094)
@@ -201,3 +212,4 @@ func _draw_rockfall_ambience(w: float, h: float) -> void:
 		for fragment in range(3):
 			var dust := center + Vector2(float(fragment - 1) * 9.0, 12.0 + float(fragment) * 4.0)
 			draw_circle(dust, 1.4, Color("#c1a38a", 0.42))
+
