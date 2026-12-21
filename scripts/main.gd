@@ -8,6 +8,7 @@ const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
+const ClimberActor = preload("res://scripts/climber_actor.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
@@ -44,6 +45,9 @@ var restart_confirmation: ConfirmationDialog
 var tile_buttons: Array[Button] = []
 var climber_markers: Array[Control] = []
 var camp_markers: Array[Control] = []
+var climber_actor: Control
+var climber_tween: Tween
+var actor_target_index: int = -1
 
 func _ready() -> void:
 	_build_interface()
@@ -167,7 +171,18 @@ func _build_interface() -> void:
 		camp_marker.call("set_reached", false)
 		camp_markers.append(camp_marker)
 
+	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
+	climber_actor = ClimberActor.new()
+	climber_actor.name = "ClimberActor"
+	climber_actor.custom_minimum_size = Vector2(44, 54)
+	climber_actor.size = Vector2(44, 54)
+	climber_actor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	climber_actor.z_index = 18
+	climber_actor.visible = false
+	board_grid.add_child(climber_actor)
+	board_grid.resized.connect(_on_board_resized)
 	board_grid.call_deferred("_layout_terrain_tiles")
+	call_deferred("_sync_climber_actor")
 
 	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
 	var toolbar := HBoxContainer.new()
@@ -311,7 +326,9 @@ func _on_tile_pressed(index: int) -> void:
 			status_label.text = "Bu mayın zaten patladı; aynı kareden tekrar can kaybedemezsin."
 			return
 		if not flag_mode and _is_adjacent(player_index, index):
+			var previous_player_index: int = player_index
 			player_index = index
+			_animate_climber_move(previous_player_index, player_index)
 			_mark_explored_around_player()
 			status_label.text = "Açık güvenli zeminde ilerledin."
 			_refresh_board()
@@ -363,7 +380,9 @@ func _on_tile_pressed(index: int) -> void:
 		_play_life_loss_feedback()
 		if lives <= 0:
 			attempt_points = int(floor(float(attempt_points) * 0.5))
+			var fallen_from_index: int = player_index
 			player_index = checkpoint_index
+			_animate_climber_move(fallen_from_index, player_index, true)
 			_mark_explored_around_player()
 			lives = _get_lives_for_level(current_level_id)
 			status_label.text = "Canların tükendi! Son kampına döndün. Bu denemenin puanının yarısı kaybedildi."
@@ -371,8 +390,10 @@ func _on_tile_pressed(index: int) -> void:
 		else:
 			status_label.text = "Mayın! Bir can kaybettin. Dikkatli ilerle."
 	else:
+		var previous_player_index: int = player_index
 		revealed[index] = true
 		player_index = index
+		_animate_climber_move(previous_player_index, player_index)
 		_mark_explored_around_player()
 		attempt_points += 10
 		var clue: int = _count_neighbour_mines(index)
@@ -705,7 +726,7 @@ func _refresh_board() -> void:
 			# Oyuncunun bulunduğu kare de standart komşu mayın sayısını
 			# göstermeli; çözücü ile oyuncunun gördüğü bilgiler aynı olmalı.
 			tile.text = clue
-			climber_markers[i].visible = i == player_index
+			climber_markers[i].visible = false
 			camp_markers[i].visible = camp_indices.has(i) and i != player_index
 			camp_markers[i].call("set_reached", reached_camps.has(i))
 			tile.modulate = Color("#9aa5ae")
@@ -747,6 +768,65 @@ func _refresh_board() -> void:
 			tile.text = ""
 			tile.modulate = Color("#58616b")
 			tile.call("set_terrain_color", Color("#151d26"))
+	_sync_climber_actor()
+
+func _on_board_resized() -> void:
+	call_deferred("_sync_climber_actor")
+
+func _tile_center(index: int) -> Vector2:
+	if index < 0 or index >= tile_buttons.size():
+		return Vector2.ZERO
+	var tile: Control = tile_buttons[index]
+	return tile.position + tile.size * 0.5
+
+func _sync_climber_actor() -> void:
+	if climber_actor == null or player_index < 0 or player_index >= tile_buttons.size():
+		return
+	if climber_tween != null and climber_tween.is_running():
+		return
+	var center: Vector2 = _tile_center(player_index)
+	climber_actor.position = center - climber_actor.size * 0.5
+	climber_actor.rotation = 0.0
+	climber_actor.scale = Vector2.ONE
+	climber_actor.visible = true
+	actor_target_index = player_index
+	climber_actor.call("set_climbing", false)
+
+func _animate_climber_move(from_index: int, to_index: int, returning: bool = false) -> void:
+	if climber_actor == null or from_index < 0 or to_index < 0:
+		return
+	if from_index >= tile_buttons.size() or to_index >= tile_buttons.size():
+		return
+	if climber_tween != null and climber_tween.is_running():
+		climber_tween.kill()
+	var start: Vector2 = _tile_center(from_index)
+	var finish: Vector2 = _tile_center(to_index)
+	climber_actor.position = start - climber_actor.size * 0.5
+	climber_actor.visible = true
+	climber_actor.call("set_climbing", true)
+	var lift: float = -maxf(12.0, absf(finish.y - start.y) * (0.30 if returning else 0.22))
+	var control: Vector2 = (start + finish) * 0.5 + Vector2(0.0, lift)
+	climber_tween = create_tween()
+	climber_tween.set_trans(Tween.TRANS_SINE)
+	climber_tween.set_ease(Tween.EASE_IN_OUT)
+	var duration: float = 0.52 if returning else 0.34
+	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish), 0.0, 1.0, duration)
+	climber_tween.finished.connect(Callable(self, "_on_climber_tween_finished").bind(to_index))
+
+func _update_climber_arc(progress: float, start: Vector2, control: Vector2, finish: Vector2) -> void:
+	if climber_actor == null:
+		return
+	var inverse: float = 1.0 - progress
+	var center: Vector2 = inverse * inverse * start + 2.0 * inverse * progress * control + progress * progress * finish
+	climber_actor.position = center - climber_actor.size * 0.5
+	climber_actor.rotation = sin(progress * PI) * 0.08
+
+func _on_climber_tween_finished(target_index: int) -> void:
+	climber_tween = null
+	actor_target_index = target_index
+	if climber_actor != null:
+		climber_actor.call("set_climbing", false)
+		_sync_climber_actor()
 
 func _save_progress() -> void:
 	if mines.size() != BOARD_SIZE * BOARD_SIZE:

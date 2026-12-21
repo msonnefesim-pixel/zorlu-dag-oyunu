@@ -52,6 +52,12 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 
 	var start: int = int(game.get("player_index"))
+	assert(game.get("climber_actor") != null, "Oyun sahnesinde bağımsız dağcı karakteri bulunmalı.")
+	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıç taşında görünmeli.")
+	var same_column_above: int = start - 7
+	var start_tile: Control = game.get("tile_buttons")[start]
+	var above_tile: Control = game.get("tile_buttons")[same_column_above]
+	assert(absf(start_tile.position.x - above_tile.position.x) > 5.0, "Kaya rafları düz sütunlar gibi değil, dağ yamacında kademeli görünmeli.")
 	game.call("_refresh_board")
 	var player_clue_text: String = str(game.get("tile_buttons")[start].text)
 	var player_clue_count: String = str(game.call("_count_neighbour_mines", start))
@@ -192,6 +198,8 @@ func _run_gameplay_checks() -> void:
 		if child is Label and child.text == "+10 PUAN":
 			step_feedback_found = true
 	assert(step_feedback_found, "Güvenli adım puanı gösterilmeli; ek ipucu metni verilmemeli.")
+	assert(bool(game.get("climber_actor").visible), "Dağcı güvenli hamleden sonra da görünür kalmalı.")
+	assert(game.get("climber_tween") != null, "Güvenli hamle dağcı hareket animasyonunu başlatmalı.")
 	assert(bool(game.get("tile_buttons")[start].get("climbed_path")), "Oyuncunun geride bıraktığı güvenli taş tırmanış izi olarak işaretlenmeli.")
 	assert(not bool(game.get("tile_buttons")[safe_step].get("climbed_path")), "Oyuncunun bulunduğu taş henüz geride kalmış rota sayılmamalı.")
 	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
