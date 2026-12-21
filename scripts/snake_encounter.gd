@@ -16,7 +16,7 @@ var safe_lane: int = 2
 var lane_order: Array = [0, 1, 2]
 
 func set_scenario(seed_value: int) -> void:
-	var order_index: int = posmod(seed_value * 19 + 5, LANE_ORDERS.size())
+	var order_index: int = absi(seed_value * 19 + 5) % LANE_ORDERS.size()
 	lane_order = LANE_ORDERS[order_index].duplicate()
 	safe_lane = int(lane_order[2])
 
