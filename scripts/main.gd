@@ -151,7 +151,7 @@ func _build_interface() -> void:
 
 	board_grid = MountainBoard.new()
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
-	board_grid.call("set_snake_active", [4, 14, 24, 34].has(current_level_id))
+	board_grid.call("set_snake_active", current_level_id % 10 >= 4)
 	board_grid.call("set_rockfall_active", [1, 11, 21, 31].has(current_level_id))
 	board_grid.call("set_snow_active", current_level_id >= 20)
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -818,7 +818,7 @@ func _refresh_header() -> void:
 		var mountain_progress: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
 		route_label.text = "%s  •  Dağ: %d/10" % [summit_text, mountain_progress]
 	var maximum_lives: int = _get_lives_for_level(current_level_id)
-	lives_label.text = "Can: " + "♥".repeat(lives) + "♡".repeat(maximum_lives - lives)
+	lives_label.text = "Can: %d/%d" % [lives, maximum_lives]
 	var flag_count: int = 0
 	for is_flagged in flagged:
 		if is_flagged:
