@@ -192,6 +192,9 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("lives")) == 3, "Kaya düşmesi yenilgisinden sonra seviye canı yenilenmeli.")
 	assert(int(game.get("attempt_points")) == 30, "Kaya düşmesi yenilgisinde deneme puanının yarısı kalmalı.")
 	assert(bool(game.get("rockfall_encounter_completed")), "Kaya düşmesi karşılaşması çözüldükten sonra aynı denemede tekrarlanmamalı.")
+	# Sonraki bayrak ve güvenli adım testleri temiz bir deneme puanıyla başlamalı.
+	game.set("attempt_points", 0)
+	game.set("lives", 3)
 	var blast_effect := TrapBlast.new()
 	blast_effect.size = Vector2(90.0, 90.0)
 	root.add_child(blast_effect)
