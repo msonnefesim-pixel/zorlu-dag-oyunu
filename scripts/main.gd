@@ -10,6 +10,7 @@ const Backdrop = preload("res://scripts/mountain_backdrop.gd")
 const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const ClimberActor = preload("res://scripts/climber_actor.gd")
 const SnakeEncounter = preload("res://scripts/snake_encounter.gd")
+const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
@@ -51,6 +52,8 @@ var climber_tween: Tween
 var actor_target_index: int = -1
 var snake_encounter: Control
 var snake_encounter_completed: bool = false
+var rockfall_encounter: Control
+var rockfall_encounter_completed: bool = false
 
 func _ready() -> void:
 	_build_interface()
@@ -285,6 +288,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	attempt_points = 0
 	game_over = false
 	snake_encounter_completed = false
+	rockfall_encounter_completed = false
 	status_label.text = "Yeni tırmanış rotası hazır. Kayalıklardaki işaretleri incele ve yüksel."
 	mode_button.text = "Bayrak: Kapalı"
 	_apply_flag_mode_style()
@@ -396,6 +400,9 @@ func _on_tile_pressed(index: int) -> void:
 		else:
 			status_label.text = "Gizli patlayıcı tuzak! Bir can kaybettin."
 	else:
+		if _should_trigger_rockfall_encounter(index):
+			_show_rockfall_encounter(index)
+			return
 		if _should_trigger_snake_encounter(index):
 			_show_snake_encounter(index)
 			return
@@ -423,6 +430,48 @@ func _on_tile_pressed(index: int) -> void:
 			status_label.text = "Sağlam bir tutamak buldun. Tırmanış sürüyor."
 			_play_step_celebration(clue)
 
+	_refresh_header()
+	_refresh_board()
+	_save_progress()
+
+func _should_trigger_rockfall_encounter(target_index: int) -> bool:
+	var encounter_levels: Array[int] = [1, 11, 21, 31]
+	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == 3 and not rockfall_encounter_completed
+
+func _show_rockfall_encounter(target_index: int) -> void:
+	rockfall_encounter = RockfallEncounter.new()
+	rockfall_encounter.call("set_scenario", current_level_id * 97 + target_index * 13 + attempt_points)
+	rockfall_encounter.connect("resolved", Callable(self, "_on_rockfall_encounter_resolved").bind(target_index))
+	add_child(rockfall_encounter)
+	status_label.text = "Yukarıdan kaya kopuyor! Geçitleri dikkatle izle."
+
+func _on_rockfall_encounter_resolved(success: bool, outcome: String, target_index: int) -> void:
+	rockfall_encounter = null
+	rockfall_encounter_completed = true
+	status_label.text = outcome
+	if success:
+		var previous_player_index: int = player_index
+		revealed[target_index] = true
+		player_index = target_index
+		_animate_climber_move(previous_player_index, player_index)
+		_mark_explored_around_player()
+		attempt_points += 10
+		if camp_indices.has(target_index):
+			_reach_camp(target_index)
+		else:
+			_play_step_celebration(_count_neighbour_mines(target_index))
+	else:
+		lives -= 1
+		_play_life_loss_feedback()
+		if lives <= 0:
+			attempt_points = int(floor(float(attempt_points) * 0.5))
+			var fallen_from_index: int = player_index
+			player_index = checkpoint_index
+			_animate_climber_move(fallen_from_index, player_index, true)
+			_mark_explored_around_player()
+			lives = _get_lives_for_level(current_level_id)
+			status_label.text += " Son kampına geri döndün; deneme puanının yarısı kaybedildi."
+			_play_checkpoint_return_feedback()
 	_refresh_header()
 	_refresh_board()
 	_save_progress()
@@ -910,6 +959,7 @@ func _save_progress() -> void:
 		"banked_points": banked_points,
 		"game_over": game_over,
 		"snake_encounter_completed": snake_encounter_completed,
+		"rockfall_encounter_completed": rockfall_encounter_completed,
 		"current_level_id": current_level_id,
 		"completed_levels": completed_levels
 	})
@@ -961,6 +1011,7 @@ func _load_saved_game() -> bool:
 	banked_points = maxi(0, int(data.get("banked_points", 0)))
 	game_over = bool(data.get("game_over", false))
 	snake_encounter_completed = bool(data.get("snake_encounter_completed", false))
+	rockfall_encounter_completed = bool(data.get("rockfall_encounter_completed", false))
 	completed_levels.clear()
 	for completed in data.get("completed_levels", []):
 		var completed_id: int = int(completed)
