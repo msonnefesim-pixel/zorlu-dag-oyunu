@@ -440,8 +440,8 @@ func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	draw_ellipse(mouth, outer, palette["ridge"].darkened(0.30))
 	draw_ellipse(mouth + Vector2(0, 3), inner, Color("#05090e", 0.98))
 	draw_ellipse(mouth + Vector2(0, h * 0.035), inner * Vector2(0.72, 0.35), Color("#18232b", 0.95))
-	draw_arc(mouth + Vector2(0, -2), outer * Vector2(0.92, 0.92), PI, TAU, 28, palette["ridge"].lightened(0.18), 3.2, true)
-	draw_arc(mouth + Vector2(0, 1), inner * Vector2(1.02, 1.0), PI, TAU, 24, Color("#0a1118"), 2.0, true)
+	draw_arc(mouth + Vector2(0, -2), outer.x * 0.92, PI, TAU, 28, palette["ridge"].lightened(0.18), 3.2, true)
+	draw_arc(mouth + Vector2(0, 1), inner.x * 1.02, PI, TAU, 24, Color("#0a1118"), 2.0, true)
 	# Broken stones frame the cave entrance and give it a readable scale.
 	for stone in range(5):
 		var side: float = -1.0 if stone % 2 == 0 else 1.0
