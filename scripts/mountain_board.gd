@@ -224,6 +224,37 @@ func _draw() -> void:
 				Vector2(ix - iw, iy), Vector2(ix + iw, iy),
 				Vector2(ix + 0.4, iy + ih), Vector2(ix - 0.4, iy + ih * 0.72)
 			]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.48))
+	# Karli ve buzlu bolumlerde raflarin ustunde biriken kar ve buz kabugu.
+	if mountain_style >= 2:
+		for cap in range(6):
+			var cap_x: float = w * (0.14 + float((cap * 29) % 70) / 100.0)
+			var cap_y: float = h * (0.31 + float((cap * 17) % 55) / 100.0)
+			var cap_width: float = w * (0.035 + float(cap % 3) * 0.012)
+			var cap_alpha: float = 0.56 if mountain_style == 2 else 0.78
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(cap_x - cap_width, cap_y),
+				Vector2(cap_x - cap_width * 0.48, cap_y - h * 0.012),
+				Vector2(cap_x + cap_width * 0.62, cap_y - h * 0.009),
+				Vector2(cap_x + cap_width, cap_y + h * 0.006),
+				Vector2(cap_x + cap_width * 0.24, cap_y + h * 0.009)
+			]), Color(p["snow"].r, p["snow"].g, p["snow"].b, cap_alpha))
+			if mountain_style == 3:
+				draw_line(Vector2(cap_x - cap_width * 0.55, cap_y + h * 0.012), Vector2(cap_x + cap_width * 0.72, cap_y + h * 0.014), Color("#8dd8f0", 0.58), 1.4, true)
+	# Ucurum diplerinde biriken tas yiginlari, tirmanis alaninin kenarlarinda kalir.
+	for pile in range(5):
+		var side_x: float = w * (0.035 if pile % 2 == 0 else 0.965)
+		var pile_y: float = h * (0.78 + float(pile % 3) * 0.055)
+		var radius: float = w * (0.018 + float(pile % 3) * 0.006)
+		var boulder := Vector2(side_x + (w * 0.018 if pile % 2 == 0 else -w * 0.018), pile_y)
+		draw_colored_polygon(PackedVector2Array([
+			boulder + Vector2(-radius, radius * 0.25),
+			boulder + Vector2(-radius * 0.62, -radius * 0.58),
+			boulder + Vector2(radius * 0.12, -radius),
+			boulder + Vector2(radius * 0.82, -radius * 0.36),
+			boulder + Vector2(radius, radius * 0.42),
+			boulder + Vector2(radius * 0.28, radius * 0.72)
+		]), p["shadow"].lightened(0.12))
+		draw_line(boulder + Vector2(-radius * 0.55, -radius * 0.42), boulder + Vector2(radius * 0.08, -radius * 0.78), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.38), 1.5, true)
 	# Climbing ropes hang naturally from anchors; they are environmental, not a suggested route.
 	for rope in range(3):
 		var anchor_x: float = w * (0.18 + float(rope) * 0.31)
