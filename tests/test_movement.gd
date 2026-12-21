@@ -37,6 +37,8 @@ func _initialize() -> void:
 	actor.call("set_climb_progress", 0.5)
 	assert(is_equal_approx(actor.animation_time, PI), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
 	actor.call("set_climbing", false)
+	actor.call("play_grip_settle")
+	assert(actor.grip_settle > 0.0, "Tırmanış bitince kaya tutuşu temas efekti başlamalı.")
 	actor.queue_free()
 	print("BAŞARILI: Hareket, kamera ve tırmanış pozu senkron testleri geçti.")
 	quit(0)

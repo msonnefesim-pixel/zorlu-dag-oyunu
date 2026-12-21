@@ -4,6 +4,7 @@ var climbing: bool = false
 var animation_time: float = 0.0
 var hit_recoil: float = 0.0
 var climb_progress_driven: bool = false
+var grip_settle: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -22,11 +23,17 @@ func play_hit_reaction() -> void:
 	hit_recoil = 1.0
 	queue_redraw()
 
+func play_grip_settle() -> void:
+	# Brief boot impact and loose grit when the climber loads a new hold.
+	grip_settle = 1.0
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	# Ana hareket eğrisi pozu sürmüyorsa karakterin kol-bacak animasyonu akmaya devam eder.
 	if not climb_progress_driven:
 		animation_time += delta * (1.2 if not climbing else 2.4)
 	hit_recoil = maxf(0.0, hit_recoil - delta * 2.8)
+	grip_settle = maxf(0.0, grip_settle - delta * 3.2)
 	rotation = sin(animation_time * 7.0) * hit_recoil * 0.08
 	queue_redraw()
 
@@ -215,6 +222,17 @@ func _draw() -> void:
 	draw_line(center + Vector2(-5, -5) * s, center + Vector2(5, -5) * s, Color("#e8c9a8"), 1.0 * s, true)
 	# Small carabiner and harness buckle.
 	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
+	# Tiny grit kicks away from the boots as body weight settles onto the ledge.
+	if grip_settle > 0.0:
+		var impact: float = 1.0 - grip_settle
+		var dust_alpha: float = grip_settle * 0.58
+		for chip in range(5):
+			var side: float = -1.0 if chip % 2 == 0 else 1.0
+			var spread: float = float(chip / 2) * 3.0 + impact * 8.0
+			var dust_pos := center + Vector2(side * (10.0 + spread), 29.0 + impact * (5.0 + float(chip % 3) * 2.0)) * s
+			draw_circle(dust_pos, (1.0 + float(chip % 2) * 0.7) * s, Color(0.72, 0.67, 0.60, dust_alpha))
+		draw_line(center + Vector2(-9, 28) * s, center + Vector2(-15, 31 + impact * 4) * s, Color(0.78, 0.72, 0.65, dust_alpha), 1.1 * s, true)
+		draw_line(center + Vector2(9, 28) * s, center + Vector2(15, 31 + impact * 4) * s, Color(0.78, 0.72, 0.65, dust_alpha), 1.1 * s, true)
 
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()

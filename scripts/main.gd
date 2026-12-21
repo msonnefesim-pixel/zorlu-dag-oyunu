@@ -969,6 +969,7 @@ func _on_climber_tween_finished(target_index: int) -> void:
 	actor_target_index = target_index
 	if climber_actor != null:
 		climber_actor.call("set_climbing", false)
+		climber_actor.call("play_grip_settle")
 		_sync_climber_actor()
 
 func _save_progress() -> void:
