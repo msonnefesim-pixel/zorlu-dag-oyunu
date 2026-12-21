@@ -109,16 +109,28 @@ func _draw() -> void:
 	draw_line(knee_pad_right + Vector2(-2.0, 2.2) * s, knee_pad_right + Vector2(2.2, 2.0) * s, Color("#171f26"), 0.9 * s, true)
 	draw_line(boot_left, boot_left + Vector2(-4, 0.8 - lift_left * 0.12) * s, Color("#11191f"), 3.2 * s, true)
 	draw_line(boot_right, boot_right + Vector2(4, 0.8 - lift_right * 0.12) * s, Color("#11191f"), 3.2 * s, true)
-	# Jacket torso, shoulder panels and waist harness.
+	# Reinforced mountaineering parka: broad shoulders, shaped waist and layered panels.
 	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(-7, -12) * s, center + Vector2(6, -12) * s,
-		center + Vector2(8, 3) * s, center + Vector2(3, 8) * s,
-		center + Vector2(-7, 5) * s, center + Vector2(-9, -3) * s
+		center + Vector2(-9, -12) * s, center + Vector2(-5, -15) * s,
+		center + Vector2(5, -15) * s, center + Vector2(9, -11) * s,
+		center + Vector2(10, 2) * s, center + Vector2(6, 8) * s,
+		center + Vector2(-6, 8) * s, center + Vector2(-10, 2) * s
+	]), Color("#202a32"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-8, -12) * s, center + Vector2(-4, -14) * s,
+		center + Vector2(5, -14) * s, center + Vector2(8, -10) * s,
+		center + Vector2(8, 2) * s, center + Vector2(4, 7) * s,
+		center + Vector2(-6, 6) * s, center + Vector2(-9, 1) * s
 	]), Color("#a83f4c"))
 	draw_colored_polygon(PackedVector2Array([
-		center + Vector2(-7, -12) * s, center + Vector2(-2, -11) * s,
+		center + Vector2(-8, -11) * s, center + Vector2(-3, -13) * s,
 		center + Vector2(-1, 5) * s, center + Vector2(-7, 5) * s
 	]), Color("#d45c64"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-4, -14) * s, center + Vector2(0, -9) * s,
+		center + Vector2(4, -14) * s, center + Vector2(2, -16) * s
+	]), Color("#762f3a"))
+	draw_line(center + Vector2(-7, 6) * s, center + Vector2(6, 6) * s, Color("#252d35"), 2.0 * s, true)
 	draw_line(center + Vector2(-6, 1) * s, center + Vector2(6, 1) * s, Color("#d9c5a8"), 2.0 * s, true)
 	draw_line(center + Vector2(-5, -4) * s, center + Vector2(5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
 	draw_line(center + Vector2(5, -4) * s, center + Vector2(-5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
@@ -134,9 +146,17 @@ func _draw() -> void:
 	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach) * s
 	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48) * s
 	var hand_right := center + Vector2(17 + right_reach * 0.45, -9 - right_reach) * s
-	draw_line(shoulder_left, elbow_left, Color("#a83f4c"), 4.0 * s, true)
-	draw_line(elbow_left, hand_left, Color("#dfb99e"), 3.0 * s, true)
-	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 4.0 * s, true)
+	# Thick insulated sleeves have dark seams and red fabric highlights.
+	draw_line(shoulder_left, elbow_left, Color("#202a32"), 7.0 * s, true)
+	draw_line(elbow_left, hand_left, Color("#202a32"), 6.0 * s, true)
+	draw_line(shoulder_right, elbow_right, Color("#202a32"), 7.0 * s, true)
+	draw_line(elbow_right, hand_right, Color("#202a32"), 6.0 * s, true)
+	draw_line(shoulder_left, elbow_left, Color("#a83f4c"), 5.2 * s, true)
+	draw_line(elbow_left, hand_left, Color("#b94b55"), 4.0 * s, true)
+	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 5.2 * s, true)
+	draw_line(elbow_right, hand_right, Color("#b94b55"), 4.0 * s, true)
+	draw_line(shoulder_left + Vector2(0, 1) * s, elbow_left + Vector2(0, 1) * s, Color("#e07a7d"), 1.0 * s, true)
+	draw_line(shoulder_right + Vector2(0, 1) * s, elbow_right + Vector2(0, 1) * s, Color("#e07a7d"), 1.0 * s, true)
 	# Dirsek korumalari, kol hareketiyle ayni eklem noktasinda kalir.
 	draw_circle(elbow_left, 2.5 * s, Color("#303a43"))
 	draw_arc(elbow_left, 2.2 * s, PI, TAU, 12, Color("#89959c"), 0.8 * s)
@@ -180,6 +200,14 @@ func _draw() -> void:
 		center + Vector2(6, -21) * s
 	]), Color("#c7d0d6"))
 	draw_line(center + Vector2(-7, -21) * s, center + Vector2(7, -21) * s, Color("#e8edf0"), 2.0 * s, true)
+	# Helmet visor, side vents and a clear headlamp mount.
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-5, -23) * s, center + Vector2(4, -24) * s,
+		center + Vector2(6, -21) * s, center + Vector2(-4, -20) * s
+	]), Color("#52616c"))
+	draw_line(center + Vector2(-4, -22) * s, center + Vector2(4, -22) * s, Color("#dce4e9"), 0.8 * s, true)
+	draw_line(center + Vector2(-4, -26) * s, center + Vector2(-2, -27) * s, Color("#657580"), 0.8 * s, true)
+	draw_line(center + Vector2(1, -27) * s, center + Vector2(3, -26) * s, Color("#657580"), 0.8 * s, true)
 	# Kaskin cene kayisi ve yan baglanti noktasi.
 	draw_line(center + Vector2(-5, -20) * s, center + Vector2(-2, -15) * s, Color("#343d45"), 1.2 * s, true)
 	draw_line(center + Vector2(-2, -15) * s, center + Vector2(4, -16) * s, Color("#343d45"), 1.2 * s, true)
