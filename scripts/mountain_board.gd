@@ -63,26 +63,32 @@ func _notification(what: int) -> void:
 		_layout_terrain_tiles()
 
 func _layout_terrain_tiles() -> void:
-	var base_w: float = clampf(size.x * 0.083, 42.0, 76.0)
-	var base_h: float = clampf(size.y * 0.125, 32.0, 48.0)
-	var step_x: float = size.x * 0.122
-	var step_y: float = size.y * 0.126
+	# Arrange climbing holds like a broken natural cliff face, not horizontal
+	# rows. Logical indices remain unchanged for the Minesweeper solver.
+	var base_w: float = clampf(size.x * 0.092, 46.0, 84.0)
+	var base_h: float = clampf(size.y * 0.142, 38.0, 58.0)
 	var center_x: float = size.x * 0.5
 	var start_y: float = size.y * 0.105
+	var horizontal_span: float = size.x * 0.73
+	var vertical_span: float = size.y * 0.76
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
-		var wave: float = sin(float(row) * 1.17) * size.x * 0.026
-		var sway: float = sin(float(col) * 1.31 + float(row) * 0.83) * size.x * 0.012
-		var jitter_x: float = sin(float(i) * 2.41) * base_w * 0.13
-		var jitter_y: float = cos(float(i) * 1.73) * base_h * 0.12
-		var scale_factor: float = 0.84 + float((i * 7 + row * 3) % 9) * 0.035
+		var row_phase: float = float(row) * 1.13
+		var col_phase: float = float(col) * 1.47 + row_phase
+		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.035
+		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.018
+		var x_ratio: float = (float(col) - 3.0) / 3.0
+		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
+		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break
+		var y: float = start_y + y_ratio * vertical_span
+		y += sin(float(i) * 1.91) * base_h * 0.34
+		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.16
+		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
+		var tile_w: float = base_w * size_variation
+		var tile_h: float = base_h * (0.88 + float((i * 7) % 5) * 0.065)
 		var tile := get_child(i) as Control
-		var tile_w: float = base_w * scale_factor
-		var tile_h: float = base_h * (0.88 + float((i * 5) % 5) * 0.055)
-		var x: float = center_x + (float(col) - 3.0) * step_x + wave + sway + jitter_x
-		var y: float = start_y + float(row) * step_y + jitter_y + camera_offset
-		tile.position = Vector2(x - tile_w * 0.5, y - tile_h * 0.5)
+		tile.position = Vector2(x - tile_w * 0.5, y - tile_h * 0.5 + camera_offset)
 		tile.size = Vector2(tile_w, tile_h)
 		tile.custom_minimum_size = Vector2(tile_w, tile_h)
 		tile.add_theme_font_size_override("font_size", int(clampf(tile_h * 0.55, 15.0, 25.0)))
