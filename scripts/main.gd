@@ -184,8 +184,8 @@ func _build_interface() -> void:
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
 	climber_actor.name = "ClimberActor"
-	climber_actor.custom_minimum_size = Vector2(112, 136)
-	climber_actor.size = Vector2(112, 136)
+	climber_actor.custom_minimum_size = Vector2(140, 170)
+	climber_actor.size = Vector2(140, 170)
 	climber_actor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	climber_actor.z_index = 18
 	climber_actor.visible = false
