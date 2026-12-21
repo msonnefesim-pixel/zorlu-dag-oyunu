@@ -433,7 +433,7 @@ func _should_trigger_snake_encounter(target_index: int) -> bool:
 
 func _show_snake_encounter(target_index: int) -> void:
 	snake_encounter = SnakeEncounter.new()
-	snake_encounter.resolved.connect(_on_snake_encounter_resolved.bind(target_index))
+	snake_encounter.connect("resolved", Callable(self, "_on_snake_encounter_resolved").bind(target_index))
 	add_child(snake_encounter)
 	status_label.text = "Önünde dev bir yılan var. Kararını dikkatle ver!"
 
