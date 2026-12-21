@@ -184,14 +184,12 @@ func _draw() -> void:
 		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
 	# Cold biomes leave visible snow crowns on the high side ridges.
 	if mountain_style >= 2:
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(0, h * 0.18), Vector2(w * 0.075, h * 0.11), Vector2(w * 0.115, h * 0.20),
-			Vector2(w * 0.07, h * 0.19), Vector2(w * 0.035, h * 0.24)
-		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78))
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(w, h * 0.12), Vector2(w * 0.925, h * 0.20), Vector2(w * 0.895, h * 0.28),
-			Vector2(w * 0.95, h * 0.22)
-		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.72))
+		# Snow crowns use layered strokes instead of narrow concave polygons;
+		# this avoids renderer triangulation failures on small mobile viewports.
+		draw_line(Vector2(0, h * 0.18), Vector2(w * 0.075, h * 0.11), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82), 5.0, true)
+		draw_line(Vector2(w * 0.075, h * 0.11), Vector2(w * 0.115, h * 0.20), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78), 4.0, true)
+		draw_line(Vector2(w, h * 0.12), Vector2(w * 0.925, h * 0.20), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.76), 5.0, true)
+		draw_line(Vector2(w * 0.925, h * 0.20), Vector2(w * 0.895, h * 0.28), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.72), 3.5, true)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.48, h * 0.05), Vector2(w * 0.57, h * 0.20), Vector2(w * 0.75, h * 0.29),
 		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h),

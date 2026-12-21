@@ -509,7 +509,7 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 	assert(int(restored.get("current_level_id")) == 30, "Kayıtlı Buz Dağı seviyesi korunmalı.")
 	assert(int(restored.get("lives")) == 2, "Kayıtlı Buz Dağı iki canı korunmalı.")
-	assert(str(restored.get("lives_label").text) == "Can: ♥♥", "Buz Dağı iki canı iki kalp olarak görünmeli.")
+	assert(str(restored.get("lives_label").text) == "Can: 2/2", "Buz Dağı iki canı Can: 2/2 olarak görünmeli.")
 	assert(int(restored.get("player_index")) == summit, "Oyuncunun son konumu korunmalı.")
 	assert(int(restored.get("checkpoint_index")) == camp, "Son ulaşılan kamp yeniden açılışta da kontrol noktası kalmalı.")
 	assert(restored.get("camp_indices").has(camp), "Haritadaki kamp konumları kayıt sonrası korunmalı.")
