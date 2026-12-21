@@ -812,6 +812,7 @@ func _refresh_board() -> void:
 		board_grid.call("set_camera_row", int(player_index / BOARD_SIZE))
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
+		tile.visible = explored[i] or revealed[i] or flagged[i]
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
 		tile.call("set_climb_target", false)
 		tile.disabled = game_over or not explored[i]
