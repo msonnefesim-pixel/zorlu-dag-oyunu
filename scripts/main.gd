@@ -510,6 +510,7 @@ func _on_snake_encounter_resolved(success: bool, outcome: String, target_index: 
 		else:
 			_play_step_celebration(_count_neighbour_mines(target_index))
 	else:
+		_play_climber_hit_reaction()
 		lives -= 1
 		_play_life_loss_feedback()
 		if lives <= 0:
