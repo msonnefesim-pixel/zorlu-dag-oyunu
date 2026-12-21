@@ -52,6 +52,14 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 
 	var start: int = int(game.get("player_index"))
+	print("OYUN TESTI: yilan karsilasmasi tetikleyicisi")
+	var saved_level_for_snake_test: int = int(game.get("current_level_id"))
+	game.set("current_level_id", 4)
+	assert(bool(game.call("_should_trigger_snake_encounter", 21)), "Beşinci seviyenin üçüncü sırasındaki geçit yılan karşılaşmasını başlatmalı.")
+	game.set("snake_encounter_completed", true)
+	assert(not bool(game.call("_should_trigger_snake_encounter", 21)), "Tamamlanan yılan karşılaşması aynı denemede tekrarlanmamalı.")
+	game.set("snake_encounter_completed", false)
+	game.set("current_level_id", saved_level_for_snake_test)
 	assert(game.get("climber_actor") != null, "Oyun sahnesinde bağımsız dağcı karakteri bulunmalı.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıç taşında görünmeli.")
 	var same_column_above: int = start - 7
