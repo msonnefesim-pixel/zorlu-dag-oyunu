@@ -3,8 +3,8 @@ extends Control
 var animation_time: float = 0.0
 var safe_lane: int = 1
 
-func set_scenario(seed_value: int) -> void:
-	safe_lane = abs(seed_value * 17 + 11) % 3
+func set_safe_lane(value: int) -> void:
+	safe_lane = clampi(value, 0, 2)
 	queue_redraw()
 
 func _ready() -> void:
