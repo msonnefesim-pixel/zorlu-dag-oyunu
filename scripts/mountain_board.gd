@@ -326,6 +326,7 @@ func _draw() -> void:
 		_draw_cliff_serpent(w, h)
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
+	_draw_cliff_cave(w, h, p)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
@@ -428,3 +429,28 @@ func _draw_wind_particles(w: float, h: float) -> void:
 			draw_circle(Vector2(x, y), 1.0 + float(i % 2) * 0.45, particle_color)
 		else:
 			draw_line(Vector2(x, y), Vector2(x + drift, y + streak * 0.18), particle_color, 1.0 if mountain_style < 3 else 1.4, true)
+
+func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
+	# A deep cave mouth cut into the outer cliff; its shape stays away from
+	# the puzzle holds so it reads as scenery rather than a selectable tile.
+	var mouth := Vector2(w * 0.105, h * 0.705)
+	var outer := Vector2(w * 0.092, h * 0.105)
+	var inner := Vector2(w * 0.071, h * 0.082)
+	draw_ellipse(mouth + Vector2(0, 5), outer * Vector2(1.12, 1.12), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.92))
+	draw_ellipse(mouth, outer, palette["ridge"].darkened(0.30))
+	draw_ellipse(mouth + Vector2(0, 3), inner, Color("#05090e", 0.98))
+	draw_ellipse(mouth + Vector2(0, h * 0.035), inner * Vector2(0.72, 0.35), Color("#18232b", 0.95))
+	draw_arc(mouth + Vector2(0, -2), outer * Vector2(0.92, 0.92), PI, TAU, 28, palette["ridge"].lightened(0.18), 3.2, true)
+	draw_arc(mouth + Vector2(0, 1), inner * Vector2(1.02, 1.0), PI, TAU, 24, Color("#0a1118"), 2.0, true)
+	# Broken stones frame the cave entrance and give it a readable scale.
+	for stone in range(5):
+		var side: float = -1.0 if stone % 2 == 0 else 1.0
+		var offset := Vector2(side * (outer.x * (0.78 + float(stone % 3) * 0.13)), outer.y * (0.30 + float(stone % 2) * 0.42))
+		var radius: float = 2.5 + float(stone % 3) * 1.2
+		draw_circle(mouth + offset, radius, palette["shadow"].lightened(0.16))
+		draw_circle(mouth + offset + Vector2(-1, -1), radius * 0.42, palette["ridge"].darkened(0.12))
+	if mountain_style >= 2:
+		draw_line(mouth + Vector2(-outer.x * 0.72, -outer.y * 0.78), mouth + Vector2(-outer.x * 0.28, -outer.y * 0.91), palette["snow"], 3.0, true)
+		draw_line(mouth + Vector2(outer.x * 0.18, -outer.y * 0.92), mouth + Vector2(outer.x * 0.70, -outer.y * 0.74), palette["snow"], 2.4, true)
+	else:
+		draw_line(mouth + Vector2(-outer.x * 0.68, -outer.y * 0.72), mouth + Vector2(-outer.x * 0.22, -outer.y * 0.84), Color("#71805a", 0.82), 2.2, true)
