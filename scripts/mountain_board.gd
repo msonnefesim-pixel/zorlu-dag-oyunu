@@ -272,6 +272,26 @@ func _draw() -> void:
 			Vector2(w * 0.54, h * 0.08), Vector2(w * 0.63, h * 0.27), Vector2(w * 0.54, h * 0.23),
 			Vector2(w * 0.47, h * 0.29)
 		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
+	# Buz daginda sol dis duvara tutunan genis, catlakli bir buz seli.
+	# Akis katmanlari dekoratif arka plandadir; tirmanis taslarini ve rotayi kapatmaz.
+	if mountain_style == 3:
+		var ice_top: float = h * 0.285
+		var ice_bottom: float = h * 0.635
+		for stream in range(3):
+			var sx: float = w * (0.055 + float(stream) * 0.026)
+			var sway: float = sin(ambience_time * 0.42 + float(stream) * 1.4) * w * 0.004
+			var width: float = w * (0.012 + float(stream % 2) * 0.006)
+			var top := Vector2(sx + sway, ice_top + float(stream) * h * 0.018)
+			var bottom := Vector2(sx - sway * 0.6, ice_bottom - float(stream) * h * 0.025)
+			draw_line(top, bottom, Color("#286b89", 0.34), width * 2.8, true)
+			draw_line(top + Vector2(-width * 0.28, 0.0), bottom + Vector2(-width * 0.2, 0.0), Color("#8bd8ed", 0.58), width * 0.72, true)
+			draw_line(top + Vector2(width * 0.30, h * 0.035), bottom + Vector2(width * 0.18, -h * 0.025), Color("#e1faff", 0.46), width * 0.38, true)
+		# Buz selinin yuzeyindeki catlaklar ve kopmus mavi buz cikintilari.
+		for fracture in range(7):
+			var fx: float = w * (0.045 + float((fracture * 17) % 9) * 0.012)
+			var fy: float = h * (0.34 + float(fracture) * 0.041)
+			draw_line(Vector2(fx, fy), Vector2(fx + w * 0.012, fy + h * 0.018), Color("#d7f7ff", 0.58), 1.4, true)
+			draw_line(Vector2(fx + w * 0.012, fy + h * 0.018), Vector2(fx + w * 0.006, fy + h * 0.031), Color("#69b9d5", 0.62), 1.1, true)
 	# Kayalik duvarin catlaklarinda yosun, bodur dag bitkileri ve buz izleri.
 	for patch in range(10):
 		var px: float = w * (0.10 + float((patch * 29) % 78) / 100.0)
