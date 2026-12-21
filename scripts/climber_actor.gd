@@ -37,6 +37,8 @@ func _draw() -> void:
 	var reach: float = climb_phase * 5.0 * motion_strength * s
 	var leg_swing: float = sin(animation_time + PI * 0.65) * (5.0 if climbing else 0.7) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.65) * s
+	var body_sway: float = sin(animation_time * 0.5) * (2.2 if climbing else 0.35) * s
+	center.x += body_sway
 	center.y += body_bob
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
@@ -55,16 +57,18 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var knee_left := center + Vector2(-8 + leg_swing, 12 - maxf(0.0, leg_swing) * 0.45) * s
-	var knee_right := center + Vector2(8 - leg_swing, 10 - maxf(0.0, -leg_swing) * 0.45) * s
-	var boot_left := knee_left + Vector2(-3, 4) * s
-	var boot_right := knee_right + Vector2(4, 4) * s
+	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (5.5 if climbing else 0.4)
+	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (5.5 if climbing else 0.4)
+	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25) * s
+	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25) * s
+	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18, 4 - lift_left * 0.72) * s
+	var boot_right := knee_right + Vector2(4 + lift_right * 0.18, 4 - lift_right * 0.72) * s
 	draw_line(hip_left, knee_left, Color("#d8dce0"), 4.0 * s, true)
 	draw_line(knee_left, boot_left, Color("#343b43"), 3.4 * s, true)
 	draw_line(hip_right, knee_right, Color("#d8dce0"), 4.0 * s, true)
 	draw_line(knee_right, boot_right, Color("#343b43"), 3.4 * s, true)
-	draw_line(boot_left, boot_left + Vector2(-4, 0) * s, Color("#11191f"), 3.2 * s, true)
-	draw_line(boot_right, boot_right + Vector2(4, 0) * s, Color("#11191f"), 3.2 * s, true)
+	draw_line(boot_left, boot_left + Vector2(-4, 0.8 - lift_left * 0.12) * s, Color("#11191f"), 3.2 * s, true)
+	draw_line(boot_right, boot_right + Vector2(4, 0.8 - lift_right * 0.12) * s, Color("#11191f"), 3.2 * s, true)
 	# Jacket torso, shoulder panels and waist harness.
 	draw_colored_polygon(PackedVector2Array([
 		center + Vector2(-7, -12) * s, center + Vector2(6, -12) * s,
