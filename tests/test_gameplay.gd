@@ -88,6 +88,12 @@ func _run_gameplay_checks() -> void:
 	assert(bool(cliff_scene.get("snake_active")), "Yılan bölümlerinde dağ yamacında hareketli yılan görünümü etkinleşmeli.")
 	cliff_scene.call("set_snake_active", false)
 	assert(game.get("climber_actor").size.x >= 58.0 and game.get("climber_actor").size.y >= 72.0, "Dağcı telefon ekranında daha büyük ve okunaklı görünmeli.")
+	var climber: Control = game.get("climber_actor")
+	climber.call("set_climbing", true)
+	var climb_animation_before: float = float(climber.get("animation_time"))
+	await process_frame
+	assert(float(climber.get("animation_time")) > climb_animation_before, "Dağcı tırmanırken kol ve bacak animasyonu ilerlemeli.")
+	climber.call("set_climbing", false)
 	var snake_visual := SnakeVisual.new()
 	snake_visual.size = Vector2(230.0, 100.0)
 	root.add_child(snake_visual)

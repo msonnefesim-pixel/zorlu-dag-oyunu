@@ -21,8 +21,12 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.92, 1.38)
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
-	var reach: float = sin(animation_time) * (5.0 if climbing else 1.2) * s
-	var leg_swing: float = sin(animation_time + PI * 0.65) * (4.0 if climbing else 0.8) * s
+	var motion_strength: float = 1.0 if climbing else 0.18
+	var climb_phase: float = sin(animation_time)
+	var left_reach: float = maxf(0.0, climb_phase) * 10.0 * motion_strength * s
+	var right_reach: float = maxf(0.0, -climb_phase) * 10.0 * motion_strength * s
+	var reach: float = climb_phase * 5.0 * motion_strength * s
+	var leg_swing: float = sin(animation_time + PI * 0.65) * (5.0 if climbing else 0.7) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.65) * s
 	center.y += body_bob
 	# Strong contact shadow and a small ledge under the boots.
@@ -42,8 +46,8 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var knee_left := center + Vector2(-8 + leg_swing, 12) * s
-	var knee_right := center + Vector2(8 - leg_swing, 10) * s
+	var knee_left := center + Vector2(-8 + leg_swing, 12 - maxf(0.0, leg_swing) * 0.45) * s
+	var knee_right := center + Vector2(8 - leg_swing, 10 - maxf(0.0, -leg_swing) * 0.45) * s
 	var boot_left := knee_left + Vector2(-3, 4) * s
 	var boot_right := knee_right + Vector2(4, 4) * s
 	draw_line(hip_left, knee_left, Color("#d8dce0"), 4.0 * s, true)
@@ -68,16 +72,18 @@ func _draw() -> void:
 	# Arms alternate between a high rock grip and a lower balance hold.
 	var shoulder_left := center + Vector2(-6, -9) * s
 	var shoulder_right := center + Vector2(6, -9) * s
-	var elbow_left := center + Vector2(-12 - reach * 0.35, -14) * s
-	var hand_left := center + Vector2(-15 - reach, -24 - maxf(0.0, reach * 0.35)) * s
-	var elbow_right := center + Vector2(12 + reach * 0.25, -3) * s
-	var hand_right := center + Vector2(17 + reach * 0.45, -9) * s
+	var elbow_left := center + Vector2(-12 - left_reach * 0.28, -14 - left_reach * 0.48) * s
+	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach) * s
+	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48) * s
+	var hand_right := center + Vector2(17 + right_reach * 0.45, -9 - right_reach) * s
 	draw_line(shoulder_left, elbow_left, Color("#a83f4c"), 4.0 * s, true)
 	draw_line(elbow_left, hand_left, Color("#dfb99e"), 3.0 * s, true)
 	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 4.0 * s, true)
 	draw_line(elbow_right, hand_right, Color("#dfb99e"), 3.0 * s, true)
 	draw_circle(hand_left, 2.2 * s, Color("#e4c2a7"))
+	draw_circle(hand_left + Vector2(-1.8, 0.8) * s, 1.1 * s, Color("#f0d2ba"))
 	draw_circle(hand_right, 2.2 * s, Color("#e4c2a7"))
+	draw_circle(hand_right + Vector2(1.8, 0.8) * s, 1.1 * s, Color("#f0d2ba"))
 	# Face, helmet shell, rim and headlamp.
 	draw_circle(center + Vector2(0, -20) * s, 5.2 * s, Color("#d9ad91"))
 	draw_colored_polygon(PackedVector2Array([
