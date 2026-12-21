@@ -51,7 +51,7 @@ jobs:
         run: godot --headless --path . --script tests/test_achievements.gd
 
       - name: Run fog of war tests
-        run: godot --headless --path . --script tests/test_fog.gd
+        run: timeout 90s godot --headless --path . --script tests/test_fog.gd
 
       - name: Run full gameplay loop tests
         run: timeout 180s godot --headless --path . --script tests/test_gameplay.gd
