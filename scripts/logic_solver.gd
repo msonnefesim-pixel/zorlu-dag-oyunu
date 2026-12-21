@@ -46,7 +46,7 @@ static func _search_climb(
 	if depth >= board_size or search_budget[0] <= 0:
 		return false
 
-	var state_key: String = str(current_position) + ":" + str(revealed) + ":" + str(reached_required)
+	var state_key: String = str(current_position) + ":" + str(_bool_array_mask(revealed)) + ":" + str(reached_required)
 	if visited.has(state_key):
 		return false
 	visited[state_key] = true
@@ -89,7 +89,7 @@ static func _search_climb(
 				var first_cells: Array = constraints[first_index]["cells"]
 				var second_cells: Array = constraints[second_index]["cells"]
 				if first_cells.size() == second_cells.size():
-					if _is_subset(first_cells, second_cells) and int(constraints[first_index]["mines"]) != int(constraints[second_index]["mines"]):
+					if _is_subset_mask(int(constraints[first_index]["mask"]), int(constraints[second_index]["mask"])) and int(constraints[first_index]["mines"]) != int(constraints[second_index]["mines"]):
 						return false
 					continue
 				var small_cells: Array = first_cells
@@ -101,7 +101,7 @@ static func _search_climb(
 					large_cells = first_cells
 					small_mines = int(constraints[second_index]["mines"])
 					large_mines = int(constraints[first_index]["mines"])
-				if _is_subset(small_cells, large_cells):
+				if _is_subset_mask(int(constraints[first_index if first_cells.size() <= second_cells.size() else second_index]["mask"]), int(constraints[second_index if first_cells.size() <= second_cells.size() else first_index]["mask"])):
 					var difference: Array[int] = _difference(large_cells, small_cells)
 					var difference_mines: int = large_mines - small_mines
 					if difference_mines < 0 or difference_mines > difference.size():
@@ -201,14 +201,24 @@ static func _build_constraints(
 				unknown.append(neighbor)
 		var required: int = _count_mines(mines, board_size, cell) - flagged_count
 		# Tutarsız sayı denklemleri de çözücüye iletilir; sessizce atlanmaz.
-		constraints.append({"cells": unknown, "mines": required})
+		constraints.append({"cells": unknown, "mask": _cells_mask(unknown), "mines": required})
 	return constraints
 
-static func _is_subset(small: Array, large: Array) -> bool:
-	for value in small:
-		if not large.has(value):
-			return false
-	return true
+static func _cells_mask(cells: Array) -> int:
+	var mask: int = 0
+	for cell in cells:
+		mask |= (1 << int(cell))
+	return mask
+
+static func _bool_array_mask(values: Array[bool]) -> int:
+	var mask: int = 0
+	for index in range(values.size()):
+		if values[index]:
+			mask |= (1 << index)
+	return mask
+
+static func _is_subset_mask(small_mask: int, large_mask: int) -> bool:
+	return (small_mask & large_mask) == small_mask
 
 static func _difference(large: Array, small: Array) -> Array[int]:
 	var result: Array[int] = []
