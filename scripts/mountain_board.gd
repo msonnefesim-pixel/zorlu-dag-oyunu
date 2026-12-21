@@ -194,6 +194,36 @@ func _draw() -> void:
 			Vector2(w * 0.54, h * 0.08), Vector2(w * 0.63, h * 0.27), Vector2(w * 0.54, h * 0.23),
 			Vector2(w * 0.47, h * 0.29)
 		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
+	# Kayalik duvarin catlaklarinda yosun, bodur dag bitkileri ve buz izleri.
+	for patch in range(10):
+		var px: float = w * (0.10 + float((patch * 29) % 78) / 100.0)
+		var py: float = h * (0.36 + float((patch * 17) % 49) / 100.0)
+		var spread: float = w * (0.010 + float(patch % 3) * 0.004)
+		if mountain_style < 2:
+			var scrub := Color("#33483a", 0.76) if patch % 2 == 0 else Color("#536044", 0.62)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(px - spread, py + h * 0.012),
+				Vector2(px - spread * 0.35, py - h * 0.012),
+				Vector2(px, py - h * 0.004),
+				Vector2(px + spread * 0.45, py - h * 0.019),
+				Vector2(px + spread, py + h * 0.014)
+			]), scrub)
+			draw_line(Vector2(px - spread * 0.6, py + h * 0.008), Vector2(px + spread * 0.65, py + h * 0.01), Color("#829078", 0.42), 1.0, true)
+		else:
+			var ice_alpha: float = 0.26 if mountain_style == 2 else 0.42
+			draw_line(Vector2(px, py - h * 0.018), Vector2(px - spread * 0.3, py + h * 0.035), Color(p["snow"].r, p["snow"].g, p["snow"].b, ice_alpha), 2.0, true)
+			draw_line(Vector2(px + spread * 0.4, py - h * 0.008), Vector2(px + spread * 0.18, py + h * 0.026), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, ice_alpha * 0.8), 1.2, true)
+	# Buz daglarinda kaya cikintilarinin altinda kisa buz sarkitlari.
+	if mountain_style >= 2:
+		for icicle in range(8):
+			var ix: float = w * (0.13 + float((icicle * 37) % 74) / 100.0)
+			var iy: float = h * (0.31 + float((icicle * 13) % 52) / 100.0)
+			var iw: float = 2.0 + float(icicle % 3)
+			var ih: float = h * (0.012 + float(icicle % 4) * 0.004)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(ix - iw, iy), Vector2(ix + iw, iy),
+				Vector2(ix + 0.4, iy + ih), Vector2(ix - 0.4, iy + ih * 0.72)
+			]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.48))
 	# Climbing ropes hang naturally from anchors; they are environmental, not a suggested route.
 	for rope in range(3):
 		var anchor_x: float = w * (0.18 + float(rope) * 0.31)
