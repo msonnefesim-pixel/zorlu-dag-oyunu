@@ -108,6 +108,18 @@ func _draw() -> void:
 	]), Color("#c7d0d6"))
 	draw_line(center + Vector2(-7, -21) * s, center + Vector2(7, -21) * s, Color("#e8edf0"), 2.0 * s, true)
 	draw_circle(center + Vector2(2, -26) * s, 1.4 * s, Color("#f5d98a"))
+	# Climbing gloves make each rock grip easier to read.
+	draw_line(elbow_left, hand_left, Color("#b77c61"), 1.1 * s, true)
+	draw_line(elbow_right, hand_right, Color("#b77c61"), 1.1 * s, true)
+	draw_arc(hand_left, 2.5 * s, -0.9, 1.1, 12, Color("#f1d6bd"), 1.0 * s)
+	draw_arc(hand_right, 2.5 * s, 2.0, 4.0, 12, Color("#f1d6bd"), 1.0 * s)
+	# Reinforced boot toes and visible sole edges.
+	draw_line(boot_left + Vector2(-1, 1.0) * s, boot_left + Vector2(-5.2, 1.8) * s, Color("#69737a"), 1.0 * s, true)
+	draw_line(boot_right + Vector2(1, 1.0) * s, boot_right + Vector2(5.2, 1.8) * s, Color("#69737a"), 1.0 * s, true)
+	# Climbing harness thigh loops and chest strap.
+	draw_line(center + Vector2(-7, 5) * s, center + Vector2(-10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
+	draw_line(center + Vector2(7, 5) * s, center + Vector2(10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
+	draw_line(center + Vector2(-5, -5) * s, center + Vector2(5, -5) * s, Color("#e8c9a8"), 1.0 * s, true)
 	# Small carabiner and harness buckle.
 	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
 
