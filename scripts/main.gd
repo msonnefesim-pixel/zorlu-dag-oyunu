@@ -857,7 +857,7 @@ func _refresh_board() -> void:
 		elif explored[i]:
 			climber_markers[i].visible = false
 			camp_markers[i].visible = false
-			tile.text = "·"
+			tile.text = ""
 			tile.modulate = Color("#aab4bd")
 			tile.add_theme_color_override("font_color", Color("#d1d7dc"))
 			tile.call("set_terrain_color", Color("#46515c"))
