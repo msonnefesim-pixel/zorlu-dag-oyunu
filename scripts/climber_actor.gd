@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.92, 1.38)
+	var s: float = clampf(minf(size.x, size.y) / 48.0, 0.92, 1.58)
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
 	center.x -= sin(animation_time * 7.0) * hit_recoil * 2.8
 	center.y += hit_recoil * 2.4
