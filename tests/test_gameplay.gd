@@ -439,6 +439,10 @@ func _run_gameplay_checks() -> void:
 	assert(return_feedback_found, "Kampa geri dönünce kontrol noktası görsel bildirimi gösterilmeli.")
 
 	print("OYUN TESTI: zirve ve seviye tamamlama")
+	# Karşılaşma entegrasyon testleri seviye kimliğini değiştirdi; ana senaryoyu ilk seviyeye döndür.
+	game.set("current_level_id", 0)
+	game.set("snake_encounter_completed", false)
+	game.set("rockfall_encounter_completed", false)
 	var summit: int = camp - 7
 	assert(summit >= 0 and not bool(mines[summit]), "Kampın bir üst sırasında güvenli zirve test karesi bulunmalı.")
 	game.set("summit_index", summit)
