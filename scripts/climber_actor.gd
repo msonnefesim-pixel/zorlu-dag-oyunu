@@ -79,6 +79,27 @@ func _draw() -> void:
 	draw_line(knee_left, boot_left, Color("#343b43"), 3.4 * s, true)
 	draw_line(hip_right, knee_right, Color("#d8dce0"), 4.0 * s, true)
 	draw_line(knee_right, boot_right, Color("#343b43"), 3.4 * s, true)
+	# Kayaya surtunmeye karsi dizlikler; diz eklemiyle birlikte hareket eder.
+	var knee_pad_left := knee_left + Vector2(0.0, 0.4) * s
+	var knee_pad_right := knee_right + Vector2(0.0, 0.4) * s
+	draw_colored_polygon(PackedVector2Array([
+		knee_pad_left + Vector2(-2.8, -2.0) * s,
+		knee_pad_left + Vector2(1.8, -2.4) * s,
+		knee_pad_left + Vector2(3.0, 0.8) * s,
+		knee_pad_left + Vector2(1.2, 2.6) * s,
+		knee_pad_left + Vector2(-2.4, 1.8) * s
+	]), Color("#303a43"))
+	draw_colored_polygon(PackedVector2Array([
+		knee_pad_right + Vector2(-1.8, -2.4) * s,
+		knee_pad_right + Vector2(2.8, -2.0) * s,
+		knee_pad_right + Vector2(2.4, 1.8) * s,
+		knee_pad_right + Vector2(-1.2, 2.6) * s,
+		knee_pad_right + Vector2(-3.0, 0.8) * s
+	]), Color("#303a43"))
+	draw_line(knee_pad_left + Vector2(-1.8, -1.2) * s, knee_pad_left + Vector2(1.5, -1.4) * s, Color("#89959c"), 0.9 * s, true)
+	draw_line(knee_pad_right + Vector2(-1.5, -1.4) * s, knee_pad_right + Vector2(1.8, -1.2) * s, Color("#89959c"), 0.9 * s, true)
+	draw_line(knee_pad_left + Vector2(-2.2, 2.0) * s, knee_pad_left + Vector2(2.0, 2.2) * s, Color("#171f26"), 0.9 * s, true)
+	draw_line(knee_pad_right + Vector2(-2.0, 2.2) * s, knee_pad_right + Vector2(2.2, 2.0) * s, Color("#171f26"), 0.9 * s, true)
 	draw_line(boot_left, boot_left + Vector2(-4, 0.8 - lift_left * 0.12) * s, Color("#11191f"), 3.2 * s, true)
 	draw_line(boot_right, boot_right + Vector2(4, 0.8 - lift_right * 0.12) * s, Color("#11191f"), 3.2 * s, true)
 	# Jacket torso, shoulder panels and waist harness.
