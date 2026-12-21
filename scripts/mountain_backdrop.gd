@@ -45,6 +45,60 @@ func _draw() -> void:
 		Vector2(w, h), Vector2(0, h)
 	])
 	draw_colored_polygon(far, palette["far"])
+	# Uzak siluetin arkasina keskin alp zirveleri ekle; katmanlar dagi daha
+	# genis ve yuksek gosterirken oynanabilir kaya duvarini kapatmaz.
+	var peak_left := PackedVector2Array([
+		Vector2(w * 0.055, h * 0.57), Vector2(w * 0.17, h * 0.245),
+		Vector2(w * 0.285, h * 0.57), Vector2(w * 0.23, h * 0.52),
+		Vector2(w * 0.17, h * 0.555), Vector2(w * 0.12, h * 0.50)
+	])
+	var peak_center := PackedVector2Array([
+		Vector2(w * 0.30, h * 0.56), Vector2(w * 0.485, h * 0.12),
+		Vector2(w * 0.665, h * 0.57), Vector2(w * 0.585, h * 0.49),
+		Vector2(w * 0.49, h * 0.535), Vector2(w * 0.405, h * 0.48)
+	])
+	var peak_right := PackedVector2Array([
+		Vector2(w * 0.65, h * 0.58), Vector2(w * 0.79, h * 0.265),
+		Vector2(w * 0.94, h * 0.58), Vector2(w * 0.87, h * 0.51),
+		Vector2(w * 0.79, h * 0.55), Vector2(w * 0.72, h * 0.50)
+	])
+	var peak_tone: Color = palette["far"].lightened(0.16)
+	draw_colored_polygon(peak_left, peak_tone)
+	draw_colored_polygon(peak_center, palette["far"].lightened(0.24))
+	draw_colored_polygon(peak_right, peak_tone.darkened(0.08))
+	# Zirvelerin golgeli yuzleri derinlik verir; kar cizgileri soguk daglarda belirginlesir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.17, h * 0.245), Vector2(w * 0.285, h * 0.57),
+		Vector2(w * 0.205, h * 0.49), Vector2(w * 0.17, h * 0.555)
+	]), palette["near"].lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.485, h * 0.12), Vector2(w * 0.665, h * 0.57),
+		Vector2(w * 0.565, h * 0.49), Vector2(w * 0.49, h * 0.535)
+	]), palette["near"].lightened(0.12))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.79, h * 0.265), Vector2(w * 0.94, h * 0.58),
+		Vector2(w * 0.865, h * 0.50), Vector2(w * 0.79, h * 0.55)
+	]), palette["near"].lightened(0.08))
+	if mountain_style >= 2:
+		var snow_tone: Color = palette["peak"]
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.17, h * 0.245), Vector2(w * 0.135, h * 0.355),
+			Vector2(w * 0.17, h * 0.33), Vector2(w * 0.195, h * 0.36),
+			Vector2(w * 0.215, h * 0.32)
+		]), snow_tone)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.485, h * 0.12), Vector2(w * 0.435, h * 0.275),
+			Vector2(w * 0.485, h * 0.235), Vector2(w * 0.525, h * 0.28),
+			Vector2(w * 0.555, h * 0.255)
+		]), snow_tone)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.79, h * 0.265), Vector2(w * 0.75, h * 0.36),
+			Vector2(w * 0.79, h * 0.335), Vector2(w * 0.825, h * 0.37),
+			Vector2(w * 0.85, h * 0.345)
+		]), snow_tone)
+		draw_line(Vector2(w * 0.135, h * 0.36), Vector2(w * 0.17, h * 0.33), Color("#ffffff", 0.58), 1.8, true)
+		draw_line(Vector2(w * 0.44, h * 0.28), Vector2(w * 0.485, h * 0.235), Color("#ffffff", 0.62), 2.0, true)
+		draw_line(Vector2(w * 0.755, h * 0.365), Vector2(w * 0.79, h * 0.335), Color("#ffffff", 0.55), 1.7, true)
 	var near := PackedVector2Array([
 		Vector2(0, h * 0.86), Vector2(w * 0.17, h * 0.67),
 		Vector2(w * 0.31, h * 0.78), Vector2(w * 0.49, h * 0.58),
