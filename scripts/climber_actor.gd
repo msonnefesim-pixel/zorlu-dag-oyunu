@@ -115,6 +115,11 @@ func _draw() -> void:
 	draw_line(center + Vector2(-6, 1) * s, center + Vector2(6, 1) * s, Color("#d9c5a8"), 2.0 * s, true)
 	draw_line(center + Vector2(-5, -4) * s, center + Vector2(5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
 	draw_line(center + Vector2(5, -4) * s, center + Vector2(-5, 4) * s, Color("#f0d9c9"), 1.2 * s, true)
+	# Fermuar, gogus cebi ve mont dikişleri.
+	draw_line(center + Vector2(0, -10) * s, center + Vector2(0, 5) * s, Color("#303941"), 1.0 * s, true)
+	draw_circle(center + Vector2(0, -3) * s, 0.8 * s, Color("#d9c5a8"))
+	draw_rect(Rect2(center + Vector2(3.0, -8.0) * s, Vector2(3.8, 4.2) * s), Color("#87343e"))
+	draw_line(center + Vector2(3.0, -8.0) * s, center + Vector2(6.8, -8.0) * s, Color("#e0a2a0"), 0.8 * s, true)
 	# Arms alternate between a high rock grip and a lower balance hold.
 	var shoulder_left := center + Vector2(-6, -9) * s
 	var shoulder_right := center + Vector2(6, -9) * s
@@ -125,6 +130,11 @@ func _draw() -> void:
 	draw_line(shoulder_left, elbow_left, Color("#a83f4c"), 4.0 * s, true)
 	draw_line(elbow_left, hand_left, Color("#dfb99e"), 3.0 * s, true)
 	draw_line(shoulder_right, elbow_right, Color("#a83f4c"), 4.0 * s, true)
+	# Dirsek korumalari, kol hareketiyle ayni eklem noktasinda kalir.
+	draw_circle(elbow_left, 2.5 * s, Color("#303a43"))
+	draw_arc(elbow_left, 2.2 * s, PI, TAU, 12, Color("#89959c"), 0.8 * s)
+	draw_circle(elbow_right, 2.5 * s, Color("#303a43"))
+	draw_arc(elbow_right, 2.2 * s, PI, TAU, 12, Color("#89959c"), 0.8 * s)
 	draw_line(elbow_right, hand_right, Color("#dfb99e"), 3.0 * s, true)
 	var grip_close: float = 0.5 + 0.5 * sin(animation_time * 1.8 + 0.7)
 	var finger_tuck: float = (1.0 - grip_close) * 1.6 * s
@@ -163,6 +173,10 @@ func _draw() -> void:
 		center + Vector2(6, -21) * s
 	]), Color("#c7d0d6"))
 	draw_line(center + Vector2(-7, -21) * s, center + Vector2(7, -21) * s, Color("#e8edf0"), 2.0 * s, true)
+	# Kaskin cene kayisi ve yan baglanti noktasi.
+	draw_line(center + Vector2(-5, -20) * s, center + Vector2(-2, -15) * s, Color("#343d45"), 1.2 * s, true)
+	draw_line(center + Vector2(-2, -15) * s, center + Vector2(4, -16) * s, Color("#343d45"), 1.2 * s, true)
+	draw_circle(center + Vector2(-5, -20) * s, 0.9 * s, Color("#aeb8bf"))
 	draw_circle(center + Vector2(2, -26) * s, 1.4 * s, Color("#f5d98a"))
 	# Climbing gloves make each rock grip easier to read.
 	draw_line(elbow_left, hand_left, Color("#b77c61"), 1.1 * s, true)
