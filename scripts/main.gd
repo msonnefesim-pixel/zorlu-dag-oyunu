@@ -177,8 +177,8 @@ func _build_interface() -> void:
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
 	climber_actor.name = "ClimberActor"
-	climber_actor.custom_minimum_size = Vector2(44, 54)
-	climber_actor.size = Vector2(44, 54)
+	climber_actor.custom_minimum_size = Vector2(58, 72)
+	climber_actor.size = Vector2(58, 72)
 	climber_actor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	climber_actor.z_index = 18
 	climber_actor.visible = false
@@ -835,12 +835,15 @@ func _sync_climber_actor() -> void:
 	if climber_tween != null and climber_tween.is_running():
 		return
 	var center: Vector2 = _tile_center(player_index)
-	climber_actor.position = center - climber_actor.size * 0.5
+	climber_actor.position = _climber_top_left(center)
 	climber_actor.rotation = 0.0
 	climber_actor.scale = Vector2.ONE
 	climber_actor.visible = true
 	actor_target_index = player_index
 	climber_actor.call("set_climbing", false)
+
+func _climber_top_left(center: Vector2) -> Vector2:
+	return center - Vector2(climber_actor.size.x * 0.5, climber_actor.size.y * 0.82)
 
 func _animate_climber_move(from_index: int, to_index: int, returning: bool = false) -> void:
 	if climber_actor == null or from_index < 0 or to_index < 0:
@@ -851,7 +854,7 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 		climber_tween.kill()
 	var start: Vector2 = _tile_center(from_index)
 	var finish: Vector2 = _tile_center(to_index)
-	climber_actor.position = start - climber_actor.size * 0.5
+	climber_actor.position = _climber_top_left(start)
 	climber_actor.visible = true
 	climber_actor.call("set_climbing", true)
 	var lift: float = -maxf(12.0, absf(finish.y - start.y) * (0.30 if returning else 0.22))
@@ -868,7 +871,7 @@ func _update_climber_arc(progress: float, start: Vector2, control: Vector2, fini
 		return
 	var inverse: float = 1.0 - progress
 	var center: Vector2 = inverse * inverse * start + 2.0 * inverse * progress * control + progress * progress * finish
-	climber_actor.position = center - climber_actor.size * 0.5
+	climber_actor.position = _climber_top_left(center)
 	climber_actor.rotation = sin(progress * PI) * 0.08
 
 func _on_climber_tween_finished(target_index: int) -> void:
