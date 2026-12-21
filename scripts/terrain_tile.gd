@@ -122,21 +122,21 @@ func _draw() -> void:
 	var hold_points: Array[Vector2] = [hold_a, hold_b, hold_c]
 	for hold_index in range(hold_points.size()):
 		var hold: Vector2 = hold_points[hold_index] + Vector2(0.0, contact_impact * 2.4)
-		var hold_width: float = w * (0.068 + float((tile_seed + hold_index * 3) % 3) * 0.009)
+		var hold_width: float = w * (0.092 + float((tile_seed + hold_index * 3) % 3) * 0.014)
 		# Each grip is a raised stone lip with a dark underside, not a flat stripe.
 		var lip_shadow := PackedVector2Array([
 			hold + Vector2(-hold_width, h * 0.012),
 			hold + Vector2(hold_width * 0.82, h * 0.012),
-			hold + Vector2(hold_width * 1.08, h * 0.075),
-			hold + Vector2(-hold_width * 0.72, h * 0.085)
+			hold + Vector2(hold_width * 1.16, h * 0.092),
+			hold + Vector2(-hold_width * 0.82, h * 0.102)
 		])
 		var lip_face := PackedVector2Array([
 			hold + Vector2(-hold_width, 0),
 			hold + Vector2(-hold_width * 0.68, -h * 0.052),
 			hold + Vector2(hold_width * 0.62, -h * 0.046),
-			hold + Vector2(hold_width, h * 0.012),
-			hold + Vector2(hold_width * 0.78, h * 0.052),
-			hold + Vector2(-hold_width * 0.82, h * 0.052)
+			hold + Vector2(hold_width * 1.08, h * 0.016),
+			hold + Vector2(hold_width * 0.88, h * 0.064),
+			hold + Vector2(-hold_width * 0.90, h * 0.064)
 		])
 		draw_colored_polygon(lip_shadow, hold_shadow)
 		draw_colored_polygon(lip_face, terrain_color.lightened(0.12))
