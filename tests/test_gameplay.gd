@@ -403,7 +403,7 @@ func _run_gameplay_checks() -> void:
 	print("OYUN TESTI: mayin ve can dongusu")
 	game.call("_on_tile_pressed", first_mine)
 	assert(int(game.get("lives")) == 2, "İlk mayında iki can kalmalı.")
-	assert(str(game.get("lives_label").text) == "Can: ♥♥♡", "Bir can kaybında iki dolu, bir boş kalp görünmeli.")
+	assert(str(game.get("lives_label").text) == "Can: 2/3", "Bir can kaybında kalan can sayısı doğru gösterilmeli.")
 	var life_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
 		if child is Label and child.text == "-1 CAN":

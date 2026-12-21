@@ -197,17 +197,11 @@ func _draw() -> void:
 		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h),
 		Vector2(w * 0.67, h), Vector2(w * 0.63, h * 0.61), Vector2(w * 0.56, h * 0.39)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
-	# Two exposed abyss cuts frame the climbing wall; dark depth and broken rims sell the drop.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.025, h * 0.30), Vector2(w * 0.105, h * 0.34),
-		Vector2(w * 0.145, h * 0.55), Vector2(w * 0.115, h * 0.76),
-		Vector2(w * 0.18, h), Vector2(w * 0.045, h)
-	]), Color("#080f17", 0.82))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.975, h * 0.28), Vector2(w * 0.91, h * 0.36),
-		Vector2(w * 0.875, h * 0.58), Vector2(w * 0.925, h * 0.78),
-		Vector2(w * 0.86, h), Vector2(w * 0.985, h)
-	]), Color("#080f17", 0.86))
+	# Deep cliff cuts are drawn as layered strokes to avoid invalid polygon meshes.
+	draw_line(Vector2(w * 0.025, h * 0.30), Vector2(w * 0.18, h), Color("#080f17", 0.82), w * 0.12, true)
+	draw_line(Vector2(w * 0.975, h * 0.28), Vector2(w * 0.86, h), Color("#080f17", 0.86), w * 0.12, true)
+	draw_line(Vector2(w * 0.035, h * 0.34), Vector2(w * 0.17, h * 0.94), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), w * 0.035, true)
+	draw_line(Vector2(w * 0.965, h * 0.33), Vector2(w * 0.87, h * 0.94), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), w * 0.035, true)
 	for cut in range(5):
 		var cut_y: float = h * (0.39 + float(cut) * 0.105)
 		draw_line(Vector2(w * 0.105, cut_y), Vector2(w * (0.14 + float(cut % 2) * 0.018), cut_y + h * 0.045), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.42), 2.2, true)
