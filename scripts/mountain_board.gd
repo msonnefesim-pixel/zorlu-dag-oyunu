@@ -452,5 +452,17 @@ func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	if mountain_style >= 2:
 		draw_line(mouth + Vector2(-outer.x * 0.72, -outer.y * 0.78), mouth + Vector2(-outer.x * 0.28, -outer.y * 0.91), palette["snow"], 3.0, true)
 		draw_line(mouth + Vector2(outer.x * 0.18, -outer.y * 0.92), mouth + Vector2(outer.x * 0.70, -outer.y * 0.74), palette["snow"], 2.4, true)
+		# Deep blue icicles hang from the cave lip in the two frozen mountains.
+		for icicle in range(5):
+			var ix: float = mouth.x - outer.x * 0.62 + float(icicle) * outer.x * 0.29
+			var base_y: float = mouth.y - outer.y * (0.70 + float(icicle % 2) * 0.10)
+			var drop: float = outer.y * (0.20 + float((icicle * 3) % 4) * 0.075)
+			var half_width: float = 1.4 + float(icicle % 2) * 0.7
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(ix - half_width, base_y),
+				Vector2(ix + half_width, base_y),
+				Vector2(ix, base_y + drop)
+			]), Color("#75c5df", 0.88))
+			draw_line(Vector2(ix - half_width * 0.35, base_y + 2.0), Vector2(ix, base_y + drop * 0.78), Color("#e5faff", 0.72), 0.9, true)
 	else:
 		draw_line(mouth + Vector2(-outer.x * 0.68, -outer.y * 0.72), mouth + Vector2(-outer.x * 0.22, -outer.y * 0.84), Color("#71805a", 0.82), 2.2, true)
