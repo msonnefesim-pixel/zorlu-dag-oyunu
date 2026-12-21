@@ -66,106 +66,136 @@ func _build_interface() -> void:
 	mountain_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(mountain_background)
 
+	# Oyun alanı artık ekranın tamamını kullanır; sol tarafta dar bir panel yok.
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side, 14)
+	margin.add_theme_constant_override("margin_left", 10)
+	margin.add_theme_constant_override("margin_right", 10)
+	margin.add_theme_constant_override("margin_top", 8)
+	margin.add_theme_constant_override("margin_bottom", 8)
 	add_child(margin)
 
-	var screen := HBoxContainer.new()
-	screen.add_theme_constant_override("separation", 16)
+	var screen := VBoxContainer.new()
+	screen.add_theme_constant_override("separation", 5)
 	margin.add_child(screen)
 
-	# Sol bilgi paneli: başlık, durum, canlar ve kontroller.
-	var left_panel := PanelContainer.new()
-	left_panel.custom_minimum_size = Vector2(258, 0)
-	left_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("#111a24", 0.94)
-	panel_style.border_color = Color("#71343e")
-	panel_style.set_border_width_all(1)
-	panel_style.corner_radius_top_left = 12
-	panel_style.corner_radius_top_right = 12
-	panel_style.corner_radius_bottom_left = 12
-	panel_style.corner_radius_bottom_right = 12
-	panel_style.content_margin_left = 14
-	panel_style.content_margin_right = 14
-	panel_style.content_margin_top = 14
-	panel_style.content_margin_bottom = 14
-	left_panel.add_theme_stylebox_override("panel", panel_style)
-	screen.add_child(left_panel)
+	# Üst HUD: dağ/seviye bilgisi ve temel istatistikler tek bakışta.
+	var header := PanelContainer.new()
+	header.custom_minimum_size = Vector2(0, 94)
+	var header_style := StyleBoxFlat.new()
+	header_style.bg_color = Color("#101923", 0.94)
+	header_style.border_color = Color("#71343e", 0.9)
+	header_style.set_border_width_all(1)
+	header_style.corner_radius_top_left = 10
+	header_style.corner_radius_top_right = 10
+	header_style.corner_radius_bottom_left = 10
+	header_style.corner_radius_bottom_right = 10
+	header_style.content_margin_left = 10
+	header_style.content_margin_right = 10
+	header_style.content_margin_top = 6
+	header_style.content_margin_bottom = 6
+	header.add_theme_stylebox_override("panel", header_style)
+	screen.add_child(header)
 
-	var left := VBoxContainer.new()
-	left.add_theme_constant_override("separation", 9)
-	left_panel.add_child(left)
+	var header_content := VBoxContainer.new()
+	header_content.add_theme_constant_override("separation", 2)
+	header.add_child(header_content)
+
+	var title_row := HBoxContainer.new()
+	title_row.add_theme_constant_override("separation", 8)
+	header_content.add_child(title_row)
 
 	var title := Label.new()
 	title.text = "ZORLU DAĞ"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 27)
+	title.add_theme_font_size_override("font_size", 21)
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
-	left.add_child(title)
+	title_row.add_child(title)
 
-	var subtitle := Label.new()
-	subtitle.text = "TOUGH MOUNTAIN  •  YaPaYCiN"
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	subtitle.add_theme_font_size_override("font_size", 11)
-	subtitle.add_theme_color_override("font_color", Color("#c65a60"))
-	left.add_child(subtitle)
-
-	var divider := ColorRect.new()
-	divider.color = Color("#87343e")
-	divider.custom_minimum_size = Vector2(0, 2)
-	left.add_child(divider)
-
-	level_label = Label.new()
-	level_label.text = Progression.get_level_display(current_level_id)
-	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	level_label.add_theme_font_size_override("font_size", 16)
+	level_label = _make_label(Progression.get_level_display(current_level_id), 15)
+	level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	level_label.add_theme_color_override("font_color", Color("#f0c5c7"))
-	left.add_child(level_label)
+	title_row.add_child(level_label)
 
-	route_label = _make_label("ZİRVEYE  •  6 SIRA", 14)
-	route_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
-	left.add_child(route_label)
+	var stats_row := HBoxContainer.new()
+	stats_row.add_theme_constant_override("separation", 16)
+	header_content.add_child(stats_row)
 
-	status_label = _make_label("Başlangıç kampındasın. Komşu karelerden birini seç.", 14)
-	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	status_label.custom_minimum_size = Vector2(0, 62)
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	left.add_child(status_label)
-
-	var stat_grid := GridContainer.new()
-	stat_grid.columns = 2
-	stat_grid.add_theme_constant_override("h_separation", 8)
-	stat_grid.add_theme_constant_override("v_separation", 8)
-	left.add_child(stat_grid)
-
-	lives_label = _make_label("Can: 3", 15)
-	flags_label = _make_label("Bayrak: 0", 15)
-	points_label = _make_label("Puan: 0", 15)
+	lives_label = _make_label("CAN: 3", 14)
+	flags_label = _make_label("BAYRAK: 0", 14)
+	points_label = _make_label("PUAN: 0", 14)
 	for stat in [lives_label, flags_label, points_label]:
-		stat.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		stat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		stat.add_theme_color_override("font_color", Color("#f0d9d9"))
-		stat_grid.add_child(stat)
+		stats_row.add_child(stat)
 
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_child(spacer)
+	route_label = _make_label("ZİRVEYE  •  6 SIRA", 13)
+	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
+	header_content.add_child(route_label)
+
+	status_label = _make_label("Dağın eteğindesin. Mayınları sayılarla çöz ve zirveye tırman.", 12)
+	status_label.add_theme_color_override("font_color", Color("#c8d1d9"))
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	header_content.add_child(status_label)
+
+	board_grid = MountainBoard.new()
+	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	board_grid.custom_minimum_size = Vector2(0, 270)
+	screen.add_child(board_grid)
+
+	for i in range(BOARD_SIZE * BOARD_SIZE):
+		var tile: Button = TerrainTile.new()
+		tile.custom_minimum_size = Vector2(90, 44)
+		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
+		tile.add_theme_font_size_override("font_size", 22)
+		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
+		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
+		tile.pressed.connect(_on_tile_pressed.bind(i))
+		board_grid.add_child(tile)
+		tile_buttons.append(tile)
+
+		var climber: Control = ClimberMarker.new()
+		climber.visible = false
+		tile.add_child(climber)
+		climber_markers.append(climber)
+
+		var camp_marker: Control = CampMarker.new()
+		camp_marker.visible = false
+		tile.add_child(camp_marker)
+		camp_marker.call("set_reached", false)
+		camp_markers.append(camp_marker)
+
+	board_grid.call_deferred("_layout_terrain_tiles")
+
+	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
+	var toolbar := HBoxContainer.new()
+	toolbar.add_theme_constant_override("separation", 8)
+	toolbar.custom_minimum_size = Vector2(0, 50)
+	screen.add_child(toolbar)
 
 	mode_button = Button.new()
-	mode_button.text = "BAYRAK MODU: KAPALI"
-	mode_button.custom_minimum_size = Vector2(0, 46)
+	mode_button.text = "BAYRAK: KAPALI"
+	mode_button.custom_minimum_size = Vector2(0, 50)
+	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mode_button.pressed.connect(_toggle_flag_mode)
-	left.add_child(mode_button)
+	toolbar.add_child(mode_button)
 	_apply_flag_mode_style()
 
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
-	attempt_button.custom_minimum_size = Vector2(0, 46)
+	attempt_button.custom_minimum_size = Vector2(0, 50)
+	attempt_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	attempt_button.pressed.connect(_request_new_attempt)
-	left.add_child(attempt_button)
+	toolbar.add_child(attempt_button)
+
+	var menu_button := Button.new()
+	menu_button.text = "MENÜ"
+	menu_button.custom_minimum_size = Vector2(0, 50)
+	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	menu_button.pressed.connect(_return_to_menu)
+	toolbar.add_child(menu_button)
 
 	restart_confirmation = ConfirmationDialog.new()
 	restart_confirmation.title = "Yeni tırmanış"
@@ -174,63 +204,6 @@ func _build_interface() -> void:
 	restart_confirmation.cancel_button_text = "VAZGEÇ"
 	restart_confirmation.confirmed.connect(_new_attempt)
 	add_child(restart_confirmation)
-
-	var menu_button := Button.new()
-	menu_button.text = "ANA MENÜ"
-	menu_button.custom_minimum_size = Vector2(0, 42)
-	menu_button.pressed.connect(_return_to_menu)
-	left.add_child(menu_button)
-
-	# Sağ taraf artık ekranın ana odağı: büyük dağ yamacı ve tırmanış tahtası.
-	var play_area := VBoxContainer.new()
-	play_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	play_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	play_area.add_theme_constant_override("separation", 4)
-	screen.add_child(play_area)
-
-	var board_heading := Label.new()
-	board_heading.text = "DAĞ ROTASI"
-	board_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	board_heading.add_theme_font_size_override("font_size", 17)
-	board_heading.add_theme_color_override("font_color", Color("#e8edf1"))
-	play_area.add_child(board_heading)
-
-	board_grid = MountainBoard.new()
-	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
-	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_grid.custom_minimum_size = Vector2(450, 390)
-	play_area.add_child(board_grid)
-
-	for i in range(BOARD_SIZE * BOARD_SIZE):
-		var tile: Button = TerrainTile.new()
-		tile.custom_minimum_size = Vector2(56, 46)
-		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
-		tile.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		tile.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		tile.add_theme_font_size_override("font_size", 17)
-		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
-		tile.add_theme_color_override("font_hover_color", Color("#ffffff"))
-		tile.pressed.connect(_on_tile_pressed.bind(i))
-		board_grid.add_child(tile)
-		tile_buttons.append(tile)
-		var climber: Control = ClimberMarker.new()
-		climber.visible = false
-		tile.add_child(climber)
-		climber_markers.append(climber)
-		var camp_marker: Control = CampMarker.new()
-		camp_marker.visible = false
-		tile.add_child(camp_marker)
-		camp_marker.call("set_reached", false)
-		camp_markers.append(camp_marker)
-
-	var note := Label.new()
-	note.text = "GÜVENLİ ADIMLARLA ZİRVEYE TIRMAN  •  ÇADIRLAR KONTROL NOKTANDIR"
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.add_theme_font_size_override("font_size", 10)
-	note.add_theme_color_override("font_color", Color("#aab8c3"))
-	play_area.add_child(note)
 
 func _request_new_attempt() -> void:
 	if game_over:
@@ -714,9 +687,8 @@ func _refresh_header() -> void:
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
-		var is_climb_target: bool = not game_over and not flag_mode and player_index >= 0 and explored[i] and not revealed[i] and not flagged[i] and _is_adjacent(player_index, i)
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
-		tile.call("set_climb_target", is_climb_target)
+		tile.call("set_climb_target", false)
 		tile.disabled = game_over or not explored[i]
 		if revealed[i]:
 			if mines[i]:
@@ -730,8 +702,6 @@ func _refresh_board() -> void:
 			var clue: String = str(_count_neighbour_mines(i))
 			if i == summit_index:
 				clue = "⚑ " + clue
-			if i == player_index:
-				clue = "◆ " + clue
 			# Oyuncunun bulunduğu kare de standart komşu mayın sayısını
 			# göstermeli; çözücü ile oyuncunun gördüğü bilgiler aynı olmalı.
 			tile.text = clue
@@ -888,4 +858,3 @@ func _clue_color(count: int) -> Color:
 			return Color("#b85c20")
 		_:
 			return Color("#a32636")
-
