@@ -28,7 +28,6 @@ func _run_movement_checks() -> void:
 	root.add_child(board)
 	board.size = Vector2(700, 500)
 	board.call("animate_camera_to_row", 0, 1.0)
-	await process_frame
 	_check(board.camera_tween != null and board.camera_tween.is_running(), "Kamera tırmanış hareketi başlamalı.")
 	board.call("set_camera_row", 0)
 	_check(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
@@ -53,7 +52,6 @@ func _run_movement_checks() -> void:
 	_check(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
 	tile.queue_free()
 	print("HAREKET TESTI: kontroller tamamlandi.")
-	await process_frame
 	if checks_passed:
 		print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
 		quit(0)
