@@ -239,6 +239,27 @@ func _draw() -> void:
 	draw_line(center + Vector2(-2, -15) * s, center + Vector2(4, -16) * s, Color("#343d45"), 1.2 * s, true)
 	draw_circle(center + Vector2(-5, -20) * s, 0.9 * s, Color("#aeb8bf"))
 	draw_circle(center + Vector2(2, -26) * s, 1.4 * s, Color("#f5d98a"))
+	# Snow goggles, padded ear cups and a warm neck gaiter give the climber a clearer alpine silhouette.
+	draw_line(center + Vector2(-7, -23) * s, center + Vector2(7, -23) * s, Color("#202a32"), 2.0 * s, true)
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-5.5, -24.0) * s, center + Vector2(-1.0, -24.0) * s,
+		center + Vector2(-0.4, -20.8) * s, center + Vector2(-5.0, -20.4) * s
+	]), Color("#263e4b"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(1.0, -24.0) * s, center + Vector2(5.5, -24.0) * s,
+		center + Vector2(5.0, -20.4) * s, center + Vector2(0.4, -20.8) * s
+	]), Color("#263e4b"))
+	draw_line(center + Vector2(-4.8, -23.2) * s, center + Vector2(-1.5, -23.2) * s, Color("#a8d4df"), 0.8 * s, true)
+	draw_line(center + Vector2(1.5, -23.2) * s, center + Vector2(4.8, -23.2) * s, Color("#a8d4df"), 0.8 * s, true)
+	draw_line(center + Vector2(-6.0, -23.0) * s, center + Vector2(-8.0, -21.0) * s, Color("#343d45"), 1.0 * s, true)
+	draw_line(center + Vector2(6.0, -23.0) * s, center + Vector2(8.0, -21.0) * s, Color("#343d45"), 1.0 * s, true)
+	draw_circle(center + Vector2(-6.0, -19.0) * s, 1.5 * s, Color("#687984"))
+	draw_circle(center + Vector2(6.0, -19.0) * s, 1.5 * s, Color("#687984"))
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-4.5, -16.0) * s, center + Vector2(4.5, -16.0) * s,
+		center + Vector2(3.5, -12.5) * s, center + Vector2(-3.5, -12.5) * s
+	]), Color("#7e3540"))
+	draw_line(center + Vector2(-3.5, -14.0) * s, center + Vector2(3.5, -14.0) * s, Color("#d17b7e"), 0.9 * s, true)
 	# Climbing gloves make each rock grip easier to read.
 	draw_line(elbow_left, hand_left, Color("#b77c61"), 1.1 * s, true)
 	draw_line(elbow_right, hand_right, Color("#b77c61"), 1.1 * s, true)
