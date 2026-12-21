@@ -152,6 +152,46 @@ func _draw() -> void:
 		Vector2(w * 0.31, h * 0.50), Vector2(w * 0.44, h * 0.28), Vector2(w * 0.48, h * 0.05),
 		Vector2(w * 0.51, h * 0.46), Vector2(w * 0.40, h * 0.72), Vector2(w * 0.43, h)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
+	# Massive side buttresses frame the playable cliff and make the wall feel taller.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.18), Vector2(w * 0.075, h * 0.11), Vector2(w * 0.145, h * 0.30),
+		Vector2(w * 0.105, h * 0.54), Vector2(w * 0.16, h * 0.77), Vector2(w * 0.09, h), Vector2(0, h)
+	]), p["shadow"].lightened(0.08))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w, h * 0.12), Vector2(w * 0.925, h * 0.20), Vector2(w * 0.875, h * 0.39),
+		Vector2(w * 0.93, h * 0.61), Vector2(w * 0.88, h * 0.83), Vector2(w * 0.96, h), Vector2(w, h)
+	]), p["shadow"].lightened(0.05))
+	# Tall exposed ribs catch light along the edges of the mountain wall.
+	for rib in range(4):
+		var rib_y: float = h * (0.24 + float(rib) * 0.17)
+		var left_x: float = w * (0.055 + float(rib % 2) * 0.025)
+		var right_x: float = w * (0.945 - float(rib % 2) * 0.025)
+		draw_line(Vector2(left_x, rib_y), Vector2(left_x + w * 0.025, rib_y + h * 0.12), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.4, true)
+		draw_line(Vector2(right_x, rib_y), Vector2(right_x - w * 0.024, rib_y + h * 0.13), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28), 2.2, true)
+	# Broad fractured shelves on the outer wall add strong scale cues.
+	for ledge in range(3):
+		var ledge_y: float = h * (0.43 + float(ledge) * 0.19)
+		var ledge_w: float = w * (0.075 + float(ledge % 2) * 0.018)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(0, ledge_y), Vector2(ledge_w * 0.62, ledge_y - h * 0.018),
+			Vector2(ledge_w, ledge_y + h * 0.012), Vector2(ledge_w * 0.82, ledge_y + h * 0.045),
+			Vector2(0, ledge_y + h * 0.036)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w, ledge_y + h * 0.015), Vector2(w - ledge_w * 0.82, ledge_y + h * 0.025),
+			Vector2(w - ledge_w, ledge_y - h * 0.012), Vector2(w - ledge_w * 0.54, ledge_y - h * 0.022),
+			Vector2(w, ledge_y - h * 0.005)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
+	# Cold biomes leave visible snow crowns on the high side ridges.
+	if mountain_style >= 2:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(0, h * 0.18), Vector2(w * 0.075, h * 0.11), Vector2(w * 0.115, h * 0.20),
+			Vector2(w * 0.07, h * 0.19), Vector2(w * 0.035, h * 0.24)
+		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w, h * 0.12), Vector2(w * 0.925, h * 0.20), Vector2(w * 0.895, h * 0.28),
+			Vector2(w * 0.95, h * 0.22)
+		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.72))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.48, h * 0.05), Vector2(w * 0.57, h * 0.20), Vector2(w * 0.75, h * 0.29),
 		Vector2(w * 0.82, h * 0.47), Vector2(w * 0.96, h * 0.65), Vector2(w, h),
