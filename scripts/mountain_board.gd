@@ -307,13 +307,23 @@ func _draw() -> void:
 			boulder + Vector2(radius * 0.28, radius * 0.72)
 		]), p["shadow"].lightened(0.12))
 		draw_line(boulder + Vector2(-radius * 0.55, -radius * 0.42), boulder + Vector2(radius * 0.08, -radius * 0.78), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.38), 1.5, true)
-	# Climbing ropes hang naturally from anchors; they are environmental, not a suggested route.
+	# Climbing ropes hang naturally from visible bolted anchor stations.
+	# Hardware is decorative scenery and never marks a safe puzzle route.
 	for rope in range(3):
 		var anchor_x: float = w * (0.18 + float(rope) * 0.31)
 		var anchor_y: float = h * (0.23 + float(rope % 2) * 0.17)
+		var anchor := Vector2(anchor_x, anchor_y)
 		var rope_end := Vector2(anchor_x + w * 0.035, h * 0.94)
-		draw_line(Vector2(anchor_x, anchor_y), rope_end, Color("#161b20", 0.85), 3.2, true)
-		draw_line(Vector2(anchor_x - 1.0, anchor_y), rope_end + Vector2(-1.0, 0), Color("#c5a17d", 0.72), 1.1, true)
+		# Dark steel base plate, two bolts and a bright metal hanger.
+		draw_colored_polygon(PackedVector2Array([
+			anchor + Vector2(-6.0, -3.0), anchor + Vector2(5.0, -4.0),
+			anchor + Vector2(7.0, 3.0), anchor + Vector2(-4.0, 5.0)
+		]), Color("#111a22", 0.96))
+		draw_circle(anchor + Vector2(-3.0, 0.0), 1.25, Color("#d0d9dc"))
+		draw_circle(anchor + Vector2(3.0, -1.0), 1.25, Color("#d0d9dc"))
+		draw_arc(anchor + Vector2(0.0, 4.0), 4.0, PI, TAU, 16, Color("#aebdc5"), 1.8, true)
+		draw_line(anchor + Vector2(0.0, 4.0), rope_end, Color("#161b20", 0.92), 3.8, true)
+		draw_line(anchor + Vector2(-1.0, 4.0), rope_end + Vector2(-1.0, 0.0), Color("#d0ad83", 0.82), 1.25, true)
 	# Slow cloud banks drift across the open valley.
 	for cloud in range(3):
 		var cloud_w: float = w * 0.22
