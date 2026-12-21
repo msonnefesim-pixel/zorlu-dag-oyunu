@@ -69,15 +69,15 @@ func _draw() -> void:
 	var depth := PackedVector2Array()
 	for point in points:
 		depth.append(point + Vector2(0, h * 0.13))
-	draw_colored_polygon(depth, Color("#101820", 0.9))
-	draw_colored_polygon(points, dark)
+	draw_colored_polygon(depth, Color("#101820", 0.72))
+	draw_colored_polygon(points, Color(dark.r, dark.g, dark.b, 0.90))
 	var inner := PackedVector2Array([
 		Vector2(w * 0.12, h * 0.47), Vector2(w * 0.22, h * 0.21),
 		Vector2(w * 0.49, h * 0.13), Vector2(w * 0.78, h * 0.23),
 		Vector2(w * 0.87, h * 0.48), Vector2(w * 0.74, h * 0.75),
 		Vector2(w * 0.48, h * 0.83), Vector2(w * 0.22, h * 0.73)
 	])
-	draw_colored_polygon(inner, terrain_color)
+	draw_colored_polygon(inner, Color(terrain_color.r, terrain_color.g, terrain_color.b, 0.88))
 	# Faceted stone planes add broad natural volume to every climbing hold.
 	var facet_a: float = 0.22 + float(tile_seed % 4) * 0.035
 	var facet_b: float = 0.48 + float((tile_seed * 3) % 4) * 0.025
