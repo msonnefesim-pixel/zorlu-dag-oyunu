@@ -11,6 +11,7 @@ const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const ClimberActor = preload("res://scripts/climber_actor.gd")
 const SnakeEncounter = preload("res://scripts/snake_encounter.gd")
 const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
+const TrapBlast = preload("res://scripts/trap_blast.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
@@ -387,6 +388,7 @@ func _on_tile_pressed(index: int) -> void:
 
 	if mines[index]:
 		revealed[index] = true
+		_play_trap_blast(index)
 		if player_index >= 0 and player_index < climber_markers.size():
 			climber_markers[player_index].call("play_hit_effect")
 		lives -= 1
@@ -520,6 +522,17 @@ func _on_snake_encounter_resolved(success: bool, outcome: String, target_index: 
 	_refresh_header()
 	_refresh_board()
 	_save_progress()
+
+func _play_trap_blast(index: int) -> void:
+	if index < 0 or index >= tile_buttons.size():
+		return
+	var blast := TrapBlast.new()
+	blast.size = Vector2(90.0, 90.0)
+	blast.custom_minimum_size = blast.size
+	blast.position = _tile_center(index) - blast.size * 0.5
+	blast.z_index = 24
+	blast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board_grid.add_child(blast)
 
 func _play_summit_celebration() -> void:
 	var celebration := Label.new()
