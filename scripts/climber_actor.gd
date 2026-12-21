@@ -107,12 +107,33 @@ func _draw() -> void:
 	draw_line(elbow_right, hand_right, Color("#dfb99e"), 3.0 * s, true)
 	var grip_close: float = 0.5 + 0.5 * sin(animation_time * 1.8 + 0.7)
 	var finger_tuck: float = (1.0 - grip_close) * 1.6 * s
-	draw_circle(hand_left, 2.5 * s, Color("#b77c61"))
-	draw_line(hand_left + Vector2(-1.0, 0.8) * s, hand_left + Vector2(-3.0, 2.2 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
-	draw_line(hand_left + Vector2(0.0, 1.2) * s, hand_left + Vector2(-1.0, 3.0 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
-	draw_circle(hand_right, 2.5 * s, Color("#b77c61"))
-	draw_line(hand_right + Vector2(1.0, 0.8) * s, hand_right + Vector2(3.0, 2.2 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
-	draw_line(hand_right + Vector2(0.0, 1.2) * s, hand_right + Vector2(1.0, 3.0 + finger_tuck) * s, Color("#f0d2ba"), 1.0 * s, true)
+	# Koyu dağcı eldivenleri: avuç, bilek manşeti ve kıvrılan parmaklar.
+	var glove_color := Color("#252d35")
+	var glove_edge := Color("#aeb8bf")
+	var left_glove := PackedVector2Array([
+		hand_left + Vector2(-2.8, -1.5) * s,
+		hand_left + Vector2(1.8, -2.0) * s,
+		hand_left + Vector2(3.0, 1.0) * s,
+		hand_left + Vector2(1.0, 3.0) * s,
+		hand_left + Vector2(-2.4, 2.2) * s
+	])
+	var right_glove := PackedVector2Array([
+		hand_right + Vector2(-1.8, -2.0) * s,
+		hand_right + Vector2(2.8, -1.5) * s,
+		hand_right + Vector2(2.4, 2.2) * s,
+		hand_right + Vector2(-1.0, 3.0) * s,
+		hand_right + Vector2(-3.0, 1.0) * s
+	])
+	draw_colored_polygon(left_glove, glove_color)
+	draw_colored_polygon(right_glove, glove_color)
+	draw_line(hand_left + Vector2(-1.0, 0.8) * s, hand_left + Vector2(-3.0, 2.2 + finger_tuck) * s, glove_edge, 1.0 * s, true)
+	draw_line(hand_left + Vector2(0.0, 1.2) * s, hand_left + Vector2(-1.0, 3.0 + finger_tuck) * s, glove_edge, 1.0 * s, true)
+	draw_line(hand_left + Vector2(1.0, 0.5) * s, hand_left + Vector2(1.8, 2.4 + finger_tuck) * s, glove_edge, 0.9 * s, true)
+	draw_line(hand_right + Vector2(1.0, 0.8) * s, hand_right + Vector2(3.0, 2.2 + finger_tuck) * s, glove_edge, 1.0 * s, true)
+	draw_line(hand_right + Vector2(0.0, 1.2) * s, hand_right + Vector2(1.0, 3.0 + finger_tuck) * s, glove_edge, 1.0 * s, true)
+	draw_line(hand_right + Vector2(-1.0, 0.5) * s, hand_right + Vector2(-1.8, 2.4 + finger_tuck) * s, glove_edge, 0.9 * s, true)
+	draw_line(hand_left + Vector2(-1.5, -2.0) * s, hand_left + Vector2(1.5, -2.0) * s, Color("#c5cdd2"), 1.0 * s, true)
+	draw_line(hand_right + Vector2(-1.5, -2.0) * s, hand_right + Vector2(1.5, -2.0) * s, Color("#c5cdd2"), 1.0 * s, true)
 	# Face, helmet shell, rim and headlamp.
 	draw_circle(center + Vector2(0, -20) * s, 5.2 * s, Color("#d9ad91"))
 	draw_colored_polygon(PackedVector2Array([
