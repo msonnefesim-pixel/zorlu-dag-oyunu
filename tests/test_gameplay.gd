@@ -157,21 +157,21 @@ func _run_gameplay_checks() -> void:
 	var lives_before_flagging: int = int(game.get("lives"))
 	game.call("_toggle_flag_mode")
 	assert(bool(game.get("flag_mode")), "Bayrak düğmesi modu açmalı.")
-	assert(str(game.get("mode_button").text) == "Bayrak: Açık", "Açık mod düğmede görünmeli.")
+	assert(str(game.get("mode_button").text) == "İşaretleme: Açık", "Açık mod düğmede görünmeli.")
 	game.call("_on_tile_pressed", upward[0])
 	assert(bool(flagged[upward[0]]), "Bayrak modunda seçilen kare işaretlenmeli.")
 	var flag_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "+1 BAYRAK":
+		if child is Label and child.text == "+1 İŞARET":
 			flag_feedback_found = true
 	assert(flag_feedback_found, "Bayrak koyunca kısa bildirim gösterilmeli.")
 	assert(int(game.get("lives")) == lives_before_flagging, "Bayrak koymak can kaybettirmemeli.")
 	game.call("_toggle_flag_mode")
 	game.call("_on_tile_pressed", upward[0])
-	assert(str(game.get("status_label").text).contains("bayrağını kaldır"), "Bayraklı kareye tırmanmadan önce bayrak kaldırılmalı.")
+	assert(str(game.get("status_label").text).contains("işareti kaldır"), "Bayraklı kareye tırmanmadan önce bayrak kaldırılmalı.")
 	var blocked_flag_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "BAYRAĞI KALDIR":
+		if child is Label and child.text == "İŞARETİ KALDIR":
 			blocked_flag_feedback_found = true
 	assert(blocked_flag_feedback_found, "Bayraklı kareye tıklanınca belirgin uyarı gösterilmeli.")
 	game.call("_toggle_flag_mode")
@@ -179,12 +179,12 @@ func _run_gameplay_checks() -> void:
 	assert(not bool(flagged[upward[0]]), "Aynı kareye tekrar basmak bayrağı kaldırmalı.")
 	var unflag_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "BAYRAK KALDIRILDI":
+		if child is Label and child.text == "İŞARET KALDIRILDI":
 			unflag_feedback_found = true
 	assert(unflag_feedback_found, "Bayrak kaldırınca kısa bildirim gösterilmeli.")
 	game.call("_toggle_flag_mode")
 	assert(not bool(game.get("flag_mode")), "Bayrak düğmesi modu kapatmalı.")
-	assert(str(game.get("mode_button").text) == "Bayrak: Kapalı", "Kapalı mod düğmede görünmeli.")
+	assert(str(game.get("mode_button").text) == "İşaretleme: Kapalı", "Kapalı mod düğmede görünmeli.")
 
 	# Güvenli nokta engelleri yalnızca bayrak modunda uygulanır.
 	game.call("_toggle_flag_mode")
@@ -223,10 +223,10 @@ func _run_gameplay_checks() -> void:
 	assert(placed_flags == 7 and overflow_flag_index >= 0, "Test yedi bayrak ve bir taşma karesi hazırlamalı.")
 	game.call("_on_tile_pressed", overflow_flag_index)
 	assert(not bool(flagged[overflow_flag_index]), "Sekizinci bayrak engellenmeli.")
-	assert(str(game.get("flags_label").text) == "Bayrak: 7/7", "Bayrak sayacı yedi sınırını göstermeli.")
+	assert(str(game.get("flags_label").text) == "İşaret: 7/7", "Bayrak sayacı yedi sınırını göstermeli.")
 	game.call("_on_tile_pressed", first_flag_index)
 	assert(not bool(flagged[first_flag_index]), "Bir bayrak kaldırılabilmeli.")
-	assert(str(game.get("flags_label").text) == "Bayrak: 6/7", "Bayrak kaldırılınca sayaç azalmalı.")
+	assert(str(game.get("flags_label").text) == "İşaret: 6/7", "Bayrak kaldırılınca sayaç azalmalı.")
 	game.call("_toggle_flag_mode")
 	flagged.fill(false)
 	game.call("_refresh_header")
@@ -242,7 +242,7 @@ func _run_gameplay_checks() -> void:
 	game.call("_on_tile_pressed", distant_explored)
 	var route_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
-		if child is Label and child.text == "BİR ÜST SIRA • KOMŞU KARE":
+		if child is Label and child.text == "ÜST KAYA ÇIKINTISINA TIRMAN":
 			route_feedback_found = true
 	assert(route_feedback_found, "Rota dışı hamlede görsel yönlendirme gösterilmeli.")
 
