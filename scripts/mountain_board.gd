@@ -43,24 +43,26 @@ func _notification(what: int) -> void:
 		_layout_terrain_tiles()
 
 func _layout_terrain_tiles() -> void:
-	# Tahta kullanılabilir alanı ölçer; hücreleri telefon ekranına göre büyütür.
-	var tile_width: float = clampf((size.x - 48.0) / 7.6, 54.0, 116.0)
-	var tile_height: float = clampf((size.y - 24.0) / 7.6, 34.0, 54.0)
-	var step_x: float = tile_width * 1.10
+	# Her sıra dağ yamacında farklı bir kaya rafına oturur; düz satranç tahtası görünümü kırılır.
+	var tile_width: float = clampf((size.x - 72.0) / 8.1, 48.0, 108.0)
+	var tile_height: float = clampf((size.y - 20.0) / 7.35, 27.0, 48.0)
+	var step_x: float = tile_width * 1.06
 	var step_y: float = tile_height * 1.10
-	var total_width: float = tile_width + step_x * float(BOARD_SIZE - 1)
+	var row_sway: float = tile_width * 0.34
+	var total_width: float = tile_width + step_x * float(BOARD_SIZE - 1) + row_sway * 2.0
 	var total_height: float = tile_height + step_y * float(BOARD_SIZE - 1)
-	var start_x: float = maxf(0.0, (size.x - total_width) * 0.5)
+	var start_x: float = maxf(0.0, (size.x - total_width) * 0.5 + row_sway)
 	var start_y: float = maxf(0.0, (size.y - total_height) * 0.5)
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE
-		var stagger: float = tile_height * 0.045 if row % 2 == 0 else -tile_height * 0.045
+		var sway: float = sin(float(row) * PI * 0.5) * row_sway
+		var rise: float = sin(float(col) * 0.72 + float(row) * 0.38) * tile_height * 0.035
 		var tile := get_child(i) as Control
-		tile.position = Vector2(start_x + float(col) * step_x + stagger, start_y + float(row) * step_y)
+		tile.position = Vector2(start_x + float(col) * step_x + sway, start_y + float(row) * step_y + rise)
 		tile.size = Vector2(tile_width, tile_height)
 		tile.custom_minimum_size = Vector2(tile_width, tile_height)
-		tile.add_theme_font_size_override("font_size", int(clampf(tile_height * 0.53, 18.0, 28.0)))
+		tile.add_theme_font_size_override("font_size", int(clampf(tile_height * 0.60, 18.0, 27.0)))
 
 func _draw() -> void:
 	var w: float = size.x
@@ -121,11 +123,16 @@ func _draw() -> void:
 		var streak_y: float = h * (0.27 + float(streak) * 0.14)
 		var drift: float = fposmod(ambience_time * 13.0 + float(streak) * w * 0.31, w + 70.0) - 35.0
 		draw_line(Vector2(drift, streak_y), Vector2(drift + 24.0, streak_y - 1.5), Color(palette["cloud"].r, palette["cloud"].g, palette["cloud"].b, 0.10), 1.2, true)
-	# Yükseklik katmanları: dağ yamacındaki doğal kaya rafları.
+	# Her yükseklikte geniş kaya çıkıntıları; kareler bu rafların üzerinde durur.
 	for row in range(BOARD_SIZE):
-		var y: float = h * 0.18 + float(row) * h * 0.105
-		var inset: float = 0.10 + float(abs(3 - row)) * 0.012
-		draw_line(Vector2(w * inset, y), Vector2(w * (1.0 - inset), y + 5.0), palette["ridge"], 2.0, true)
+		var y: float = h * 0.16 + float(row) * h * 0.112
+		var inset: float = 0.07 + float(abs(3 - row)) * 0.018
+		var shelf := PackedVector2Array([
+			Vector2(w * inset, y + 5.0), Vector2(w * (1.0 - inset), y - 1.0),
+			Vector2(w * (1.0 - inset * 0.82), y + 9.0), Vector2(w * (inset * 0.82), y + 15.0)
+		])
+		draw_colored_polygon(shelf, Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.46))
+		draw_line(Vector2(w * inset, y + 5.0), Vector2(w * (1.0 - inset), y - 1.0), palette["ridge"], 2.2, true)
 	# Yamaçtaki küçük kaya çıkıntıları.
 	for i in range(10):
 		var x: float = w * (0.08 + float((i * 29) % 83) / 100.0)
