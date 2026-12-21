@@ -4,6 +4,7 @@ const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const SnakeVisual = preload("res://scripts/snake_visual.gd")
+const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_gameplay_checks")
@@ -60,7 +61,25 @@ func _run_gameplay_checks() -> void:
 	game.set("snake_encounter_completed", true)
 	assert(not bool(game.call("_should_trigger_snake_encounter", 21)), "Tamamlanan yılan karşılaşması aynı denemede tekrarlanmamalı.")
 	game.set("snake_encounter_completed", false)
+	print("OYUN TESTI: kaya dusmesi karsilasmasi")
+	game.set("current_level_id", 1)
+	assert(bool(game.call("_should_trigger_rockfall_encounter", 21)), "İkinci seviyenin orta geçidinde kaya düşmesi karşılaşması başlamalı.")
+	game.set("rockfall_encounter_completed", true)
+	assert(not bool(game.call("_should_trigger_rockfall_encounter", 21)), "Tamamlanan kaya düşmesi aynı denemede tekrarlanmamalı.")
+	game.set("rockfall_encounter_completed", false)
 	game.set("current_level_id", saved_level_for_snake_test)
+	var rockfall := RockfallEncounter.new()
+	rockfall.call("set_scenario", 1234)
+	root.add_child(rockfall)
+	await process_frame
+	assert(bool(rockfall.is_inside_tree()), "Kaya düşmesi karşılaşması sahneye eklenebilmeli.")
+	var animated_visual_found: bool = false
+	for child in rockfall.find_children("*", "Control", true, false):
+		if child.get_script() == load("res://scripts/rockfall_visual.gd"):
+			animated_visual_found = true
+	assert(animated_visual_found, "Kaya düşmesi panelinde animasyonlu kaya görseli bulunmalı.")
+	rockfall.queue_free()
+	await process_frame
 	assert(game.get("climber_actor") != null, "Oyun sahnesinde bağımsız dağcı karakteri bulunmalı.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıç taşında görünmeli.")
 	assert(game.get("climber_actor").size.x >= 58.0 and game.get("climber_actor").size.y >= 72.0, "Dağcı telefon ekranında daha büyük ve okunaklı görünmeli.")
