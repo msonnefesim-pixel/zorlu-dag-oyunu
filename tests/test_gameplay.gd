@@ -168,7 +168,7 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("lives")) == lives_before_flagging, "Bayrak koymak can kaybettirmemeli.")
 	game.call("_toggle_flag_mode")
 	game.call("_on_tile_pressed", upward[0])
-	assert(str(game.get("status_label").text).contains("işaretini kaldır"), "Bayraklı kareye tırmanmadan önce bayrak kaldırılmalı.")
+	assert(str(game.get("status_label").text).contains("işareti kaldır"), "Bayraklı kareye tırmanmadan önce bayrak kaldırılmalı.")
 	var blocked_flag_feedback_found: bool = false
 	for child in game.get("board_grid").get_children():
 		if child is Label and child.text == "İŞARETİ KALDIR":
