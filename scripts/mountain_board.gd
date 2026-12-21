@@ -518,6 +518,39 @@ func _draw() -> void:
 		var scar_y: float = h * (0.42 + float(scar % 2) * 0.12)
 		draw_line(Vector2(scar_x, scar_y), Vector2(scar_x - w * 0.035, scar_y + h * 0.19), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.58), 3.2, true)
 		draw_line(Vector2(scar_x + 2.0, scar_y + 2.0), Vector2(scar_x - w * 0.032, scar_y + h * 0.18), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.4, true)
+	# Two enormous shadowed drop-offs carve the playable wall away from the
+	# surrounding void. Their jagged lips make the mountain read as a sheer
+	# vertical face instead of a collection of floating climbing marks.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.16), Vector2(w * 0.105, h * 0.24),
+		Vector2(w * 0.17, h * 0.43), Vector2(w * 0.125, h * 0.59),
+		Vector2(w * 0.19, h * 0.78), Vector2(w * 0.13, h),
+		Vector2(0, h)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.94))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w, h * 0.12), Vector2(w * 0.91, h * 0.23),
+		Vector2(w * 0.84, h * 0.42), Vector2(w * 0.90, h * 0.60),
+		Vector2(w * 0.82, h * 0.79), Vector2(w * 0.88, h),
+		Vector2(w, h)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.96))
+	# Broken cliff rims catch light above the dark precipices.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.24), Vector2(w * 0.17, h * 0.43),
+		Vector2(w * 0.125, h * 0.59), Vector2(w * 0.19, h * 0.78)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.82), 4.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.91, h * 0.23), Vector2(w * 0.84, h * 0.42),
+		Vector2(w * 0.90, h * 0.60), Vector2(w * 0.82, h * 0.79)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72), 3.8, true)
+	# Broad fractured shelves cross the wall at different heights.
+	for shelf in range(3):
+		var sy: float = h * (0.38 + float(shelf) * 0.22)
+		var sx: float = w * (0.27 + float(shelf % 2) * 0.13)
+		draw_polyline(PackedVector2Array([
+			Vector2(sx, sy), Vector2(sx + w * 0.12, sy - h * 0.025),
+			Vector2(sx + w * 0.24, sy + h * 0.018), Vector2(sx + w * 0.31, sy + h * 0.055)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62), 5.0, true)
+		draw_line(Vector2(sx, sy - h * 0.006), Vector2(sx + w * 0.24, sy + h * 0.012), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.54), 2.0, true)
 	if mountain_style >= 2:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(w * 0.405, h * 0.34), Vector2(w * 0.50, h * 0.025),
