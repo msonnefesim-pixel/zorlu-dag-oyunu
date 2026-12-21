@@ -4,7 +4,7 @@ class_name BoardGenerator
 const DEFAULT_BOARD_SIZE: int = 7
 const DEFAULT_MINE_COUNT: int = 7
 const Solver = preload("res://scripts/logic_solver.gd")
-const MAX_GENERATION_ATTEMPTS: int = 120
+const MAX_GENERATION_ATTEMPTS: int = 500
 
 static func get_start_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return (board_size - 1) * board_size + int(board_size / 2)
@@ -65,8 +65,35 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 			mines.append(false)
 		for mine_index in range(mine_count):
 			mines[candidates[mine_index]] = true
+		var has_nonzero_route_clue: bool = false
+		for route_cell in safe_route:
+			if Solver._count_mines(mines, board_size, int(route_cell)) > 0:
+				has_nonzero_route_clue = true
+				break
+		if not has_nonzero_route_clue:
+			var added_clue: bool = false
+			for route_cell in safe_route:
+				for neighbor in _neighbors(board_size, int(route_cell)):
+					if route_cells.has(neighbor) or bool(mines[neighbor]):
+						continue
+					for mine_index in range(total_cells):
+						if bool(mines[mine_index]):
+							mines[mine_index] = false
+							mines[neighbor] = true
+							added_clue = true
+							break
+					if added_clue:
+						break
+				if added_clue:
+					break
 
 		var camp_indices: Array[int] = get_camp_indices(safe_route)
+		var route_clue_values: Dictionary = {}
+		for route_cell in safe_route:
+			var clue: int = Solver._count_mines(mines, board_size, int(route_cell))
+			route_clue_values[clue] = true
+		if route_clue_values.size() == 1 and route_clue_values.has(0):
+			continue
 		# Çözücü yalnızca üretim sırasında kullanılır; oyuncuya rota veya
 		# güvenli kare bilgisi gösterilmez. Harita, standart sayı ipuçlarıyla
 		# kamp ve zirveye tahminsiz ulaşılabildiğinde kabul edilir.

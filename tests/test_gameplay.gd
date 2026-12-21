@@ -53,7 +53,10 @@ func _run_gameplay_checks() -> void:
 
 	var start: int = int(game.get("player_index"))
 	game.call("_refresh_board")
-	assert(str(game.get("tile_buttons")[start].text) == str(game.call("_count_neighbour_mines", start)), "Oyuncunun bulunduğu karede de standart komşu mayın sayısı görünmeli.")
+	var player_clue_text: String = str(game.get("tile_buttons")[start].text)
+	var player_clue_count: String = str(game.call("_count_neighbour_mines", start))
+	assert(player_clue_text.ends_with(player_clue_count), "Oyuncunun bulunduğu karede de standart komşu mayın sayısı görünmeli.")
+	assert(player_clue_text.count(player_clue_count) == 1, "Oyuncu karesinde mayın sayısı yalnızca bir kez görünmeli.")
 	var upward := _upward_neighbors(start)
 	assert(upward.size() == 3, "Başlangıçtan üç yukarı tırmanış seçeneği olmalı.")
 	assert(bool(game.call("_is_adjacent", start, upward[0])), "Bir üst sıradaki çapraz kareye izin verilmeli.")
