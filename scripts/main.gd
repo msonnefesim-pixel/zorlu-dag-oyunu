@@ -926,11 +926,13 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 		return
 	if from_index >= tile_buttons.size() or to_index >= tile_buttons.size():
 		return
-	board_grid.call("set_camera_row", int(to_index / BOARD_SIZE))
 	if climber_tween != null and climber_tween.is_running():
 		climber_tween.kill()
+	var camera_start_offset: float = float(board_grid.call("get_camera_offset"))
 	var start: Vector2 = _tile_center(from_index)
-	var finish: Vector2 = _tile_center(to_index)
+	var duration: float = 1.38 if returning else 1.28
+	var camera_target_offset: float = float(board_grid.call("animate_camera_to_row", int(to_index / BOARD_SIZE), duration))
+	var finish: Vector2 = _tile_center(to_index) + Vector2(0.0, camera_target_offset - camera_start_offset)
 	climber_actor.position = _climber_top_left(start)
 	climber_actor.visible = true
 	climber_actor.call("set_climbing", true)
@@ -945,10 +947,9 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	climber_tween.set_ease(Tween.EASE_IN_OUT)
 	# Give the reach-and-pull movement enough screen time to read as climbing,
 	# rather than a quick hop between two logical puzzle holds.
-	var duration: float = 1.38 if returning else 1.28
-	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish), 0.0, 1.0, duration)
+	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish, camera_start_offset), 0.0, 1.0, duration)
 	climber_tween.finished.connect(Callable(self, "_on_climber_tween_finished").bind(to_index))
-func _update_climber_arc(progress: float, start: Vector2, control: Vector2, finish: Vector2) -> void:
+func _update_climber_arc(progress: float, start: Vector2, control: Vector2, finish: Vector2, camera_start_offset: float) -> void:
 	if climber_actor == null:
 		return
 	var inverse: float = 1.0 - progress
@@ -958,6 +959,7 @@ func _update_climber_arc(progress: float, start: Vector2, control: Vector2, fini
 	var grip_sway: float = sin(progress * PI) * sin(progress * TAU) * minf(12.0, absf(travel.x) * 0.16 + 5.0)
 	var wall_clearance: float = sin(progress * PI) * 5.0
 	center += Vector2(grip_sway, -wall_clearance)
+	center.y += float(board_grid.call("get_camera_offset")) - camera_start_offset
 	climber_actor.position = _climber_top_left(center)
 	climber_actor.rotation = sin(progress * PI) * 0.11 - grip_sway * 0.002
 
