@@ -78,6 +78,38 @@ func _draw() -> void:
 		Vector2(w * 0.48, h * 0.83), Vector2(w * 0.22, h * 0.73)
 	])
 	draw_colored_polygon(inner, terrain_color)
+	# Faceted stone planes add broad natural volume to every climbing hold.
+	var facet_a: float = 0.22 + float(tile_seed % 4) * 0.035
+	var facet_b: float = 0.48 + float((tile_seed * 3) % 4) * 0.025
+	var facet_c: float = 0.72 - float((tile_seed * 5) % 3) * 0.025
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.14, h * 0.46), Vector2(w * facet_a, h * 0.22),
+		Vector2(w * 0.49, h * 0.14), Vector2(w * facet_b, h * 0.48),
+		Vector2(w * 0.40, h * 0.62)
+	]), Color(lit.r, lit.g, lit.b, 0.28))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * facet_b, h * 0.48), Vector2(w * 0.86, h * 0.48),
+		Vector2(w * 0.74, h * 0.74), Vector2(w * 0.48, h * 0.82),
+		Vector2(w * 0.40, h * 0.62)
+	]), Color(dark.r, dark.g, dark.b, 0.24))
+	# Fine mineral seams vary by rock seed, keeping the 7x7 logic untouched.
+	for seam in range(2):
+		var seam_x: float = w * (0.25 + float((tile_seed * 7 + seam * 31) % 42) / 100.0)
+		var seam_y: float = h * (0.32 + float((tile_seed * 3 + seam * 19) % 25) / 100.0)
+		draw_line(Vector2(seam_x, seam_y), Vector2(seam_x + w * 0.12, seam_y + h * 0.075), Color(lit.r, lit.g, lit.b, 0.20), 1.0, true)
+	if mountain_style < 2:
+		# Weathered warm cliffs carry subtle mineral and lichen stains.
+		var stain_x: float = w * (0.24 + float(tile_seed % 5) * 0.09)
+		var stain_y: float = h * (0.28 + float((tile_seed * 3) % 4) * 0.08)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(stain_x, stain_y), Vector2(stain_x + w * 0.10, stain_y - h * 0.025),
+			Vector2(stain_x + w * 0.16, stain_y + h * 0.018),
+			Vector2(stain_x + w * 0.04, stain_y + h * 0.045)
+		]), Color("#78805a", 0.16 if mountain_style == 0 else 0.10))
+	else:
+		# Cold rock catches thin frost along exposed upper facets.
+		draw_line(Vector2(w * 0.20, h * 0.24), Vector2(w * 0.43, h * 0.19), Color("#f0fbff", 0.42), 1.3, true)
+		draw_line(Vector2(w * 0.57, h * 0.23), Vector2(w * 0.78, h * 0.30), Color("#dff6ff", 0.30), 1.1, true)
 	draw_line(Vector2(w * 0.20, h * 0.23), Vector2(w * 0.48, h * 0.13), lit, 1.8, true)
 	draw_line(Vector2(w * 0.48, h * 0.13), Vector2(w * 0.77, h * 0.23), lit.darkened(0.12), 1.3, true)
 	# Small protruding ledges give the climber visible places to grip and brace boots.
