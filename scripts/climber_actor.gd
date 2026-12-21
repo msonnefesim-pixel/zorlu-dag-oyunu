@@ -82,10 +82,36 @@ func _draw() -> void:
 	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25) * s
 	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18, 4 - lift_left * 0.72) * s
 	var boot_right := knee_right + Vector2(4 + lift_right * 0.18, 4 - lift_right * 0.72) * s
-	draw_line(hip_left, knee_left, Color("#d8dce0"), 4.0 * s, true)
-	draw_line(knee_left, boot_left, Color("#343b43"), 3.4 * s, true)
-	draw_line(hip_right, knee_right, Color("#d8dce0"), 4.0 * s, true)
-	draw_line(knee_right, boot_right, Color("#343b43"), 3.4 * s, true)
+	# Kalin, eklemli dagci pantolonu: uyluk ve baldirlar ayri hacimlerle cizilir.
+	draw_colored_polygon(PackedVector2Array([
+		hip_left + Vector2(-2.8, -1.0) * s,
+		hip_left + Vector2(2.8, -1.0) * s,
+		knee_left + Vector2(3.0, 1.0) * s,
+		knee_left + Vector2(-2.6, 1.8) * s
+	]), Color("#26313a"))
+	draw_colored_polygon(PackedVector2Array([
+		hip_right + Vector2(-2.8, -1.0) * s,
+		hip_right + Vector2(2.8, -1.0) * s,
+		knee_right + Vector2(2.6, 1.8) * s,
+		knee_right + Vector2(-3.0, 1.0) * s
+	]), Color("#26313a"))
+	draw_colored_polygon(PackedVector2Array([
+		knee_left + Vector2(-2.4, -0.5) * s,
+		knee_left + Vector2(2.5, -0.5) * s,
+		boot_left + Vector2(2.2, 1.0) * s,
+		boot_left + Vector2(-2.2, 1.0) * s
+	]), Color("#343e47"))
+	draw_colored_polygon(PackedVector2Array([
+		knee_right + Vector2(-2.5, -0.5) * s,
+		knee_right + Vector2(2.4, -0.5) * s,
+		boot_right + Vector2(2.2, 1.0) * s,
+		boot_right + Vector2(-2.2, 1.0) * s
+	]), Color("#343e47"))
+	# Dikis ve yan paneller bacaklarin bukulme hareketini belirginlestirir.
+	draw_line(hip_left + Vector2(-1.8, 0.0) * s, knee_left + Vector2(-1.8, 0.0) * s, Color("#87939a"), 0.8 * s, true)
+	draw_line(hip_right + Vector2(1.8, 0.0) * s, knee_right + Vector2(1.8, 0.0) * s, Color("#87939a"), 0.8 * s, true)
+	draw_line(knee_left + Vector2(-1.4, 1.0) * s, boot_left + Vector2(-1.2, 0.5) * s, Color("#111a22"), 0.9 * s, true)
+	draw_line(knee_right + Vector2(1.4, 1.0) * s, boot_right + Vector2(1.2, 0.5) * s, Color("#111a22"), 0.9 * s, true)
 	# Kayaya surtunmeye karsi dizlikler; diz eklemiyle birlikte hareket eder.
 	var knee_pad_left := knee_left + Vector2(0.0, 0.4) * s
 	var knee_pad_right := knee_right + Vector2(0.0, 0.4) * s
