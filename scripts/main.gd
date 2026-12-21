@@ -132,7 +132,7 @@ func _build_interface() -> void:
 	header_content.add_child(stats_row)
 
 	lives_label = _make_label("CAN: 3", 14)
-	flags_label = _make_label("BAYRAK: 0", 14)
+	flags_label = _make_label("İŞARET: 0", 14)
 	points_label = _make_label("PUAN: 0", 14)
 	for stat in [lives_label, flags_label, points_label]:
 		stat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -198,7 +198,7 @@ func _build_interface() -> void:
 	screen.add_child(toolbar)
 
 	mode_button = Button.new()
-	mode_button.text = "BAYRAK: KAPALI"
+	mode_button.text = "İŞARETLEME: KAPALI"
 	mode_button.custom_minimum_size = Vector2(0, 50)
 	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mode_button.pressed.connect(_toggle_flag_mode)
@@ -291,7 +291,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	snake_encounter_completed = false
 	rockfall_encounter_completed = false
 	status_label.text = "Yeni tırmanış rotası hazır. Kayalıklardaki işaretleri incele ve yüksel."
-	mode_button.text = "Bayrak: Kapalı"
+	mode_button.text = "İşaretleme: Kapalı"
 	_apply_flag_mode_style()
 	_refresh_header()
 	_refresh_board()
@@ -301,10 +301,10 @@ func _toggle_flag_mode() -> void:
 	if game_over:
 		return
 	flag_mode = not flag_mode
-	mode_button.text = "Bayrak: " + ("Açık" if flag_mode else "Kapalı")
+	mode_button.text = "İşaretleme: " + ("Açık" if flag_mode else "Kapalı")
 	_apply_flag_mode_style()
 	_refresh_board()
-	status_label.text = "Bayrak koyma modu." if flag_mode else "Tırmanış moduna döndün."
+	status_label.text = "İşaretleme modu." if flag_mode else "Tırmanış moduna döndün."
 
 
 func _apply_flag_mode_style() -> void:
@@ -352,7 +352,7 @@ func _on_tile_pressed(index: int) -> void:
 
 	if flag_mode:
 		if camp_indices.has(index) or index == summit_index:
-			status_label.text = "Kamp ve zirve güvenli noktalar; bayrak koyamazsın."
+			status_label.text = "Kamp ve zirveye işaret koyamazsın."
 			return
 		if not flagged[index]:
 			var current_flag_count: int = 0
@@ -360,7 +360,7 @@ func _on_tile_pressed(index: int) -> void:
 				if is_flagged:
 					current_flag_count += 1
 			if current_flag_count >= mine_count_current:
-				status_label.text = "En fazla %d bayrak koyabilirsin." % mine_count_current
+				status_label.text = "En fazla %d işaret koyabilirsin." % mine_count_current
 				return
 		flagged[index] = not flagged[index]
 		_play_flag_feedback(flagged[index])
@@ -375,7 +375,7 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if flagged[index]:
-		status_label.text = "Önce bu karenin bayrağını kaldır."
+		status_label.text = "Önce bu kaya çıkıntısındaki işareti kaldır."
 		_play_flag_block_feedback()
 		return
 
@@ -575,7 +575,7 @@ func _play_life_loss_feedback() -> void:
 
 func _play_flag_feedback(placed: bool) -> void:
 	var feedback := Label.new()
-	feedback.text = "+1 BAYRAK" if placed else "BAYRAK KALDIRILDI"
+	feedback.text = "+1 İŞARET" if placed else "İŞARET KALDIRILDI"
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(270.0, 38.0)
@@ -599,7 +599,7 @@ func _play_flag_feedback(placed: bool) -> void:
 
 func _play_route_block_feedback() -> void:
 	var feedback := Label.new()
-	feedback.text = "BİR ÜST SIRA • KOMŞU KARE"
+	feedback.text = "ÜST KAYA ÇIKINTISINA TIRMAN"
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(270.0, 38.0)
@@ -799,7 +799,7 @@ func _refresh_header() -> void:
 	for is_flagged in flagged:
 		if is_flagged:
 			flag_count += 1
-	flags_label.text = "Bayrak: %d/%d" % [flag_count, mine_count_current]
+	flags_label.text = "İşaret: %d/%d" % [flag_count, mine_count_current]
 	points_label.text = "Puan: %d" % (banked_points + attempt_points)
 	if game_over:
 		attempt_button.text = "SONRAKİ SEVİYE" if Progression.get_next_unlocked_level(completed_levels) >= 0 else "TEKRAR TIRMAN"
