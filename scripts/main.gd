@@ -967,6 +967,8 @@ func _update_climber_arc(progress: float, start: Vector2, control: Vector2, fini
 func _on_climber_tween_finished(target_index: int) -> void:
 	climber_tween = null
 	actor_target_index = target_index
+	if target_index >= 0 and target_index < tile_buttons.size():
+		tile_buttons[target_index].call("play_contact_impact")
 	if climber_actor != null:
 		climber_actor.call("set_climbing", false)
 		climber_actor.call("play_grip_settle")

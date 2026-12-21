@@ -5,9 +5,22 @@ var mountain_style: int = 0
 var tile_seed: int = 0
 var climb_target: bool = false
 var climbed_path: bool = false
+var contact_impact: float = 0.0
 
 func set_climbed_path(value: bool) -> void:
 	climbed_path = value
+	queue_redraw()
+
+func play_contact_impact() -> void:
+	contact_impact = 1.0
+	set_process(true)
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	if contact_impact <= 0.0:
+		set_process(false)
+		return
+	contact_impact = maxf(0.0, contact_impact - delta * 4.5)
 	queue_redraw()
 
 func set_mountain_style(style: int, seed_value: int) -> void:
@@ -76,7 +89,7 @@ func _draw() -> void:
 	var hold_c := Vector2(w * 0.43, h * 0.76)
 	var hold_points: Array[Vector2] = [hold_a, hold_b, hold_c]
 	for hold_index in range(hold_points.size()):
-		var hold: Vector2 = hold_points[hold_index]
+		var hold: Vector2 = hold_points[hold_index] + Vector2(0.0, contact_impact * 2.4)
 		var hold_width: float = w * (0.068 + float((tile_seed + hold_index * 3) % 3) * 0.009)
 		# Each grip is a raised stone lip with a dark underside, not a flat stripe.
 		var lip_shadow := PackedVector2Array([
