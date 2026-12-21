@@ -4,11 +4,16 @@ const BOARD_SIZE: int = 7
 
 var ambience_time: float = 0.0
 var mountain_style: int = 0
+var snake_active: bool = false
 var redraw_accumulator: float = 0.0
 const AMBIENCE_REDRAW_INTERVAL: float = 1.0 / 20.0
 
 func set_mountain_style(style: int) -> void:
 	mountain_style = clampi(style, 0, 3)
+	queue_redraw()
+
+func set_snake_active(value: bool) -> void:
+	snake_active = value
 	queue_redraw()
 
 func _palette() -> Dictionary:
@@ -128,6 +133,8 @@ func _draw() -> void:
 		var cloud_y: float = h * (0.31 + float(cloud % 2) * 0.20)
 		for puff in range(5):
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.18, cloud_y + sin(ambience_time * 0.6 + float(puff)) * 2.0), 7.0 + float(puff % 2) * 3.0, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.08))
+	if snake_active:
+		_draw_cliff_serpent(w, h)
 	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
 	for i in range(11):
 		var tx: float = w * (0.025 + float(i) * 0.094)
@@ -138,3 +145,37 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9, ty + 23)
 		]), Color("#1b3028", 0.95))
+
+func _draw_cliff_serpent(w: float, h: float) -> void:
+	var body := PackedVector2Array()
+	for i in range(25):
+		var t: float = float(i) / 24.0
+		var x: float = w * (0.16 + t * 0.66)
+		var wave: float = sin(t * TAU * 1.35 + ambience_time * 1.6) * h * 0.055
+		var ridge: float = cos(t * TAU * 0.55 + 0.4) * h * 0.025
+		body.append(Vector2(x, h * 0.57 + wave + ridge))
+	draw_polyline(body, Color("#101319", 0.94), 16.0, true)
+	var skin := Color("#587b58") if mountain_style < 2 else Color("#6d9aa2")
+	draw_polyline(body, skin, 11.0, true)
+	draw_polyline(body, Color("#a5b77a", 0.72), 3.0, true)
+	for i in range(2, 23, 2):
+		var point: Vector2 = body[i]
+		draw_line(point + Vector2(-2, -3), point + Vector2(3, 3), Color("#263d31", 0.82), 1.5, true)
+	var head: Vector2 = body[body.size() - 1]
+	var head_bob: float = sin(ambience_time * 2.8) * 3.0
+	head.y += head_bob
+	draw_circle(head + Vector2(3, 1), 11.0, Color("#101319"))
+	draw_ellipse(head + Vector2(4, 0), Vector2(10.0, 7.0), skin)
+	draw_circle(head + Vector2(7, -3), 1.8, Color("#f2d88c"))
+	draw_circle(head + Vector2(7, -3), 0.8, Color("#151a18"))
+	var tongue_end := head + Vector2(17.0, 4.0 + sin(ambience_time * 9.0) * 2.0)
+	draw_line(head + Vector2(10, 3), tongue_end, Color("#d75b5b"), 1.5, true)
+	draw_line(tongue_end, tongue_end + Vector2(4, -3), Color("#d75b5b"), 1.0, true)
+	draw_line(tongue_end, tongue_end + Vector2(4, 3), Color("#d75b5b"), 1.0, true)
+
+func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(25):
+		var angle: float = TAU * float(i) / 24.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	draw_colored_polygon(points, color)
