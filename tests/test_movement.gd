@@ -2,7 +2,12 @@ extends SceneTree
 
 const MainGame = preload("res://scripts/main.gd")
 
+var checks_passed: bool = true
+
 func _initialize() -> void:
+	call_deferred("_run_movement_checks")
+
+func _run_movement_checks() -> void:
 	var game = MainGame.new()
 	game.summit_index = 3
 	# Eski kayıt üst sıranın kenarında kaldıysa zirveye doğru ilerleyebilmeli.
@@ -23,6 +28,7 @@ func _initialize() -> void:
 	root.add_child(board)
 	board.size = Vector2(700, 500)
 	board.call("animate_camera_to_row", 0, 1.0)
+	await process_frame
 	_check(board.camera_tween != null and board.camera_tween.is_running(), "Kamera tırmanış hareketi başlamalı.")
 	board.call("set_camera_row", 0)
 	_check(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
@@ -46,10 +52,15 @@ func _initialize() -> void:
 	tile.call("play_contact_impact")
 	_check(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
 	tile.queue_free()
-	print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
-	quit(0)
+	print("HAREKET TESTI: kontroller tamamlandi.")
+	await process_frame
+	if checks_passed:
+		print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
+		quit(0)
+	else:
+		quit(1)
 
 func _check(condition: bool, message: String) -> void:
 	if not condition:
 		push_error("HATA: " + message)
-		quit(1)
+		checks_passed = false
