@@ -353,38 +353,47 @@ func _draw() -> void:
 		]), Color("#1b3028", 0.95))
 
 func _draw_cliff_serpent(w: float, h: float) -> void:
-	# A much larger serpent coils around the exposed wall instead of appearing as a thin line.
+	# The serpent clings to the exposed right-hand wall, leaving the central
+	# climbing puzzle readable while making the encounter visible in the scene.
 	var body := PackedVector2Array()
-	for i in range(41):
-		var t: float = float(i) / 40.0
-		var x: float = w * (0.12 + t * 0.76)
-		var broad_coil: float = sin(t * TAU * 1.55 + ambience_time * 0.72) * h * 0.105
-		var tight_wave: float = sin(t * TAU * 3.1 - ambience_time * 0.9) * h * 0.026
-		var vertical_ridge: float = cos(t * TAU * 0.72 + 0.4) * h * 0.035
-		body.append(Vector2(x, h * 0.54 + broad_coil + tight_wave + vertical_ridge))
-	draw_polyline(body, Color("#080d12", 0.98), 27.0, true)
+	for i in range(49):
+		var t: float = float(i) / 48.0
+		var x: float = w * (0.925 + sin(t * TAU * 1.65 + ambience_time * 0.48) * 0.043)
+		var y: float = h * (0.19 + t * 0.64)
+		x += cos(t * TAU * 3.3 - ambience_time * 0.62) * w * 0.012
+		body.append(Vector2(x, y))
+	# Deep shadow, layered scales and a pale dorsal ridge give the body volume.
+	draw_polyline(body, Color("#05090d", 0.98), 29.0, true)
 	var skin := Color("#668b58") if mountain_style < 2 else Color("#78aab2")
-	draw_polyline(body, skin.darkened(0.28), 22.0, true)
-	draw_polyline(body, skin, 16.0, true)
-	draw_polyline(body, Color("#c0c98b", 0.82), 3.4, true)
-	for i in range(3, 39, 2):
+	draw_polyline(body, skin.darkened(0.42), 24.0, true)
+	draw_polyline(body, skin.darkened(0.12), 19.0, true)
+	draw_polyline(body, skin, 13.0, true)
+	draw_polyline(body, Color("#c0c98b", 0.88), 3.0, true)
+	for i in range(2, 47, 2):
 		var point: Vector2 = body[i]
-		draw_line(point + Vector2(-3, -5), point + Vector2(4, 5), Color("#293e31", 0.88), 2.0, true)
-	# Distinct broad head, jaw, eye and forked tongue.
+		draw_line(point + Vector2(-5.0, -3.0), point + Vector2(4.0, 4.0), Color("#263c2d", 0.92), 2.0, true)
+		draw_line(point + Vector2(-2.0, -4.0), point + Vector2(5.0, 1.0), Color("#9fb879", 0.48), 1.0, true)
+	# The head turns toward the climbing wall; jaw, nostril and slit pupil remain visible.
 	var head: Vector2 = body[body.size() - 1]
-	head.y += sin(ambience_time * 2.1) * 4.0
-	draw_circle(head + Vector2(4, 2), 17.0, Color("#080d12"))
-	draw_ellipse(head + Vector2(5, 0), Vector2(16.0, 11.0), skin)
+	head.x -= 8.0
+	head.x += sin(ambience_time * 1.8) * 3.0
+	head.y += sin(ambience_time * 2.1) * 3.0
+	draw_circle(head + Vector2(4.0, 3.0), 20.0, Color("#05090d", 0.98))
+	draw_ellipse(head + Vector2(2.0, 0.0), Vector2(18.0, 13.0), skin.darkened(0.10))
 	draw_colored_polygon(PackedVector2Array([
-		head + Vector2(-7, 1), head + Vector2(8, -5),
-		head + Vector2(20, 0), head + Vector2(12, 8),
-		head + Vector2(-3, 7)
-	]), skin.lightened(0.12))
-	draw_circle(head + Vector2(11, -5), 2.6, Color("#f4d98b"))
-	draw_circle(head + Vector2(12, -5), 1.1, Color("#101719"))
-	draw_line(head + Vector2(12, 5), head + Vector2(25, 8 + sin(ambience_time * 8.0) * 3.0), Color("#e35b62"), 2.0, true)
-	draw_line(head + Vector2(25, 8), head + Vector2(30, 3), Color("#e35b62"), 1.4, true)
-	draw_line(head + Vector2(25, 8), head + Vector2(30, 13), Color("#e35b62"), 1.4, true)
+		head + Vector2(-10.0, 1.0), head + Vector2(5.0, -8.0),
+		head + Vector2(21.0, -2.0), head + Vector2(17.0, 8.0),
+		head + Vector2(1.0, 11.0), head + Vector2(-8.0, 7.0)
+	]), skin.lightened(0.14))
+	draw_line(head + Vector2(3.0, 8.0), head + Vector2(18.0, 10.0), skin.darkened(0.38), 2.0, true)
+	draw_circle(head + Vector2(10.0, -6.0), 3.1, Color("#f4d98b"))
+	draw_line(head + Vector2(11.0, -8.0), head + Vector2(11.0, -3.0), Color("#101719"), 1.5, true)
+	draw_circle(head + Vector2(18.0, 1.0), 1.2, Color("#101719"))
+	# Forked tongue flickers from the snout.
+	var tongue_y: float = 8.0 + sin(ambience_time * 8.0) * 3.0
+	draw_line(head + Vector2(17.0, 7.0), head + Vector2(30.0, tongue_y), Color("#e35b62"), 2.0, true)
+	draw_line(head + Vector2(30.0, tongue_y), head + Vector2(36.0, tongue_y - 5.0), Color("#e35b62"), 1.4, true)
+	draw_line(head + Vector2(30.0, tongue_y), head + Vector2(36.0, tongue_y + 5.0), Color("#e35b62"), 1.4, true)
 
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
