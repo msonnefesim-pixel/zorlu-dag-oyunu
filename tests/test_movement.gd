@@ -6,28 +6,28 @@ func _initialize() -> void:
 	var game = MainGame.new()
 	game.summit_index = 3
 	# Eski kayıt üst sıranın kenarında kaldıysa zirveye doğru ilerleyebilmeli.
-	assert(game._is_adjacent(1, 2), "Üst sıradaki dağcı zirveye doğru yana ilerleyebilmeli.")
-	assert(not game._is_adjacent(1, 0), "Üst sıradaki dağcı zirveden uzaklaşmamalı.")
+	_check(game._is_adjacent(1, 2), "Üst sıradaki dağcı zirveye doğru yana ilerleyebilmeli.")
+	_check(not game._is_adjacent(1, 0), "Üst sıradaki dağcı zirveden uzaklaşmamalı.")
 	# Kamp koşulu henüz tamamlanmadıysa bilinen güvenli alt kareye dönebilmeli.
 	game.revealed.resize(49)
 	game.mines.resize(49)
 	game.revealed[10] = true
-	assert(game._is_adjacent(3, 10), "Üst sıradaki dağcı bilinen güvenli alt kareye dönebilmeli.")
-	assert(not game._is_adjacent(3, 11), "Dağcı bilinmeyen alt kareye geri dönememeli.")
+	_check(game._is_adjacent(3, 10), "Üst sıradaki dağcı bilinen güvenli alt kareye dönebilmeli.")
+	_check(not game._is_adjacent(3, 11), "Dağcı bilinmeyen alt kareye geri dönememeli.")
 	# Normal tırmanışta yalnızca zirve karesine üst sıradan çıkılabilmeli.
-	assert(game._is_adjacent(10, 3), "Zirveye doğru son adım açık olmalı.")
-	assert(not game._is_adjacent(10, 2), "Zirve dışındaki üst kenar karesi kilitlenmeye yol açmamalı.")
+	_check(game._is_adjacent(10, 3), "Zirveye doğru son adım açık olmalı.")
+	_check(not game._is_adjacent(10, 2), "Zirve dışındaki üst kenar karesi kilitlenmeye yol açmamalı.")
 	# Tahta yenilenirken aynı kamera hedefine gelen çağrı tırmanış tween'ini kesmemeli.
 	const MountainBoard = preload("res://scripts/mountain_board.gd")
 	var board = MountainBoard.new()
 	root.add_child(board)
 	board.size = Vector2(700, 500)
 	board.call("animate_camera_to_row", 0, 1.0)
-	assert(board.camera_tween != null and board.camera_tween.is_running(), "Kamera tırmanış hareketi başlamalı.")
+	_check(board.camera_tween != null and board.camera_tween.is_running(), "Kamera tırmanış hareketi başlamalı.")
 	board.call("set_camera_row", 0)
-	assert(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
+	_check(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
 	board.call("set_camera_row", 1)
-	assert(not board.camera_tween.is_running(), "Farklı kamera hedefi eski tween'i durdurmalı.")
+	_check(not board.camera_tween.is_running(), "Farklı kamera hedefi eski tween'i durdurmalı.")
 	board.queue_free()
 	# Dağcının uzanma/çekme pozu, hareket tween'inin ilerlemesine kilitlenmeli.
 	const ClimberActor = preload("res://scripts/climber_actor.gd")
@@ -35,16 +35,21 @@ func _initialize() -> void:
 	root.add_child(actor)
 	actor.call("set_climbing", true)
 	actor.call("set_climb_progress", 0.5)
-	assert(is_equal_approx(actor.animation_time, PI), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
+	_check(is_equal_approx(actor.animation_time, PI), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
 	actor.call("set_climbing", false)
 	actor.call("play_grip_settle")
-	assert(actor.grip_settle > 0.0, "Tırmanış bitince kaya tutuşu temas efekti başlamalı.")
+	_check(actor.grip_settle > 0.0, "Tırmanış bitince kaya tutuşu temas efekti başlamalı.")
 	actor.queue_free()
 	const TerrainTile = preload("res://scripts/terrain_tile.gd")
 	var tile = TerrainTile.new()
 	root.add_child(tile)
 	tile.call("play_contact_impact")
-	assert(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
+	_check(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
 	tile.queue_free()
 	print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
 	quit(0)
+
+func _check(condition: bool, message: String) -> void:
+	if not condition:
+		push_error("HATA: " + message)
+		quit(1)
