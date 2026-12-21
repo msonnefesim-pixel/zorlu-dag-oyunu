@@ -5,6 +5,7 @@ const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const SnakeVisual = preload("res://scripts/snake_visual.gd")
 const SnakeEncounter = preload("res://scripts/snake_encounter.gd")
+const TrapBlast = preload("res://scripts/trap_blast.gd")
 const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
 
 func _initialize() -> void:
@@ -136,6 +137,14 @@ func _run_gameplay_checks() -> void:
 	safe_choice.resolved.connect(func(success: bool, _message: String) -> void: safe_results.append(success))
 	safe_choice.call("_choose", safe_lane)
 	assert(safe_results.size() == 1 and safe_results[0], "Yılanın bakmadığı geçitlerden biri güvenli olmalı.")
+	var blast_effect := TrapBlast.new()
+	blast_effect.size = Vector2(90.0, 90.0)
+	root.add_child(blast_effect)
+	await process_frame
+	assert(blast_effect.is_inside_tree(), "Patlayıcı tuzak için kısa süreli patlama efekti oluşturulmalı.")
+	assert(float(blast_effect.get("elapsed")) > 0.0, "Patlama parçacıkları animasyonla ilerlemeli.")
+	blast_effect.queue_free()
+	await process_frame
 	var same_column_above: int = start - 7
 	var start_tile: Control = game.get("tile_buttons")[start]
 	var above_tile: Control = game.get("tile_buttons")[same_column_above]
