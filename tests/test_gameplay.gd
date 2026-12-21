@@ -118,30 +118,51 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 	assert(bool(snake_visual.is_inside_tree()), "Yılan karşılaşması için animasyonlu görsel sahneye eklenebilmeli.")
 	snake_visual.queue_free()
+	print("OYUN TESTI: mantikla cozulur yilan bulmacasi")
 	var snake_choice := SnakeEncounter.new()
 	snake_choice.call("set_scenario", 20261221)
 	root.add_child(snake_choice)
 	await process_frame
-	var danger_lane: int = int(snake_choice.get("danger_lane"))
-	assert(danger_lane >= 0 and danger_lane <= 2, "Yılan tehlike yönü üç geçitten biri olmalı.")
-	var danger_visual_found: bool = false
+	assert(snake_choice.get("safe_lane") >= 0 and snake_choice.get("safe_lane") <= 2, "Bulmacanın güvenli geçidi üç seçenekten biri olmalı.")
+	var snake_visual_found: bool = false
 	for child in snake_choice.find_children("*", "Control", true, false):
 		if child.get_script() == load("res://scripts/snake_visual.gd"):
-			danger_visual_found = int(child.get("danger_lane")) == danger_lane
-	assert(danger_visual_found, "Yılanın görsel olarak baktığı yön, tehlikeli geçitle aynı olmalı.")
+			snake_visual_found = true
+			assert(not child.get_property_list().any(func(property: Dictionary) -> bool: return str(property.name) == "danger_lane"), "Yılan görseli çözümü veya tehlikeli şeridi bilmemeli.")
+	assert(snake_visual_found, "Yılan karşılaşmasında bağımsız animasyonlu görsel bulunmalı.")
+	var correct_lane: int = int(snake_choice.get("safe_lane"))
+	for candidate_lane in range(3):
+		var truths: Array = snake_choice.call("_claim_truths_for_lane", candidate_lane)
+		var true_count: int = 0
+		for truth in truths:
+			if bool(truth):
+				true_count += 1
+		assert((true_count == 1) == (candidate_lane == correct_lane), "Yalnızca mantıksal güvenli geçit, tam bir doğru yazı koşulunu sağlamalı.")
+	var claims_label_found: bool = false
+	for child in snake_choice.find_children("*", "Label", true, false):
+		if str(child.text).contains("I.") and str(child.text).contains("III."):
+			claims_label_found = true
+	assert(claims_label_found, "Üç kaya yazısı oyuncuya gösterilmeli.")
 	var snake_results: Array[bool] = []
 	snake_choice.resolved.connect(func(success: bool, _message: String) -> void: snake_results.append(success))
-	snake_choice.call("_choose", danger_lane)
-	assert(snake_results.size() == 1 and not snake_results[0], "Yılanın yöneldiği geçit tehlikeli olmalı.")
-	var safe_choice := SnakeEncounter.new()
-	safe_choice.call("set_scenario", 20261222)
-	root.add_child(safe_choice)
+	snake_choice.call("_choose", correct_lane)
+	assert(snake_results.size() == 1 and snake_results[0], "Mantıkla bulunan güvenli geçit can kaybettirmeden geçilmeli.")
+	var alternate_snake := SnakeEncounter.new()
+	alternate_snake.call("set_scenario", 20261222)
+	root.add_child(alternate_snake)
 	await process_frame
-	var safe_lane: int = (int(safe_choice.get("danger_lane")) + 1) % 3
-	var safe_results: Array[bool] = []
-	safe_choice.resolved.connect(func(success: bool, _message: String) -> void: safe_results.append(success))
-	safe_choice.call("_choose", safe_lane)
-	assert(safe_results.size() == 1 and safe_results[0], "Yılanın bakmadığı geçitlerden biri güvenli olmalı.")
+	var alternate_lane: int = int(alternate_snake.get("safe_lane"))
+	assert(alternate_lane >= 0 and alternate_lane <= 2, "Farklı tohumda da güvenli geçit geçerli olmalı.")
+	var alternate_truths: Array = alternate_snake.call("_claim_truths_for_lane", alternate_lane)
+	var alternate_true_count: int = 0
+	for truth in alternate_truths:
+		if bool(truth):
+			alternate_true_count += 1
+	assert(alternate_true_count == 1, "Farklı senaryoda da kaya yazıları mantıksal olarak tutarlı olmalı.")
+	var failed_results: Array[bool] = []
+	alternate_snake.resolved.connect(func(success: bool, _message: String) -> void: failed_results.append(success))
+	alternate_snake.call("_choose", (alternate_lane + 1) % 3)
+	assert(failed_results.size() == 1 and not failed_results[0], "Yanlış geçit seçimi can kaybı sonucunu korumalı.")
 	var blast_effect := TrapBlast.new()
 	blast_effect.size = Vector2(90.0, 90.0)
 	root.add_child(blast_effect)
