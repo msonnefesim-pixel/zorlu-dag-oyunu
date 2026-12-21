@@ -41,6 +41,9 @@ jobs:
       - name: Run mountain progression tests
         run: godot --headless --path . --script tests/test_progression.gd
 
+      - name: Run encounter logic tests
+        run: godot --headless --path . --script tests/test_encounters.gd
+
       - name: Run mountain and level navigation tests
         run: godot --headless --path . --script tests/test_navigation.gd
 

@@ -14,6 +14,7 @@ const LANE_ORDERS: Array = [
 
 var safe_lane: int = 2
 var lane_order: Array = [0, 1, 2]
+var resolved_once: bool = false
 
 func set_scenario(seed_value: int) -> void:
 	var order_index: int = absi(seed_value * 19 + 5) % LANE_ORDERS.size()
@@ -128,6 +129,9 @@ func _add_choice(parent: VBoxContainer, caption: String, lane: int) -> void:
 	parent.add_child(choice)
 
 func _choose(lane: int) -> void:
+	if resolved_once:
+		return
+	resolved_once = true
 	var success: bool = lane == safe_lane
 	var outcome: String = "Yazıları doğru çözdün; güvenli geçitten kayalara tutunarak geçtin!" if success else "Seçtiğin geçit yılanın altında kaldı. Bir can kaybettin."
 	resolved.emit(success, outcome)

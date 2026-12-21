@@ -5,6 +5,7 @@ signal resolved(success: bool, message: String)
 const RockfallVisual = preload("res://scripts/rockfall_visual.gd")
 
 var safe_lane: int = 1
+var resolved_once: bool = false
 
 func set_scenario(seed_value: int) -> void:
 	safe_lane = abs(seed_value * 17 + 11) % 3
@@ -91,6 +92,9 @@ func _add_choice(parent: VBoxContainer, caption: String, lane: int) -> void:
 	parent.add_child(choice)
 
 func _choose(lane: int) -> void:
+	if resolved_once:
+		return
+	resolved_once = true
 	var success: bool = lane == safe_lane
 	var outcome: String = "Kayaların hareketini doğru okudun ve yarığın içinde sığındın!" if success else "Yuvarlanan kaya sığınağını parçaladı. Bir can kaybettin."
 	resolved.emit(success, outcome)
