@@ -685,10 +685,10 @@ func _refresh_header() -> void:
 func _refresh_board() -> void:
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
-		var is_climb_target: bool = not game_over and not flag_mode and player_index >= 0 and explored[i] and not revealed[i] and not flagged[i] and _is_adjacent(player_index, i)
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
-		tile.call("set_climb_target", is_climb_target)
-		tile.disabled = game_over or not explored[i]		if revealed[i]:
+		tile.call("set_climb_target", false)
+		tile.disabled = game_over or not explored[i]
+		if revealed[i]:
 			if mines[i]:
 				tile.text = "✹"
 				climber_markers[i].visible = false
