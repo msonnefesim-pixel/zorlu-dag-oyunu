@@ -622,7 +622,7 @@ func _play_route_block_feedback() -> void:
 
 func _play_flag_block_feedback() -> void:
 	var feedback := Label.new()
-	feedback.text = "BAYRAĞI KALDIR"
+	feedback.text = "İŞARETİ KALDIR"
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	feedback.custom_minimum_size = Vector2(250.0, 38.0)
