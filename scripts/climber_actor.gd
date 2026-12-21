@@ -228,6 +228,15 @@ func _draw() -> void:
 	draw_line(hand_right + Vector2(-1.0, 0.5) * s, hand_right + Vector2(-1.8, 2.4 + finger_tuck) * s, glove_edge, 0.9 * s, true)
 	draw_line(hand_left + Vector2(-1.5, -2.0) * s, hand_left + Vector2(1.5, -2.0) * s, Color("#c5cdd2"), 1.0 * s, true)
 	draw_line(hand_right + Vector2(-1.5, -2.0) * s, hand_right + Vector2(1.5, -2.0) * s, Color("#c5cdd2"), 1.0 * s, true)
+	# Kapusonun golgesi ve kalin boyunluk, bas ile mont arasindaki gecisi belirginlestirir.
+	draw_colored_polygon(PackedVector2Array([
+		center + Vector2(-7.5, -22.0) * s, center + Vector2(-8.5, -16.0) * s,
+		center + Vector2(-6.0, -11.5) * s, center + Vector2(6.0, -11.5) * s,
+		center + Vector2(8.5, -16.0) * s, center + Vector2(7.5, -22.0) * s,
+		center + Vector2(3.0, -27.0) * s, center + Vector2(-3.0, -27.0) * s
+	]), Color("#18242d"))
+	draw_arc(center + Vector2(0.0, -19.0) * s, 8.0 * s, PI * 1.08, PI * 1.92, 18, Color("#697983"), 1.25 * s, true)
+	draw_line(center + Vector2(-5.0, -13.5) * s, center + Vector2(5.0, -13.5) * s, Color("#d17b7e"), 1.4 * s, true)
 	# Face, helmet shell, rim and headlamp.
 	draw_circle(center + Vector2(0, -20) * s, 5.2 * s, Color("#d9ad91"))
 	draw_colored_polygon(PackedVector2Array([
