@@ -934,12 +934,12 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	climber_actor.position = _climber_top_left(start)
 	climber_actor.visible = true
 	climber_actor.call("set_climbing", true)
-	var lift: float = -maxf(12.0, absf(finish.y - start.y) * (0.30 if returning else 0.22))
+	var lift: float = -maxf(16.0, absf(finish.y - start.y) * (0.38 if returning else 0.34))
 	var control: Vector2 = (start + finish) * 0.5 + Vector2(0.0, lift)
 	climber_tween = create_tween()
 	climber_tween.set_trans(Tween.TRANS_SINE)
 	climber_tween.set_ease(Tween.EASE_IN_OUT)
-	var duration: float = 0.52 if returning else 0.34
+	var duration: float = 0.78 if returning else 0.68
 	climber_tween.tween_method(Callable(self, "_update_climber_arc").bind(start, control, finish), 0.0, 1.0, duration)
 	climber_tween.finished.connect(Callable(self, "_on_climber_tween_finished").bind(to_index))
 
