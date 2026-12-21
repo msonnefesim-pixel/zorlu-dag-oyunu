@@ -330,7 +330,8 @@ func _on_tile_pressed(index: int) -> void:
 			var current_flag_count: int = 0
 			for is_flagged in flagged:
 				if is_flagged:
-					current_flag_count += 1			if current_flag_count >= mine_count_current:
+					current_flag_count += 1
+			if current_flag_count >= mine_count_current:
 				status_label.text = "En fazla %d bayrak koyabilirsin." % mine_count_current
 				return
 		flagged[index] = not flagged[index]
@@ -509,7 +510,8 @@ func _play_flag_block_feedback() -> void:
 	feedback.add_theme_color_override("font_color", Color("#ffb9c1"))
 	feedback.add_theme_color_override("font_shadow_color", Color("#421d28"))
 	feedback.add_theme_constant_override("shadow_offset_x", 1)
-	feedback.add_theme_constant_override("shadow_offset_y", 2)	feedback.z_index = 21
+	feedback.add_theme_constant_override("shadow_offset_y", 2)
+	feedback.z_index = 21
 	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board_grid.add_child(feedback)
 	var tween := create_tween()
