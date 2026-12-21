@@ -4,6 +4,7 @@ const GAME_SCENE: PackedScene = preload("res://scenes/game.tscn")
 const Save = preload("res://scripts/local_save.gd")
 const Progression = preload("res://scripts/progression.gd")
 const SnakeVisual = preload("res://scripts/snake_visual.gd")
+const SnakeEncounter = preload("res://scripts/snake_encounter.gd")
 const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
 
 func _initialize() -> void:
@@ -93,6 +94,30 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 	assert(bool(snake_visual.is_inside_tree()), "Yılan karşılaşması için animasyonlu görsel sahneye eklenebilmeli.")
 	snake_visual.queue_free()
+	var snake_choice := SnakeEncounter.new()
+	snake_choice.call("set_scenario", 20261221)
+	root.add_child(snake_choice)
+	await process_frame
+	var danger_lane: int = int(snake_choice.get("danger_lane"))
+	assert(danger_lane >= 0 and danger_lane <= 2, "Yılan tehlike yönü üç geçitten biri olmalı.")
+	var danger_visual_found: bool = false
+	for child in snake_choice.find_children("*", "Control", true, false):
+		if child.get_script() == load("res://scripts/snake_visual.gd"):
+			danger_visual_found = int(child.get("danger_lane")) == danger_lane
+	assert(danger_visual_found, "Yılanın görsel olarak baktığı yön, tehlikeli geçitle aynı olmalı.")
+	var snake_results: Array[bool] = []
+	snake_choice.resolved.connect(func(success: bool, _message: String) -> void: snake_results.append(success))
+	snake_choice.call("_choose", danger_lane)
+	assert(snake_results.size() == 1 and not snake_results[0], "Yılanın yöneldiği geçit tehlikeli olmalı.")
+	var safe_choice := SnakeEncounter.new()
+	safe_choice.call("set_scenario", 20261222)
+	root.add_child(safe_choice)
+	await process_frame
+	var safe_lane: int = (int(safe_choice.get("danger_lane")) + 1) % 3
+	var safe_results: Array[bool] = []
+	safe_choice.resolved.connect(func(success: bool, _message: String) -> void: safe_results.append(success))
+	safe_choice.call("_choose", safe_lane)
+	assert(safe_results.size() == 1 and safe_results[0], "Yılanın bakmadığı geçitlerden biri güvenli olmalı.")
 	var same_column_above: int = start - 7
 	var start_tile: Control = game.get("tile_buttons")[start]
 	var above_tile: Control = game.get("tile_buttons")[same_column_above]
