@@ -17,5 +17,17 @@ func _initialize() -> void:
 	# Normal tırmanışta yalnızca zirve karesine üst sıradan çıkılabilmeli.
 	assert(game._is_adjacent(10, 3), "Zirveye doğru son adım açık olmalı.")
 	assert(not game._is_adjacent(10, 2), "Zirve dışındaki üst kenar karesi kilitlenmeye yol açmamalı.")
+	# Tahta yenilenirken aynı kamera hedefine gelen çağrı tırmanış tween'ini kesmemeli.
+	const MountainBoard = preload("res://scripts/mountain_board.gd")
+	var board = MountainBoard.new()
+	root.add_child(board)
+	board.size = Vector2(700, 500)
+	board.call("animate_camera_to_row", 0, 1.0)
+	assert(board.camera_tween != null and board.camera_tween.is_running(), "Kamera tırmanış hareketi başlamalı.")
+	board.call("set_camera_row", 0)
+	assert(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
+	board.call("set_camera_row", 1)
+	assert(not board.camera_tween.is_running(), "Farklı kamera hedefi eski tween'i durdurmalı.")
+	board.queue_free()
 	print("BAŞARILI: Üst sıra hareketi ve güvenli geri çekilme kontrolleri geçti.")
 	quit(0)
