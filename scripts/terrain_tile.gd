@@ -67,6 +67,17 @@ func _draw() -> void:
 	draw_colored_polygon(inner, terrain_color)
 	draw_line(Vector2(w * 0.20, h * 0.23), Vector2(w * 0.48, h * 0.13), lit, 1.8, true)
 	draw_line(Vector2(w * 0.48, h * 0.13), Vector2(w * 0.77, h * 0.23), lit.darkened(0.12), 1.3, true)
+	# Small protruding ledges give the climber visible places to grip and brace boots.
+	var hold_tint: Color = terrain_color.lightened(0.34)
+	var hold_shadow: Color = terrain_color.darkened(0.62)
+	var hold_shift: float = float(tile_seed % 3) * 0.035
+	var hold_a := Vector2(w * (0.24 + hold_shift), h * 0.43)
+	var hold_b := Vector2(w * (0.72 - hold_shift), h * 0.55)
+	var hold_c := Vector2(w * 0.43, h * 0.76)
+	for hold in [hold_a, hold_b, hold_c]:
+		draw_line(hold + Vector2(-w * 0.075, h * 0.035), hold + Vector2(w * 0.075, h * 0.035), hold_shadow, 4.0, true)
+		draw_line(hold + Vector2(-w * 0.075, 0), hold + Vector2(w * 0.075, 0), hold_tint, 2.2, true)
+		draw_line(hold + Vector2(-w * 0.055, -h * 0.025), hold + Vector2(w * 0.055, -h * 0.025), lit, 1.0, true)
 	# Natural cracks and mineral flecks; no tile borders or square-cell styling.
 	draw_line(Vector2(w * 0.36, h * 0.37), Vector2(w * 0.47, h * 0.53), dark, 1.2, true)
 	draw_line(Vector2(w * 0.47, h * 0.53), Vector2(w * 0.41, h * 0.69), dark, 1.0, true)
