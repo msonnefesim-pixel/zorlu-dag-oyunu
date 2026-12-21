@@ -292,6 +292,32 @@ func _draw() -> void:
 			var fy: float = h * (0.34 + float(fracture) * 0.041)
 			draw_line(Vector2(fx, fy), Vector2(fx + w * 0.012, fy + h * 0.018), Color("#d7f7ff", 0.58), 1.4, true)
 			draw_line(Vector2(fx + w * 0.012, fy + h * 0.018), Vector2(fx + w * 0.006, fy + h * 0.031), Color("#69b9d5", 0.62), 1.1, true)
+		# Buz selinin onunde keskin, yari saydam buz levhalari ve derinlik golgeleri.
+		for slab in range(4):
+			var slab_x: float = w * (0.038 + float(slab) * 0.025)
+			var slab_y: float = h * (0.43 + float(slab % 2) * 0.052)
+			var slab_w: float = w * (0.012 + float(slab % 3) * 0.004)
+			var slab_h: float = h * (0.075 + float(slab % 2) * 0.025)
+			var shimmer: float = 0.5 + 0.5 * sin(ambience_time * 1.1 + float(slab) * 1.7)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(slab_x, slab_y), Vector2(slab_x + slab_w * 0.42, slab_y - slab_h * 0.12),
+				Vector2(slab_x + slab_w, slab_y + slab_h * 0.72),
+				Vector2(slab_x + slab_w * 0.28, slab_y + slab_h),
+				Vector2(slab_x - slab_w * 0.18, slab_y + slab_h * 0.34)
+			]), Color(0.20, 0.56, 0.72, 0.22 + shimmer * 0.12))
+			draw_line(Vector2(slab_x + slab_w * 0.18, slab_y + slab_h * 0.12), Vector2(slab_x + slab_w * 0.58, slab_y + slab_h * 0.78), Color(0.78, 0.94, 1.0, 0.48 + shimmer * 0.18), 1.3, true)
+		# Mavi buz kiriklari akisin dibinde birikir; merkezdeki oynanabilir alan acik kalir.
+		for shard in range(6):
+			var shard_x: float = w * (0.035 + float(shard) * 0.018)
+			var shard_y: float = h * (0.625 + float(shard % 3) * 0.012)
+			var shard_h: float = h * (0.018 + float(shard % 3) * 0.008)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(shard_x, shard_y + shard_h),
+				Vector2(shard_x + w * 0.009, shard_y),
+				Vector2(shard_x + w * 0.018, shard_y + shard_h * 0.72),
+				Vector2(shard_x + w * 0.006, shard_y + shard_h * 1.18)
+			]), Color("#78c9e4", 0.68))
+			draw_line(Vector2(shard_x + w * 0.009, shard_y + shard_h * 0.08), Vector2(shard_x + w * 0.006, shard_y + shard_h), Color("#e4fbff", 0.72), 1.0, true)
 	# Kayalik duvarin catlaklarinda yosun, bodur dag bitkileri ve buz izleri.
 	for patch in range(10):
 		var px: float = w * (0.10 + float((patch * 29) % 78) / 100.0)
