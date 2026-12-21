@@ -6,6 +6,7 @@ var ambience_time: float = 0.0
 var mountain_style: int = 0
 var snake_active: bool = false
 var rockfall_active: bool = false
+var snow_active: bool = false
 var camera_row: int = BOARD_SIZE - 1
 var camera_offset: float = 0.0
 var redraw_accumulator: float = 0.0
@@ -21,6 +22,10 @@ func set_snake_active(value: bool) -> void:
 
 func set_rockfall_active(value: bool) -> void:
 	rockfall_active = value
+	queue_redraw()
+
+func set_snow_active(value: bool) -> void:
+	snow_active = value
 	queue_redraw()
 
 func set_camera_row(player_row: int) -> void:
@@ -153,6 +158,8 @@ func _draw() -> void:
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if snow_active:
+		_draw_snowfall(w, h)
 	# Foreground fragments and pine silhouettes make the cliff feel inhabited.
 	for i in range(11):
 		var tx: float = w * (0.025 + float(i) * 0.094)
@@ -213,3 +220,12 @@ func _draw_rockfall_ambience(w: float, h: float) -> void:
 			var dust := center + Vector2(float(fragment - 1) * 9.0, 12.0 + float(fragment) * 4.0)
 			draw_circle(dust, 1.4, Color("#c1a38a", 0.42))
 
+
+func _draw_snowfall(w: float, h: float) -> void:
+	for i in range(32):
+		var speed: float = 8.0 + float(i % 5) * 3.0
+		var drift: float = sin(ambience_time * 0.7 + float(i) * 0.9) * 10.0
+		var x: float = fposmod(float(i) * 71.0 + ambience_time * speed + drift, w)
+		var y: float = fposmod(float(i) * 43.0 + ambience_time * (speed * 1.35), h)
+		var length: float = 2.0 + float(i % 3) * 1.4
+		draw_line(Vector2(x, y), Vector2(x - 1.8, y + length), Color("#e5f4fb", 0.42 + float(i % 3) * 0.08), 1.0, true)
