@@ -23,6 +23,7 @@ func _run_fog_checks() -> void:
 		var col: int = i % 7
 		var expected_visible: bool = abs(row - player_row) <= 2 and abs(col - player_col) <= 2
 		assert(bool(explored[i]) == expected_visible, "Başlangıçta yalnızca iki karelik sis alanı keşfedilmeli.")
+		assert(bool(game.get("tile_buttons")[i].visible) == expected_visible, "Sis arkasındaki kaya tutamakları görünmemeli.")
 		if bool(explored[i]):
 			visible_count += 1
 
