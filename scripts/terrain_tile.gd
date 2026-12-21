@@ -74,10 +74,29 @@ func _draw() -> void:
 	var hold_a := Vector2(w * (0.24 + hold_shift), h * 0.43)
 	var hold_b := Vector2(w * (0.72 - hold_shift), h * 0.55)
 	var hold_c := Vector2(w * 0.43, h * 0.76)
-	for hold in [hold_a, hold_b, hold_c]:
-		draw_line(hold + Vector2(-w * 0.075, h * 0.035), hold + Vector2(w * 0.075, h * 0.035), hold_shadow, 4.0, true)
-		draw_line(hold + Vector2(-w * 0.075, 0), hold + Vector2(w * 0.075, 0), hold_tint, 2.2, true)
-		draw_line(hold + Vector2(-w * 0.055, -h * 0.025), hold + Vector2(w * 0.055, -h * 0.025), lit, 1.0, true)
+	var hold_points: Array[Vector2] = [hold_a, hold_b, hold_c]
+	for hold_index in range(hold_points.size()):
+		var hold: Vector2 = hold_points[hold_index]
+		var hold_width: float = w * (0.068 + float((tile_seed + hold_index * 3) % 3) * 0.009)
+		# Each grip is a raised stone lip with a dark underside, not a flat stripe.
+		var lip_shadow := PackedVector2Array([
+			hold + Vector2(-hold_width, h * 0.012),
+			hold + Vector2(hold_width * 0.82, h * 0.012),
+			hold + Vector2(hold_width * 1.08, h * 0.075),
+			hold + Vector2(-hold_width * 0.72, h * 0.085)
+		])
+		var lip_face := PackedVector2Array([
+			hold + Vector2(-hold_width, 0),
+			hold + Vector2(-hold_width * 0.68, -h * 0.052),
+			hold + Vector2(hold_width * 0.62, -h * 0.046),
+			hold + Vector2(hold_width, h * 0.012),
+			hold + Vector2(hold_width * 0.78, h * 0.052),
+			hold + Vector2(-hold_width * 0.82, h * 0.052)
+		])
+		draw_colored_polygon(lip_shadow, hold_shadow)
+		draw_colored_polygon(lip_face, terrain_color.lightened(0.12))
+		draw_line(hold + Vector2(-hold_width * 0.68, -h * 0.052), hold + Vector2(hold_width * 0.62, -h * 0.046), hold_tint, 1.8, true)
+		draw_line(hold + Vector2(-hold_width * 0.52, h * 0.027), hold + Vector2(hold_width * 0.55, h * 0.027), dark, 1.0, true)
 	# Natural cracks and mineral flecks; no tile borders or square-cell styling.
 	draw_line(Vector2(w * 0.36, h * 0.37), Vector2(w * 0.47, h * 0.53), dark, 1.2, true)
 	draw_line(Vector2(w * 0.47, h * 0.53), Vector2(w * 0.41, h * 0.69), dark, 1.0, true)
