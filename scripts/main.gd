@@ -184,8 +184,8 @@ func _build_interface() -> void:
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
 	climber_actor.name = "ClimberActor"
-	climber_actor.custom_minimum_size = Vector2(110, 135)
-	climber_actor.size = Vector2(110, 135)
+	climber_actor.custom_minimum_size = Vector2(80, 98)
+	climber_actor.size = Vector2(80, 98)
 	climber_actor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	climber_actor.z_index = 18
 	climber_actor.visible = false
@@ -899,6 +899,12 @@ func _refresh_board() -> void:
 	_sync_climber_actor()
 
 func _on_board_resized() -> void:
+	if climber_actor != null and is_instance_valid(climber_actor):
+		var actor_width: float = clampf(board_grid.size.x * 0.20, 72.0, 100.0)
+		var actor_height: float = clampf(actor_width * 1.22, 88.0, 122.0)
+		var actor_size := Vector2(actor_width, actor_height)
+		climber_actor.custom_minimum_size = actor_size
+		climber_actor.size = actor_size
 	call_deferred("_sync_climber_actor")
 
 func _tile_center(index: int) -> Vector2:
