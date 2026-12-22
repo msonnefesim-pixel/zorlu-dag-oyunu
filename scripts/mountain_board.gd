@@ -1407,6 +1407,47 @@ func _draw() -> void:
 		Vector2(w * 0.18, h * 0.585)
 	]), Color("#050b12", 0.62))
 
+	# Zirvenin sol omzundan asagi tasan dev buz seraci.
+	# Buyuk buz kitleleri ve alttaki koyu kopus golgesi, yuksek irtifa
+	# buz duvarini kaya yuzeyinden ayirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.245, h * 0.265), Vector2(w * 0.315, h * 0.205),
+		Vector2(w * 0.395, h * 0.165), Vector2(w * 0.455, h * 0.205),
+		Vector2(w * 0.425, h * 0.285), Vector2(w * 0.365, h * 0.335),
+		Vector2(w * 0.295, h * 0.325)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.285, h * 0.325), Vector2(w * 0.365, h * 0.335),
+		Vector2(w * 0.425, h * 0.285), Vector2(w * 0.405, h * 0.405),
+		Vector2(w * 0.355, h * 0.465), Vector2(w * 0.315, h * 0.425)
+	]), Color("#5b879a", 0.78) if mountain_style >= 2 else Color("#526b78", 0.76))
+	# Seracin altinda derin kopus boslugu.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.305, h * 0.425), Vector2(w * 0.355, h * 0.465),
+		Vector2(w * 0.405, h * 0.405), Vector2(w * 0.435, h * 0.455),
+		Vector2(w * 0.385, h * 0.505), Vector2(w * 0.325, h * 0.495)
+	]), Color("#071521", 0.88))
+	# Sarkit buz bloklari, ayni buyuk kitleye bagli kirik cikintilar.
+	for shard in range(5):
+		var sx: float = w * (0.315 + float(shard) * 0.021)
+		var sy: float = h * (0.405 + float(shard % 2) * 0.025)
+		var drop: float = h * (0.035 + float((shard * 3) % 4) * 0.009)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx - 5.0, sy), Vector2(sx + 6.0, sy - 2.0),
+			Vector2(sx + 2.0, sy + drop), Vector2(sx - 3.0, sy + drop * 0.72)
+		]), Color("#a9d8e8", 0.88) if mountain_style >= 2 else Color("#b6cbd2", 0.82))
+		draw_line(Vector2(sx - 1.0, sy + 3.0), Vector2(sx, sy + drop * 0.70), Color("#f0fbff", 0.72), 1.4, true)
+	# Ust yuzeyde ruzgarla oyulmus iki genis kar katmani.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.265, h * 0.275), Vector2(w * 0.325, h * 0.225),
+		Vector2(w * 0.385, h * 0.195), Vector2(w * 0.345, h * 0.255),
+		Vector2(w * 0.295, h * 0.295)
+	]), Color("#ffffff", 0.42))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.255, h * 0.285), Vector2(w * 0.315, h * 0.235),
+		Vector2(w * 0.385, h * 0.195)
+	]), Color(p["snow"].lightened(0.18), 0.90), 3.2, true)
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
