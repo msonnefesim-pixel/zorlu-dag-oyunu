@@ -183,8 +183,10 @@ func _draw() -> void:
 	draw_rect(Rect2(center + Vector2(3.0, -8.0) * s, Vector2(3.8, 4.2) * s), Color("#87343e"))
 	draw_line(center + Vector2(3.0, -8.0) * s, center + Vector2(6.8, -8.0) * s, Color("#e0a2a0"), 0.8 * s, true)
 	# Arms alternate between a high rock grip and a lower balance hold.
-	var shoulder_left := center + Vector2(-6, -9) * s
-	var shoulder_right := center + Vector2(6, -9) * s
+	# Omuz kusagi yukari cekiste gerilir; govdeyi kollarin kuvvetine baglar.
+	var shoulder_lift: float = grip_tension * 0.32
+	var shoulder_left := center + Vector2(-6, -9 - shoulder_lift) * s
+	var shoulder_right := center + Vector2(6, -9 - shoulder_lift) * s
 	var elbow_left := center + Vector2(-12 - left_reach * 0.28, -14 - left_reach * 0.48 - grip_tension * 0.45) * s
 	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach - grip_tension) * s
 	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48 - grip_tension * 0.45) * s
