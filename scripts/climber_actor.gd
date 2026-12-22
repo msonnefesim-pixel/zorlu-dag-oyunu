@@ -91,8 +91,8 @@ func _draw() -> void:
 	var hip_right := center + Vector2(3, 5) * s
 	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (12.0 if climbing else 0.4)
 	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (10.0 if climbing else 0.4)
-	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25) * s
-	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25) * s
+	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25 + landing_compression * 0.85) * s
+	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25 + landing_compression * 0.85) * s
 	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18, 4 - lift_left * 0.72) * s
 	var boot_right := knee_right + Vector2(4 + lift_right * 0.18, 4 - lift_right * 0.72) * s
 	# Kalin, eklemli dagci pantolonu: uyluk ve baldirlar ayri hacimlerle cizilir.
