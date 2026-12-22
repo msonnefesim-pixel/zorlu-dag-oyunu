@@ -609,6 +609,47 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.86), Vector2(w * 0.585, h * 0.93),
 		Vector2(w * 0.615, h * 0.985)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.48), 2.4, true)
+	# Sag alt yamaçta disari tasan dev kaya balkonu: ustte aydinlik
+	# kirik yuzey, altinda derin golge ve kopmus bloklar ile gercek bir
+	# dik duvar/burun etkisi olusturur; bulmaca tutamaklarina dokunmaz.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.675, h * 0.585), Vector2(w * 0.765, h * 0.555),
+		Vector2(w * 0.855, h * 0.625), Vector2(w * 0.935, h * 0.765),
+		Vector2(w * 0.895, h * 0.805), Vector2(w * 0.805, h * 0.745),
+		Vector2(w * 0.735, h * 0.685)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.42))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.695, h * 0.665), Vector2(w * 0.775, h * 0.705),
+		Vector2(w * 0.865, h * 0.765), Vector2(w * 0.925, h * 0.795),
+		Vector2(w * 0.895, h * 0.855), Vector2(w * 0.805, h * 0.825),
+		Vector2(w * 0.725, h * 0.765)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	# Balkonun kirilan on kenari ve duvar boyunca inen derin catlaklar.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.685, h * 0.595), Vector2(w * 0.765, h * 0.565),
+		Vector2(w * 0.855, h * 0.635), Vector2(w * 0.925, h * 0.765)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62), 3.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.795, h * 0.735), Vector2(w * 0.775, h * 0.805),
+		Vector2(w * 0.735, h * 0.875)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.84), 4.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.865, h * 0.765), Vector2(w * 0.845, h * 0.825),
+		Vector2(w * 0.815, h * 0.895)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76), 3.2, true)
+	# Balkonun altina yigilmis iri kopuk kaya parcalari.
+	for block in range(4):
+		var bx: float = w * (0.755 + float(block) * 0.052)
+		var by: float = h * (0.835 + float(block % 2) * 0.035)
+		var bw: float = w * (0.022 + float(block % 2) * 0.008)
+		var bh: float = h * (0.026 + float(block % 3) * 0.009)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bx - bw, by), Vector2(bx - bw * 0.42, by - bh),
+			Vector2(bx + bw * 0.72, by - bh * 0.68),
+			Vector2(bx + bw, by + bh * 0.30), Vector2(bx - bw * 0.35, by + bh * 0.42)
+		]), p["shadow"].lightened(0.10))
+		draw_line(Vector2(bx - bw * 0.35, by - bh * 0.68), Vector2(bx + bw * 0.52, by - bh * 0.48), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.36), 1.8, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
