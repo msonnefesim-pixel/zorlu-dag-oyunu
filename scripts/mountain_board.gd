@@ -1013,6 +1013,34 @@ func _draw() -> void:
 		]), p["shadow"].lightened(0.10))
 		draw_line(Vector2(hx - hw * 0.28, hy - hh * 0.62), Vector2(hx + hw * 0.62, hy - hh * 0.38), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.32), 1.6, true)
 
+
+	# Sol ust duvarda buyuk catisma izi: karla kapli kirik sirt ve
+	# altina dogru acilan koyu, derin bir kaya yarigi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.455), Vector2(w * 0.205, h * 0.365),
+		Vector2(w * 0.295, h * 0.325), Vector2(w * 0.365, h * 0.255),
+		Vector2(w * 0.405, h * 0.285), Vector2(w * 0.335, h * 0.385),
+		Vector2(w * 0.255, h * 0.445), Vector2(w * 0.175, h * 0.535)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.125, h * 0.445), Vector2(w * 0.205, h * 0.365),
+		Vector2(w * 0.295, h * 0.325), Vector2(w * 0.365, h * 0.255),
+		Vector2(w * 0.345, h * 0.315), Vector2(w * 0.275, h * 0.385),
+		Vector2(w * 0.195, h * 0.425), Vector2(w * 0.145, h * 0.485)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.68))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.205, h * 0.445), Vector2(w * 0.275, h * 0.405),
+		Vector2(w * 0.245, h * 0.505), Vector2(w * 0.185, h * 0.555)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.78))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.145, h * 0.475), Vector2(w * 0.225, h * 0.405),
+		Vector2(w * 0.305, h * 0.365), Vector2(w * 0.365, h * 0.295)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72), 3.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.285, h * 0.405), Vector2(w * 0.265, h * 0.475),
+		Vector2(w * 0.225, h * 0.545)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.94), 3.4, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
