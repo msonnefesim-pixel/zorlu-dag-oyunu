@@ -147,6 +147,33 @@ func _draw() -> void:
 		Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)
 	]), Color("#1a2935"))
 
+	# Zirvenin arka tarafinda ikinci bir sivri kaya tepesi: ana zirveyi
+	# daha buyuk gosteren, kademeli ve buzla kapli uzak bir doruk.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.235, h * 0.43), Vector2(w * 0.315, h * 0.285),
+		Vector2(w * 0.365, h * 0.205), Vector2(w * 0.405, h * 0.265),
+		Vector2(w * 0.445, h * 0.34), Vector2(w * 0.385, h * 0.315),
+		Vector2(w * 0.325, h * 0.405)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.315, h * 0.285), Vector2(w * 0.365, h * 0.205),
+		Vector2(w * 0.405, h * 0.265), Vector2(w * 0.375, h * 0.255),
+		Vector2(w * 0.355, h * 0.31)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
+	# Zirve bacasinin altinda keskin kaya cikintilari ve dusen tas izleri.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.255, h * 0.425), Vector2(w * 0.305, h * 0.375),
+		Vector2(w * 0.345, h * 0.405), Vector2(w * 0.315, h * 0.465),
+		Vector2(w * 0.275, h * 0.49)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.76))
+	for shard in range(5):
+		var sx: float = w * (0.275 + float(shard) * 0.027)
+		var sy: float = h * (0.455 + float(shard % 3) * 0.025)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx, sy), Vector2(sx + w * 0.012, sy + h * 0.008),
+			Vector2(sx + w * 0.004, sy + h * 0.026)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
+
 	# Ana dag: tek parca, genis tabanli, dik ve kirik siluet.
 	var mountain := PackedVector2Array([
 		Vector2(w * 0.055, h), Vector2(w * 0.105, h * 0.82),
