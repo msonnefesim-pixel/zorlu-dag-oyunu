@@ -1822,6 +1822,29 @@ func _draw() -> void:
 		Vector2(w * 0.785, h * 0.735), Vector2(w * 0.755, h * 0.915)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72), 3.2, true)
 
+
+	# Zirve altindaki iki genis buzul dili: kar tacini ana yamaclara
+	# baglayarak dagin yuksekligini ve soguk alp karakterini guclendirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.17), Vector2(w * 0.435, h * 0.205),
+		Vector2(w * 0.405, h * 0.315), Vector2(w * 0.365, h * 0.425),
+		Vector2(w * 0.335, h * 0.49), Vector2(w * 0.355, h * 0.365),
+		Vector2(w * 0.385, h * 0.255)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.205), Vector2(w * 0.385, h * 0.315),
+		Vector2(w * 0.355, h * 0.425), Vector2(w * 0.335, h * 0.49)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.62), 3.2, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.565, h * 0.16), Vector2(w * 0.605, h * 0.225),
+		Vector2(w * 0.645, h * 0.345), Vector2(w * 0.675, h * 0.435),
+		Vector2(w * 0.635, h * 0.385), Vector2(w * 0.595, h * 0.285)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.24))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.575, h * 0.19), Vector2(w * 0.615, h * 0.29),
+		Vector2(w * 0.655, h * 0.405)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.48), 2.6, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
