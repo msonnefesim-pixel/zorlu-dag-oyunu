@@ -1517,6 +1517,39 @@ func _draw() -> void:
 			Vector2(tx + 1.0, ty + td), Vector2(tx - 3.0, ty + td * 0.65)
 		]), Color("#a9d8e8", 0.88) if mountain_style >= 2 else Color("#c4d5dc", 0.84))
 
+	# Orta-sol govdede dev dik kaya kulesi: genis bir on yuz, keskin yan duvar
+	# ve altinda kopuk karanlik bosluk. Bu kitle ana dag siluetini daha heybetli okutur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.205, h * 0.465), Vector2(w * 0.285, h * 0.385),
+		Vector2(w * 0.365, h * 0.405), Vector2(w * 0.415, h * 0.505),
+		Vector2(w * 0.385, h * 0.665), Vector2(w * 0.325, h * 0.805),
+		Vector2(w * 0.245, h * 0.855), Vector2(w * 0.185, h * 0.755),
+		Vector2(w * 0.165, h * 0.605)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.58))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.365, h * 0.405), Vector2(w * 0.415, h * 0.505),
+		Vector2(w * 0.385, h * 0.665), Vector2(w * 0.325, h * 0.805),
+		Vector2(w * 0.355, h * 0.875), Vector2(w * 0.425, h * 0.735),
+		Vector2(w * 0.455, h * 0.555), Vector2(w * 0.415, h * 0.465)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82))
+	# Kule duvarinin alt dudagi ve dikey kopus golgesi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.185, h * 0.755), Vector2(w * 0.245, h * 0.855),
+		Vector2(w * 0.325, h * 0.805), Vector2(w * 0.355, h * 0.875),
+		Vector2(w * 0.285, h * 0.945), Vector2(w * 0.205, h * 0.915),
+		Vector2(w * 0.145, h * 0.835)
+	]), Color("#050b12", 0.90))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.215, h * 0.495), Vector2(w * 0.285, h * 0.435),
+		Vector2(w * 0.355, h * 0.455), Vector2(w * 0.395, h * 0.535)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62), 4.0, true)
+	# Yuzeyden kopan buyuk catlak, duvarin yuksekligini kesintisiz asagi tasir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.285, h * 0.505), Vector2(w * 0.305, h * 0.545),
+		Vector2(w * 0.275, h * 0.665), Vector2(w * 0.235, h * 0.755),
+		Vector2(w * 0.255, h * 0.635)
+	]), Color("#07111a", 0.76))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
