@@ -1639,6 +1639,33 @@ func _draw() -> void:
 			Vector2(qx + 10.0, qy + 5.0), Vector2(qx - 1.0, qy + 8.0)
 		]), Color(p["rock"].darkened(0.34), 0.94))
 
+	# Sag alt yamaçta ikinci bir kaya cikintisi: katmanli raflar ve
+	# altinda keskin bir golge yarigi, dagin alt duvarini daha derin gosterir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.695, h * 0.705), Vector2(w * 0.765, h * 0.675),
+		Vector2(w * 0.855, h * 0.715), Vector2(w * 0.925, h * 0.775),
+		Vector2(w * 0.875, h * 0.805), Vector2(w * 0.795, h * 0.775),
+		Vector2(w * 0.725, h * 0.755)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.68))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.725, h * 0.755), Vector2(w * 0.795, h * 0.775),
+		Vector2(w * 0.875, h * 0.805), Vector2(w * 0.925, h * 0.775),
+		Vector2(w * 0.895, h * 0.855), Vector2(w * 0.815, h * 0.885),
+		Vector2(w * 0.755, h * 0.845)
+	]), Color("#040a11", 0.91))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.705, h * 0.715), Vector2(w * 0.775, h * 0.695),
+		Vector2(w * 0.855, h * 0.735), Vector2(w * 0.915, h * 0.775)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.66), 3.6, true)
+	# Rafin dis kenarinda kucuk buz sarkitlari ve kopuk kaya bloklari.
+	for icicle in range(4):
+		var ix: float = w * (0.825 + float(icicle) * 0.018)
+		var iy: float = h * (0.805 + float(icicle % 2) * 0.012)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(ix - 3.0, iy - 2.0), Vector2(ix + 4.0, iy),
+			Vector2(ix + 1.0, iy + h * 0.025), Vector2(ix - 2.0, iy + h * 0.014)
+		]), Color("#a9d8e8", 0.86) if mountain_style >= 2 else Color("#c4d5dc", 0.78))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
