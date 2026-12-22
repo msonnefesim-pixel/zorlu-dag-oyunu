@@ -1201,6 +1201,30 @@ func _draw() -> void:
 			Vector2(bx - bw * 0.55, by + bh * 0.72)
 		]), Color("#8fc5d8", 0.58) if mountain_style < 2 else Color("#c8f5ff", 0.68))
 
+	# Zirve tacinin altinda asili kar cikintisi ve dik buz sarkaci.
+	# Ust siluete belirgin bir kar basligi, altina da derin bir golge verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.135), Vector2(w * 0.455, h * 0.075),
+		Vector2(w * 0.515, h * 0.035), Vector2(w * 0.565, h * 0.105),
+		Vector2(w * 0.625, h * 0.175), Vector2(w * 0.585, h * 0.165),
+		Vector2(w * 0.535, h * 0.115), Vector2(w * 0.495, h * 0.095),
+		Vector2(w * 0.455, h * 0.155)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.465, h * 0.145), Vector2(w * 0.515, h * 0.105),
+		Vector2(w * 0.565, h * 0.155), Vector2(w * 0.595, h * 0.205),
+		Vector2(w * 0.545, h * 0.185), Vector2(w * 0.505, h * 0.155)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.54))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.415, h * 0.13), Vector2(w * 0.465, h * 0.085),
+		Vector2(w * 0.515, h * 0.055), Vector2(w * 0.565, h * 0.12),
+		Vector2(w * 0.615, h * 0.175)
+	]), Color(p["snow"].lightened(0.12), 0.92), 3.6, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.535, h * 0.155), Vector2(w * 0.555, h * 0.17),
+		Vector2(w * 0.548, h * 0.235), Vector2(w * 0.532, h * 0.205)
+	]), Color("#8bc9df", 0.78) if mountain_style >= 2 else Color("#a9bdc8", 0.62))
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
