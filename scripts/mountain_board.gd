@@ -188,6 +188,23 @@ func _draw() -> void:
 	])
 	draw_colored_polygon(mountain, p["rock"])
 
+	# Ana zirvede genis, kirik bir kar tacı: doruk uzaktan tek bir kaya
+	# ucundan ibaret kalmasin; kar/buzla kapli yuksek bir alp zirvesi gibi okunsun.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.155), Vector2(w * 0.445, h * 0.13),
+		Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
+		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.595, h * 0.145),
+		Vector2(w * 0.565, h * 0.132), Vector2(w * 0.548, h * 0.166),
+		Vector2(w * 0.525, h * 0.128), Vector2(w * 0.505, h * 0.175),
+		Vector2(w * 0.482, h * 0.126), Vector2(w * 0.458, h * 0.17),
+		Vector2(w * 0.438, h * 0.145)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.92))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
+		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.525, h * 0.085),
+		Vector2(w * 0.508, h * 0.112), Vector2(w * 0.495, h * 0.082)
+	]), Color("#ffffff", 0.62))
+
 	# Devasa orta yamaç yarığı: zirveden aşağı inen geniş, derin bir
 	# buzul/kaya vadisi. Dağın yüzeyini yatay desenlerden ayırıp dikey
 	# bir uçurum duvarı gibi okutmak için geniş kütleler kullanılır.
