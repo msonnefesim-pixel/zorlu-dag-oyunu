@@ -1612,6 +1612,33 @@ func _draw() -> void:
 			Vector2(fx + 12.0, fy + 4.0), Vector2(fx + 1.0, fy + 11.0)
 		]), Color(p["rock"].darkened(0.30), 0.94))
 
+	# Sol alt duvarda genis bir kaya balkonu: one tasan ust dudak,
+	# altinda koyu oyuk ve parcalanmis dik kaya yuzeyi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.665), Vector2(w * 0.175, h * 0.635),
+		Vector2(w * 0.255, h * 0.675), Vector2(w * 0.315, h * 0.735),
+		Vector2(w * 0.275, h * 0.765), Vector2(w * 0.195, h * 0.735),
+		Vector2(w * 0.125, h * 0.715)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.72))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.125, h * 0.715), Vector2(w * 0.195, h * 0.735),
+		Vector2(w * 0.275, h * 0.765), Vector2(w * 0.315, h * 0.735),
+		Vector2(w * 0.285, h * 0.815), Vector2(w * 0.205, h * 0.845),
+		Vector2(w * 0.145, h * 0.805)
+	]), Color("#050b12", 0.88))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.675), Vector2(w * 0.185, h * 0.655),
+		Vector2(w * 0.255, h * 0.695), Vector2(w * 0.305, h * 0.735)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72), 3.8, true)
+	# Balkonun alt yuzundeki kirik kaya dilimleri bosluk etkisini guclendirir.
+	for shard in range(4):
+		var qx: float = w * (0.175 + float(shard) * 0.027)
+		var qy: float = h * (0.795 + float(shard % 2) * 0.022)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(qx - 5.0, qy - 2.0), Vector2(qx + 6.0, qy - 7.0),
+			Vector2(qx + 10.0, qy + 5.0), Vector2(qx - 1.0, qy + 8.0)
+		]), Color(p["rock"].darkened(0.34), 0.94))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
