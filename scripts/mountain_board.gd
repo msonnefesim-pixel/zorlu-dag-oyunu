@@ -583,6 +583,46 @@ func _draw() -> void:
 			Vector2(tx + w * 0.012, ty - h * 0.006)
 		]), glacier_shadow.lightened(0.18))
 
+	# Orta-sol yüzde devasa kopmuş kaya balkonu: kalın üst tabla,
+	# altındaki sert karanlık boşluk ve dışarı taşan kırık kaya dişleri.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.505), Vector2(w * 0.185, h * 0.455),
+		Vector2(w * 0.275, h * 0.465), Vector2(w * 0.345, h * 0.525),
+		Vector2(w * 0.315, h * 0.585), Vector2(w * 0.225, h * 0.565),
+		Vector2(w * 0.155, h * 0.595), Vector2(w * 0.085, h * 0.565)
+	]), p["face"].lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.555), Vector2(w * 0.205, h * 0.565),
+		Vector2(w * 0.285, h * 0.545), Vector2(w * 0.345, h * 0.525),
+		Vector2(w * 0.305, h * 0.635), Vector2(w * 0.235, h * 0.675),
+		Vector2(w * 0.155, h * 0.635), Vector2(w * 0.095, h * 0.605)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.78))
+	# Balkonun kopmuş ön kenarında iri, düzensiz kaya dişleri.
+	for tooth in range(5):
+		var tx: float = w * (0.145 + float(tooth) * 0.041)
+		var ty: float = h * (0.585 + float(tooth % 2) * 0.018)
+		var tw: float = w * (0.018 + float(tooth % 3) * 0.004)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx - tw, ty - h * 0.018),
+			Vector2(tx + tw, ty - h * 0.012),
+			Vector2(tx + tw * 0.18, ty + h * (0.045 + float(tooth % 2) * 0.018))
+		]), p["shadow"].darkened(0.08))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.505), Vector2(w * 0.185, h * 0.475),
+		Vector2(w * 0.275, h * 0.485), Vector2(w * 0.335, h * 0.535)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62), 3.0, true)
+	# Balkonun altından aşağı kopan iki iri blok, dikey ölçeği güçlendirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.185, h * 0.675), Vector2(w * 0.235, h * 0.655),
+		Vector2(w * 0.265, h * 0.715), Vector2(w * 0.225, h * 0.765),
+		Vector2(w * 0.175, h * 0.735)
+	]), p["rock"].darkened(0.18))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.295, h * 0.665), Vector2(w * 0.335, h * 0.645),
+		Vector2(w * 0.365, h * 0.695), Vector2(w * 0.335, h * 0.745),
+		Vector2(w * 0.285, h * 0.715)
+	]), p["shadow"].lightened(0.12))
+
 	# Sol ana duvarda devasa basamakli kaya burnu: tabandan yukselen
 	# genis kitle ve altindaki karanlik kesik, dagin olcegini buyutur.
 	draw_colored_polygon(PackedVector2Array([
