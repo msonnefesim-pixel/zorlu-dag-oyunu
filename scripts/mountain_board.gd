@@ -223,6 +223,33 @@ func _draw() -> void:
 		Vector2(w * 0.735, h * 0.70)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.0, true)
 
+	# Alt yamaçta tek parça kaya kütleleri: dağın tabanını geniş ve ağır gösterir.
+	# Farklı açılardaki yüzeyler, çizgili bir desen yerine gerçek kaya omuzları oluşturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.07, h * 0.96), Vector2(w * 0.16, h * 0.79),
+		Vector2(w * 0.29, h * 0.70), Vector2(w * 0.37, h * 0.76),
+		Vector2(w * 0.31, h * 0.91), Vector2(w * 0.25, h), Vector2(w * 0.07, h)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.38))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.48, h * 0.66), Vector2(w * 0.57, h * 0.58),
+		Vector2(w * 0.67, h * 0.70), Vector2(w * 0.76, h * 0.88),
+		Vector2(w * 0.70, h), Vector2(w * 0.43, h), Vector2(w * 0.40, h * 0.86)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.24))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.73, h * 0.73), Vector2(w * 0.83, h * 0.68),
+		Vector2(w * 0.94, h * 0.82), Vector2(w * 0.985, h),
+		Vector2(w * 0.79, h), Vector2(w * 0.75, h * 0.88)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48))
+	# Kaya omuzlarının üst kenarlarında kırık ışık; taban çizgisi oluşturmaz.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.16, h * 0.80), Vector2(w * 0.235, h * 0.735),
+		Vector2(w * 0.29, h * 0.72)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.32), 2.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.57, h * 0.61), Vector2(w * 0.655, h * 0.72),
+		Vector2(w * 0.70, h * 0.83)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28), 2.2, true)
+
 	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
