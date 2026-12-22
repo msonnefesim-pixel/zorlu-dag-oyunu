@@ -54,6 +54,8 @@ func _draw() -> void:
 	var reach: float = climb_phase * 6.0 * motion_strength * s
 	var pull_phase: float = pow(maxf(0.0, sin(animation_time * 0.5 + 0.35)), 1.35)
 	var body_pull: float = pull_phase * (7.2 if climbing else 0.35) * s
+	# Tutunma aninda iki el de kayaya yuklenir; dirsekler ve eldivenler birlikte yukari cekilir.
+	var grip_tension: float = pull_phase * (2.0 if climbing else 0.0) * s
 	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 0.7) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.45) * s
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.35) * s
@@ -183,10 +185,10 @@ func _draw() -> void:
 	# Arms alternate between a high rock grip and a lower balance hold.
 	var shoulder_left := center + Vector2(-6, -9) * s
 	var shoulder_right := center + Vector2(6, -9) * s
-	var elbow_left := center + Vector2(-12 - left_reach * 0.28, -14 - left_reach * 0.48) * s
-	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach) * s
-	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48) * s
-	var hand_right := center + Vector2(17 + right_reach * 0.45, -9 - right_reach) * s
+	var elbow_left := center + Vector2(-12 - left_reach * 0.28, -14 - left_reach * 0.48 - grip_tension * 0.45) * s
+	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach - grip_tension) * s
+	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48 - grip_tension * 0.45) * s
+	var hand_right := center + Vector2(17 + right_reach * 0.45, -9 - right_reach - grip_tension) * s
 	# Thick insulated sleeves have dark seams and red fabric highlights.
 	draw_line(shoulder_left, elbow_left, Color("#202a32"), 7.0 * s, true)
 	draw_line(elbow_left, hand_left, Color("#202a32"), 6.0 * s, true)
