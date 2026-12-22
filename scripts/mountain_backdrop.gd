@@ -99,6 +99,48 @@ func _draw() -> void:
 		draw_line(Vector2(w * 0.135, h * 0.36), Vector2(w * 0.17, h * 0.33), Color("#ffffff", 0.58), 1.8, true)
 		draw_line(Vector2(w * 0.44, h * 0.28), Vector2(w * 0.485, h * 0.235), Color("#ffffff", 0.62), 2.0, true)
 		draw_line(Vector2(w * 0.755, h * 0.365), Vector2(w * 0.79, h * 0.335), Color("#ffffff", 0.55), 1.7, true)
+	# Uzak zirvelerin onune binen buz oluklari ve kaya sirtlari,
+	# ana dagin arkasinda buyuk bir alp siradag silueti olusturur.
+	var left_gully := PackedVector2Array([
+		Vector2(w * 0.17, h * 0.30), Vector2(w * 0.205, h * 0.49),
+		Vector2(w * 0.255, h * 0.59), Vector2(w * 0.225, h * 0.56),
+		Vector2(w * 0.185, h * 0.43)
+	])
+	var center_gully := PackedVector2Array([
+		Vector2(w * 0.485, h * 0.16), Vector2(w * 0.535, h * 0.35),
+		Vector2(w * 0.615, h * 0.57), Vector2(w * 0.565, h * 0.51),
+		Vector2(w * 0.515, h * 0.36)
+	])
+	var right_gully := PackedVector2Array([
+		Vector2(w * 0.79, h * 0.30), Vector2(w * 0.835, h * 0.46),
+		Vector2(w * 0.91, h * 0.58), Vector2(w * 0.86, h * 0.53),
+		Vector2(w * 0.815, h * 0.42)
+	])
+	draw_colored_polygon(left_gully, palette["near"].lightened(0.08))
+	draw_colored_polygon(center_gully, palette["near"].lightened(0.12))
+	draw_colored_polygon(right_gully, palette["near"].lightened(0.06))
+	# Sirtlarin aydinlik kar kenarlari, uzaklik katmanlarini birbirinden ayirir.
+	var ridge_alpha: float = 0.52 if mountain_style >= 2 else 0.24
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.145, h * 0.36), Vector2(w * 0.17, h * 0.33),
+		Vector2(w * 0.205, h * 0.49), Vector2(w * 0.255, h * 0.59)
+	]), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, ridge_alpha), 2.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.445, h * 0.28), Vector2(w * 0.485, h * 0.235),
+		Vector2(w * 0.535, h * 0.35), Vector2(w * 0.615, h * 0.57)
+	]), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, ridge_alpha), 2.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.755, h * 0.365), Vector2(w * 0.79, h * 0.335),
+		Vector2(w * 0.835, h * 0.46), Vector2(w * 0.91, h * 0.58)
+	]), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, ridge_alpha), 1.9, true)
+	# Yuksek yamaclardan asagi inen ince buzul catlaklari.
+	for fissure in range(6):
+		var fx: float = w * (0.30 + float(fissure) * 0.075)
+		var fy: float = h * (0.49 + float(fissure % 2) * 0.035)
+		draw_polyline(PackedVector2Array([
+			Vector2(fx, fy), Vector2(fx + w * 0.012, fy + h * 0.035),
+			Vector2(fx + w * 0.008, fy + h * 0.075)
+		]), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.20), 1.2, true)
 	var near := PackedVector2Array([
 		Vector2(0, h * 0.86), Vector2(w * 0.17, h * 0.67),
 		Vector2(w * 0.31, h * 0.78), Vector2(w * 0.49, h * 0.58),
