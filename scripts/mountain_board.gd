@@ -336,6 +336,27 @@ func _draw() -> void:
 		Vector2(w * 0.625, h * 0.63)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.18))
 
+
+	# Sag buyuk duvarin dis kenarinda tek parca dik buz/kaya kanadi.
+	# Genis ucgen yuzey, ana zirvenin yaninda ikinci bir dev sirt olusturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.205), Vector2(w * 0.705, h * 0.325),
+		Vector2(w * 0.805, h * 0.505), Vector2(w * 0.915, h * 0.745),
+		Vector2(w * 0.965, h), Vector2(w * 0.835, h),
+		Vector2(w * 0.765, h * 0.805), Vector2(w * 0.715, h * 0.60),
+		Vector2(w * 0.665, h * 0.405)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.38))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.705, h * 0.34), Vector2(w * 0.755, h * 0.43),
+		Vector2(w * 0.825, h * 0.59), Vector2(w * 0.89, h * 0.80),
+		Vector2(w * 0.855, h * 0.76), Vector2(w * 0.795, h * 0.59),
+		Vector2(w * 0.745, h * 0.45)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.22))
+	# Ust sirtin keskin kirigi, ana dagin duvar gibi dikligini belirginlestirir.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.205), Vector2(w * 0.675, h * 0.31),
+		Vector2(w * 0.715, h * 0.455), Vector2(w * 0.765, h * 0.625)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.44), 3.0, true)
 	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
