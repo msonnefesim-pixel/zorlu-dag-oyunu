@@ -851,6 +851,46 @@ func _draw() -> void:
 		]), p["shadow"].lightened(0.10))
 		draw_line(Vector2(bx - bw * 0.35, by - bh * 0.68), Vector2(bx + bw * 0.52, by - bh * 0.48), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.36), 1.8, true)
 
+	# Zirvenin solundan asagi sarkan genis buzul dili: kaya yuzeyini
+	# keserek inen acik buz kutlesi ve koyu yariklari dagin yuksekligini vurgular.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.365, h * 0.205), Vector2(w * 0.425, h * 0.145),
+		Vector2(w * 0.465, h * 0.185), Vector2(w * 0.445, h * 0.315),
+		Vector2(w * 0.395, h * 0.455), Vector2(w * 0.335, h * 0.575),
+		Vector2(w * 0.285, h * 0.615), Vector2(w * 0.315, h * 0.495),
+		Vector2(w * 0.345, h * 0.355)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.42))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.425, h * 0.205), Vector2(w * 0.455, h * 0.235),
+		Vector2(w * 0.425, h * 0.365), Vector2(w * 0.375, h * 0.505),
+		Vector2(w * 0.325, h * 0.575), Vector2(w * 0.365, h * 0.425),
+		Vector2(w * 0.395, h * 0.305)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28))
+	# Buzulun icindeki derin catlaklar tek parca beyaz bir serit olusmasini engeller.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.395, h * 0.285), Vector2(w * 0.412, h * 0.315),
+		Vector2(w * 0.385, h * 0.405), Vector2(w * 0.345, h * 0.505),
+		Vector2(w * 0.355, h * 0.425), Vector2(w * 0.375, h * 0.345)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.365, h * 0.225), Vector2(w * 0.345, h * 0.345),
+		Vector2(w * 0.315, h * 0.465), Vector2(w * 0.285, h * 0.575)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.70), 3.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.445, h * 0.285), Vector2(w * 0.415, h * 0.395),
+		Vector2(w * 0.385, h * 0.485)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.66), 3.4, true)
+	# Buzul dilinin altinda kopmus serak bloklari ve dagilmis buz molozu.
+	for ice_block in range(3):
+		var ix: float = w * (0.285 + float(ice_block) * 0.055)
+		var iy: float = h * (0.605 + float(ice_block % 2) * 0.028)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(ix - w * 0.022, iy), Vector2(ix - w * 0.012, iy - h * 0.038),
+			Vector2(ix + w * 0.025, iy - h * 0.026), Vector2(ix + w * 0.034, iy + h * 0.012),
+			Vector2(ix - w * 0.004, iy + h * 0.027)
+		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62))
+		draw_line(Vector2(ix - w * 0.008, iy - h * 0.025), Vector2(ix + w * 0.018, iy - h * 0.015), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.76), 1.6, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
