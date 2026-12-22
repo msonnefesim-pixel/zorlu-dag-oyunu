@@ -1613,6 +1613,34 @@ func _draw() -> void:
 		var bp: Vector2 = rope_points[bolt]
 		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
 
+	# Sag ust duvarda buyuk buz dili: kaya yuzeyinden kopup asagi inen
+	# genis buzul parcasi, ince seritler yerine hacimli ve kirik bir kitle olarak cizilir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.665, h * 0.245), Vector2(w * 0.715, h * 0.285),
+		Vector2(w * 0.765, h * 0.395), Vector2(w * 0.805, h * 0.525),
+		Vector2(w * 0.785, h * 0.625), Vector2(w * 0.745, h * 0.565),
+		Vector2(w * 0.725, h * 0.475), Vector2(w * 0.685, h * 0.385)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.705, h * 0.295), Vector2(w * 0.745, h * 0.345),
+		Vector2(w * 0.775, h * 0.455), Vector2(w * 0.765, h * 0.555),
+		Vector2(w * 0.735, h * 0.505), Vector2(w * 0.725, h * 0.415)
+	]), Color("#b9e3f0", 0.48) if mountain_style >= 2 else Color("#d8e0e5", 0.26))
+	# Buzulun altinda kalan karanlik bosluk, duvarin disari tasan cikintisini belirginlestirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.755, h * 0.535), Vector2(w * 0.805, h * 0.525),
+		Vector2(w * 0.845, h * 0.605), Vector2(w * 0.815, h * 0.635),
+		Vector2(w * 0.775, h * 0.595)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	# Buz yuzeyindeki dogal catlaklar, zirveden asagi dogru kesintili ilerler.
+	for crack in range(4):
+		var cx: float = w * (0.704 + float(crack) * 0.018)
+		var cy: float = h * (0.34 + float(crack % 2) * 0.055)
+		draw_polyline(PackedVector2Array([
+			Vector2(cx, cy), Vector2(cx + w * 0.012, cy + h * 0.055),
+			Vector2(cx + w * 0.006, cy + h * 0.105)
+		]), Color("#f1fbff", 0.48 if mountain_style >= 2 else 0.22), 1.5, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
