@@ -58,6 +58,8 @@ func _draw() -> void:
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.45) * s
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.35) * s
 	center.x += body_sway
+	# Uzanilan kolun tersine hafif agirlik aktarimi: dagci tutunurken govdesini dengeler.
+	center.x += (right_reach - left_reach) * 0.075
 	center.y += body_bob - body_pull
 	# On landing, knees and torso absorb the impact before settling back upright.
 	var landing_compression: float = sin((1.0 - grip_settle) * PI) * grip_settle * 2.8 * s
