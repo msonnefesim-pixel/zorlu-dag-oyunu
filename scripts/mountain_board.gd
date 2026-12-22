@@ -609,6 +609,48 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.86), Vector2(w * 0.585, h * 0.93),
 		Vector2(w * 0.615, h * 0.985)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.48), 2.4, true)
+	# Sol orta yamacta genis buz sarkiti/serak duvari: tek tek cizgiler
+	# yerine buyuk hacimli buz bloklari, aralarinda koyu yariklar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.055, h * 0.405), Vector2(w * 0.155, h * 0.365),
+		Vector2(w * 0.255, h * 0.425), Vector2(w * 0.305, h * 0.545),
+		Vector2(w * 0.265, h * 0.685), Vector2(w * 0.175, h * 0.735),
+		Vector2(w * 0.105, h * 0.645), Vector2(w * 0.035, h * 0.525)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.50))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.155, h * 0.405), Vector2(w * 0.235, h * 0.455),
+		Vector2(w * 0.275, h * 0.565), Vector2(w * 0.225, h * 0.665),
+		Vector2(w * 0.185, h * 0.625), Vector2(w * 0.205, h * 0.535)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.78))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.065, h * 0.465), Vector2(w * 0.125, h * 0.405),
+		Vector2(w * 0.165, h * 0.485), Vector2(w * 0.145, h * 0.615),
+		Vector2(w * 0.095, h * 0.585)
+	]), Color(glacier_tone.lightened(0.20).r, glacier_tone.lightened(0.20).g, glacier_tone.lightened(0.20).b, 0.56))
+	# Buz duvarinin kirik dis kenari ve iki derin yarik.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.055, h * 0.405), Vector2(w * 0.155, h * 0.365),
+		Vector2(w * 0.255, h * 0.425), Vector2(w * 0.305, h * 0.545)
+	]), Color(glacier_tone.lightened(0.32).r, glacier_tone.lightened(0.32).g, glacier_tone.lightened(0.32).b, 0.74), 3.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.155, h * 0.445), Vector2(w * 0.135, h * 0.525),
+		Vector2(w * 0.165, h * 0.615), Vector2(w * 0.145, h * 0.685)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.92), 4.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.245, h * 0.505), Vector2(w * 0.215, h * 0.565),
+		Vector2(w * 0.235, h * 0.635)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.82), 3.0, true)
+	# Duvarin eteginde birikmis kopuk buz bloklari.
+	for shard in range(3):
+		var sx: float = w * (0.105 + float(shard) * 0.065)
+		var sy: float = h * (0.715 + float(shard % 2) * 0.025)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx - w * 0.027, sy), Vector2(sx - w * 0.012, sy - h * 0.045),
+			Vector2(sx + w * 0.026, sy - h * 0.028), Vector2(sx + w * 0.034, sy + h * 0.012),
+			Vector2(sx - w * 0.008, sy + h * 0.026)
+		]), glacier_shadow.lightened(0.12))
+		draw_line(Vector2(sx - w * 0.010, sy - h * 0.030), Vector2(sx + w * 0.020, sy - h * 0.018), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.64), 2.0, true)
+
 	# Sag alt yamaçta disari tasan dev kaya balkonu: ustte aydinlik
 	# kirik yuzey, altinda derin golge ve kopmus bloklar ile gercek bir
 	# dik duvar/burun etkisi olusturur; bulmaca tutamaklarina dokunmaz.
