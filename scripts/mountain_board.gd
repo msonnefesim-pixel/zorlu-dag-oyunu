@@ -929,6 +929,47 @@ func _draw() -> void:
 		Vector2(w * 0.265, h * 0.855), Vector2(w * 0.355, h * 0.945)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.42), 2.8, true)
 
+
+	# Orta alt duvarda buzulun genisleyen dili ve kirilmis moren yatagi.
+	# Acik buz kütlesi koyu kaya yarigindan cikarak tabana dogru yayilir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.665), Vector2(w * 0.465, h * 0.625),
+		Vector2(w * 0.525, h * 0.665), Vector2(w * 0.555, h * 0.765),
+		Vector2(w * 0.615, h * 0.885), Vector2(w * 0.655, h),
+		Vector2(w * 0.355, h), Vector2(w * 0.385, h * 0.865),
+		Vector2(w * 0.425, h * 0.765)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.455, h * 0.685), Vector2(w * 0.505, h * 0.705),
+		Vector2(w * 0.535, h * 0.815), Vector2(w * 0.585, h * 0.955),
+		Vector2(w * 0.535, h), Vector2(w * 0.405, h),
+		Vector2(w * 0.435, h * 0.855)
+	]), Color("#79a9bd", 0.34) if mountain_style >= 2 else Color("#b9c8d0", 0.22))
+	# Buzul boyunca uzanan koyu yariklar, duz beyaz bir serit goruntusunu kirar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.475, h * 0.705), Vector2(w * 0.493, h * 0.735),
+		Vector2(w * 0.465, h * 0.835), Vector2(w * 0.435, h * 0.925),
+		Vector2(w * 0.442, h * 0.835)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.535, h * 0.755), Vector2(w * 0.555, h * 0.835),
+		Vector2(w * 0.605, h * 0.955)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.50), 3.0, true)
+	# Buzulun ucunda biriken buyuk moren bloklari.
+	for moraine in range(5):
+		var mx: float = w * (0.385 + float(moraine) * 0.052)
+		var my: float = h * (0.925 + float(moraine % 2) * 0.025)
+		var mw: float = w * (0.022 + float(moraine % 3) * 0.006)
+		var mh: float = h * (0.022 + float((moraine + 1) % 3) * 0.010)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(mx - mw, my + mh * 0.25),
+			Vector2(mx - mw * 0.35, my - mh),
+			Vector2(mx + mw * 0.72, my - mh * 0.58),
+			Vector2(mx + mw, my + mh * 0.38),
+			Vector2(mx - mw * 0.18, my + mh * 0.72)
+		]), p["shadow"].lightened(0.12))
+		draw_line(Vector2(mx - mw * 0.28, my - mh * 0.68), Vector2(mx + mw * 0.58, my - mh * 0.42), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 1.7, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
