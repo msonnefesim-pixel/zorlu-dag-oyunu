@@ -250,6 +250,34 @@ func _draw() -> void:
 		Vector2(w * 0.70, h * 0.83)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28), 2.2, true)
 
+	# Orta ve ust govdede dik kaya sutunlari: zirveden asagi inen agir sirtlar.
+	# Genis poligonlar kullanilir; paralel yatay cizgi veya hucre goruntusu olusturmaz.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.275, h * 0.43), Vector2(w * 0.355, h * 0.245),
+		Vector2(w * 0.405, h * 0.19), Vector2(w * 0.382, h * 0.405),
+		Vector2(w * 0.335, h * 0.61), Vector2(w * 0.285, h * 0.70),
+		Vector2(w * 0.245, h * 0.62)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.555, h * 0.14), Vector2(w * 0.625, h * 0.245),
+		Vector2(w * 0.695, h * 0.39), Vector2(w * 0.675, h * 0.57),
+		Vector2(w * 0.615, h * 0.47), Vector2(w * 0.585, h * 0.30)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.25))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.735, h * 0.42), Vector2(w * 0.805, h * 0.53),
+		Vector2(w * 0.875, h * 0.70), Vector2(w * 0.84, h * 0.79),
+		Vector2(w * 0.785, h * 0.66), Vector2(w * 0.72, h * 0.53)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
+	# Sutunlarin yalnizca kirik kenarlari isik alir; ince serit efekti yoktur.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.355, h * 0.27), Vector2(w * 0.325, h * 0.43),
+		Vector2(w * 0.285, h * 0.58)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.3, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.27), Vector2(w * 0.665, h * 0.39),
+		Vector2(w * 0.68, h * 0.49)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 2.1, true)
+
 	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
