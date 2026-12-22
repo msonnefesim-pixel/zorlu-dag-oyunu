@@ -891,6 +891,44 @@ func _draw() -> void:
 		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62))
 		draw_line(Vector2(ix - w * 0.008, iy - h * 0.025), Vector2(ix + w * 0.018, iy - h * 0.015), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.76), 1.6, true)
 
+
+	# Sol alt duvarda buyuk moloz yelpazesi: yukaridaki kirik sirtlardan
+	# kopup tabana yayilan iri tas kitleleri, dagin olcegini guclendirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.075, h * 0.815), Vector2(w * 0.165, h * 0.785),
+		Vector2(w * 0.255, h * 0.825), Vector2(w * 0.345, h * 0.905),
+		Vector2(w * 0.425, h), Vector2(w * 0.105, h),
+		Vector2(w * 0.045, h * 0.925)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.50))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.855), Vector2(w * 0.205, h * 0.815),
+		Vector2(w * 0.285, h * 0.875), Vector2(w * 0.355, h * 0.965),
+		Vector2(w * 0.295, h), Vector2(w * 0.075, h)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.38))
+	# Yelpazenin ustunde birbirinden ayrilan iri, keskin kaya bloklari.
+	for talus in range(6):
+		var tx: float = w * (0.105 + float(talus) * 0.047)
+		var ty: float = h * (0.865 + float((talus * 3) % 4) * 0.026)
+		var tw: float = w * (0.028 + float(talus % 3) * 0.006)
+		var th: float = h * (0.030 + float((talus + 1) % 3) * 0.012)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx - tw, ty + th * 0.30),
+			Vector2(tx - tw * 0.48, ty - th),
+			Vector2(tx + tw * 0.36, ty - th * 0.72),
+			Vector2(tx + tw, ty + th * 0.18),
+			Vector2(tx + tw * 0.25, ty + th * 0.78)
+		]), p["shadow"].lightened(0.13))
+		draw_polyline(PackedVector2Array([
+			Vector2(tx - tw * 0.48, ty - th * 0.82),
+			Vector2(tx + tw * 0.30, ty - th * 0.58),
+			Vector2(tx + tw * 0.78, ty + th * 0.12)
+		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.38), 1.8, true)
+	# Moloz akintisinin dis kenarinda acik renkli kaya kirigi.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.085, h * 0.835), Vector2(w * 0.175, h * 0.815),
+		Vector2(w * 0.265, h * 0.855), Vector2(w * 0.355, h * 0.945)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.42), 2.8, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
