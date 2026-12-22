@@ -82,17 +82,17 @@ func _build_interface() -> void:
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 10)
 	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 8)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 4)
 	add_child(margin)
 
 	var screen := VBoxContainer.new()
-	screen.add_theme_constant_override("separation", 5)
+	screen.add_theme_constant_override("separation", 3)
 	margin.add_child(screen)
 
 	# Üst HUD: dağ/seviye bilgisi ve temel istatistikler tek bakışta.
 	var header := PanelContainer.new()
-	header.custom_minimum_size = Vector2(0, 78)
+	header.custom_minimum_size = Vector2(0, 72)
 	var header_style := StyleBoxFlat.new()
 	header_style.bg_color = Color("#101923", 0.94)
 	header_style.border_color = Color("#71343e", 0.9)
@@ -156,7 +156,7 @@ func _build_interface() -> void:
 	board_grid.call("set_snow_active", current_level_id >= 20)
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_grid.custom_minimum_size = Vector2(0, 320)
+	board_grid.custom_minimum_size = Vector2(0, 250)
 	screen.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
@@ -197,12 +197,12 @@ func _build_interface() -> void:
 	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
 	var toolbar := HBoxContainer.new()
 	toolbar.add_theme_constant_override("separation", 8)
-	toolbar.custom_minimum_size = Vector2(0, 44)
+	toolbar.custom_minimum_size = Vector2(0, 40)
 	screen.add_child(toolbar)
 
 	mode_button = Button.new()
 	mode_button.text = "İŞARETLEME: KAPALI"
-	mode_button.custom_minimum_size = Vector2(0, 44)
+	mode_button.custom_minimum_size = Vector2(0, 40)
 	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mode_button.pressed.connect(_toggle_flag_mode)
 	toolbar.add_child(mode_button)
@@ -210,14 +210,14 @@ func _build_interface() -> void:
 
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
-	attempt_button.custom_minimum_size = Vector2(0, 44)
+	attempt_button.custom_minimum_size = Vector2(0, 40)
 	attempt_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	attempt_button.pressed.connect(_request_new_attempt)
 	toolbar.add_child(attempt_button)
 
 	var menu_button := Button.new()
 	menu_button.text = "MENÜ"
-	menu_button.custom_minimum_size = Vector2(0, 44)
+	menu_button.custom_minimum_size = Vector2(0, 40)
 	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_button.pressed.connect(_return_to_menu)
 	toolbar.add_child(menu_button)
