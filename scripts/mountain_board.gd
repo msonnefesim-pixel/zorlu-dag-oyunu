@@ -1612,24 +1612,26 @@ func _draw() -> void:
 			Vector2(fx + 12.0, fy + 4.0), Vector2(fx + 1.0, fy + 11.0)
 		]), Color(p["rock"].darkened(0.30), 0.94))
 
-	# Sol alt duvarda genis bir kaya balkonu: one tasan ust dudak,
-	# altinda koyu oyuk ve parcalanmis dik kaya yuzeyi.
+	# Sol alt balkon artik yatay raf degil: dis kenardan dik inen
+	# kocaman bir kaya duvari ve altinda derin, kesintisiz bir ucurum boslugu.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.665), Vector2(w * 0.175, h * 0.635),
 		Vector2(w * 0.255, h * 0.675), Vector2(w * 0.315, h * 0.735),
-		Vector2(w * 0.275, h * 0.765), Vector2(w * 0.195, h * 0.735),
+		Vector2(w * 0.295, h * 0.805), Vector2(w * 0.275, h * 0.885),
+		Vector2(w * 0.225, h * 0.865), Vector2(w * 0.195, h * 0.785),
 		Vector2(w * 0.125, h * 0.715)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.72))
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.78))
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.125, h * 0.715), Vector2(w * 0.195, h * 0.735),
-		Vector2(w * 0.275, h * 0.765), Vector2(w * 0.315, h * 0.735),
-		Vector2(w * 0.285, h * 0.815), Vector2(w * 0.205, h * 0.845),
-		Vector2(w * 0.145, h * 0.805)
-	]), Color("#050b12", 0.88))
+		Vector2(w * 0.125, h * 0.715), Vector2(w * 0.195, h * 0.785),
+		Vector2(w * 0.225, h * 0.865), Vector2(w * 0.275, h * 0.885),
+		Vector2(w * 0.305, h * 0.925), Vector2(w * 0.215, h * 0.945),
+		Vector2(w * 0.145, h * 0.845)
+	]), Color("#050b12", 0.92))
 	draw_polyline(PackedVector2Array([
 		Vector2(w * 0.115, h * 0.675), Vector2(w * 0.185, h * 0.655),
-		Vector2(w * 0.255, h * 0.695), Vector2(w * 0.305, h * 0.735)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72), 3.8, true)
+		Vector2(w * 0.255, h * 0.695), Vector2(w * 0.315, h * 0.735),
+		Vector2(w * 0.295, h * 0.805), Vector2(w * 0.275, h * 0.885)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.78), 4.2, true)
 	# Balkonun alt yuzundeki kirik kaya dilimleri bosluk etkisini guclendirir.
 	for shard in range(4):
 		var qx: float = w * (0.175 + float(shard) * 0.027)
@@ -1639,24 +1641,26 @@ func _draw() -> void:
 			Vector2(qx + 10.0, qy + 5.0), Vector2(qx - 1.0, qy + 8.0)
 		]), Color(p["rock"].darkened(0.34), 0.94))
 
-	# Sag alt yamaçta ikinci bir kaya cikintisi: katmanli raflar ve
-	# altinda keskin bir golge yarigi, dagin alt duvarini daha derin gosterir.
+	# Sag alt cikinti da disariya dogru uzanan yatay bir kanat yerine
+	# keskin bir dik kaya burnuna ve altinda acilan derin bir duvara donusur.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.695, h * 0.705), Vector2(w * 0.765, h * 0.675),
 		Vector2(w * 0.855, h * 0.715), Vector2(w * 0.925, h * 0.775),
-		Vector2(w * 0.875, h * 0.805), Vector2(w * 0.795, h * 0.775),
+		Vector2(w * 0.905, h * 0.845), Vector2(w * 0.865, h * 0.925),
+		Vector2(w * 0.805, h * 0.895), Vector2(w * 0.795, h * 0.805),
 		Vector2(w * 0.725, h * 0.755)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.68))
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.74))
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.725, h * 0.755), Vector2(w * 0.795, h * 0.775),
-		Vector2(w * 0.875, h * 0.805), Vector2(w * 0.925, h * 0.775),
-		Vector2(w * 0.895, h * 0.855), Vector2(w * 0.815, h * 0.885),
-		Vector2(w * 0.755, h * 0.845)
-	]), Color("#040a11", 0.91))
+		Vector2(w * 0.725, h * 0.755), Vector2(w * 0.795, h * 0.805),
+		Vector2(w * 0.805, h * 0.895), Vector2(w * 0.865, h * 0.925),
+		Vector2(w * 0.905, h * 0.945), Vector2(w * 0.815, h * 0.965),
+		Vector2(w * 0.755, h * 0.865)
+	]), Color("#040a11", 0.94))
 	draw_polyline(PackedVector2Array([
 		Vector2(w * 0.705, h * 0.715), Vector2(w * 0.775, h * 0.695),
-		Vector2(w * 0.855, h * 0.735), Vector2(w * 0.915, h * 0.775)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.66), 3.6, true)
+		Vector2(w * 0.855, h * 0.735), Vector2(w * 0.925, h * 0.775),
+		Vector2(w * 0.905, h * 0.845), Vector2(w * 0.865, h * 0.925)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72), 4.0, true)
 	# Rafin dis kenarinda kucuk buz sarkitlari ve kopuk kaya bloklari.
 	for icicle in range(4):
 		var ix: float = w * (0.825 + float(icicle) * 0.018)
