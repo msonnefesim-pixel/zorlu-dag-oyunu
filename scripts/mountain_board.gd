@@ -1266,6 +1266,15 @@ func _draw() -> void:
 	# Halatın koyu gölgesi ve metalik ışığı ayrı çizilerek kablo hissi verilir.
 	draw_polyline(rope_points, Color("#070d12", 0.96), 5.2, true)
 	draw_polyline(rope_points, Color("#9aa8ae", 0.88), 1.7, true)
+	# Bazi ankrajlarda kisa perlon kolonlari ve kilitli karabinalar.
+	# Kucuk metal halkalar, emniyet hattinin kaya duvarina baglandigini okunur kilar.
+	for clip_index in [1, 3, 5]:
+		var cp: Vector2 = rope_points[clip_index]
+		var sling_end := cp + Vector2(-7.0, 12.0)
+		draw_line(cp + Vector2(-2.0, 2.0), sling_end, Color("#8e3438", 0.96), 3.2, true)
+		draw_arc(sling_end + Vector2(0.0, 3.0), 5.0, -PI * 0.82, PI * 0.82, 16, Color("#111a20", 0.98), 3.0, true)
+		draw_arc(sling_end + Vector2(0.0, 3.0), 3.2, -PI * 0.82, PI * 0.82, 16, Color("#c5d0d6", 0.96), 1.5, true)
+		draw_line(sling_end + Vector2(2.0, 0.0), sling_end + Vector2(5.0, 3.0), Color("#d7e0e4", 0.92), 1.2, true)
 	for bolt in range(7):
 		var bp: Vector2 = rope_points[bolt]
 		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
