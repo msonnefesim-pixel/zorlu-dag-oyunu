@@ -1225,6 +1225,32 @@ func _draw() -> void:
 		Vector2(w * 0.548, h * 0.235), Vector2(w * 0.532, h * 0.205)
 	]), Color("#8bc9df", 0.78) if mountain_style >= 2 else Color("#a9bdc8", 0.62))
 
+	# Sag ust duvarda zirveden asagi kivrilarak inen genis kar bacasi.
+	# Kar alaninin kenarlari kirik tutulur; ortadaki koyu yarik derin bir
+	# buzul oluk hissi verir ve mevcut kaya yuzeylerini yatay seritlere bolmez.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.575, h * 0.205), Vector2(w * 0.625, h * 0.245),
+		Vector2(w * 0.675, h * 0.325), Vector2(w * 0.715, h * 0.405),
+		Vector2(w * 0.765, h * 0.535), Vector2(w * 0.735, h * 0.565),
+		Vector2(w * 0.695, h * 0.485), Vector2(w * 0.655, h * 0.405),
+		Vector2(w * 0.615, h * 0.325), Vector2(w * 0.585, h * 0.265)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.275), Vector2(w * 0.655, h * 0.335),
+		Vector2(w * 0.685, h * 0.405), Vector2(w * 0.725, h * 0.505),
+		Vector2(w * 0.705, h * 0.525), Vector2(w * 0.675, h * 0.455),
+		Vector2(w * 0.645, h * 0.375)
+	]), Color("#102b3c", 0.62) if mountain_style >= 2 else Color("#101923", 0.58))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.595, h * 0.235), Vector2(w * 0.635, h * 0.295),
+		Vector2(w * 0.675, h * 0.385), Vector2(w * 0.715, h * 0.475),
+		Vector2(w * 0.745, h * 0.545)
+	]), Color(p["snow"].lightened(0.10), 0.58), 3.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.645, h * 0.335), Vector2(w * 0.665, h * 0.405),
+		Vector2(w * 0.695, h * 0.475)
+	]), Color("#d8f3ff", 0.42), 1.8, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
