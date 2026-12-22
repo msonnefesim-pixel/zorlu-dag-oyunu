@@ -470,6 +470,41 @@ func _draw() -> void:
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
 	_draw_cliff_cave(w, h, p)
+	# Zirvenin iki yaninda genis buzul alanlari: ince cizgi degil, dag yuzeyine
+	# oturan buyuk kar kitleleri ve asagi dogru kirilan buz oluklari.
+	var glacier_tone: Color = p["snow"]
+	var glacier_shadow: Color = Color("#8fb6c9") if mountain_style >= 2 else Color("#8d9aa4")
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.185), Vector2(w * 0.455, h * 0.105),
+		Vector2(w * 0.485, h * 0.065), Vector2(w * 0.472, h * 0.205),
+		Vector2(w * 0.425, h * 0.335), Vector2(w * 0.365, h * 0.455),
+		Vector2(w * 0.335, h * 0.475), Vector2(w * 0.375, h * 0.335)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.34))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.535, h * 0.115), Vector2(w * 0.575, h * 0.175),
+		Vector2(w * 0.625, h * 0.285), Vector2(w * 0.685, h * 0.405),
+		Vector2(w * 0.665, h * 0.435), Vector2(w * 0.595, h * 0.335),
+		Vector2(w * 0.555, h * 0.235)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.28))
+	# Buzulun derin mavi catlaklari buyuk yuzeyin egimini ve kalinligini okutur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.435, h * 0.235), Vector2(w * 0.455, h * 0.195),
+		Vector2(w * 0.425, h * 0.355), Vector2(w * 0.385, h * 0.435),
+		Vector2(w * 0.402, h * 0.335)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.565, h * 0.205), Vector2(w * 0.585, h * 0.255),
+		Vector2(w * 0.645, h * 0.375), Vector2(w * 0.615, h * 0.345),
+		Vector2(w * 0.58, h * 0.275)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.26))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.455, h * 0.145), Vector2(w * 0.425, h * 0.255),
+		Vector2(w * 0.385, h * 0.365)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.56), 2.6, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.565, h * 0.19), Vector2(w * 0.605, h * 0.285),
+		Vector2(w * 0.655, h * 0.385)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.48), 2.4, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
