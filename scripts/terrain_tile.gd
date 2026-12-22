@@ -123,6 +123,32 @@ func _draw() -> void:
 		else:
 			draw_circle(point + Vector2(-half_width * 0.35, -h * 0.025), 1.2, Color("#8b9869", 0.38))
 
+	# Kayalarin ust kenarlarinda, bolgeye gore degisen ince kar/buz birikimi.
+	# Her tutamak ayni gorunmesin diye konumlar hucre tohumundan turetilir.
+	if mountain_style >= 1:
+		var frost_tint: Color = Color("#d9e8ef", 0.30) if mountain_style == 1 else Color("#e8f8ff", 0.58)
+		var frost_shift: float = float(tile_seed % 4) * 0.035
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * (0.31 + frost_shift), h * 0.285),
+			Vector2(w * 0.39, h * 0.235),
+			Vector2(w * (0.54 + frost_shift * 0.4), h * 0.225),
+			Vector2(w * 0.62, h * 0.285),
+			Vector2(w * 0.52, h * 0.265),
+			Vector2(w * 0.40, h * 0.285)
+		]), frost_tint)
+		if mountain_style >= 2 and tile_seed % 3 != 1:
+			var ice_glint: Color = Color("#f4fcff", 0.66) if mountain_style == 3 else Color("#d9f2fb", 0.48)
+			draw_polyline(PackedVector2Array([
+				Vector2(w * (0.35 + frost_shift), h * 0.31),
+				Vector2(w * 0.43, h * 0.275),
+				Vector2(w * 0.52, h * 0.285)
+			]), ice_glint, 1.2, true)
+		if mountain_style == 3 and tile_seed % 4 == 0:
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(w * 0.67, h * 0.57), Vector2(w * 0.75, h * 0.59),
+				Vector2(w * 0.72, h * 0.68), Vector2(w * 0.65, h * 0.65)
+			]), Color("#8bd5ee", 0.34))
+
 	# Climberin ilerledigi iz, yalnizca basilan kayada belli belirsiz kalir.
 	if climbed_path:
 		draw_circle(Vector2(w * 0.30, h * 0.68), 1.5, Color("#f0c8a8", 0.76))
