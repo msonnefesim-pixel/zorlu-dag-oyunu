@@ -1041,6 +1041,46 @@ func _draw() -> void:
 		Vector2(w * 0.225, h * 0.545)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.94), 3.4, true)
 
+
+	# Sag ust yamacta asili dev serak: buz cikintisi, kar sirtini asarak
+	# bosluga tasar ve altinda keskin mavi-gri kirik buz duvarini gosterir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.665, h * 0.235), Vector2(w * 0.735, h * 0.265),
+		Vector2(w * 0.805, h * 0.345), Vector2(w * 0.825, h * 0.435),
+		Vector2(w * 0.785, h * 0.515), Vector2(w * 0.745, h * 0.455),
+		Vector2(w * 0.715, h * 0.375), Vector2(w * 0.675, h * 0.325)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.665, h * 0.235), Vector2(w * 0.735, h * 0.265),
+		Vector2(w * 0.805, h * 0.345), Vector2(w * 0.765, h * 0.355),
+		Vector2(w * 0.715, h * 0.315)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.72))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.715, h * 0.315), Vector2(w * 0.765, h * 0.355),
+		Vector2(w * 0.785, h * 0.445), Vector2(w * 0.755, h * 0.495),
+		Vector2(w * 0.735, h * 0.425)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.54))
+	# Serakin altinda koyu kopma boslugu ve uzun kirik buz disleri.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.705, h * 0.405), Vector2(w * 0.755, h * 0.465),
+		Vector2(w * 0.795, h * 0.495), Vector2(w * 0.765, h * 0.535),
+		Vector2(w * 0.725, h * 0.485)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.92))
+	for shard in range(5):
+		var sx: float = w * (0.715 + float(shard) * 0.019)
+		var sy: float = h * (0.465 + float(shard % 3) * 0.012)
+		var sw: float = w * (0.009 + float(shard % 2) * 0.004)
+		var sh: float = h * (0.035 + float((shard * 2) % 3) * 0.014)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx - sw, sy), Vector2(sx + sw, sy + h * 0.012),
+			Vector2(sx + sw * 0.28, sy + sh), Vector2(sx - sw * 0.58, sy + sh * 0.72)
+		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72))
+		draw_line(Vector2(sx - sw * 0.35, sy + h * 0.008), Vector2(sx, sy + sh * 0.68), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78), 1.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.675, h * 0.255), Vector2(w * 0.735, h * 0.285),
+		Vector2(w * 0.785, h * 0.345)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82), 3.0, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
