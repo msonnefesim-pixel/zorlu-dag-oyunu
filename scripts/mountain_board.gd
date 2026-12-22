@@ -536,6 +536,39 @@ func _draw() -> void:
 			Vector2(bx + bw, by + bh * 0.22), Vector2(bx - bw * 0.35, by + bh * 0.38)
 		]), p["shadow"].lightened(0.08))
 		draw_line(Vector2(bx - bw * 0.42, by - bh * 0.72), Vector2(bx + bw * 0.45, by - bh * 0.58), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.8, true)
+	# Orta yarigin tabaninda genis buzul-moloz konisi: zirveden kopup
+	# vadi boyunca biriken kar ve kaya kutlesi, dagin tabanini tek duzlem olmaktan cikarir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.355, h * 0.79), Vector2(w * 0.425, h * 0.70),
+		Vector2(w * 0.485, h * 0.72), Vector2(w * 0.545, h * 0.79),
+		Vector2(w * 0.665, h * 0.96), Vector2(w * 0.705, h),
+		Vector2(w * 0.285, h), Vector2(w * 0.325, h * 0.91)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.83), Vector2(w * 0.465, h * 0.76),
+		Vector2(w * 0.515, h * 0.80), Vector2(w * 0.585, h * 0.91),
+		Vector2(w * 0.625, h), Vector2(w * 0.365, h),
+		Vector2(w * 0.385, h * 0.92)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.22))
+	# Koninin iki yanindaki kirik moren sirtlari ve derin yariklar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.325, h * 0.88), Vector2(w * 0.405, h * 0.82),
+		Vector2(w * 0.435, h * 0.86), Vector2(w * 0.385, h * 0.96),
+		Vector2(w * 0.315, h)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.535, h * 0.84), Vector2(w * 0.605, h * 0.90),
+		Vector2(w * 0.685, h), Vector2(w * 0.595, h),
+		Vector2(w * 0.555, h * 0.93)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.42))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.445, h * 0.80), Vector2(w * 0.465, h * 0.88),
+		Vector2(w * 0.435, h * 0.97)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.52), 2.8, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.555, h * 0.86), Vector2(w * 0.585, h * 0.93),
+		Vector2(w * 0.615, h * 0.985)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.48), 2.4, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
