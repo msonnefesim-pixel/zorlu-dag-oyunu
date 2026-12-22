@@ -1758,6 +1758,27 @@ func _draw() -> void:
 			Vector2(sx + 13.0, sy + 3.0), Vector2(sx + 1.0, sy + 9.0)
 		]), Color("#8eafbd", 0.82) if mountain_style >= 2 else Color("#9baab2", 0.72))
 
+	# Sol ana yamacta disari tasan, yukaridan asagiya kirilan ikinci
+	# dik sirt: ana zirvenin tabanini genisletir ve derin vadi hissi verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.245, h * 0.365), Vector2(w * 0.295, h * 0.405),
+		Vector2(w * 0.325, h * 0.535), Vector2(w * 0.295, h * 0.675),
+		Vector2(w * 0.335, h * 0.825), Vector2(w * 0.305, h * 0.955),
+		Vector2(w * 0.245, h * 0.925), Vector2(w * 0.265, h * 0.765),
+		Vector2(w * 0.225, h * 0.615), Vector2(w * 0.255, h * 0.485)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.54))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.295, h * 0.415), Vector2(w * 0.315, h * 0.545),
+		Vector2(w * 0.285, h * 0.675), Vector2(w * 0.325, h * 0.825),
+		Vector2(w * 0.295, h * 0.925), Vector2(w * 0.275, h * 0.765),
+		Vector2(w * 0.245, h * 0.615), Vector2(w * 0.275, h * 0.485)
+	]), Color("#0a1119", 0.58))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.245, h * 0.375), Vector2(w * 0.275, h * 0.535),
+		Vector2(w * 0.245, h * 0.675), Vector2(w * 0.285, h * 0.825),
+		Vector2(w * 0.255, h * 0.945)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.58), 3.8, true)
+
 	# Sag ana duvarda zirveden tabana inen dev dikey kaya bacasi.
 	# Daralan golge yarigi ve iki keskin sirt, yatay raflar yerine
 	# yukseklik hissi veren tek parca bir dag duvari olusturur.
