@@ -1251,6 +1251,45 @@ func _draw() -> void:
 		Vector2(w * 0.695, h * 0.475)
 	]), Color("#d8f3ff", 0.42), 1.8, true)
 
+	# Devasa cikinti yapan kaya burnu: sol-orta duvarda one gelen agir bir
+	# kaya kütlesi ve altinda keskin bir dusen golge olusturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.535), Vector2(w * 0.205, h * 0.455),
+		Vector2(w * 0.315, h * 0.405), Vector2(w * 0.405, h * 0.445),
+		Vector2(w * 0.375, h * 0.535), Vector2(w * 0.295, h * 0.585),
+		Vector2(w * 0.205, h * 0.625), Vector2(w * 0.145, h * 0.605)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.42))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.145, h * 0.605), Vector2(w * 0.205, h * 0.625),
+		Vector2(w * 0.295, h * 0.585), Vector2(w * 0.375, h * 0.535),
+		Vector2(w * 0.345, h * 0.655), Vector2(w * 0.265, h * 0.715),
+		Vector2(w * 0.175, h * 0.695)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.52))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.135, h * 0.565), Vector2(w * 0.225, h * 0.495),
+		Vector2(w * 0.315, h * 0.455), Vector2(w * 0.385, h * 0.465)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.48), 3.4, true)
+	# Sag orta duvarda derin, daralan bir yarik: kaya yuzeyini iki buyuk
+	# dik duvara ayirir ve tabana dogru kaybolan bir ucurum hissi verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.705, h * 0.455), Vector2(w * 0.735, h * 0.505),
+		Vector2(w * 0.715, h * 0.625), Vector2(w * 0.765, h * 0.755),
+		Vector2(w * 0.735, h * 0.925), Vector2(w * 0.695, h),
+		Vector2(w * 0.675, h * 0.855), Vector2(w * 0.695, h * 0.715),
+		Vector2(w * 0.665, h * 0.585)
+	]), Color("#050b12", 0.58))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.695, h * 0.505), Vector2(w * 0.685, h * 0.625),
+		Vector2(w * 0.715, h * 0.755), Vector2(w * 0.695, h * 0.895)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.36), 2.5, true)
+	# Yarigin yanindaki buyuk kaya plakasi, keskin egimli bir duzlem olarak
+	# isik alir; kucuk cizgiler yerine genis bir dag yuzeyi okunur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.765, h * 0.535), Vector2(w * 0.835, h * 0.625),
+		Vector2(w * 0.925, h * 0.805), Vector2(w * 0.965, h * 0.955),
+		Vector2(w * 0.865, h * 0.895), Vector2(w * 0.805, h * 0.735)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.26))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
