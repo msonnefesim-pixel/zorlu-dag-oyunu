@@ -1550,6 +1550,41 @@ func _draw() -> void:
 		Vector2(w * 0.255, h * 0.635)
 	]), Color("#07111a", 0.76))
 
+	# Orta-sag govdede buyuk dikey yarilma: kaya duvarini iki agir
+	# kitleye ayirir ve aralarinda derin, kesintisiz bir ucurum olusturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.555, h * 0.405), Vector2(w * 0.625, h * 0.365),
+		Vector2(w * 0.705, h * 0.445), Vector2(w * 0.755, h * 0.585),
+		Vector2(w * 0.715, h * 0.735), Vector2(w * 0.665, h * 0.825),
+		Vector2(w * 0.605, h * 0.745), Vector2(w * 0.575, h * 0.605)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.48))
+	# Yarigin ici, ustten alta dogru daralan karanlik bir kaya bacasi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.365), Vector2(w * 0.655, h * 0.415),
+		Vector2(w * 0.635, h * 0.545), Vector2(w * 0.605, h * 0.685),
+		Vector2(w * 0.575, h * 0.785), Vector2(w * 0.585, h * 0.635),
+		Vector2(w * 0.605, h * 0.495)
+	]), Color("#03080e", 0.94))
+	# Yarigin sag dudagi disari tasar; altinda kopuk kaya cikintisi kalir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.655, h * 0.415), Vector2(w * 0.705, h * 0.445),
+		Vector2(w * 0.755, h * 0.585), Vector2(w * 0.715, h * 0.735),
+		Vector2(w * 0.685, h * 0.665), Vector2(w * 0.705, h * 0.555)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.565, h * 0.425), Vector2(w * 0.605, h * 0.465),
+		Vector2(w * 0.625, h * 0.555), Vector2(w * 0.595, h * 0.685),
+		Vector2(w * 0.565, h * 0.755)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.52), 3.2, true)
+	# Ucurum tabaninda dagilmis iri taslar, derinlik ve olcek hissi verir.
+	for fragment in range(3):
+		var fx: float = w * (0.605 + float(fragment) * 0.035)
+		var fy: float = h * (0.785 + float(fragment % 2) * 0.035)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(fx - 10.0, fy), Vector2(fx + 2.0, fy - 7.0),
+			Vector2(fx + 12.0, fy + 4.0), Vector2(fx + 1.0, fy + 11.0)
+		]), Color(p["rock"].darkened(0.30), 0.94))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
