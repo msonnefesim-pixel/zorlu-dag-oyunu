@@ -505,6 +505,46 @@ func _draw() -> void:
 		Vector2(w * 0.565, h * 0.19), Vector2(w * 0.605, h * 0.285),
 		Vector2(w * 0.655, h * 0.385)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.48), 2.4, true)
+	# Zirvenin sag omzundan inen genis serak/buz duvari: parcalanmis
+	# buz kuleleri ve derin yariklar, kar alanini tek bir duz leke olmaktan cikarir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.585, h * 0.205), Vector2(w * 0.635, h * 0.255),
+		Vector2(w * 0.685, h * 0.355), Vector2(w * 0.735, h * 0.49),
+		Vector2(w * 0.695, h * 0.535), Vector2(w * 0.655, h * 0.435),
+		Vector2(w * 0.615, h * 0.335)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.285), Vector2(w * 0.665, h * 0.325),
+		Vector2(w * 0.685, h * 0.395), Vector2(w * 0.655, h * 0.425),
+		Vector2(w * 0.625, h * 0.375)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.42))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.695, h * 0.445), Vector2(w * 0.725, h * 0.475),
+		Vector2(w * 0.755, h * 0.555), Vector2(w * 0.715, h * 0.575),
+		Vector2(w * 0.685, h * 0.515)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.24))
+	# Buz kulelerinin altinda koyu yariklar, ustunde keskin isik alan kiriklar.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.615, h * 0.30), Vector2(w * 0.645, h * 0.365),
+		Vector2(w * 0.625, h * 0.415), Vector2(w * 0.665, h * 0.485)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.72), 3.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.685, h * 0.405), Vector2(w * 0.715, h * 0.465),
+		Vector2(w * 0.70, h * 0.52)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.66), 2.6, true)
+	# Buz duvarinin eteginde kopmus serak bloklari.
+	for serac in range(4):
+		var sx: float = w * (0.635 + float(serac) * 0.038)
+		var sy: float = h * (0.535 + float(serac % 2) * 0.045)
+		var sw: float = w * (0.018 + float(serac % 2) * 0.006)
+		var sh: float = h * (0.026 + float(serac % 3) * 0.008)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx - sw, sy), Vector2(sx - sw * 0.35, sy - sh),
+			Vector2(sx + sw * 0.75, sy - sh * 0.72),
+			Vector2(sx + sw, sy + sh * 0.18), Vector2(sx - sw * 0.45, sy + sh * 0.42)
+		]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.62))
+		draw_line(Vector2(sx - sw * 0.28, sy - sh * 0.68), Vector2(sx + sw * 0.55, sy - sh * 0.52), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.62), 1.8, true)
+
 	# Sol ana duvarda devasa basamakli kaya burnu: tabandan yukselen
 	# genis kitle ve altindaki karanlik kesik, dagin olcegini buyutur.
 	draw_colored_polygon(PackedVector2Array([
