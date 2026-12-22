@@ -1070,6 +1070,32 @@ func _draw() -> void:
 		Vector2(w * 0.405, h * 0.625), Vector2(w * 0.435, h * 0.715)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.78), 3.2, true)
 
+
+	# Alt-orta govdeyi ana dag kutlesine baglayan genis kaya omurgasi.
+	# Facetler mevcut kaya yuzeyleriyle ust uste binerek parca parca
+	# gorunumu azaltir ve zirveden tabana inen agir bir sirt olusturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.285), Vector2(w * 0.505, h * 0.335),
+		Vector2(w * 0.565, h * 0.485), Vector2(w * 0.545, h * 0.655),
+		Vector2(w * 0.605, h * 0.825), Vector2(w * 0.555, h * 0.985),
+		Vector2(w * 0.445, h * 0.955), Vector2(w * 0.395, h * 0.785),
+		Vector2(w * 0.425, h * 0.625), Vector2(w * 0.365, h * 0.465)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.24))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.505, h * 0.335), Vector2(w * 0.565, h * 0.485),
+		Vector2(w * 0.545, h * 0.655), Vector2(w * 0.605, h * 0.825),
+		Vector2(w * 0.555, h * 0.985), Vector2(w * 0.515, h * 0.875),
+		Vector2(w * 0.525, h * 0.685), Vector2(w * 0.485, h * 0.515)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.30))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.285), Vector2(w * 0.505, h * 0.335),
+		Vector2(w * 0.565, h * 0.485)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.38), 3.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.425, h * 0.625), Vector2(w * 0.395, h * 0.785),
+		Vector2(w * 0.445, h * 0.955)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.42), 3.8, true)
+
 	# Sag ust yamacta asili dev serak: buz cikintisi, kar sirtini asarak
 	# bosluga tasar ve altinda keskin mavi-gri kirik buz duvarini gosterir.
 	draw_colored_polygon(PackedVector2Array([
