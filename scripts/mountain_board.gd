@@ -1109,6 +1109,29 @@ func _draw() -> void:
 		Vector2(w * 0.785, h * 0.345)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82), 3.0, true)
 
+
+	# Merkezdeki dag yuzunu birlestiren dev dikey kaya duvari.
+	# Dusuk alfa, onceki cikintilari silmeden dag kutlesini tek ve agir
+	# bir ana yuzey gibi birbirine baglar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.255, h * 0.405), Vector2(w * 0.365, h * 0.235),
+		Vector2(w * 0.485, h * 0.105), Vector2(w * 0.535, h * 0.145),
+		Vector2(w * 0.605, h * 0.315), Vector2(w * 0.635, h * 0.535),
+		Vector2(w * 0.585, h * 0.755), Vector2(w * 0.515, h * 0.955),
+		Vector2(w * 0.405, h), Vector2(w * 0.315, h * 0.825),
+		Vector2(w * 0.275, h * 0.625)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.13))
+	# Tek parca hissini guclendiren genis, kesintili isik sirtlari.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.365, h * 0.245), Vector2(w * 0.425, h * 0.185),
+		Vector2(w * 0.485, h * 0.125), Vector2(w * 0.525, h * 0.205),
+		Vector2(w * 0.555, h * 0.345)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30), 4.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.465), Vector2(w * 0.385, h * 0.625),
+		Vector2(w * 0.345, h * 0.795), Vector2(w * 0.295, h * 0.925)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48), 5.0, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
