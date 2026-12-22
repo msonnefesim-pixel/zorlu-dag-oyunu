@@ -59,6 +59,9 @@ func _draw() -> void:
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.35) * s
 	center.x += body_sway
 	center.y += body_bob - body_pull
+	# On landing, knees and torso absorb the impact before settling back upright.
+	var landing_compression: float = sin((1.0 - grip_settle) * PI) * grip_settle * 2.8 * s
+	center.y += landing_compression
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
 	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
