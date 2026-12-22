@@ -729,6 +729,45 @@ func _draw() -> void:
 		]), glacier_shadow.lightened(0.12))
 		draw_line(Vector2(sx - w * 0.010, sy - h * 0.030), Vector2(sx + w * 0.020, sy - h * 0.018), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.64), 2.0, true)
 
+	# Sag orta duvarda yukselen ikinci kaya payandasi: genis omuz,
+	# keskin zirve ve tabana dogru acilan koyu yarik ana dagi daha heybetli yapar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.625, h * 0.565), Vector2(w * 0.665, h * 0.405),
+		Vector2(w * 0.715, h * 0.285), Vector2(w * 0.765, h * 0.345),
+		Vector2(w * 0.825, h * 0.535), Vector2(w * 0.875, h * 0.705),
+		Vector2(w * 0.815, h * 0.675), Vector2(w * 0.755, h * 0.555),
+		Vector2(w * 0.695, h * 0.625)
+	]), p["face"].lightened(0.06))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.715, h * 0.315), Vector2(w * 0.765, h * 0.345),
+		Vector2(w * 0.825, h * 0.535), Vector2(w * 0.875, h * 0.705),
+		Vector2(w * 0.835, h * 0.745), Vector2(w * 0.785, h * 0.585),
+		Vector2(w * 0.745, h * 0.455)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	# Payandanin iki yaninda derin, birbirinden ayrilan catlaklar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.685, h * 0.405), Vector2(w * 0.705, h * 0.365),
+		Vector2(w * 0.675, h * 0.535), Vector2(w * 0.635, h * 0.675),
+		Vector2(w * 0.645, h * 0.555)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.715, h * 0.315), Vector2(w * 0.695, h * 0.435),
+		Vector2(w * 0.665, h * 0.555), Vector2(w * 0.635, h * 0.655)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.58), 3.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.765, h * 0.375), Vector2(w * 0.795, h * 0.495),
+		Vector2(w * 0.835, h * 0.625)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.4, true)
+	# Kopan kaya dilimleri payandanin dibinde birikir.
+	for slab in range(3):
+		var sx: float = w * (0.665 + float(slab) * 0.075)
+		var sy: float = h * (0.695 + float(slab % 2) * 0.035)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(sx - w * 0.026, sy), Vector2(sx - w * 0.008, sy - h * 0.042),
+			Vector2(sx + w * 0.030, sy - h * 0.025), Vector2(sx + w * 0.034, sy + h * 0.018),
+			Vector2(sx - w * 0.012, sy + h * 0.030)
+		]), p["shadow"].lightened(0.12))
+
 	# Sag alt yamaçta disari tasan dev kaya balkonu: ustte aydinlik
 	# kirik yuzey, altinda derin golge ve kopmus bloklar ile gercek bir
 	# dik duvar/burun etkisi olusturur; bulmaca tutamaklarina dokunmaz.
