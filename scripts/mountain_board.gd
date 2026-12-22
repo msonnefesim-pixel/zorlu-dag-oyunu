@@ -729,6 +729,48 @@ func _draw() -> void:
 		]), glacier_shadow.lightened(0.12))
 		draw_line(Vector2(sx - w * 0.010, sy - h * 0.030), Vector2(sx + w * 0.020, sy - h * 0.018), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.64), 2.0, true)
 
+	# Sol ust yamacta ana zirveye baglanan buyuk kirik kaya cikintisi.
+	# Genis ust yuzey ve altindaki keskin golge, dag siluetine ikinci bir
+	# belirgin yukseklik katmani kazandirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.205, h * 0.405), Vector2(w * 0.255, h * 0.325),
+		Vector2(w * 0.325, h * 0.265), Vector2(w * 0.405, h * 0.205),
+		Vector2(w * 0.445, h * 0.245), Vector2(w * 0.385, h * 0.325),
+		Vector2(w * 0.325, h * 0.405), Vector2(w * 0.255, h * 0.455)
+	]), p["face"].lightened(0.10))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.255, h * 0.455), Vector2(w * 0.325, h * 0.405),
+		Vector2(w * 0.385, h * 0.325), Vector2(w * 0.445, h * 0.245),
+		Vector2(w * 0.425, h * 0.365), Vector2(w * 0.365, h * 0.485),
+		Vector2(w * 0.285, h * 0.535), Vector2(w * 0.225, h * 0.515)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.70))
+	# Ust kenarda kirilmis kar kapagi ve disari uzanan kaya disleri.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.245, h * 0.345), Vector2(w * 0.295, h * 0.285),
+		Vector2(w * 0.355, h * 0.245), Vector2(w * 0.405, h * 0.205),
+		Vector2(w * 0.385, h * 0.275), Vector2(w * 0.325, h * 0.325),
+		Vector2(w * 0.275, h * 0.385)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.76))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.215, h * 0.405), Vector2(w * 0.275, h * 0.345),
+		Vector2(w * 0.335, h * 0.295), Vector2(w * 0.405, h * 0.225)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.66), 3.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.305, h * 0.395), Vector2(w * 0.345, h * 0.445),
+		Vector2(w * 0.375, h * 0.505)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.88), 4.0, true)
+	# Kopmus iki kaya parcasi cikintinin altinda asili kalir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.255, h * 0.515), Vector2(w * 0.305, h * 0.495),
+		Vector2(w * 0.325, h * 0.555), Vector2(w * 0.285, h * 0.595),
+		Vector2(w * 0.245, h * 0.565)
+	]), p["shadow"].lightened(0.08))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.365, h * 0.455), Vector2(w * 0.405, h * 0.435),
+		Vector2(w * 0.425, h * 0.495), Vector2(w * 0.385, h * 0.535),
+		Vector2(w * 0.345, h * 0.505)
+	]), p["rock"].darkened(0.16))
+
 	# Sag orta duvarda yukselen ikinci kaya payandasi: genis omuz,
 	# keskin zirve ve tabana dogru acilan koyu yarik ana dagi daha heybetli yapar.
 	draw_colored_polygon(PackedVector2Array([
