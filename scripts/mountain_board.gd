@@ -1845,6 +1845,30 @@ func _draw() -> void:
 		Vector2(w * 0.655, h * 0.405)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.48), 2.6, true)
 
+
+	# Buyuk kaya duvarlarinda kesintili dikey catlaklar ve kenar isiklari.
+	# Ince detaylar ana silueti bozmaz; kaya yuzeyine olcek ve derinlik katar.
+	for fissure in range(4):
+		var fx: float = w * (0.285 + float(fissure) * 0.115)
+		var fy: float = h * (0.47 + float(fissure % 2) * 0.075)
+		var drift: float = w * (0.012 if fissure % 2 == 0 else -0.010)
+		draw_polyline(PackedVector2Array([
+			Vector2(fx, fy), Vector2(fx + drift, fy + h * 0.075),
+			Vector2(fx + drift * 0.45, fy + h * 0.145)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), 3.0, true)
+		draw_polyline(PackedVector2Array([
+			Vector2(fx - 3.0, fy + 2.0),
+			Vector2(fx + drift - 3.0, fy + h * 0.075)
+		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.48), 1.4, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.345, h * 0.535), Vector2(w * 0.365, h * 0.575),
+		Vector2(w * 0.352, h * 0.625), Vector2(w * 0.332, h * 0.605)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.615, h * 0.585), Vector2(w * 0.642, h * 0.625),
+		Vector2(w * 0.628, h * 0.685), Vector2(w * 0.603, h * 0.655)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
