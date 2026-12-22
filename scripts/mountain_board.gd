@@ -1482,6 +1482,41 @@ func _draw() -> void:
 			Vector2(cx + 6.0, cy + 4.0), Vector2(cx, cy + 8.0)
 		]), Color(p["rock"].darkened(0.22), 0.94))
 
+	# Zirvenin saginda bosluga dogru uzanan dev kar cikmasi (cornice).
+	# Ustte parlak kar dudagi, altta mavi-gri buz duvari ve derin kopus golgesi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.515, h * 0.075), Vector2(w * 0.565, h * 0.105),
+		Vector2(w * 0.625, h * 0.145), Vector2(w * 0.685, h * 0.205),
+		Vector2(w * 0.735, h * 0.275), Vector2(w * 0.695, h * 0.285),
+		Vector2(w * 0.635, h * 0.235), Vector2(w * 0.575, h * 0.185),
+		Vector2(w * 0.535, h * 0.145)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.94))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.575, h * 0.185), Vector2(w * 0.635, h * 0.235),
+		Vector2(w * 0.695, h * 0.285), Vector2(w * 0.735, h * 0.275),
+		Vector2(w * 0.715, h * 0.355), Vector2(w * 0.675, h * 0.395),
+		Vector2(w * 0.635, h * 0.325), Vector2(w * 0.595, h * 0.265)
+	]), Color("#79a9ba", 0.82) if mountain_style >= 2 else Color("#718895", 0.78))
+	# Kar cikmasinin altinda kesintisiz koyu bosluk, cikintiyi havada gosterir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.635, h * 0.325), Vector2(w * 0.675, h * 0.395),
+		Vector2(w * 0.715, h * 0.355), Vector2(w * 0.745, h * 0.425),
+		Vector2(w * 0.705, h * 0.455), Vector2(w * 0.665, h * 0.425)
+	]), Color("#050b12", 0.90))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.525, h * 0.095), Vector2(w * 0.585, h * 0.145),
+		Vector2(w * 0.645, h * 0.205), Vector2(w * 0.715, h * 0.265)
+	]), Color("#ffffff", 0.88), 3.4, true)
+	# Asagi uzanan buz disleri, kar cikmasinin kirilmis kenarini belirginlestirir.
+	for tooth in range(4):
+		var tx: float = w * (0.655 + float(tooth) * 0.018)
+		var ty: float = h * (0.345 + float(tooth % 2) * 0.018)
+		var td: float = h * (0.035 + float((tooth * 2) % 3) * 0.012)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx - 4.0, ty - 3.0), Vector2(tx + 5.0, ty),
+			Vector2(tx + 1.0, ty + td), Vector2(tx - 3.0, ty + td * 0.65)
+		]), Color("#a9d8e8", 0.88) if mountain_style >= 2 else Color("#c4d5dc", 0.84))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
