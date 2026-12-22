@@ -545,6 +545,44 @@ func _draw() -> void:
 		]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.62))
 		draw_line(Vector2(sx - sw * 0.28, sy - sh * 0.68), Vector2(sx + sw * 0.55, sy - sh * 0.52), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.62), 1.8, true)
 
+	# Zirve bati yamacinda asili kar cikintisi (cornice): ustte genis
+	# kar kapagi, altinda koyu bosluk ve kopmaya hazir disli buz dudagi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.335, h * 0.245), Vector2(w * 0.375, h * 0.175),
+		Vector2(w * 0.425, h * 0.105), Vector2(w * 0.475, h * 0.075),
+		Vector2(w * 0.515, h * 0.115), Vector2(w * 0.485, h * 0.175),
+		Vector2(w * 0.435, h * 0.205), Vector2(w * 0.385, h * 0.285)
+	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.66))
+	# Kar cikintisinin alt yuzeyi, zirveye dogru uzanan derin bir golge verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.355, h * 0.235), Vector2(w * 0.405, h * 0.205),
+		Vector2(w * 0.455, h * 0.155), Vector2(w * 0.505, h * 0.145),
+		Vector2(w * 0.485, h * 0.205), Vector2(w * 0.435, h * 0.245),
+		Vector2(w * 0.385, h * 0.305)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.68))
+	# Disli buz dudagi ve kar yuzeyindeki kirilma izleri.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.345, h * 0.235), Vector2(w * 0.385, h * 0.205),
+		Vector2(w * 0.425, h * 0.145), Vector2(w * 0.475, h * 0.105),
+		Vector2(w * 0.515, h * 0.125)
+	]), Color(glacier_tone.lightened(0.22).r, glacier_tone.lightened(0.22).g, glacier_tone.lightened(0.22).b, 0.88), 3.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.215), Vector2(w * 0.395, h * 0.265),
+		Vector2(w * 0.375, h * 0.295)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.86), 2.8, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.465, h * 0.175), Vector2(w * 0.455, h * 0.225),
+		Vector2(w * 0.435, h * 0.255)
+	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.78), 2.4, true)
+	# Asili kapagin altindan sarkan kisa buz disleri.
+	for tooth in range(4):
+		var tx: float = w * (0.385 + float(tooth) * 0.031)
+		var ty: float = h * (0.255 + float(tooth % 2) * 0.018)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(tx - w * 0.010, ty), Vector2(tx, ty + h * 0.045),
+			Vector2(tx + w * 0.012, ty - h * 0.006)
+		]), glacier_shadow.lightened(0.18))
+
 	# Sol ana duvarda devasa basamakli kaya burnu: tabandan yukselen
 	# genis kitle ve altindaki karanlik kesik, dagin olcegini buyutur.
 	draw_colored_polygon(PackedVector2Array([
