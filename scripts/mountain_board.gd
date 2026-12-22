@@ -1323,6 +1323,48 @@ func _draw() -> void:
 			Vector2(fx + 8.0, fy + 2.0), Vector2(fx + 1.0, fy + 8.0)
 		]), Color(p["rock"].darkened(0.18), 0.92))
 
+	# Zirvenin altinda dev dik kaya bacasi: iki buyuk duvar arasinda
+	# asagi dogru daralan bir yarik ve one cikan omuz olusturur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.205), Vector2(w * 0.465, h * 0.155),
+		Vector2(w * 0.515, h * 0.235), Vector2(w * 0.495, h * 0.405),
+		Vector2(w * 0.445, h * 0.575), Vector2(w * 0.385, h * 0.735),
+		Vector2(w * 0.325, h * 0.785), Vector2(w * 0.365, h * 0.625),
+		Vector2(w * 0.405, h * 0.445)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
+	# Bacanin sag yuzu isigi keser; sol kenar koyu bir dik yariga doner.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.465, h * 0.155), Vector2(w * 0.515, h * 0.235),
+		Vector2(w * 0.495, h * 0.405), Vector2(w * 0.445, h * 0.575),
+		Vector2(w * 0.425, h * 0.705), Vector2(w * 0.405, h * 0.565),
+		Vector2(w * 0.445, h * 0.395)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
+	# Buyuk kaya raflari bacayi keser; dar yatay cizgiler yerine kalin
+	# ve kirik kaya cikintilari olarak cizilir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.345, h * 0.485), Vector2(w * 0.405, h * 0.455),
+		Vector2(w * 0.475, h * 0.485), Vector2(w * 0.455, h * 0.535),
+		Vector2(w * 0.385, h * 0.555), Vector2(w * 0.325, h * 0.535)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.305, h * 0.705), Vector2(w * 0.375, h * 0.665),
+		Vector2(w * 0.435, h * 0.695), Vector2(w * 0.405, h * 0.755),
+		Vector2(w * 0.345, h * 0.785), Vector2(w * 0.285, h * 0.765)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.405, h * 0.225), Vector2(w * 0.425, h * 0.355),
+		Vector2(w * 0.395, h * 0.495), Vector2(w * 0.345, h * 0.655),
+		Vector2(w * 0.305, h * 0.735)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.46), 3.2, true)
+	# Bacanin altinda dagilan molozlar, duvarin buyuklugunu olceklendirir.
+	for debris in range(5):
+		var dx: float = w * (0.305 + float(debris) * 0.034)
+		var dy: float = h * (0.805 + float(debris % 2) * 0.025)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(dx - 6.0, dy + 2.0), Vector2(dx - 1.0, dy - 7.0),
+			Vector2(dx + 7.0, dy - 2.0), Vector2(dx + 5.0, dy + 6.0)
+		]), Color(p["rock"].darkened(0.22), 0.88))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
