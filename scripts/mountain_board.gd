@@ -1448,6 +1448,40 @@ func _draw() -> void:
 		Vector2(w * 0.385, h * 0.195)
 	]), Color(p["snow"].lightened(0.18), 0.90), 3.2, true)
 
+	# Sag orta yamacta disari tasan dev kaya balkonu ve altinda gercek bir bosluk.
+	# Ust dudak aydinlik, alt yuzey neredeyse siyah tutulur; boylece ince serit
+	# yerine dagdan kopmus agir bir kaya cikintisi okunur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.665, h * 0.555), Vector2(w * 0.735, h * 0.525),
+		Vector2(w * 0.815, h * 0.555), Vector2(w * 0.905, h * 0.625),
+		Vector2(w * 0.955, h * 0.685), Vector2(w * 0.885, h * 0.705),
+		Vector2(w * 0.805, h * 0.665), Vector2(w * 0.735, h * 0.625)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.62))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.735, h * 0.625), Vector2(w * 0.805, h * 0.665),
+		Vector2(w * 0.885, h * 0.705), Vector2(w * 0.955, h * 0.685),
+		Vector2(w * 0.925, h * 0.775), Vector2(w * 0.855, h * 0.805),
+		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.715, h * 0.705)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.86))
+	# Balkonun altinda keskin karanlik bosluk: ucurum derinligi hissi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.855, h * 0.805),
+		Vector2(w * 0.925, h * 0.775), Vector2(w * 0.895, h * 0.885),
+		Vector2(w * 0.835, h * 0.925), Vector2(w * 0.805, h * 0.855)
+	]), Color("#050b12", 0.92))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.675, h * 0.565), Vector2(w * 0.745, h * 0.545),
+		Vector2(w * 0.825, h * 0.575), Vector2(w * 0.915, h * 0.645)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.68), 4.2, true)
+	# Kopuk balkon kenarindan sarkan ufak taslar, buyuklugu vurgular.
+	for chip in range(4):
+		var cx: float = w * (0.835 + float(chip) * 0.025)
+		var cy: float = h * (0.785 + float(chip % 2) * 0.025)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(cx - 4.0, cy - 2.0), Vector2(cx + 4.0, cy - 5.0),
+			Vector2(cx + 6.0, cy + 4.0), Vector2(cx, cy + 8.0)
+		]), Color(p["rock"].darkened(0.22), 0.94))
+
 	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
 	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
 	var rope_points := PackedVector2Array()
