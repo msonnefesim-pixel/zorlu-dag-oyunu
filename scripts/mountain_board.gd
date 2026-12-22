@@ -346,6 +346,28 @@ func _draw() -> void:
 		Vector2(w * 0.94, h * 0.58), Vector2(w * 0.87, h * 0.79)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.56), 3.0, true)
 
+	# Zirve tacı: ilk dağda bile zirvenin yüksek ve keskin okunması için
+	# kaya tepesine oturan geniş kar/buz çıkıntıları.
+	if mountain_style < 2:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.405, h * 0.19), Vector2(w * 0.455, h * 0.105),
+			Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
+			Vector2(w * 0.545, h * 0.095), Vector2(w * 0.575, h * 0.16),
+			Vector2(w * 0.535, h * 0.135), Vector2(w * 0.505, h * 0.105),
+			Vector2(w * 0.475, h * 0.145), Vector2(w * 0.445, h * 0.17)
+		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.66))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.445, h * 0.14), Vector2(w * 0.485, h * 0.055),
+			Vector2(w * 0.505, h * 0.09), Vector2(w * 0.485, h * 0.16),
+			Vector2(w * 0.455, h * 0.20)
+		]), Color("#f0e5d8", 0.52))
+	# Kar tacının altındaki koyu yarık, zirve çıkıntısına belirgin hacim verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.485, h * 0.17), Vector2(w * 0.515, h * 0.12),
+		Vector2(w * 0.548, h * 0.19), Vector2(w * 0.535, h * 0.235),
+		Vector2(w * 0.505, h * 0.205)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.40))
+
 	# Zirvede kar sirtlari; yalniz soguk daglarda.
 	if mountain_style >= 2:
 		draw_colored_polygon(PackedVector2Array([
