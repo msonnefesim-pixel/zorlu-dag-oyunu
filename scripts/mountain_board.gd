@@ -161,6 +161,32 @@ func _draw() -> void:
 	])
 	draw_colored_polygon(mountain, p["rock"])
 
+	# Devasa orta yamaç yarığı: zirveden aşağı inen geniş, derin bir
+	# buzul/kaya vadisi. Dağın yüzeyini yatay desenlerden ayırıp dikey
+	# bir uçurum duvarı gibi okutmak için geniş kütleler kullanılır.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.475, h * 0.105), Vector2(w * 0.515, h * 0.075),
+		Vector2(w * 0.555, h * 0.17), Vector2(w * 0.585, h * 0.32),
+		Vector2(w * 0.555, h * 0.49), Vector2(w * 0.505, h * 0.66),
+		Vector2(w * 0.455, h * 0.82), Vector2(w * 0.405, h * 0.96),
+		Vector2(w * 0.365, h), Vector2(w * 0.425, h * 0.78),
+		Vector2(w * 0.465, h * 0.59), Vector2(w * 0.49, h * 0.39),
+		Vector2(w * 0.49, h * 0.23)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.46))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.515, h * 0.12), Vector2(w * 0.548, h * 0.205),
+		Vector2(w * 0.565, h * 0.34), Vector2(w * 0.535, h * 0.48),
+		Vector2(w * 0.495, h * 0.62), Vector2(w * 0.455, h * 0.76),
+		Vector2(w * 0.425, h * 0.87), Vector2(w * 0.465, h * 0.65),
+		Vector2(w * 0.505, h * 0.48), Vector2(w * 0.53, h * 0.31)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.34))
+	# Yarığın kenarındaki keskin sırt, derinlik ve büyük ölçek hissi verir.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.475, h * 0.16), Vector2(w * 0.465, h * 0.34),
+		Vector2(w * 0.435, h * 0.54), Vector2(w * 0.385, h * 0.75),
+		Vector2(w * 0.335, h * 0.91)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.52), 3.2, true)
+
 	# Isiga bakan sol kaya omzu ve genis ana yuzey.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.075, h), Vector2(w * 0.15, h * 0.70),
