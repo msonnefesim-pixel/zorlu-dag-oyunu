@@ -57,6 +57,8 @@ func _draw() -> void:
 	var h: float = size.y
 	if w < 8.0 or h < 8.0:
 		return
+	# Kaya cizimini butonun merkezine dogru %14 kucult: dokunma alani
+	# ayni kalir, fakat arka plandaki dag duvari daha genis gorunur.	draw_set_transform(Vector2(w * 0.07, h * 0.07), 0.0, Vector2(0.86, 0.86))
 	var seed_offset: float = float(tile_seed % 5) * 0.025
 	var dark := terrain_color.darkened(0.58)
 	var lit := terrain_color.lightened(0.30)
@@ -159,3 +161,4 @@ func _draw() -> void:
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.43, 0.08, TAU - 0.08, 24, Color("#f2b0b4", 0.92), 1.8, true)
 	if climb_target:
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#f1a1a8", 0.92), 2.0, true)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
