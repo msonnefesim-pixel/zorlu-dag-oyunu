@@ -1158,6 +1158,49 @@ func _draw() -> void:
 		Vector2(w * 0.345, h * 0.795), Vector2(w * 0.295, h * 0.925)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48), 5.0, true)
 
+
+	# Sol orta yamactan tabana inen genis buzul dili.
+	# Katmanli buz yuzeyi ve derin yarik, kaya duvarina dogal bir buzul
+	# koridoru ekler; mevcut tutamaklar cocuk dugumler olarak ustte kalir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.155, h * 0.405), Vector2(w * 0.235, h * 0.445),
+		Vector2(w * 0.315, h * 0.535), Vector2(w * 0.345, h * 0.675),
+		Vector2(w * 0.305, h * 0.825), Vector2(w * 0.265, h * 0.955),
+		Vector2(w * 0.195, h * 0.925), Vector2(w * 0.225, h * 0.785),
+		Vector2(w * 0.205, h * 0.655), Vector2(w * 0.145, h * 0.525)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.22))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.235, h * 0.455), Vector2(w * 0.315, h * 0.535),
+		Vector2(w * 0.345, h * 0.675), Vector2(w * 0.305, h * 0.825),
+		Vector2(w * 0.265, h * 0.955), Vector2(w * 0.245, h * 0.815),
+		Vector2(w * 0.275, h * 0.675), Vector2(w * 0.245, h * 0.565)
+	]), Color("#78a9bd", 0.30) if mountain_style < 2 else Color("#9ce8fa", 0.34))
+	# Buzulun koyu ana catlagi ve iki yan kolu.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.215, h * 0.485), Vector2(w * 0.265, h * 0.595),
+		Vector2(w * 0.255, h * 0.725), Vector2(w * 0.285, h * 0.835),
+		Vector2(w * 0.245, h * 0.925)
+	]), Color("#102b3c", 0.78), 4.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.285, h * 0.605), Vector2(w * 0.315, h * 0.685),
+		Vector2(w * 0.295, h * 0.765)
+	]), Color("#d9f5ff", 0.48), 2.0, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.195, h * 0.665), Vector2(w * 0.225, h * 0.735),
+		Vector2(w * 0.205, h * 0.815)
+	]), Color("#d9f5ff", 0.38), 1.8, true)
+	# Kirilmis buz bloklari, buzul dilinin altinda daginik sekilde birikir.
+	for ice_block in range(4):
+		var bx: float = w * (0.205 + float(ice_block) * 0.038)
+		var by: float = h * (0.925 + float(ice_block % 2) * 0.018)
+		var bw: float = w * (0.018 + float(ice_block % 2) * 0.006)
+		var bh: float = h * (0.018 + float((ice_block + 1) % 3) * 0.008)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bx - bw, by), Vector2(bx - bw * 0.25, by - bh),
+			Vector2(bx + bw, by - bh * 0.30), Vector2(bx + bw * 0.65, by + bh),
+			Vector2(bx - bw * 0.55, by + bh * 0.72)
+		]), Color("#8fc5d8", 0.58) if mountain_style < 2 else Color("#c8f5ff", 0.68))
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
