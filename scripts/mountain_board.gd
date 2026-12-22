@@ -1251,6 +1251,25 @@ func _draw() -> void:
 		Vector2(w * 0.695, h * 0.475)
 	]), Color("#d8f3ff", 0.42), 1.8, true)
 
+	# Ana duvarda eski bir tırmanış hattı: kaya yüzeyine sabitlenmiş
+	# çelik ankrajlar ve gergin emniyet halatı, dağın ölçeğini vurgular.
+	var rope_points := PackedVector2Array()
+	for anchor in range(7):
+		var t: float = float(anchor) / 6.0
+		var ax: float = w * lerpf(0.79, 0.61, t) + sin(t * PI * 2.0) * w * 0.012
+		var ay: float = h * lerpf(0.18, 0.88, t)
+		rope_points.append(Vector2(ax, ay))
+		var anchor_dir := Vector2(-0.72, 0.69).normalized()
+		draw_line(Vector2(ax, ay) - anchor_dir * 8.0, Vector2(ax, ay) + anchor_dir * 8.0, Color("#111a20", 0.96), 4.0, true)
+		draw_circle(Vector2(ax, ay), 4.2, Color("#0b1118", 0.98))
+		draw_circle(Vector2(ax - 1.0, ay - 1.0), 1.5, Color("#c5d0d6", 0.88))
+	# Halatın koyu gölgesi ve metalik ışığı ayrı çizilerek kablo hissi verilir.
+	draw_polyline(rope_points, Color("#070d12", 0.96), 5.2, true)
+	draw_polyline(rope_points, Color("#9aa8ae", 0.88), 1.7, true)
+	for bolt in range(7):
+		var bp: Vector2 = rope_points[bolt]
+		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
