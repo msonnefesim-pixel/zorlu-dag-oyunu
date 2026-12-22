@@ -278,6 +278,38 @@ func _draw() -> void:
 		Vector2(w * 0.68, h * 0.49)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 2.1, true)
 
+	# Ana zirveden sol alt govdeye inen dev capraz kaya omurgasi.
+	# Genis, kirik yuzey dagin tek parca bir duvar gibi degil, katmanli
+	# ve agir bir dag kutlesi gibi okunmasini saglar.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.445, h * 0.16), Vector2(w * 0.505, h * 0.115),
+		Vector2(w * 0.475, h * 0.34), Vector2(w * 0.425, h * 0.52),
+		Vector2(w * 0.355, h * 0.73), Vector2(w * 0.285, h * 0.91),
+		Vector2(w * 0.235, h * 0.96), Vector2(w * 0.285, h * 0.77),
+		Vector2(w * 0.345, h * 0.56), Vector2(w * 0.39, h * 0.34)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.22))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.475, h * 0.30), Vector2(w * 0.515, h * 0.22),
+		Vector2(w * 0.49, h * 0.47), Vector2(w * 0.435, h * 0.69),
+		Vector2(w * 0.355, h * 0.91), Vector2(w * 0.315, h * 0.94),
+		Vector2(w * 0.385, h * 0.70), Vector2(w * 0.435, h * 0.48)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.26))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.455, h * 0.22), Vector2(w * 0.415, h * 0.43),
+		Vector2(w * 0.355, h * 0.64), Vector2(w * 0.285, h * 0.86)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.38), 3.0, true)
+	# Omurganin yaninda kopmus iki kaya cikintisi, olcegi guclendirir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.205, h * 0.64), Vector2(w * 0.275, h * 0.58),
+		Vector2(w * 0.325, h * 0.63), Vector2(w * 0.285, h * 0.71),
+		Vector2(w * 0.225, h * 0.75), Vector2(w * 0.18, h * 0.72)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.32))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.605, h * 0.50), Vector2(w * 0.675, h * 0.54),
+		Vector2(w * 0.725, h * 0.64), Vector2(w * 0.685, h * 0.70),
+		Vector2(w * 0.625, h * 0.63)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.18))
+
 	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
