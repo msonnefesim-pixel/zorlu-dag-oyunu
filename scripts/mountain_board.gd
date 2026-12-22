@@ -970,6 +970,49 @@ func _draw() -> void:
 		]), p["shadow"].lightened(0.12))
 		draw_line(Vector2(mx - mw * 0.28, my - mh * 0.68), Vector2(mx + mw * 0.58, my - mh * 0.42), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 1.7, true)
 
+
+	# Orta sag duvarda devasa kopuk kaya cikintisi: genis ust raf,
+	# karanlik alt dudak ve asagi sarkan kirik kaya disleri.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.575, h * 0.535), Vector2(w * 0.665, h * 0.505),
+		Vector2(w * 0.755, h * 0.545), Vector2(w * 0.825, h * 0.625),
+		Vector2(w * 0.785, h * 0.675), Vector2(w * 0.705, h * 0.635),
+		Vector2(w * 0.635, h * 0.605)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.595, h * 0.605), Vector2(w * 0.665, h * 0.625),
+		Vector2(w * 0.735, h * 0.675), Vector2(w * 0.805, h * 0.655),
+		Vector2(w * 0.775, h * 0.725), Vector2(w * 0.705, h * 0.715),
+		Vector2(w * 0.635, h * 0.675)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82))
+	# Rafin on yuzundeki keskin kirik ve catlaklar.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.585, h * 0.545), Vector2(w * 0.665, h * 0.515),
+		Vector2(w * 0.755, h * 0.555), Vector2(w * 0.815, h * 0.625)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.58), 3.6, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.685, h * 0.625), Vector2(w * 0.665, h * 0.695),
+		Vector2(w * 0.635, h * 0.765)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.92), 3.8, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.755, h * 0.655), Vector2(w * 0.735, h * 0.715),
+		Vector2(w * 0.715, h * 0.785)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82), 3.0, true)
+	# Kopma noktasindan asagi dusen buyuk bloklar.
+	for hanging_block in range(4):
+		var hx: float = w * (0.645 + float(hanging_block) * 0.052)
+		var hy: float = h * (0.715 + float(hanging_block % 2) * 0.035)
+		var hw: float = w * (0.018 + float(hanging_block % 3) * 0.006)
+		var hh: float = h * (0.022 + float((hanging_block + 1) % 3) * 0.009)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(hx - hw, hy - hh * 0.25),
+			Vector2(hx - hw * 0.30, hy - hh),
+			Vector2(hx + hw * 0.85, hy - hh * 0.55),
+			Vector2(hx + hw, hy + hh * 0.55),
+			Vector2(hx - hw * 0.42, hy + hh * 0.72)
+		]), p["shadow"].lightened(0.10))
+		draw_line(Vector2(hx - hw * 0.28, hy - hh * 0.62), Vector2(hx + hw * 0.62, hy - hh * 0.38), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.32), 1.6, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
