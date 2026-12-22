@@ -148,9 +148,19 @@ func _draw() -> void:
 		Vector2(w, h * 0.77), Vector2(w, h), Vector2(0, h)
 	])
 	draw_colored_polygon(near, palette["near"])
+	# On plandaki paralel yatay seritleri kaldir; dag etegini kirik,
+	# capraz kaya sirtlariyla kurarak katmanli ama duz cizgili olmayan
+	# bir alp yamaci gorunumu ver.
 	for i in range(5):
-		var y := h * (0.73 + float(i) * 0.045)
-		draw_line(Vector2(0, y), Vector2(w, y - h * 0.035), palette["ridge"], 17.0)
+		var x0: float = w * (float(i) * 0.19 - 0.04)
+		var y0: float = h * (0.79 + float(i % 2) * 0.035)
+		var ridge_points := PackedVector2Array([
+			Vector2(x0, y0 + h * 0.075),
+			Vector2(x0 + w * 0.075, y0 + h * 0.025),
+			Vector2(x0 + w * 0.145, y0 - h * 0.018),
+			Vector2(x0 + w * 0.205, y0 + h * 0.012)
+		])
+		draw_polyline(ridge_points, palette["ridge"], 5.5, true)
 	for i in range(10):
 		var x := w * (0.035 + float(i) * 0.105)
 		var base := h * (0.88 + float(i % 3) * 0.025)
