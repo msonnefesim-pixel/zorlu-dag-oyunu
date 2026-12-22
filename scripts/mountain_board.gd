@@ -1042,6 +1042,34 @@ func _draw() -> void:
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.94), 3.4, true)
 
 
+
+	# Merkez govdede one cikan dev kaya payandasi: ana yuzeyden ayrilan
+	# genis ucgen omuz, koyu alt kesit ve kisa kar kirigi ile hacim verir.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.315, h * 0.365), Vector2(w * 0.405, h * 0.295),
+		Vector2(w * 0.505, h * 0.345), Vector2(w * 0.565, h * 0.475),
+		Vector2(w * 0.525, h * 0.625), Vector2(w * 0.435, h * 0.715),
+		Vector2(w * 0.345, h * 0.665), Vector2(w * 0.285, h * 0.535)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.38))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.345, h * 0.665), Vector2(w * 0.435, h * 0.715),
+		Vector2(w * 0.525, h * 0.625), Vector2(w * 0.495, h * 0.755),
+		Vector2(w * 0.405, h * 0.835), Vector2(w * 0.325, h * 0.785)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.64))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.315, h * 0.365), Vector2(w * 0.405, h * 0.295),
+		Vector2(w * 0.505, h * 0.345), Vector2(w * 0.455, h * 0.385),
+		Vector2(w * 0.385, h * 0.405)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.32))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.315, h * 0.365), Vector2(w * 0.405, h * 0.295),
+		Vector2(w * 0.505, h * 0.345), Vector2(w * 0.565, h * 0.475)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.62), 3.4, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.385, h * 0.425), Vector2(w * 0.365, h * 0.535),
+		Vector2(w * 0.405, h * 0.625), Vector2(w * 0.435, h * 0.715)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.78), 3.2, true)
+
 	# Sag ust yamacta asili dev serak: buz cikintisi, kar sirtini asarak
 	# bosluga tasar ve altinda keskin mavi-gri kirik buz duvarini gosterir.
 	draw_colored_polygon(PackedVector2Array([
