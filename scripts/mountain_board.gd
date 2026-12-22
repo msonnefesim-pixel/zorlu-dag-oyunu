@@ -196,6 +196,33 @@ func _draw() -> void:
 		Vector2(w * 0.65, h * 0.65), Vector2(w * 0.61, h * 0.49)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.16))
 
+	# Buyuk kaya kitleleri: dag govdesine derinlik ve heybet veren genis,
+	# capraz duzlemler. Bunlar ince yatay cizgiler degil, kaya yuzeyinin kendisi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.79), Vector2(w * 0.205, h * 0.61),
+		Vector2(w * 0.335, h * 0.55), Vector2(w * 0.295, h * 0.78),
+		Vector2(w * 0.205, h * 0.94), Vector2(w * 0.12, h * 0.91)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.47, h * 0.30), Vector2(w * 0.535, h * 0.22),
+		Vector2(w * 0.595, h * 0.38), Vector2(w * 0.57, h * 0.57),
+		Vector2(w * 0.495, h * 0.68), Vector2(w * 0.455, h * 0.53)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.30))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.675, h * 0.56), Vector2(w * 0.755, h * 0.62),
+		Vector2(w * 0.875, h * 0.86), Vector2(w * 0.83, h * 0.96),
+		Vector2(w * 0.72, h * 0.82), Vector2(w * 0.655, h * 0.69)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.42))
+	# Kirik kaya kenarlarinda isik yakalayan kisa capraz hatlar.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.16, h * 0.73), Vector2(w * 0.245, h * 0.65),
+		Vector2(w * 0.315, h * 0.62)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.40), 2.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.62, h * 0.48), Vector2(w * 0.69, h * 0.58),
+		Vector2(w * 0.735, h * 0.70)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.0, true)
+
 	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
