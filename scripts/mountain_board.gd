@@ -505,6 +505,37 @@ func _draw() -> void:
 		Vector2(w * 0.565, h * 0.19), Vector2(w * 0.605, h * 0.285),
 		Vector2(w * 0.655, h * 0.385)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.48), 2.4, true)
+	# Sol ana duvarda devasa basamakli kaya burnu: tabandan yukselen
+	# genis kitle ve altindaki karanlik kesik, dagin olcegini buyutur.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.055, h * 0.91), Vector2(w * 0.115, h * 0.70),
+		Vector2(w * 0.19, h * 0.59), Vector2(w * 0.275, h * 0.55),
+		Vector2(w * 0.245, h * 0.68), Vector2(w * 0.185, h * 0.79),
+		Vector2(w * 0.145, h * 0.96), Vector2(w * 0.055, h * 0.91)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.115, h * 0.70), Vector2(w * 0.19, h * 0.59),
+		Vector2(w * 0.275, h * 0.55), Vector2(w * 0.245, h * 0.68),
+		Vector2(w * 0.185, h * 0.79), Vector2(w * 0.145, h * 0.83)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.26))
+	# Kaya burnunun altindan tabana dogru acilan yarik.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.235, h * 0.70), Vector2(w * 0.275, h * 0.64),
+		Vector2(w * 0.255, h * 0.82), Vector2(w * 0.205, h * 0.98),
+		Vector2(w * 0.185, h), Vector2(w * 0.215, h * 0.84)
+	]), Color("#070d14", 0.52))
+	# Tabanda dag eteğine yığılan iri moloz ve kopmuş kaya blokları.
+	for boulder in range(6):
+		var bx: float = w * (0.12 + float(boulder) * 0.145)
+		var by: float = h * (0.955 + float(boulder % 2) * 0.018)
+		var bw: float = w * (0.035 + float(boulder % 3) * 0.009)
+		var bh: float = h * (0.025 + float(boulder % 2) * 0.012)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(bx - bw, by), Vector2(bx - bw * 0.48, by - bh),
+			Vector2(bx + bw * 0.55, by - bh * 0.82),
+			Vector2(bx + bw, by + bh * 0.22), Vector2(bx - bw * 0.35, by + bh * 0.38)
+		]), p["shadow"].lightened(0.08))
+		draw_line(Vector2(bx - bw * 0.42, by - bh * 0.72), Vector2(bx + bw * 0.45, by - bh * 0.58), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.8, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
