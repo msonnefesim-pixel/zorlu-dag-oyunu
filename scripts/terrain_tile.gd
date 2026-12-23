@@ -158,6 +158,12 @@ func _draw() -> void:
 		else:
 			draw_circle(point + Vector2(-half_width * 0.35, -h * 0.025), 1.2, Color("#8b9869", 0.38))
 
+	# Tutamak kenarlarinda kucuk mineral yansimalari: her kaya tohumuna gore dagilir.
+	for glint in range(3):
+		var glint_x: float = w * (0.36 + float((tile_seed * 5 + glint * 11) % 25) / 100.0)
+		var glint_y: float = h * (0.39 + float((tile_seed * 2 + glint * 7) % 18) / 100.0)
+		draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.035, glint_y - h * 0.025), Color("#f1d8bd", 0.28), 0.8, true)
+
 	# Yuksek bolgelerde tutamaklarin altina dusen soguk golge derinlik hissini artirir.
 	if mountain_style >= 2:
 		var ice_shadow := PackedVector2Array([
@@ -205,6 +211,13 @@ func _draw() -> void:
 		draw_circle(Vector2(w * 0.30, h * 0.68), 2.0, Color("#f0c8a8", 0.92))
 		draw_circle(Vector2(w * 0.38, h * 0.72), 1.6, Color("#f0c8a8", 0.82))
 
+	# Gecilmis rotada botun kayaya surtunme izleri; rota hissini guclendirir.
+	if climbed_path:
+		for scuff in range(3):
+			var scuff_x: float = w * (0.43 + float(scuff) * 0.045)
+			var scuff_y: float = h * (0.57 + float(scuff % 2) * 0.025)
+			draw_line(Vector2(scuff_x, scuff_y), Vector2(scuff_x + w * 0.025, scuff_y + h * 0.012), Color("#f4d8c0", 0.38), 1.0, true)
+
 	# Kamp ve zirve, normal tutamaklardan farkli bir rozetle okunur.
 	if camp_reached:
 		var camp_center := Vector2(w * 0.50, h * 0.48)
@@ -220,6 +233,14 @@ func _draw() -> void:
 		draw_line(summit_center + Vector2(0.0, h * 0.13), summit_center + Vector2(0.0, -h * 0.15), Color("#fff1d1", 1.0), 2.4, true)
 		draw_line(summit_center + Vector2(0.0, -h * 0.14), summit_center + Vector2(w * 0.14, -h * 0.07), Color("#fff1d1", 1.0), 2.4, true)
 		draw_line(summit_center + Vector2(w * 0.14, -h * 0.07), summit_center + Vector2(0.0, 0.0), Color("#fff1d1", 1.0), 2.4, true)
+
+	# Tehlikeli kayanin cevresindeki ince catlaklar patlamanin kaya yuzeyine etkisini gosterir.
+	if text == "✹":
+		for fracture in range(6):
+			var fracture_angle: float = TAU * float(fracture) / 6.0 + float(tile_seed % 5) * 0.11
+			var fracture_start := Vector2(w * 0.50, h * 0.47) + Vector2(cos(fracture_angle), sin(fracture_angle)) * minf(w, h) * 0.29
+			var fracture_end := fracture_start + Vector2(cos(fracture_angle + 0.18), sin(fracture_angle + 0.18)) * minf(w, h) * 0.09
+			draw_line(fracture_start, fracture_end, Color("#ffb18b", 0.68), 1.2, true)
 
 	# Patlamis mayin, isaret bayragindan ayri bir tehlike amblemiyle belirginlesir.
 	if text == "✹":
