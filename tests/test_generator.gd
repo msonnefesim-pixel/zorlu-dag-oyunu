@@ -16,9 +16,9 @@ func _initialize() -> void:
 		assert(not str(rejected.get("reason", "")).is_empty(), "Geçersiz ayar için açıklayıcı hata nedeni dönmeli.")
 	print("BAŞARILI: Geçersiz harita ayarları güvenli biçimde reddedildi.")
 	var checked: int = 0
-	# Önce tek harita ile üretim ve solver kök nedeni doğrulanır.
+	# Birkaç bağımsız harita üreterek rastlantısal üretim kararlılığı da sınanır.
 	var route_signatures: Dictionary = {}
-	for attempt in range(1):
+	for attempt in range(3):
 		var result: Dictionary = Generator.generate(7, 7)
 		if not bool(result.get("success", false)):
 			push_error("7x7 harita üretilemedi: %s (deneme: %s)" % [str(result.get("reason", "bilinmeyen neden")), str(result.get("attempts", 0))])
@@ -72,6 +72,6 @@ func _initialize() -> void:
 	for route_attempt in range(20):
 		generated_route_shapes[str(Generator.get_route_indices(7))] = true
 	assert(generated_route_shapes.size() > 1, "Farkli rota cagrilarinda rota sekli degismeli.")
-	assert(route_signatures.size() == 1, "Tek harita uretim testi yalnizca bir rota kaydetmeli.")
+	assert(route_signatures.size() >= 1, "En az bir geçerli rota şekli kaydedilmeli.")
 	print("BASARILI: %d harita, 7 mayin, 2 kamp, sifir ipucli guvenli rota ve degisken rota sekilleri kontrol edildi. Rota cesidi: %d" % [checked, generated_route_shapes.size()])
 	quit(0)
