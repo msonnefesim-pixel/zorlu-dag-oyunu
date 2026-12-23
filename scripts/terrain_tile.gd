@@ -218,6 +218,12 @@ func _draw() -> void:
 		draw_line(flag_center + Vector2(-w * 0.09, h * 0.14), flag_center + Vector2(-w * 0.09, -h * 0.15), Color("#fff0dc", 1.0), 2.2, true)
 		draw_colored_polygon(PackedVector2Array([flag_center + Vector2(-w * 0.08, -h * 0.14), flag_center + Vector2(w * 0.13, -h * 0.08), flag_center + Vector2(-w * 0.08, -h * 0.01)]), Color("#ff7777", 1.0))
 
+	# Uzerinde durulan kaya, diger ipuclarindan bagimsiz sicak bir pariltiyla vurgulanir.
+	if current_position:
+		var footing_center := Vector2(w * 0.50, h * 0.48)
+		draw_circle(footing_center, minf(w, h) * 0.43, Color("#f0a45f", 0.10))
+		draw_arc(footing_center, minf(w, h) * 0.45, -PI * 0.88, PI * 0.88, 32, Color("#ffd18a", 0.76), 1.5, true)
+
 	# Oyuncunun mevcut konumu, secilebilir hedeflerden farkli olarak
 	# cift halkali kirmizi-altin bir isaretle daima ayirt edilir.
 	if current_position:
