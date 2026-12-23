@@ -86,6 +86,7 @@ func _build_menu() -> void:
 	panel.anchor_right = 0.68
 	panel.anchor_bottom = 0.90
 	panel.add_theme_constant_override("separation", 12)
+	panel.add_theme_constant_override("alignment", BoxContainer.ALIGNMENT_CENTER)
 	add_child(panel)
 
 	var brand := Label.new()
