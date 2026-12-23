@@ -302,3 +302,9 @@ func _draw() -> void:
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#8fe0bd", 0.98), 2.6, true)
 		draw_circle(Vector2(w * 0.5, h * 0.49), 2.2, Color("#c8ffe5", 0.92))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(25):
+		var angle: float = TAU * float(i) / 24.0
+		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	draw_colored_polygon(points, color)
