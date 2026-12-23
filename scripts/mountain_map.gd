@@ -404,7 +404,8 @@ func _build_screen() -> void:
 	root.add_child(subtitle)
 
 	var grid := GridContainer.new()
-	grid.columns = 4
+	var screen_width: float = get_viewport_rect().size.x
+	grid.columns = 2 if screen_width < 900.0 else 4
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 8)
@@ -416,13 +417,13 @@ func _build_screen() -> void:
 		var finished := Progression.get_mountain_completion_count(completed_levels, i)
 		var is_current := int(current_level_id / Progression.LEVELS_PER_MOUNTAIN) == i and finished < Progression.LEVELS_PER_MOUNTAIN
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(190, 190)
+		button.custom_minimum_size = Vector2(0, 150 if screen_width < 560.0 else 190)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.disabled = not unlocked
 		var mountain_state := "TIRMANIŞIN BURADA" if is_current else ("ZİRVE TAMAMLANDI" if finished == Progression.LEVELS_PER_MOUNTAIN else ("%d / 10 SEVİYE" % finished if unlocked else "KİLİTLİ"))
 		button.text = ("▲\n" if unlocked else "🔒\n") + Progression.MOUNTAIN_NAMES[i] + "\n" + mountain_state
-		button.add_theme_font_size_override("font_size", 19)
+		button.add_theme_font_size_override("font_size", 15 if screen_width < 560.0 else 19)
 		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#818b95"))
 		var card_fill := Color("#71313a") if is_current else (Color("#26323d") if unlocked else Color("#171e26"))
 		button.add_theme_stylebox_override("normal", _card_style(card_fill))
