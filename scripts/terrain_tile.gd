@@ -197,6 +197,19 @@ func _draw() -> void:
 		draw_line(summit_center + Vector2(0.0, -h * 0.14), summit_center + Vector2(w * 0.14, -h * 0.07), Color("#fff1d1", 1.0), 2.4, true)
 		draw_line(summit_center + Vector2(w * 0.14, -h * 0.07), summit_center + Vector2(0.0, 0.0), Color("#fff1d1", 1.0), 2.4, true)
 
+	# Patlamis mayin, isaret bayragindan ayri bir tehlike amblemiyle belirginlesir.
+	if text == "✹":
+		var blast_center := Vector2(w * 0.50, h * 0.47)
+		var blast_radius: float = minf(w, h) * 0.27
+		var blast_points := PackedVector2Array()
+		for spike in range(16):
+			var angle: float = TAU * float(spike) / 16.0 - PI * 0.5
+			var radius: float = blast_radius if spike % 2 == 0 else blast_radius * 0.62
+			blast_points.append(blast_center + Vector2(cos(angle), sin(angle)) * radius)
+		draw_colored_polygon(blast_points, Color("#35151c", 0.96))
+		draw_polyline(blast_points, Color("#ff9b75", 1.0), 2.4, true)
+		draw_circle(blast_center, blast_radius * 0.30, Color("#ffd1a3", 1.0))
+
 	# Isaretlenmis supheli kaya, zirve bayragindan farkli kucuk bir sancakla gosterilir.
 	if flag_marker:
 		var flag_center := Vector2(w * 0.50, h * 0.47)
