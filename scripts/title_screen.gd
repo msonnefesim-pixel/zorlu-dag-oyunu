@@ -139,8 +139,15 @@ func _build_menu() -> void:
 	normal.corner_radius_bottom_right = 8
 	normal.border_color = Color("#d15b65")
 	normal.set_border_width_all(1)
+	normal.shadow_color = Color(0.72, 0.10, 0.18, 0.42)
+	normal.shadow_size = 9
+	normal.shadow_offset = Vector2(0, 3)
+	normal.content_margin_left = 16.0
+	normal.content_margin_right = 16.0
 	var hover := normal.duplicate() as StyleBoxFlat
 	hover.bg_color = Color("#aa3946")
+	hover.shadow_color = Color(0.95, 0.18, 0.28, 0.62)
+	hover.shadow_size = 14
 	start.add_theme_stylebox_override("normal", normal)
 	start.add_theme_stylebox_override("hover", hover)
 	var pressed := normal.duplicate() as StyleBoxFlat
