@@ -1869,6 +1869,10 @@ func _draw() -> void:
 		Vector2(w * 0.628, h * 0.685), Vector2(w * 0.603, h * 0.655)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
 
+	# Dis kenarlardaki kaya cikmalari, ana duvarin onune dogru tasan
+	# raflar gibi cizilir. Altlarindaki koyu oyuklar ucurum derinligini guclendirir.
+	_draw_overhanging_cliff_shelves(w, h, p)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
 		_draw_snowfall(w, h)
@@ -1883,6 +1887,53 @@ func _draw() -> void:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9, ty + 23)
 		]), Color("#1b3028", 0.92))
+
+func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) -> void:
+	var left_lip := PackedVector2Array([
+		Vector2(w * 0.025, h * 0.505), Vector2(w * 0.105, h * 0.475),
+		Vector2(w * 0.205, h * 0.495), Vector2(w * 0.255, h * 0.535),
+		Vector2(w * 0.215, h * 0.555), Vector2(w * 0.185, h * 0.585),
+		Vector2(w * 0.145, h * 0.565), Vector2(w * 0.105, h * 0.605),
+		Vector2(w * 0.065, h * 0.575), Vector2(w * 0.025, h * 0.615)
+	])
+	draw_colored_polygon(left_lip, palette["shadow"].darkened(0.12))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.025, h * 0.505), Vector2(w * 0.105, h * 0.475),
+		Vector2(w * 0.205, h * 0.495), Vector2(w * 0.255, h * 0.535)
+	]), palette["ridge"].lightened(0.10), 3.4, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.49), Vector2(w * 0.205, h * 0.505),
+		Vector2(w * 0.185, h * 0.535), Vector2(w * 0.125, h * 0.545)
+	]), Color(palette["rock"].r, palette["rock"].g, palette["rock"].b, 0.72))
+
+	var right_lip := PackedVector2Array([
+		Vector2(w * 0.745, h * 0.615), Vector2(w * 0.805, h * 0.575),
+		Vector2(w * 0.885, h * 0.565), Vector2(w * 0.975, h * 0.595),
+		Vector2(w * 0.975, h * 0.705), Vector2(w * 0.935, h * 0.675),
+		Vector2(w * 0.895, h * 0.715), Vector2(w * 0.855, h * 0.675),
+		Vector2(w * 0.815, h * 0.705), Vector2(w * 0.775, h * 0.665)
+	])
+	draw_colored_polygon(right_lip, palette["shadow"].darkened(0.18))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.745, h * 0.615), Vector2(w * 0.805, h * 0.575),
+		Vector2(w * 0.885, h * 0.565), Vector2(w * 0.975, h * 0.595)
+	]), palette["ridge"].lightened(0.08), 3.8, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.805, h * 0.59), Vector2(w * 0.885, h * 0.58),
+		Vector2(w * 0.945, h * 0.61), Vector2(w * 0.905, h * 0.635),
+		Vector2(w * 0.845, h * 0.625)
+	]), Color(palette["rock"].r, palette["rock"].g, palette["rock"].b, 0.68))
+
+	if mountain_style >= 1:
+		var snow_color: Color = Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.82)
+		draw_polyline(PackedVector2Array([
+			Vector2(w * 0.045, h * 0.50), Vector2(w * 0.105, h * 0.478),
+			Vector2(w * 0.165, h * 0.49), Vector2(w * 0.215, h * 0.51)
+		]), snow_color, 2.4, true)
+		draw_polyline(PackedVector2Array([
+			Vector2(w * 0.765, h * 0.608), Vector2(w * 0.825, h * 0.58),
+			Vector2(w * 0.895, h * 0.575), Vector2(w * 0.955, h * 0.59)
+		]), snow_color, 2.8, true)
 
 func _draw_cliff_serpent(w: float, h: float) -> void:
 	# The serpent clings to the exposed right-hand wall, leaving the central
