@@ -182,5 +182,7 @@ func _draw() -> void:
 	if is_hovered() or has_focus():
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.43, 0.08, TAU - 0.08, 24, Color("#f2b0b4", 0.92), 1.8, true)
 	if climb_target:
-		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#f1a1a8", 0.92), 2.0, true)
+		# Guvenli ve bir adimlik sonraki hamleler yesil/mint halkayla ayrilir.
+		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#8fe0bd", 0.98), 2.6, true)
+		draw_circle(Vector2(w * 0.5, h * 0.49), 2.2, Color("#c8ffe5", 0.92))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
