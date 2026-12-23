@@ -272,6 +272,15 @@ func _draw() -> void:
 	# Oyuncunun mevcut konumu, secilebilir hedeflerden farkli olarak
 	# cift halkali kirmizi-altin bir isaretle daima ayirt edilir.
 	if current_position:
+		# Oyuncunun bastigi kaya uzerinde ezilmis kar ve bot tabani izi.
+		var boot_mark := Vector2(w * 0.50, h * 0.48)
+		draw_ellipse(boot_mark + Vector2(-w * 0.10, h * 0.10), Vector2(w * 0.075, h * 0.035), Color("#d8e5e9", 0.20))
+		draw_ellipse(boot_mark + Vector2(w * 0.10, h * 0.10), Vector2(w * 0.075, h * 0.035), Color("#d8e5e9", 0.20))
+		for snow_spark in range(4):
+			var spark_angle: float = TAU * float(snow_spark) / 4.0 + float(tile_seed % 7) * 0.08
+			var spark_pos := boot_mark + Vector2(cos(spark_angle) * w * 0.34, sin(spark_angle) * h * 0.32)
+			draw_line(spark_pos + Vector2(-1.5, 0.0), spark_pos + Vector2(1.5, 0.0), Color("#fff0c8", 0.68), 0.8, true)
+			draw_line(spark_pos + Vector2(0.0, -1.5), spark_pos + Vector2(0.0, 1.5), Color("#fff0c8", 0.68), 0.8, true)
 		var marker_center := Vector2(w * 0.50, h * 0.48)
 		draw_circle(marker_center, minf(w, h) * 0.19, Color("#0b1118", 0.92))
 		draw_arc(marker_center, minf(w, h) * 0.34, 0.0, TAU, 32, Color("#f2c078", 0.98), 3.0, true)
