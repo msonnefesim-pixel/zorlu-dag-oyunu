@@ -1773,6 +1773,22 @@ func _draw() -> void:
 		draw_line(Vector2(mist_x, mist_y), Vector2(mist_x + mist_width, mist_y - 2.0), mist_color, 5.0 + float(mist % 2) * 2.0, true)
 		draw_line(Vector2(mist_x + mist_width * 0.18, mist_y + 5.0), Vector2(mist_x + mist_width * 0.78, mist_y + 3.0), Color(mist_color.r, mist_color.g, mist_color.b, mist_alpha * 0.65), 2.0, true)
 
+	# Yuksek buz daglarinda zirvenin arkasinda hafif kutup isigi dalgalari.
+	# Efekt yalniz ileri dag stillerinde gorunur; oynanabilir alanin ustune binmez.
+	if mountain_style >= 2:
+		for aurora in range(3):
+			var aurora_phase: float = ambience_time * (0.22 + float(aurora) * 0.035) + float(aurora) * 1.7
+			var aurora_points := PackedVector2Array()
+			for segment in range(13):
+				var t: float = float(segment) / 12.0
+				var ax: float = w * (0.22 + t * 0.56)
+				var ay: float = h * (0.105 + float(aurora) * 0.035) + sin(t * PI * 2.0 + aurora_phase) * h * 0.018
+				aurora_points.append(Vector2(ax, ay))
+			var aurora_alpha: float = 0.075 + 0.025 * sin(aurora_phase)
+			var aurora_color: Color = Color("#8ce8dc", aurora_alpha) if mountain_style == 2 else Color("#83cfff", aurora_alpha + 0.025)
+			draw_polyline(aurora_points, aurora_color, 7.0 + float(aurora) * 1.5, true)
+			draw_polyline(aurora_points, Color(aurora_color.r, aurora_color.g, aurora_color.b, aurora_alpha * 0.55), 2.0, true)
+
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
