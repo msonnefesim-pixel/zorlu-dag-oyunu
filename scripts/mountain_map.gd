@@ -443,9 +443,10 @@ func _build_screen() -> void:
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	bottom.add_child(back)
 	var progress := Label.new()
-	progress.text = "GENEL İLERLEME  %d / 40" % completed_levels.size()
-	progress.add_theme_color_override("font_color", Color("#c65a60"))
-	progress.add_theme_font_size_override("font_size", 14)
+	var total_progress := int(round(float(completed_levels.size()) / float(Progression.TOTAL_LEVELS) * 100.0))
+	progress.text = "GENEL İLERLEME  %d / 40  •  %d%%" % [completed_levels.size(), total_progress]
+	progress.add_theme_color_override("font_color", Color("#e07880"))
+	progress.add_theme_font_size_override("font_size", 13)
 	bottom.add_child(progress)
 
 func _open_mountain(index: int) -> void:
