@@ -188,6 +188,30 @@ func _draw() -> void:
 	])
 	draw_colored_polygon(mountain, p["rock"])
 
+	# Ana dag siluetinin dis kenarina kesintili isik dusur: dik kaya
+	# duvarlari arka siradaglardan ayrilir, zirve daha keskin okunur.
+	var left_ridge_edge := PackedVector2Array([
+		Vector2(w * 0.105, h * 0.82), Vector2(w * 0.085, h * 0.68),
+		Vector2(w * 0.17, h * 0.56), Vector2(w * 0.205, h * 0.43),
+		Vector2(w * 0.305, h * 0.34), Vector2(w * 0.365, h * 0.22),
+		Vector2(w * 0.445, h * 0.13), Vector2(w * 0.485, h * 0.045)
+	])
+	var right_ridge_edge := PackedVector2Array([
+		Vector2(w * 0.515, h * 0.025), Vector2(w * 0.555, h * 0.105),
+		Vector2(w * 0.635, h * 0.19), Vector2(w * 0.695, h * 0.32),
+		Vector2(w * 0.795, h * 0.40), Vector2(w * 0.845, h * 0.56),
+		Vector2(w * 0.94, h * 0.72)
+	])
+	var ridge_light := Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.38 if mountain_style >= 2 else 0.24)
+	draw_polyline(left_ridge_edge, ridge_light, 2.2, true)
+	draw_polyline(right_ridge_edge, ridge_light, 2.2, true)
+	# Kenarin hemen icindeki koyu bevel, kaya duvarina hacim kazandirir.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.12, h * 0.81), Vector2(w * 0.105, h * 0.69),
+		Vector2(w * 0.19, h * 0.57), Vector2(w * 0.225, h * 0.445),
+		Vector2(w * 0.32, h * 0.355), Vector2(w * 0.38, h * 0.235)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48), 3.0, true)
+
 	# Ana zirvede genis, kirik bir kar tacı: doruk uzaktan tek bir kaya
 	# ucundan ibaret kalmasin; kar/buzla kapli yuksek bir alp zirvesi gibi okunsun.
 	draw_colored_polygon(PackedVector2Array([
