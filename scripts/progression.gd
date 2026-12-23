@@ -50,11 +50,19 @@ static func is_level_unlocked(level_id: int, completed_levels: Array) -> bool:
 	return completed_levels.has(level_id - 1)
 
 static func complete_level(completed_levels: Array, level_id: int) -> Array[int]:
-	var result: Array[int] = []
+	var valid_ids: Array[int] = []
 	for completed in completed_levels:
 		var value: int = int(completed)
-		if value >= 0 and value < TOTAL_LEVELS and not result.has(value):
+		if value >= 0 and value < TOTAL_LEVELS and not valid_ids.has(value):
+			valid_ids.append(value)
+	valid_ids.sort()
+
+	# Keep only a continuous, legitimately unlocked progression chain.
+	var result: Array[int] = []
+	for value in valid_ids:
+		if value == 0 or result.has(value - 1):
 			result.append(value)
+
 	if is_level_unlocked(level_id, result) and not result.has(level_id):
 		result.append(level_id)
 	result.sort()
