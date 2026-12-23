@@ -1789,6 +1789,15 @@ func _draw() -> void:
 			draw_polyline(aurora_points, aurora_color, 7.0 + float(aurora) * 1.5, true)
 			draw_polyline(aurora_points, Color(aurora_color.r, aurora_color.g, aurora_color.b, aurora_alpha * 0.55), 2.0, true)
 
+	# Zirvede uzak mesafeden secilen, nabiz gibi parlayan kucuk rota feneri.
+	var beacon_center := Vector2(w * 0.515, h * 0.035)
+	var beacon_pulse: float = 0.5 + 0.5 * sin(ambience_time * 2.2)
+	var beacon_color: Color = Color("#a8e6f8") if mountain_style >= 2 else Color("#ffd39a")
+	draw_circle(beacon_center, 5.0 + beacon_pulse * 3.0, Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.07 + beacon_pulse * 0.06))
+	draw_circle(beacon_center, 2.0 + beacon_pulse, Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.58 + beacon_pulse * 0.24))
+	draw_line(beacon_center + Vector2(-8.0, 0.0), beacon_center + Vector2(8.0, 0.0), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.18 + beacon_pulse * 0.16), 1.0, true)
+	draw_line(beacon_center + Vector2(0.0, -7.0), beacon_center + Vector2(0.0, 7.0), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.18 + beacon_pulse * 0.16), 1.0, true)
+
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
