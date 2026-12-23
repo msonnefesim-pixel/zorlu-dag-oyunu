@@ -304,6 +304,26 @@ func _draw() -> void:
 		center + Vector2(3.5, -12.5) * s, center + Vector2(-3.5, -12.5) * s
 	]), Color("#7e3540"))
 	draw_line(center + Vector2(-3.5, -14.0) * s, center + Vector2(3.5, -14.0) * s, Color("#d17b7e"), 0.9 * s, true)
+	# Mont panelleri, dikiş hatları ve omuzlardaki kar tutunma izleri.
+	var fabric_wave: float = sin(animation_time * 2.0 + 0.4) * 0.8 * s
+	draw_line(center + Vector2(-7.0, -7.0) * s, center + Vector2(-3.0, 1.0 + fabric_wave) * s, Color("#f2a0a0", 0.42), 1.0 * s, true)
+	draw_line(center + Vector2(7.0, -7.0) * s, center + Vector2(3.0, 1.0 - fabric_wave) * s, Color("#f2a0a0", 0.42), 1.0 * s, true)
+	draw_line(center + Vector2(-5.0, 2.0) * s, center + Vector2(5.0, 2.0) * s, Color("#612b35", 0.78), 1.0 * s, true)
+	draw_circle(center + Vector2(-9.0, -8.0) * s, 1.0 * s, Color("#f4c6aa", 0.7))
+	draw_circle(center + Vector2(9.0, -8.0) * s, 1.0 * s, Color("#f4c6aa", 0.7))
+	# Sirt cantasi kayislarindaki tokalar ve sallanan kucuk ekipman halkasi.
+	var pack_bounce: float = sin(animation_time * 2.0 + 1.1) * 1.1 * s
+	draw_line(center + Vector2(-12.0, -5.0) * s, center + Vector2(-9.0, 8.0 + pack_bounce) * s, Color("#d5c5a6", 0.88), 1.2 * s, true)
+	draw_rect(Rect2(center + Vector2(-12.0, 0.0 + pack_bounce) * s, Vector2(3.0, 2.2) * s), Color("#d5c5a6"))
+	draw_arc(center + Vector2(-15.0, 8.0 + pack_bounce) * s, 2.0 * s, 0.2, PI * 1.8, 12, Color("#e5c27d", 0.9), 1.0 * s, true)
+	# Nefes, soguk havada kisa sure gorunen ve dagilan bir buhar bulutu.
+	var breath_phase: float = fposmod(animation_time * 0.42, 1.0)
+	var breath_alpha: float = (1.0 - breath_phase) * 0.20
+	var breath_origin := center + Vector2(8.0, -23.0) * s
+	for puff in range(3):
+		var puff_progress: float = breath_phase + float(puff) * 0.12
+		var puff_pos := breath_origin + Vector2(puff_progress * 13.0, -puff_progress * 8.0) * s
+		draw_circle(puff_pos, (1.2 + puff_progress * 1.8) * s, Color("#dff4fb", breath_alpha * (1.0 - float(puff) * 0.18)))
 	# Climbing gloves make each rock grip easier to read.
 	draw_line(elbow_left, hand_left, Color("#b77c61"), 1.1 * s, true)
 	draw_line(elbow_right, hand_right, Color("#b77c61"), 1.1 * s, true)
