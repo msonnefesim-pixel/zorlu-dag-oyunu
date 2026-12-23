@@ -382,6 +382,22 @@ func _draw() -> void:
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
 	_draw_cliff_cave(w, h, p)
+	# Ilk kayalik dagda ana siluet, zirve, halatlar ve magara yeterli.
+	# Ileri dag stillerindeki buzul/kaya dekor katmanlarini ilk seviyede
+	# cizme; ust uste binen facet'ler oynanabilir alani boguyordu.
+	if mountain_style == 0:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		_draw_wind_particles(w, h)
+		for tree_index in range(9):
+			var tree_x: float = w * (0.035 + float(tree_index) * 0.115)
+			var tree_y: float = h * (0.92 + float(tree_index % 3) * 0.018)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(tree_x, tree_y), Vector2(tree_x - 7.0, tree_y + 18.0), Vector2(tree_x + 7.0, tree_y + 18.0)
+			]), Color("#14251f", 0.88))
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(tree_x, tree_y + 8.0), Vector2(tree_x - 9.0, tree_y + 23.0), Vector2(tree_x + 9.0, tree_y + 23.0)
+			]), Color("#1b3028", 0.92))
+		return
 	# Zirvenin iki yaninda genis buzul alanlari: ince cizgi degil, dag yuzeyine
 	# oturan buyuk kar kitleleri ve asagi dogru kirilan buz oluklari.
 	var glacier_tone: Color = p["snow"]
