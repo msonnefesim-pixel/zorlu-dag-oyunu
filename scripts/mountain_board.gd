@@ -382,6 +382,7 @@ func _draw() -> void:
 	if rockfall_active:
 		_draw_rockfall_ambience(w, h)
 	_draw_cliff_cave(w, h, p)
+	_draw_cave_crystal_glow(w, h)
 	# Ilk kayalik dagda ana siluet, zirve, halatlar ve magara yeterli.
 	# Ileri dag stillerindeki buzul/kaya dekor katmanlarini ilk seviyede
 	# cizme; ust uste binen facet'ler oynanabilir alani boguyordu.
@@ -2006,6 +2007,23 @@ func _draw_wind_particles(w: float, h: float) -> void:
 		var plume_size: float = 1.0 + float(flake % 3) * 0.55
 		var plume_color: Color = Color(particle_color.r, particle_color.g, particle_color.b, plume_alpha * (1.0 - progress * 0.45))
 		draw_circle(Vector2(plume_x, plume_y), plume_size, plume_color)
+
+
+func _draw_cave_crystal_glow(w: float, h: float) -> void:
+	# Magaranin derininde nabiz gibi parlayan buz kristalleri; giris siluetini kapatmaz.
+	var mouth := Vector2(w * 0.105, h * 0.705)
+	var pulse: float = 0.5 + 0.5 * sin(ambience_time * 1.35)
+	var crystal_color: Color = Color("#83d9ed") if mountain_style >= 2 else Color("#9bc8d1")
+	for crystal in range(3):
+		var side: float = float(crystal - 1)
+		var crystal_pos := mouth + Vector2(side * 10.0, 7.0 + float(crystal % 2) * 5.0)
+		var glow_alpha: float = 0.07 + pulse * 0.08
+		draw_circle(crystal_pos, (4.0 + pulse * 1.8) * (1.0 if mountain_style < 2 else 1.15), Color(crystal_color.r, crystal_color.g, crystal_color.b, glow_alpha))
+		draw_colored_polygon(PackedVector2Array([
+			crystal_pos + Vector2(-2.0, 2.0), crystal_pos + Vector2(0.0, -5.0 - pulse * 1.2),
+			crystal_pos + Vector2(2.0, 2.0), crystal_pos + Vector2(0.0, 4.0)
+		]), Color(crystal_color.r, crystal_color.g, crystal_color.b, 0.42 + pulse * 0.18))
+		draw_line(crystal_pos + Vector2(0.0, -3.0), crystal_pos + Vector2(0.0, 1.0), Color("#e7fbff", 0.5 + pulse * 0.25), 0.8, true)
 
 func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	# A deep cave mouth cut into the outer cliff; its shape stays away from
