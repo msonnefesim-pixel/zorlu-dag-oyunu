@@ -81,10 +81,10 @@ func _notification(what: int) -> void:
 
 func _build_menu() -> void:
 	var panel := VBoxContainer.new()
-	panel.anchor_left = 0.075
-	panel.anchor_top = 0.12
-	panel.anchor_right = 0.57
-	panel.anchor_bottom = 0.88
+	panel.anchor_left = 0.055
+	panel.anchor_top = 0.10
+	panel.anchor_right = 0.68
+	panel.anchor_bottom = 0.90
 	panel.add_theme_constant_override("separation", 12)
 	add_child(panel)
 
@@ -96,7 +96,7 @@ func _build_menu() -> void:
 
 	var title := Label.new()
 	title.text = "ZORLU DAĞ"
-	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_font_size_override("font_size", 36)
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
 	panel.add_child(title)
 
@@ -108,7 +108,7 @@ func _build_menu() -> void:
 
 	var rule := ColorRect.new()
 	rule.color = Color("#87343e")
-	rule.custom_minimum_size = Vector2(210, 2)
+	rule.custom_minimum_size = Vector2(0, 2)
 	panel.add_child(rule)
 
 	var gap := Control.new()
@@ -128,7 +128,8 @@ func _build_menu() -> void:
 
 	var start := Button.new()
 	start.text = "TIRMANIŞA BAŞLA"
-	start.custom_minimum_size = Vector2(280, 62)
+	start.custom_minimum_size = Vector2(0, 58)
+	start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start.add_theme_font_size_override("font_size", 20)
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = Color("#8f303b")
@@ -142,28 +143,38 @@ func _build_menu() -> void:
 	hover.bg_color = Color("#aa3946")
 	start.add_theme_stylebox_override("normal", normal)
 	start.add_theme_stylebox_override("hover", hover)
-	start.add_theme_stylebox_override("pressed", normal)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("#67232d")
+	start.add_theme_stylebox_override("pressed", pressed)
+	start.add_theme_stylebox_override("focus", hover)
+	start.add_theme_color_override("font_hover_color", Color.WHITE)
 	start.add_theme_color_override("font_color", Color.WHITE)
 	start.pressed.connect(_start_climb)
 	panel.add_child(start)
 
 	var how_to := Button.new()
 	how_to.text = "NASIL OYNANIR?"
-	how_to.custom_minimum_size = Vector2(280, 46)
+	how_to.custom_minimum_size = Vector2(0, 44)
+	how_to.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_secondary_button(how_to)
 	how_to.add_theme_font_size_override("font_size", 17)
 	how_to.pressed.connect(_show_how_to_play)
 	panel.add_child(how_to)
 
 	var stats := Button.new()
 	stats.text = "İSTATİSTİKLERİM"
-	stats.custom_minimum_size = Vector2(280, 46)
+	stats.custom_minimum_size = Vector2(0, 44)
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_secondary_button(stats)
 	stats.add_theme_font_size_override("font_size", 17)
 	stats.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/statistics.tscn"))
 	panel.add_child(stats)
 
 	var achievements := Button.new()
 	achievements.text = "BAŞARIMLARIM"
-	achievements.custom_minimum_size = Vector2(280, 46)
+	achievements.custom_minimum_size = Vector2(0, 44)
+	achievements.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_style_secondary_button(achievements)
 	achievements.add_theme_font_size_override("font_size", 17)
 	achievements.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/achievements.tscn"))
 	panel.add_child(achievements)
@@ -173,6 +184,31 @@ func _build_menu() -> void:
 	foot.add_theme_font_size_override("font_size", 12)
 	foot.add_theme_color_override("font_color", Color("#8d99a5"))
 	panel.add_child(foot)
+
+
+func _style_secondary_button(button: Button) -> void:
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(0.055, 0.075, 0.095, 0.92)
+	normal.border_color = Color("#596571")
+	normal.set_border_width_all(1)
+	normal.corner_radius_top_left = 7
+	normal.corner_radius_top_right = 7
+	normal.corner_radius_bottom_left = 7
+	normal.corner_radius_bottom_right = 7
+	normal.content_margin_left = 14.0
+	normal.content_margin_right = 14.0
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("#28323d")
+	hover.border_color = Color("#c34b58")
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color("#111820")
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", hover)
+	button.add_theme_color_override("font_color", Color("#e5e9ed"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color("#d15b65"))
 
 func _show_how_to_play() -> void:
 	var dialog := AcceptDialog.new()
