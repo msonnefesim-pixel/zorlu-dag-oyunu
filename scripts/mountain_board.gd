@@ -1964,6 +1964,17 @@ func _draw_rockfall_ambience(w: float, h: float) -> void:
 		for fragment in range(3):
 			var dust := center + Vector2(float(fragment - 1) * 9.0, 12.0 + float(fragment) * 4.0)
 			draw_circle(dust, 1.4, Color("#c1a38a", 0.42))
+		# Kaya yere yaklastiginda kisa bir toz halkasi ve etrafa sicrayan ufak parcalar.
+		if phase > 0.78:
+			var impact_phase: float = (phase - 0.78) / 0.22
+			var ring_radius: float = 5.0 + impact_phase * 15.0
+			var ring_alpha: float = (1.0 - impact_phase) * 0.34
+			draw_arc(Vector2(x, h * 0.94), ring_radius, PI * 1.08, PI * 1.92, 18, Color("#c8b5a3", ring_alpha), 1.4, true)
+			for spray in range(4):
+				var spray_side: float = -1.0 if spray % 2 == 0 else 1.0
+				var spray_offset: float = float(spray / 2) * 7.0 + impact_phase * 8.0
+				var spray_pos := Vector2(x + spray_side * spray_offset, h * 0.94 - impact_phase * (5.0 + float(spray % 2) * 4.0))
+				draw_circle(spray_pos, 1.0 + (1.0 - impact_phase) * 0.7, Color("#c9b4a1", ring_alpha * 1.25))
 
 
 func _draw_snowfall(w: float, h: float) -> void:
