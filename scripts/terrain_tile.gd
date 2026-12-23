@@ -150,6 +150,15 @@ func _draw() -> void:
 		else:
 			draw_circle(point + Vector2(-half_width * 0.35, -h * 0.025), 1.2, Color("#8b9869", 0.38))
 
+	# Yuksek bolgelerde tutamaklarin altina dusen soguk golge derinlik hissini artirir.
+	if mountain_style >= 2:
+		var ice_shadow := PackedVector2Array([
+			Vector2(w * 0.30, h * 0.66), Vector2(w * 0.50, h * 0.75),
+			Vector2(w * 0.70, h * 0.63), Vector2(w * 0.63, h * 0.72),
+			Vector2(w * 0.48, h * 0.80), Vector2(w * 0.35, h * 0.73)
+		])
+		draw_colored_polygon(ice_shadow, Color("#102b3b", 0.22 if mountain_style == 2 else 0.34))
+
 	# Kayalarin ust kenarlarinda, bolgeye gore degisen ince kar/buz birikimi.
 	# Her tutamak ayni gorunmesin diye konumlar hucre tohumundan turetilir.
 	if mountain_style >= 1:
