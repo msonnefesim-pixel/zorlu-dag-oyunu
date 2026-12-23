@@ -185,6 +185,12 @@ func _draw() -> void:
 				Vector2(w * 0.72, h * 0.68), Vector2(w * 0.65, h * 0.65)
 			]), Color("#8bd5ee", 0.34))
 
+	# Yuksek daglarda kar tutan ust kenarlara, kaya dokusunu kapatmayan ince buz pariltilari ekle.
+	if mountain_style >= 2 and tile_seed % 2 == 0:
+		var ridge_glint := Color("#d9f5ff", 0.42 if mountain_style == 2 else 0.58)
+		draw_line(Vector2(w * 0.33, h * 0.36), Vector2(w * 0.43, h * 0.32), ridge_glint, 1.0, true)
+		draw_line(Vector2(w * 0.57, h * 0.31), Vector2(w * 0.66, h * 0.37), ridge_glint, 1.0, true)
+
 	# Daha once gecilen tutamaklar sicak, kucuk izlerle isaretlenir.
 	if climbed_path:
 		draw_circle(Vector2(w * 0.30, h * 0.68), 2.0, Color("#f0c8a8", 0.92))
