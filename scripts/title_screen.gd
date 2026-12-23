@@ -92,12 +92,18 @@ func _build_menu() -> void:
 	brand.text = "YaPaYCiN SUNAR"
 	brand.add_theme_font_size_override("font_size", 15)
 	brand.add_theme_color_override("font_color", Color("#d05a63"))
+	brand.add_theme_color_override("font_shadow_color", Color(0.75, 0.12, 0.2, 0.72))
+	brand.add_theme_constant_override("shadow_offset_x", 1)
+	brand.add_theme_constant_override("shadow_offset_y", 2)
 	panel.add_child(brand)
 
 	var title := Label.new()
 	title.text = "ZORLU DAĞ"
 	title.add_theme_font_size_override("font_size", 36)
 	title.add_theme_color_override("font_color", Color("#f1f3f5"))
+	title.add_theme_color_override("font_shadow_color", Color(0.78, 0.12, 0.2, 0.68))
+	title.add_theme_constant_override("shadow_offset_x", 2)
+	title.add_theme_constant_override("shadow_offset_y", 3)
 	panel.add_child(title)
 
 	var subtitle := Label.new()
