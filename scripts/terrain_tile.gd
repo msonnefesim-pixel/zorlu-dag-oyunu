@@ -100,6 +100,8 @@ func _draw() -> void:
 	# dis kontur ve isiga bakan ust yuzey. Butonun dokunma alani degismez.
 	draw_colored_polygon(core, Color(dark.r, dark.g, dark.b, 0.78))
 	draw_polyline(core, Color("#111a22", 0.94), 1.8, true)
+	# Alt kenardaki ince soguk yansima, tutamagi ana kaya yuzeyinden ayirir.
+	draw_polyline(PackedVector2Array([Vector2(w * 0.29, h * 0.63), Vector2(w * 0.51, h * 0.72), Vector2(w * 0.73, h * 0.62)]), Color("#b6c6d0", 0.22), 1.0, true)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36),
@@ -109,6 +111,12 @@ func _draw() -> void:
 		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
 	]), Color("#e4c4a8", 0.52), 1.2, true)
+
+	# Tohuma bagli mineral benekleri her kaya tutamagina kucuk farklilik katar.
+	for fleck in range(4):
+		var fleck_x: float = w * (0.34 + float((tile_seed * 3 + fleck * 7) % 29) / 100.0)
+		var fleck_y: float = h * (0.34 + float((tile_seed + fleck * 5) % 23) / 100.0)
+		draw_circle(Vector2(fleck_x, fleck_y), 0.8 + float(fleck % 2) * 0.45, Color("#d4c1ad", 0.24))
 
 	# Iki kisa kaya kirigi, hucre siniri cizmeden tutunma hissi verir.
 	var crack_x: float = w * (0.42 + seed_offset)
@@ -191,8 +199,9 @@ func _draw() -> void:
 		draw_line(Vector2(w * 0.33, h * 0.36), Vector2(w * 0.43, h * 0.32), ridge_glint, 1.0, true)
 		draw_line(Vector2(w * 0.57, h * 0.31), Vector2(w * 0.66, h * 0.37), ridge_glint, 1.0, true)
 
-	# Daha once gecilen tutamaklar sicak, kucuk izlerle isaretlenir.
+	# Daha once gecilen tutamaklar, kucuk bot izleri ve kesik rota cizgisiyle isaretlenir.
 	if climbed_path:
+		draw_line(Vector2(w * 0.30, h * 0.68), Vector2(w * 0.38, h * 0.72), Color("#f0c8a8", 0.46), 1.3, true)
 		draw_circle(Vector2(w * 0.30, h * 0.68), 2.0, Color("#f0c8a8", 0.92))
 		draw_circle(Vector2(w * 0.38, h * 0.72), 1.6, Color("#f0c8a8", 0.82))
 
@@ -257,6 +266,7 @@ func _draw() -> void:
 	# Secim halkasi yalnizca kullanici hucreye geldiginde belirir.
 	if is_hovered() or has_focus():
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.43, 0.08, TAU - 0.08, 24, Color("#f2b0b4", 0.92), 1.8, true)
+		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.36, PI * 0.12, PI * 0.88, 16, Color("#fff0e8", 0.46), 1.0, true)
 	if climb_target:
 		# Guvenli ve bir adimlik sonraki hamleler yesil/mint halkayla ayrilir.
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#8fe0bd", 0.98), 2.6, true)
