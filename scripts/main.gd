@@ -838,7 +838,8 @@ func _refresh_board() -> void:
 		tile.visible = explored[i] or revealed[i] or flagged[i]
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
 		tile.call("set_current_position", i == player_index and revealed[i] and not mines[i])
-		tile.call("set_climb_target", false)
+		var reachable_safe_hold: bool = revealed[i] and not mines[i] and i != player_index and _is_adjacent(player_index, i)
+		tile.call("set_climb_target", reachable_safe_hold)
 		tile.disabled = game_over or not explored[i]
 		if revealed[i]:
 			if mines[i]:
