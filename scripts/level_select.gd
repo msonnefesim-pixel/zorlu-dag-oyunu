@@ -80,7 +80,14 @@ func _build_screen() -> void:
 	fill_style.corner_radius_bottom_left = 5
 	fill_style.corner_radius_bottom_right = 5
 	progress_track.add_theme_stylebox_override("fill", fill_style)
+	progress_track.add_theme_stylebox_override("background", track_style)
 	root.add_child(progress_track)
+	var progress_caption := Label.new()
+	progress_caption.text = "ZİRVEYE DOĞRU  •  %d%%" % int(round(float(mountain_done) / float(Progression.LEVELS_PER_MOUNTAIN) * 100.0))
+	progress_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	progress_caption.add_theme_font_size_override("font_size", 11)
+	progress_caption.add_theme_color_override("font_color", Color("#9faab4"))
+	root.add_child(progress_caption)
 	root.add_child(grid)
 	for level_number in range(1, Progression.LEVELS_PER_MOUNTAIN + 1):
 		var level_id := Progression.get_level_id(mountain_index, level_number)
