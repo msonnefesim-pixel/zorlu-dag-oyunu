@@ -411,6 +411,12 @@ func _build_screen() -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	root.add_child(grid)
 
+	var mountain_status := Label.new()
+	mountain_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mountain_status.add_theme_font_size_override("font_size", 12)
+	mountain_status.add_theme_color_override("font_color", Color("#aeb8c2"))
+	root.add_child(mountain_status)
+
 	for i in range(Progression.MOUNTAIN_NAMES.size()):
 		var first_level := i * Progression.LEVELS_PER_MOUNTAIN
 		var unlocked := Progression.is_level_unlocked(first_level, completed_levels)
@@ -433,6 +439,15 @@ func _build_screen() -> void:
 			button.pressed.connect(_open_mountain.bind(i))
 		grid.add_child(button)
 		mountain_buttons.append(button)
+
+	var unlocked_count := 0
+	var completed_mountains := 0
+	for i in range(Progression.MOUNTAIN_NAMES.size()):
+		if Progression.is_level_unlocked(i * Progression.LEVELS_PER_MOUNTAIN, completed_levels):
+			unlocked_count += 1
+		if Progression.get_mountain_completion_count(completed_levels, i) == Progression.LEVELS_PER_MOUNTAIN:
+			completed_mountains += 1
+	mountain_status.text = "AÇIK DAĞ: %d / 4   •   TAMAMLANAN ZİRVE: %d / 4" % [unlocked_count, completed_mountains]
 
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
