@@ -17,6 +17,19 @@ func _draw() -> void:
 		draw_circle(Vector2(x, y), 1.2 if i % 3 == 0 else 0.7, Color(0.72, 0.79, 0.86, 0.32))
 	var w := s.x
 	var h := s.y
+	# Sinematik bordo zirve halesi ve dag yuzeyine dusen ince isik huzmeleri.
+	var halo_center := Vector2(w * 0.76, h * 0.34)
+	for halo in range(7, 0, -1):
+		var halo_radius: float = float(halo) * minf(w, h) * 0.045
+		draw_circle(halo_center, halo_radius, Color(0.72, 0.12, 0.22, 0.018))
+	for beam in range(4):
+		var beam_x: float = w * (0.62 + float(beam) * 0.09)
+		draw_line(halo_center, Vector2(beam_x, h * 0.88), Color(0.82, 0.25, 0.32, 0.055), 2.0, true)
+	# Katmanli dag sisi, zirve siluetini kapatmadan derinlik verir.
+	for mist in range(6):
+		var mist_y: float = h * (0.62 + float(mist) * 0.055)
+		var mist_shift: float = sin(float(mist) * 1.7) * w * 0.035
+		draw_line(Vector2(w * 0.38 + mist_shift, mist_y), Vector2(w * 1.02, mist_y - h * 0.035), Color(0.76, 0.83, 0.9, 0.055), 13.0, true)
 	var back := PackedVector2Array([
 		Vector2(w * 0.37, h), Vector2(w * 0.58, h * 0.38),
 		Vector2(w * 0.67, h * 0.54), Vector2(w * 0.78, h * 0.25),
