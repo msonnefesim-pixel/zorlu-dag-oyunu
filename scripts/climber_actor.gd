@@ -341,6 +341,17 @@ func _draw() -> void:
 	draw_line(center + Vector2(-5, -5) * s, center + Vector2(5, -5) * s, Color("#e8c9a8"), 1.0 * s, true)
 	# Small carabiner and harness buckle.
 	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
+	# Emniyet karabinasi ve kemer tokasinda hareketle kayan metal yansimalari.
+	var buckle_glint: float = 0.45 + 0.35 * sin(animation_time * 1.4 + 0.6)
+	var buckle_center := center + Vector2(0, 4) * s
+	draw_line(buckle_center + Vector2(-1.8, -2.0) * s, buckle_center + Vector2(1.2, -2.0) * s, Color("#fff0c5", buckle_glint), 0.9 * s, true)
+	draw_circle(buckle_center + Vector2(2.0, 2.0) * s, 0.65 * s, Color("#fff0c5", buckle_glint * 0.85))
+	# Yuk cekiste emniyet ipi hafif gerilir; gevseme aninda kucuk bir yay cizer.
+	var rope_sway: float = sin(animation_time * 1.1 + 0.8) * (1.2 if climbing else 2.4)
+	var rope_anchor := center + Vector2(12 + reach * 0.35, -31) * s
+	var rope_mid := center + Vector2(7 + reach * 0.18 + rope_sway, -17) * s
+	draw_line(center + Vector2(1, -1) * s, rope_mid, Color("#dfc9a5", 0.46), 1.0 * s, true)
+	draw_line(rope_mid, rope_anchor, Color("#dfc9a5", 0.46), 1.0 * s, true)
 	# Tiny grit kicks away from the boots as body weight settles onto the ledge.
 	if grip_settle > 0.0:
 		var impact: float = 1.0 - grip_settle
