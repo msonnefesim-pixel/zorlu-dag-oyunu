@@ -35,6 +35,7 @@ func _initialize() -> void:
 			if bool(is_mine):
 				actual_mine_count += 1
 		assert(actual_mine_count == 7, "Mayın dizisinde gerçekten tam 7 mayın bulunmalı.")
+		assert(int(result.get("attempts", 0)) >= 1 and int(result.get("attempts", 0)) <= 500, "Üretim deneme sayısı sınır içinde olmalı.")
 		assert(not bool(mines[start_index]), "Başlangıç karesi güvenli olmalı.")
 		assert(not bool(mines[int(result["summit_index"])]), "Zirve karesi güvenli olmalı.")
 		assert(camps.size() == 2, "İlk bölümde tam iki kamp olmalı.")
