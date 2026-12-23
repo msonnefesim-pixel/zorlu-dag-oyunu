@@ -227,6 +227,12 @@ func _draw() -> void:
 		draw_arc(marker_center, minf(w, h) * 0.25, 0.0, TAU, 32, Color("#d94a52", 0.98), 2.2, true)
 		draw_circle(marker_center, minf(w, h) * 0.075, Color("#f2c078", 0.96))
 
+	# Kesfedilmis guvenli taslarin sifir komsuluk ipucu daha okunakli bir isaret alir.
+	if text == "0" and not current_position:
+		var clear_center := Vector2(w * 0.50, h * 0.48)
+		draw_arc(clear_center, minf(w, h) * 0.31, 0.0, TAU, 28, Color("#9fe7d0", 0.82), 1.8, true)
+		draw_circle(clear_center, 2.0, Color("#d8fff0", 0.96))
+
 	# Secim halkasi yalnizca kullanici hucreye geldiginde belirir.
 	if is_hovered() or has_focus():
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.43, 0.08, TAU - 0.08, 24, Color("#f2b0b4", 0.92), 1.8, true)
