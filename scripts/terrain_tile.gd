@@ -5,10 +5,15 @@ var mountain_style: int = 0
 var tile_seed: int = 0
 var climb_target: bool = false
 var climbed_path: bool = false
+var current_position: bool = false
 var contact_impact: float = 0.0
 
 func set_climbed_path(value: bool) -> void:
 	climbed_path = value
+	queue_redraw()
+
+func set_current_position(value: bool) -> void:
+	current_position = value
 	queue_redraw()
 
 func play_contact_impact() -> void:
@@ -159,10 +164,19 @@ func _draw() -> void:
 				Vector2(w * 0.72, h * 0.68), Vector2(w * 0.65, h * 0.65)
 			]), Color("#8bd5ee", 0.34))
 
-	# Climberin ilerledigi iz, yalnizca basilan kayada belli belirsiz kalir.
+	# Daha once gecilen tutamaklar sicak, kucuk izlerle isaretlenir.
 	if climbed_path:
-		draw_circle(Vector2(w * 0.30, h * 0.68), 1.5, Color("#f0c8a8", 0.76))
-		draw_circle(Vector2(w * 0.38, h * 0.72), 1.2, Color("#f0c8a8", 0.66))
+		draw_circle(Vector2(w * 0.30, h * 0.68), 2.0, Color("#f0c8a8", 0.92))
+		draw_circle(Vector2(w * 0.38, h * 0.72), 1.6, Color("#f0c8a8", 0.82))
+
+	# Oyuncunun mevcut konumu, secilebilir hedeflerden farkli olarak
+	# cift halkali kirmizi-altin bir isaretle daima ayirt edilir.
+	if current_position:
+		var marker_center := Vector2(w * 0.50, h * 0.48)
+		draw_circle(marker_center, minf(w, h) * 0.19, Color("#0b1118", 0.92))
+		draw_arc(marker_center, minf(w, h) * 0.34, 0.0, TAU, 32, Color("#f2c078", 0.98), 3.0, true)
+		draw_arc(marker_center, minf(w, h) * 0.25, 0.0, TAU, 32, Color("#d94a52", 0.98), 2.2, true)
+		draw_circle(marker_center, minf(w, h) * 0.075, Color("#f2c078", 0.96))
 
 	# Secim halkasi yalnizca kullanici hucreye geldiginde belirir.
 	if is_hovered() or has_focus():
