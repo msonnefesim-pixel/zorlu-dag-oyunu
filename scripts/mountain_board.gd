@@ -255,189 +255,33 @@ func _draw() -> void:
 		Vector2(w * 0.335, h * 0.91)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.52), 3.2, true)
 
-	# Isiga bakan sol kaya omzu ve genis ana yuzey.
+	# Ana dag yuzeyini sade tut: iki buyuk kaya duzlugu ve tek bir
+	# capraz golge kullan. Cok sayida ust uste binen facet, ekranda dagi
+	# kirik kaya yigini gibi gosteriyordu.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.075, h), Vector2(w * 0.15, h * 0.70),
-		Vector2(w * 0.17, h * 0.56), Vector2(w * 0.29, h * 0.40),
-		Vector2(w * 0.365, h * 0.22), Vector2(w * 0.485, h * 0.045),
-		Vector2(w * 0.475, h * 0.31), Vector2(w * 0.405, h * 0.58),
-		Vector2(w * 0.39, h), Vector2(w * 0.075, h)
-	]), p["face"].lightened(0.08))
-
-	# Sag yamaç: zirveden tabana inen koyu, hacimli kaya duzlugu.
+		Vector2(w * 0.29, h * 0.40), Vector2(w * 0.365, h * 0.22),
+		Vector2(w * 0.445, h * 0.13), Vector2(w * 0.405, h * 0.42),
+		Vector2(w * 0.32, h * 0.70), Vector2(w * 0.25, h)
+	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.72))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.515, h * 0.055), Vector2(w * 0.56, h * 0.13),
 		Vector2(w * 0.65, h * 0.23), Vector2(w * 0.72, h * 0.39),
 		Vector2(w * 0.83, h * 0.57), Vector2(w * 0.965, h),
-		Vector2(w * 0.57, h), Vector2(w * 0.61, h * 0.72),
+		Vector2(w * 0.69, h), Vector2(w * 0.61, h * 0.72),
 		Vector2(w * 0.555, h * 0.47)
-	]), p["shadow"].lightened(0.10))
-
-	# Buyuk dogal kaya facetleri: yatay serit degil, egimli ve kirik duzlemler.
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.66))
+	# Sol duzlugun ic kenarinda tek derin yarik; zirveden tabana akar.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.18, h * 0.57), Vector2(w * 0.30, h * 0.42),
-		Vector2(w * 0.405, h * 0.34), Vector2(w * 0.365, h * 0.57),
-		Vector2(w * 0.27, h * 0.73), Vector2(w * 0.15, h * 0.78)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.24))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.40, h * 0.42), Vector2(w * 0.49, h * 0.19),
-		Vector2(w * 0.535, h * 0.37), Vector2(w * 0.50, h * 0.60),
-		Vector2(w * 0.43, h * 0.78), Vector2(w * 0.36, h * 0.70)
-	]), p["rock"].lightened(0.12))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.59, h * 0.31), Vector2(w * 0.70, h * 0.43),
-		Vector2(w * 0.81, h * 0.64), Vector2(w * 0.76, h * 0.79),
-		Vector2(w * 0.65, h * 0.65), Vector2(w * 0.61, h * 0.49)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.16))
-
-	# Buyuk kaya kitleleri: dag govdesine derinlik ve heybet veren genis,
-	# capraz duzlemler. Bunlar ince yatay cizgiler degil, kaya yuzeyinin kendisi.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.105, h * 0.79), Vector2(w * 0.205, h * 0.61),
-		Vector2(w * 0.335, h * 0.55), Vector2(w * 0.295, h * 0.78),
-		Vector2(w * 0.205, h * 0.94), Vector2(w * 0.12, h * 0.91)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.47, h * 0.30), Vector2(w * 0.535, h * 0.22),
-		Vector2(w * 0.595, h * 0.38), Vector2(w * 0.57, h * 0.57),
-		Vector2(w * 0.495, h * 0.68), Vector2(w * 0.455, h * 0.53)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.675, h * 0.56), Vector2(w * 0.755, h * 0.62),
-		Vector2(w * 0.875, h * 0.86), Vector2(w * 0.83, h * 0.96),
-		Vector2(w * 0.72, h * 0.82), Vector2(w * 0.655, h * 0.69)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.42))
-	# Kirik kaya kenarlarinda isik yakalayan kisa capraz hatlar.
+		Vector2(w * 0.405, h * 0.30), Vector2(w * 0.475, h * 0.16),
+		Vector2(w * 0.455, h * 0.48), Vector2(w * 0.385, h * 0.76),
+		Vector2(w * 0.335, h * 0.93), Vector2(w * 0.365, h * 0.67)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.52))
+	# Isiga bakan tek bir kenar cizgisi, duzlemi okunur kilir.
 	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.16, h * 0.73), Vector2(w * 0.245, h * 0.65),
-		Vector2(w * 0.315, h * 0.62)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.40), 2.2, true)
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.62, h * 0.48), Vector2(w * 0.69, h * 0.58),
-		Vector2(w * 0.735, h * 0.70)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.0, true)
-
-	# Alt yamaçta tek parça kaya kütleleri: dağın tabanını geniş ve ağır gösterir.
-	# Farklı açılardaki yüzeyler, çizgili bir desen yerine gerçek kaya omuzları oluşturur.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.07, h * 0.96), Vector2(w * 0.16, h * 0.79),
-		Vector2(w * 0.29, h * 0.70), Vector2(w * 0.37, h * 0.76),
-		Vector2(w * 0.31, h * 0.91), Vector2(w * 0.25, h), Vector2(w * 0.07, h)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.38))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.48, h * 0.66), Vector2(w * 0.57, h * 0.58),
-		Vector2(w * 0.67, h * 0.70), Vector2(w * 0.76, h * 0.88),
-		Vector2(w * 0.70, h), Vector2(w * 0.43, h), Vector2(w * 0.40, h * 0.86)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.24))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.73, h * 0.73), Vector2(w * 0.83, h * 0.68),
-		Vector2(w * 0.94, h * 0.82), Vector2(w * 0.985, h),
-		Vector2(w * 0.79, h), Vector2(w * 0.75, h * 0.88)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48))
-	# Kaya omuzlarının üst kenarlarında kırık ışık; taban çizgisi oluşturmaz.
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.16, h * 0.80), Vector2(w * 0.235, h * 0.735),
-		Vector2(w * 0.29, h * 0.72)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.32), 2.4, true)
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.57, h * 0.61), Vector2(w * 0.655, h * 0.72),
-		Vector2(w * 0.70, h * 0.83)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28), 2.2, true)
-
-	# Orta ve ust govdede dik kaya sutunlari: zirveden asagi inen agir sirtlar.
-	# Genis poligonlar kullanilir; paralel yatay cizgi veya hucre goruntusu olusturmaz.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.275, h * 0.43), Vector2(w * 0.355, h * 0.245),
-		Vector2(w * 0.405, h * 0.19), Vector2(w * 0.382, h * 0.405),
-		Vector2(w * 0.335, h * 0.61), Vector2(w * 0.285, h * 0.70),
-		Vector2(w * 0.245, h * 0.62)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.555, h * 0.14), Vector2(w * 0.625, h * 0.245),
-		Vector2(w * 0.695, h * 0.39), Vector2(w * 0.675, h * 0.57),
-		Vector2(w * 0.615, h * 0.47), Vector2(w * 0.585, h * 0.30)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.25))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.735, h * 0.42), Vector2(w * 0.805, h * 0.53),
-		Vector2(w * 0.875, h * 0.70), Vector2(w * 0.84, h * 0.79),
-		Vector2(w * 0.785, h * 0.66), Vector2(w * 0.72, h * 0.53)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
-	# Sutunlarin yalnizca kirik kenarlari isik alir; ince serit efekti yoktur.
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.355, h * 0.27), Vector2(w * 0.325, h * 0.43),
-		Vector2(w * 0.285, h * 0.58)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.34), 2.3, true)
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.625, h * 0.27), Vector2(w * 0.665, h * 0.39),
-		Vector2(w * 0.68, h * 0.49)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 2.1, true)
-
-	# Ana zirveden sol alt govdeye inen dev capraz kaya omurgasi.
-	# Genis, kirik yuzey dagin tek parca bir duvar gibi degil, katmanli
-	# ve agir bir dag kutlesi gibi okunmasini saglar.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.445, h * 0.16), Vector2(w * 0.505, h * 0.115),
-		Vector2(w * 0.475, h * 0.34), Vector2(w * 0.425, h * 0.52),
-		Vector2(w * 0.355, h * 0.73), Vector2(w * 0.285, h * 0.91),
-		Vector2(w * 0.235, h * 0.96), Vector2(w * 0.285, h * 0.77),
-		Vector2(w * 0.345, h * 0.56), Vector2(w * 0.39, h * 0.34)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.22))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.475, h * 0.30), Vector2(w * 0.515, h * 0.22),
-		Vector2(w * 0.49, h * 0.47), Vector2(w * 0.435, h * 0.69),
-		Vector2(w * 0.355, h * 0.91), Vector2(w * 0.315, h * 0.94),
-		Vector2(w * 0.385, h * 0.70), Vector2(w * 0.435, h * 0.48)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.26))
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.455, h * 0.22), Vector2(w * 0.415, h * 0.43),
-		Vector2(w * 0.355, h * 0.64), Vector2(w * 0.285, h * 0.86)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.38), 3.0, true)
-	# Omurganin yaninda kopmus iki kaya cikintisi, olcegi guclendirir.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.205, h * 0.64), Vector2(w * 0.275, h * 0.58),
-		Vector2(w * 0.325, h * 0.63), Vector2(w * 0.285, h * 0.71),
-		Vector2(w * 0.225, h * 0.75), Vector2(w * 0.18, h * 0.72)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.32))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.605, h * 0.50), Vector2(w * 0.675, h * 0.54),
-		Vector2(w * 0.725, h * 0.64), Vector2(w * 0.685, h * 0.70),
-		Vector2(w * 0.625, h * 0.63)
-	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.18))
-
-
-	# Sag buyuk duvarin dis kenarinda tek parca dik buz/kaya kanadi.
-	# Genis ucgen yuzey, ana zirvenin yaninda ikinci bir dev sirt olusturur.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.625, h * 0.205), Vector2(w * 0.705, h * 0.325),
-		Vector2(w * 0.805, h * 0.505), Vector2(w * 0.915, h * 0.745),
-		Vector2(w * 0.965, h), Vector2(w * 0.835, h),
-		Vector2(w * 0.765, h * 0.805), Vector2(w * 0.715, h * 0.60),
-		Vector2(w * 0.665, h * 0.405)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.38))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.705, h * 0.34), Vector2(w * 0.755, h * 0.43),
-		Vector2(w * 0.825, h * 0.59), Vector2(w * 0.89, h * 0.80),
-		Vector2(w * 0.855, h * 0.76), Vector2(w * 0.795, h * 0.59),
-		Vector2(w * 0.745, h * 0.45)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.22))
-	# Ust sirtin keskin kirigi, ana dagin duvar gibi dikligini belirginlestirir.
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.625, h * 0.205), Vector2(w * 0.675, h * 0.31),
-		Vector2(w * 0.715, h * 0.455), Vector2(w * 0.765, h * 0.625)
-	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.44), 3.0, true)
-	# Derin catlaklar, duvarin olcegini ve dikligini vurgular.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.335, h * 0.39), Vector2(w * 0.375, h * 0.32),
-		Vector2(w * 0.345, h * 0.56), Vector2(w * 0.295, h * 0.78),
-		Vector2(w * 0.315, h * 0.58)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.58))
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.625, h * 0.34), Vector2(w * 0.665, h * 0.43),
-		Vector2(w * 0.72, h * 0.68), Vector2(w * 0.69, h * 0.78),
-		Vector2(w * 0.655, h * 0.56)
-	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
-	draw_line(Vector2(w * 0.245, h * 0.60), Vector2(w * 0.20, h * 0.82), p["shadow"].lightened(0.12), 4.0, true)
-	draw_line(Vector2(w * 0.76, h * 0.53), Vector2(w * 0.84, h * 0.79), p["shadow"].darkened(0.12), 5.0, true)
+		Vector2(w * 0.365, h * 0.24), Vector2(w * 0.305, h * 0.43),
+		Vector2(w * 0.205, h * 0.66), Vector2(w * 0.15, h * 0.83)
+	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.46), 3.0, true)
 
 	# Iki yandaki derin ucurum; merkezdeki dag govdesini one cikarir.
 	draw_colored_polygon(PackedVector2Array([
