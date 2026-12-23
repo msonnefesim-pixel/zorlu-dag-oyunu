@@ -1934,6 +1934,24 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 			Vector2(w * 0.765, h * 0.608), Vector2(w * 0.825, h * 0.58),
 			Vector2(w * 0.895, h * 0.575), Vector2(w * 0.955, h * 0.59)
 		]), snow_color, 2.8, true)
+		# Buzlu bolgelerde cikintilarin altindan sarkan farkli boylarda buzlar.
+		for icicle in range(4):
+			var left_x: float = w * (0.095 + float(icicle) * 0.034)
+			var left_y: float = h * (0.565 + float(icicle % 2) * 0.018)
+			var left_drop: float = h * (0.022 + float((icicle * 3) % 4) * 0.009)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(left_x - 2.0, left_y), Vector2(left_x + 2.0, left_y),
+				Vector2(left_x, left_y + left_drop)
+			]), Color("#477f98", 0.88))
+			draw_line(Vector2(left_x - 0.5, left_y + 2.0), Vector2(left_x, left_y + left_drop * 0.78), Color("#dff8ff", 0.68), 0.9, true)
+			var right_x: float = w * (0.815 + float(icicle) * 0.034)
+			var right_y: float = h * (0.665 + float(icicle % 2) * 0.016)
+			var right_drop: float = h * (0.025 + float((icicle * 2) % 4) * 0.008)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(right_x - 2.2, right_y), Vector2(right_x + 2.2, right_y),
+				Vector2(right_x, right_y + right_drop)
+			]), Color("#477f98", 0.90))
+			draw_line(Vector2(right_x - 0.5, right_y + 2.0), Vector2(right_x, right_y + right_drop * 0.78), Color("#e5faff", 0.72), 1.0, true)
 
 func _draw_cliff_serpent(w: float, h: float) -> void:
 	# The serpent clings to the exposed right-hand wall, leaving the central
