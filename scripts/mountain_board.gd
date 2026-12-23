@@ -1921,6 +1921,12 @@ func _draw_cliff_serpent(w: float, h: float) -> void:
 		var point: Vector2 = body[i]
 		draw_line(point + Vector2(-5.0, -3.0), point + Vector2(4.0, 4.0), Color("#263c2d", 0.92), 2.0, true)
 		draw_line(point + Vector2(-2.0, -4.0), point + Vector2(5.0, 1.0), Color("#9fb879", 0.48), 1.0, true)
+	# Yilanin sirtinda yavasca ilerleyen isik, pullarin canli ve parlak okunmasini saglar.
+	var scale_glint_index: int = clampi(int(fposmod(ambience_time * 5.5, 43.0)) + 2, 2, 45)
+	var scale_glint: Vector2 = body[scale_glint_index]
+	var glint_pulse: float = 0.45 + 0.35 * sin(ambience_time * 3.0)
+	draw_line(scale_glint + Vector2(-4.0, -2.0), scale_glint + Vector2(4.0, 2.0), Color("#d8efb0", glint_pulse), 2.0, true)
+	draw_circle(scale_glint + Vector2(1.0, 0.0), 1.4, Color("#f0f8d2", glint_pulse * 0.8))
 	# The head turns toward the climbing wall; jaw, nostril and slit pupil remain visible.
 	var head: Vector2 = body[body.size() - 1]
 	head.x -= 8.0
