@@ -270,6 +270,19 @@ func _draw() -> void:
 	draw_line(center + Vector2(-2, -15) * s, center + Vector2(4, -16) * s, Color("#343d45"), 1.2 * s, true)
 	draw_circle(center + Vector2(-5, -20) * s, 0.9 * s, Color("#aeb8bf"))
 	draw_circle(center + Vector2(2, -26) * s, 1.4 * s, Color("#f5d98a"))
+	# Kask feneri, bakis yonunde yumusak ve nabiz gibi degisen bir isik hüzmesi yayar.
+	var lamp_origin := center + Vector2(2, -26) * s
+	var lamp_pulse: float = 0.5 + 0.5 * sin(animation_time * 2.6)
+	var lamp_reach: float = (27.0 + lamp_pulse * 5.0) * s
+	var lamp_spread: float = (10.0 + lamp_pulse * 2.0) * s
+	draw_colored_polygon(PackedVector2Array([
+		lamp_origin + Vector2(1.0, -1.0) * s,
+		lamp_origin + Vector2(lamp_reach, -lamp_spread),
+		lamp_origin + Vector2(lamp_reach + 4.0 * s, lamp_spread * 0.55),
+		lamp_origin + Vector2(2.0 * s, 2.0 * s)
+	]), Color("#f8e6a8", 0.035 + lamp_pulse * 0.025))
+	draw_line(lamp_origin, lamp_origin + Vector2(lamp_reach, -lamp_spread * 0.55), Color("#fff0bd", 0.11 + lamp_pulse * 0.08), 1.0 * s, true)
+	draw_circle(lamp_origin, (1.4 + lamp_pulse * 0.45) * s, Color("#fff2bd", 0.92))
 	# Snow goggles, padded ear cups and a warm neck gaiter give the climber a clearer alpine silhouette.
 	draw_line(center + Vector2(-7, -23) * s, center + Vector2(7, -23) * s, Color("#202a32"), 2.0 * s, true)
 	draw_colored_polygon(PackedVector2Array([
