@@ -46,7 +46,8 @@ func _build_screen() -> void:
 	root.add_child(subtitle)
 
 	var grid := GridContainer.new()
-	grid.columns = 5
+	var screen_width: float = get_viewport_rect().size.x
+	grid.columns = 2 if screen_width < 560.0 else (3 if screen_width < 900.0 else 5)
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
@@ -87,7 +88,7 @@ func _build_screen() -> void:
 		var done := completed_levels.has(level_id)
 		var is_next_target := level_id == next_level_id
 		var button := Button.new()
-		button.custom_minimum_size = Vector2(125, 115)
+		button.custom_minimum_size = Vector2(0, 112)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button.disabled = not unlocked
