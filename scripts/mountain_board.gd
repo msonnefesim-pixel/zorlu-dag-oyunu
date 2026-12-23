@@ -1995,6 +1995,17 @@ func _draw_wind_particles(w: float, h: float) -> void:
 			draw_circle(Vector2(x, y), 1.0 + float(i % 2) * 0.45, particle_color)
 		else:
 			draw_line(Vector2(x, y), Vector2(x + drift, y + streak * 0.18), particle_color, 1.0 if mountain_style < 3 else 1.4, true)
+	# Zirve sirtindan kopup ruzgarla savrulan ince kar tozu bulutu.
+	var plume_phase: float = fposmod(ambience_time * (0.34 + gust * 0.12), 1.0)
+	var plume_origin := Vector2(w * 0.515, h * 0.052)
+	var plume_alpha: float = 0.16 + 0.12 * sin(ambience_time * 1.7)
+	for flake in range(9):
+		var progress: float = fposmod(plume_phase + float(flake) / 9.0, 1.0)
+		var plume_x: float = plume_origin.x + progress * w * 0.115
+		var plume_y: float = plume_origin.y - progress * h * 0.045 + sin(progress * PI * 2.0 + float(flake)) * h * 0.009
+		var plume_size: float = 1.0 + float(flake % 3) * 0.55
+		var plume_color: Color = Color(particle_color.r, particle_color.g, particle_color.b, plume_alpha * (1.0 - progress * 0.45))
+		draw_circle(Vector2(plume_x, plume_y), plume_size, plume_color)
 
 func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	# A deep cave mouth cut into the outer cliff; its shape stays away from
