@@ -1924,6 +1924,31 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 		Vector2(w * 0.845, h * 0.625)
 	]), Color(palette["rock"].r, palette["rock"].g, palette["rock"].b, 0.68))
 
+	# Raflarin altinda kopmus kaya parcalari ve dik catlaklar;
+	# cikintilarin ana duvardan disari tasan agir kaya oldugunu vurgular.
+	for chip in range(4):
+		var left_chip := Vector2(w * (0.155 + float(chip) * 0.021), h * (0.592 + float(chip % 2) * 0.018))
+		var chip_size: float = 3.0 + float(chip % 3) * 1.4
+		draw_colored_polygon(PackedVector2Array([
+			left_chip + Vector2(-chip_size, -chip_size * 0.35),
+			left_chip + Vector2(chip_size * 0.8, -chip_size),
+			left_chip + Vector2(chip_size * 0.45, chip_size * 1.35)
+		]), palette["shadow"].darkened(0.10))
+		var right_chip := Vector2(w * (0.825 + float(chip) * 0.022), h * (0.704 + float(chip % 2) * 0.016))
+		draw_colored_polygon(PackedVector2Array([
+			right_chip + Vector2(-chip_size, -chip_size * 0.25),
+			right_chip + Vector2(chip_size, -chip_size * 0.8),
+			right_chip + Vector2(chip_size * 0.35, chip_size * 1.25)
+		]), palette["shadow"].darkened(0.08))
+	# Catlaklar kaya dudagindan asagi dogru kirilarak devam eder.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.205, h * 0.545), Vector2(w * 0.195, h * 0.585),
+		Vector2(w * 0.205, h * 0.625)
+	]), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.78), 2.2, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.865, h * 0.665), Vector2(w * 0.855, h * 0.705),
+		Vector2(w * 0.865, h * 0.755)
+	]), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.78), 2.4, true)
 	if mountain_style >= 1:
 		var snow_color: Color = Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.82)
 		draw_polyline(PackedVector2Array([
