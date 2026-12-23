@@ -78,13 +78,20 @@ func _draw() -> void:
 	var core_shadow := PackedVector2Array()
 	for point in core:
 		core_shadow.append(point + Vector2(0.0, h * 0.10))
-	draw_colored_polygon(core_shadow, Color("#080e14", 0.22))
-	draw_colored_polygon(core, Color(dark.r, dark.g, dark.b, 0.18))
+	draw_colored_polygon(core_shadow, Color("#050a10", 0.58))
+	# Tutamak plakasi arka dagdan net ayrilsin: koyu govde, belirgin
+	# dis kontur ve isiga bakan ust yuzey. Butonun dokunma alani degismez.
+	draw_colored_polygon(core, Color(dark.r, dark.g, dark.b, 0.78))
+	draw_polyline(core, Color("#111a22", 0.94), 1.8, true)
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36),
 		Vector2(w * 0.51, h * 0.49), Vector2(w * 0.34, h * 0.57)
-	]), Color(terrain_color.r, terrain_color.g, terrain_color.b, 0.08))
+	]), Color(lit.r, lit.g, lit.b, 0.34))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
+		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
+	]), Color("#e4c4a8", 0.52), 1.2, true)
 
 	# Iki kisa kaya kirigi, hucre siniri cizmeden tutunma hissi verir.
 	var crack_x: float = w * (0.42 + seed_offset)
