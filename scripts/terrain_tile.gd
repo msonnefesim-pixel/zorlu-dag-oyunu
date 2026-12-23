@@ -8,6 +8,7 @@ var climbed_path: bool = false
 var current_position: bool = false
 var camp_reached: bool = false
 var summit_tile: bool = false
+var flag_marker: bool = false
 var contact_impact: float = 0.0
 
 func set_climbed_path(value: bool) -> void:
@@ -21,6 +22,10 @@ func set_current_position(value: bool) -> void:
 func set_landmark_state(is_camp_reached: bool, is_summit: bool) -> void:
 	camp_reached = is_camp_reached
 	summit_tile = is_summit
+	queue_redraw()
+
+func set_flag_marker(value: bool) -> void:
+	flag_marker = value
 	queue_redraw()
 
 func play_contact_impact() -> void:
@@ -191,6 +196,14 @@ func _draw() -> void:
 		draw_line(summit_center + Vector2(0.0, h * 0.13), summit_center + Vector2(0.0, -h * 0.15), Color("#fff1d1", 1.0), 2.4, true)
 		draw_line(summit_center + Vector2(0.0, -h * 0.14), summit_center + Vector2(w * 0.14, -h * 0.07), Color("#fff1d1", 1.0), 2.4, true)
 		draw_line(summit_center + Vector2(w * 0.14, -h * 0.07), summit_center + Vector2(0.0, 0.0), Color("#fff1d1", 1.0), 2.4, true)
+
+	# Isaretlenmis supheli kaya, zirve bayragindan farkli kucuk bir sancakla gosterilir.
+	if flag_marker:
+		var flag_center := Vector2(w * 0.50, h * 0.47)
+		draw_circle(flag_center, minf(w, h) * 0.25, Color("#18232c", 0.94))
+		draw_arc(flag_center, minf(w, h) * 0.31, 0.0, TAU, 28, Color("#ff8585", 0.98), 2.5, true)
+		draw_line(flag_center + Vector2(-w * 0.09, h * 0.14), flag_center + Vector2(-w * 0.09, -h * 0.15), Color("#fff0dc", 1.0), 2.2, true)
+		draw_colored_polygon(PackedVector2Array([flag_center + Vector2(-w * 0.08, -h * 0.14), flag_center + Vector2(w * 0.13, -h * 0.08), flag_center + Vector2(-w * 0.08, -h * 0.01)]), Color("#ff7777", 1.0))
 
 	# Oyuncunun mevcut konumu, secilebilir hedeflerden farkli olarak
 	# cift halkali kirmizi-altin bir isaretle daima ayirt edilir.
