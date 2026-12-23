@@ -6,6 +6,8 @@ var tile_seed: int = 0
 var climb_target: bool = false
 var climbed_path: bool = false
 var current_position: bool = false
+var camp_reached: bool = false
+var summit_tile: bool = false
 var contact_impact: float = 0.0
 
 func set_climbed_path(value: bool) -> void:
@@ -14,6 +16,11 @@ func set_climbed_path(value: bool) -> void:
 
 func set_current_position(value: bool) -> void:
 	current_position = value
+	queue_redraw()
+
+func set_landmark_state(is_camp_reached: bool, is_summit: bool) -> void:
+	camp_reached = is_camp_reached
+	summit_tile = is_summit
 	queue_redraw()
 
 func play_contact_impact() -> void:
@@ -168,6 +175,22 @@ func _draw() -> void:
 	if climbed_path:
 		draw_circle(Vector2(w * 0.30, h * 0.68), 2.0, Color("#f0c8a8", 0.92))
 		draw_circle(Vector2(w * 0.38, h * 0.72), 1.6, Color("#f0c8a8", 0.82))
+
+	# Kamp ve zirve, normal tutamaklardan farkli bir rozetle okunur.
+	if camp_reached:
+		var camp_center := Vector2(w * 0.50, h * 0.48)
+		draw_circle(camp_center, minf(w, h) * 0.30, Color("#18251f", 0.88))
+		draw_arc(camp_center, minf(w, h) * 0.36, 0.0, TAU, 28, Color("#f2c078", 0.98), 2.8, true)
+		draw_line(camp_center + Vector2(-w * 0.12, h * 0.10), camp_center + Vector2(0.0, -h * 0.13), Color("#f7e5c3", 0.98), 2.2, true)
+		draw_line(camp_center + Vector2(0.0, -h * 0.13), camp_center + Vector2(w * 0.12, h * 0.10), Color("#f7e5c3", 0.98), 2.2, true)
+		draw_line(camp_center + Vector2(w * 0.12, h * 0.10), camp_center + Vector2(-w * 0.12, h * 0.10), Color("#f7e5c3", 0.98), 2.2, true)
+	if summit_tile:
+		var summit_center := Vector2(w * 0.50, h * 0.48)
+		draw_circle(summit_center, minf(w, h) * 0.32, Color("#32171d", 0.94))
+		draw_arc(summit_center, minf(w, h) * 0.39, 0.0, TAU, 32, Color("#ffcf75", 1.0), 3.2, true)
+		draw_line(summit_center + Vector2(0.0, h * 0.13), summit_center + Vector2(0.0, -h * 0.15), Color("#fff1d1", 1.0), 2.4, true)
+		draw_line(summit_center + Vector2(0.0, -h * 0.14), summit_center + Vector2(w * 0.14, -h * 0.07), Color("#fff1d1", 1.0), 2.4, true)
+		draw_line(summit_center + Vector2(w * 0.14, -h * 0.07), summit_center + Vector2(0.0, 0.0), Color("#fff1d1", 1.0), 2.4, true)
 
 	# Oyuncunun mevcut konumu, secilebilir hedeflerden farkli olarak
 	# cift halkali kirmizi-altin bir isaretle daima ayirt edilir.
