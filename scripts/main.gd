@@ -839,6 +839,7 @@ func _refresh_board() -> void:
 		tile.call("set_climbed_path", revealed[i] and not mines[i] and i != player_index)
 		tile.call("set_current_position", i == player_index and revealed[i] and not mines[i])
 		tile.call("set_landmark_state", camp_indices.has(i) and reached_camps.has(i), i == summit_index)
+		tile.call("set_flag_marker", flagged[i] and not revealed[i] and i != summit_index)
 		var reachable_safe_hold: bool = revealed[i] and not mines[i] and i != player_index and _is_adjacent(player_index, i)
 		tile.call("set_climb_target", reachable_safe_hold)
 		tile.disabled = game_over or not explored[i]
