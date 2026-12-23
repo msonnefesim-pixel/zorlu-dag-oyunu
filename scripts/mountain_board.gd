@@ -1761,6 +1761,18 @@ func _draw() -> void:
 	if snow_active:
 		_draw_snowfall(w, h)
 	_draw_wind_particles(w, h)
+	# Ucurum kenarlarinda yavasca kayan ince sis seritleri derinlik katar;
+	# merkezdeki oynanabilir tutamaklari kapatmaz.
+	for mist in range(4):
+		var mist_y: float = h * (0.69 + float(mist) * 0.065)
+		var mist_phase: float = fposmod(ambience_time * (8.0 + float(mist) * 2.0) + float(mist) * w * 0.31, w + 150.0)
+		var mist_x: float = mist_phase - 75.0
+		var mist_width: float = w * (0.13 + float(mist % 2) * 0.045)
+		var mist_alpha: float = 0.045 + 0.018 * sin(ambience_time * 0.8 + float(mist))
+		var mist_color := Color(p["fog"].r, p["fog"].g, p["fog"].b, mist_alpha)
+		draw_line(Vector2(mist_x, mist_y), Vector2(mist_x + mist_width, mist_y - 2.0), mist_color, 5.0 + float(mist % 2) * 2.0, true)
+		draw_line(Vector2(mist_x + mist_width * 0.18, mist_y + 5.0), Vector2(mist_x + mist_width * 0.78, mist_y + 3.0), Color(mist_color.r, mist_color.g, mist_color.b, mist_alpha * 0.65), 2.0, true)
+
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
