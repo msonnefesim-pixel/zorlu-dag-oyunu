@@ -71,18 +71,26 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 				has_nonzero_route_clue = true
 				break
 		if not has_nonzero_route_clue:
+			# Add a neighboring mine while preserving the total mine count.
 			var added_clue: bool = false
 			for route_cell in safe_route:
 				for neighbor in _neighbors(board_size, int(route_cell)):
 					if route_cells.has(neighbor) or bool(mines[neighbor]):
 						continue
-					for mine_index in range(total_cells):
-						if bool(mines[mine_index]):
-							mines[mine_index] = false
-							mines[neighbor] = true
-							added_clue = true
+					var replacement_mine: int = -1
+					for mine_index in range(total_cells - 1, -1, -1):
+						if bool(mines[mine_index]) and not _is_neighbor_of_route(mine_index, safe_route, board_size):
+							replacement_mine = mine_index
 							break
-					if added_clue:
+					if replacement_mine == -1:
+						for mine_index in range(total_cells - 1, -1, -1):
+							if bool(mines[mine_index]):
+								replacement_mine = mine_index
+								break
+					if replacement_mine != -1:
+						mines[replacement_mine] = false
+						mines[neighbor] = true
+						added_clue = true
 						break
 				if added_clue:
 					break
@@ -117,6 +125,12 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 		"reason": "Tahminsiz ve güvenli adımlarla çözülebilir harita üretilemedi.",
 		"attempts": MAX_GENERATION_ATTEMPTS
 	}
+
+static func _is_neighbor_of_route(cell: int, route: Array[int], board_size: int) -> bool:
+	for route_cell in route:
+		if _neighbors(board_size, int(route_cell)).has(cell):
+			return true
+	return false
 
 static func _neighbors(board_size: int, cell: int) -> Array[int]:
 	var result: Array[int] = []
