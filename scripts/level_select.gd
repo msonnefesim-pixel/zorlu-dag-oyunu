@@ -14,10 +14,7 @@ func _ready() -> void:
 		get_tree().remove_meta("selected_mountain_index")
 	mountain_index = clampi(mountain_index, 0, Progression.MOUNTAIN_NAMES.size() - 1)
 	var data := Save.load_game()
-	for value in data.get("completed_levels", []):
-		var id := int(value)
-		if id >= 0 and id < Progression.TOTAL_LEVELS and not completed_levels.has(id):
-			completed_levels.append(id)
+	completed_levels = Progression.sanitize_completed_levels(data.get("completed_levels", []))
 	_build_screen()
 	VersionBadge.add_to(self)
 
