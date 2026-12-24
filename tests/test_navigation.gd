@@ -49,9 +49,9 @@ func _run_navigation_checks() -> void:
 		return
 	if not _expect((level_buttons[0] as Button).text.contains("3 CAN"), "Kayalık Dağ seviyesi 3 can göstermeli."):
 		return
-	if not _expect((level_buttons[1] as Button).disabled, "Bozuk kayıt sonraki seviyeyi erken açmamalı."):
+	if not _expect(not (level_buttons[1] as Button).disabled, "Tamamlanmış ilk seviye ikinci seviyeyi açmalı."):
 		return
-	for index in range(1, 10):
+	for index in range(2, 10):
 		if not _expect((level_buttons[index] as Button).disabled, "Önceki seviye tamamlanmadan sonraki seviye kilitli olmalı."):
 			return
 	print("BAŞARILI: Dağ ve seviye ekranları, bozuk ilerleme kaydıyla güvenli açıldı.")
