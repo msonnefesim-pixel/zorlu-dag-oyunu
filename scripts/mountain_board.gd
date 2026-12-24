@@ -356,6 +356,32 @@ func _draw() -> void:
 		draw_colored_polygon(ledge_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
 		draw_line(ledge_points[0], ledge_points[2], Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.46), 2.0, true)
 
+	# Yeni kaya katmanlari: ana yamaçta doğal, geniş yüzeyler ve aşınmış sırtlar.
+	# Bu dekorlar bulmaca tutamaklarının konumuna veya tıklama alanına dokunmaz.
+	for shelf in range(4):
+		var t: float = float(shelf)
+		var sx: float = w * (0.16 + t * 0.19)
+		var sy: float = h * (0.48 + float((shelf * 3) % 4) * 0.105)
+		var shelf_points := PackedVector2Array([
+			Vector2(sx, sy),
+			Vector2(sx + w * 0.075, sy - h * 0.022),
+			Vector2(sx + w * 0.13, sy + h * 0.012),
+			Vector2(sx + w * 0.105, sy + h * 0.032),
+			Vector2(sx + w * 0.025, sy + h * 0.026)
+		])
+		draw_colored_polygon(shelf_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
+		draw_line(shelf_points[0], shelf_points[2], Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.6, true)
+		if mountain_style >= 1 and shelf % 2 == 0:
+			draw_line(shelf_points[1], shelf_points[2], Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.56), 2.0, true)
+
+	# Rüzgarın taşıdığı ince kar izleri, özellikle yüksek dağlarda yamaçları giydirir.
+	for drift in range(6):
+		var dx: float = w * (0.18 + float((drift * 17) % 61) / 100.0)
+		var dy: float = h * (0.36 + float((drift * 13) % 48) / 100.0)
+		var drift_width: float = w * (0.025 + float(drift % 3) * 0.009)
+		var drift_color: Color = p["snow"] if mountain_style >= 1 else p["ridge"]
+		draw_line(Vector2(dx, dy), Vector2(dx + drift_width, dy - h * 0.012), Color(drift_color.r, drift_color.g, drift_color.b, 0.24), 1.4, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
@@ -2045,9 +2071,9 @@ func _draw_cave_crystal_glow(w: float, h: float) -> void:
 func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	# A deep cave mouth cut into the outer cliff; its shape stays away from
 	# the puzzle holds so it reads as scenery rather than a selectable tile.
-	var mouth := Vector2(w * 0.075, h * 0.735)
-	var outer := Vector2(w * 0.055, h * 0.070)
-	var inner := Vector2(w * 0.042, h * 0.054)
+	var mouth := Vector2(w * 0.105, h * 0.705)
+	var outer := Vector2(w * 0.092, h * 0.105)
+	var inner := Vector2(w * 0.071, h * 0.082)
 	draw_ellipse(mouth + Vector2(0, 5), outer * Vector2(1.12, 1.12), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.92))
 	draw_ellipse(mouth, outer, palette["ridge"].darkened(0.30))
 	draw_ellipse(mouth + Vector2(0, 3), inner, Color("#05090e", 0.98))
