@@ -407,6 +407,19 @@ func _draw() -> void:
 		if mountain_style >= 2 and crack % 2 == 0:
 			draw_line(Vector2(cx + w * 0.002, cy + crack_len * 0.18), Vector2(cx + w * 0.013, cy + crack_len * 0.42), Color("#e7f8ff", 0.42), 1.0, true)
 
+	# Soguk zirvelerde kaya cikintilarinin altinda kucuk buz sarkitlari.
+	if mountain_style >= 2:
+		for icicle in range(6):
+			var ix: float = w * (0.225 + float((icicle * 13) % 53) / 100.0)
+			var iy: float = h * (0.455 + float((icicle * 7) % 4) * 0.105)
+			var ih: float = h * (0.012 + float(icicle % 3) * 0.006)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(ix, iy), Vector2(ix + w * 0.008, iy + ih * 0.72),
+				Vector2(ix + w * 0.014, iy + ih), Vector2(ix + w * 0.019, iy + ih * 0.68),
+				Vector2(ix + w * 0.024, iy)
+			]), Color("#c9efff", 0.48 if mountain_style == 2 else 0.68))
+			draw_line(Vector2(ix + w * 0.010, iy + ih * 0.12), Vector2(ix + w * 0.014, iy + ih * 0.76), Color("#ffffff", 0.72), 1.0, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
