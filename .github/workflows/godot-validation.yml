@@ -27,31 +27,31 @@ jobs:
           include-templates: false
 
       - name: Check project opens
-        run: godot --headless --editor --path . --quit
+        run: timeout 60s godot --headless --editor --path . --quit
 
       - name: Run movement edge-case tests
         run: timeout 45s godot --headless --path . --script tests/test_movement.gd
 
       - name: Run 7x7 generator tests
-        run: godot --headless --path . --script tests/test_generator.gd
+        run: timeout 90s godot --headless --path . --script tests/test_generator.gd
 
       - name: Run local save tests
-        run: godot --headless --path . --script tests/test_save.gd
+        run: timeout 45s godot --headless --path . --script tests/test_save.gd
 
       - name: Run mountain progression tests
-        run: godot --headless --path . --script tests/test_progression.gd
+        run: timeout 45s godot --headless --path . --script tests/test_progression.gd
 
       - name: Run encounter logic tests
-        run: godot --headless --path . --script tests/test_encounters.gd
+        run: timeout 60s godot --headless --path . --script tests/test_encounters.gd
 
       - name: Run mountain and level navigation tests
         run: timeout 60s godot --headless --path . --script tests/test_navigation.gd
 
       - name: Run local statistics screen tests
-        run: godot --headless --path . --script tests/test_statistics.gd
+        run: timeout 60s godot --headless --path . --script tests/test_statistics.gd
 
       - name: Run local achievement screen tests
-        run: godot --headless --path . --script tests/test_achievements.gd
+        run: timeout 60s godot --headless --path . --script tests/test_achievements.gd
 
       - name: Run fog of war tests
         run: timeout 90s godot --headless --path . --script tests/test_fog.gd
@@ -60,4 +60,4 @@ jobs:
         run: timeout 180s godot --headless --path . --script tests/test_gameplay.gd
 
       - name: Launch game scene smoke test
-        run: godot --headless --path . --quit-after 5
+        run: timeout 30s godot --headless --path . --quit-after 5
