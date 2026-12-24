@@ -8,6 +8,11 @@ const VersionBadge = preload("res://scripts/version_badge.gd")
 var completed_levels: Array[int] = []
 var mountain_buttons: Array[Button] = []
 var current_level_id: int = 0
+var animation_time: float = 0.0
+
+func _process(delta: float) -> void:
+	animation_time = fmod(animation_time + delta, TAU)
+	queue_redraw()
 
 func _ready() -> void:
 	_build_screen()
@@ -261,8 +266,9 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 	var route_color := Color("#d45a63") if mountain_completed == Progression.LEVELS_PER_MOUNTAIN else (Color("#b94752") if mountain_unlocked else Color("#8997a3", 0.72))
 	for i in range(route.size() - 1):
 		if mountain_unlocked:
-			# Açık rotanın çevresindeki hafif kızıl hale, yolu dağ yüzeyinden ayırır.
-			draw_line(route[i], route[i + 1], Color("#d94b56", 0.13), 10.0, true)
+			# Açık rotanın çevresindeki nefes alan kızıl hale, haritaya canlılık katar.
+			var route_pulse: float = 0.10 + (sin(animation_time * 2.0) + 1.0) * 0.035
+			draw_line(route[i], route[i + 1], Color("#d94b56", route_pulse), 10.0, true)
 		draw_line(route[i], route[i + 1], Color("#101923", 0.9), 6.0, true)
 		draw_line(route[i], route[i + 1], route_color, 2.8, true)
 	var completed_on_mountain: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
@@ -283,8 +289,9 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		var is_completed: bool = completed_levels.has(level_id)
 		var is_next_target: bool = level_id == Progression.get_next_unlocked_level(completed_levels)
 		if is_next_target:
-			draw_circle(level_position, 8.0, Color("#d94b56", 0.22))
-			draw_circle(level_position, 5.5, Color("#e65b66"))
+			var target_pulse: float = (sin(animation_time * 2.8) + 1.0) * 0.5
+			draw_circle(level_position, 8.0 + target_pulse * 4.0, Color("#d94b56", 0.12 + target_pulse * 0.16))
+			draw_circle(level_position, 5.5 + target_pulse * 1.2, Color("#e65b66"))
 			draw_circle(level_position, 2.0, Color("#fff0ef"))
 		else:
 			draw_circle(level_position, 4.0, Color("#101923", 0.9))
