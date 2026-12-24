@@ -375,10 +375,7 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 func _build_screen() -> void:
 	var data := Save.load_game()
 	current_level_id = clampi(int(data.get("current_level_id", 0)), 0, Progression.TOTAL_LEVELS - 1)
-	for value in data.get("completed_levels", []):
-		var id := int(value)
-		if id >= 0 and id < Progression.TOTAL_LEVELS and not completed_levels.has(id):
-			completed_levels.append(id)
+	completed_levels = Progression.sanitize_completed_levels(data.get("completed_levels", []))
 
 	var root := VBoxContainer.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
