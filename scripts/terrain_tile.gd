@@ -95,14 +95,14 @@ func _draw() -> void:
 	var core_shadow := PackedVector2Array()
 	for point in core:
 		core_shadow.append(point + Vector2(0.0, h * 0.10))
-	draw_colored_polygon(core_shadow, Color("#050a10", 0.58))
+	_draw_validated_polygon(core_shadow, Color("#050a10", 0.58))
 	# Tutamak plakasi arka dagdan net ayrilsin: koyu govde, belirgin
 	# dis kontur ve isiga bakan ust yuzey. Butonun dokunma alani degismez.
-	draw_colored_polygon(core, Color(dark.r, dark.g, dark.b, 0.78))
+	_draw_validated_polygon(core, Color(dark.r, dark.g, dark.b, 0.78))
 	draw_polyline(core, Color("#111a22", 0.94), 1.8, true)
 	# Alt kenardaki ince soguk yansima, tutamagi ana kaya yuzeyinden ayirir.
 	draw_polyline(PackedVector2Array([Vector2(w * 0.29, h * 0.63), Vector2(w * 0.51, h * 0.72), Vector2(w * 0.73, h * 0.62)]), Color("#b6c6d0", 0.22), 1.0, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_validated_polygon(PackedVector2Array([
 		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36),
 		Vector2(w * 0.51, h * 0.49), Vector2(w * 0.34, h * 0.57)
@@ -149,8 +149,8 @@ func _draw() -> void:
 			point + Vector2(half_width * 1.10, h * 0.10),
 			point + Vector2(-half_width * 0.78, h * 0.10)
 		])
-		draw_colored_polygon(underside, hold_shadow)
-		draw_colored_polygon(lip, terrain_color.darkened(0.20))
+		_draw_validated_polygon(underside, hold_shadow)
+		_draw_validated_polygon(lip, terrain_color.darkened(0.20))
 		draw_line(point + Vector2(-half_width * 0.62, -h * 0.035), point + Vector2(half_width * 0.60, -h * 0.032), hold_tint, 1.5, true)
 		if mountain_style >= 2:
 			var frost_alpha: float = 0.48 if mountain_style == 2 else 0.70
@@ -171,14 +171,14 @@ func _draw() -> void:
 			Vector2(w * 0.70, h * 0.63), Vector2(w * 0.63, h * 0.72),
 			Vector2(w * 0.48, h * 0.80), Vector2(w * 0.35, h * 0.73)
 		])
-		draw_colored_polygon(ice_shadow, Color("#102b3b", 0.22 if mountain_style == 2 else 0.34))
+		_draw_validated_polygon(ice_shadow, Color("#102b3b", 0.22 if mountain_style == 2 else 0.34))
 
 	# Kayalarin ust kenarlarinda, bolgeye gore degisen ince kar/buz birikimi.
 	# Her tutamak ayni gorunmesin diye konumlar hucre tohumundan turetilir.
 	if mountain_style >= 1:
 		var frost_tint: Color = Color("#d9e8ef", 0.30) if mountain_style == 1 else Color("#e8f8ff", 0.58)
 		var frost_shift: float = float(tile_seed % 4) * 0.035
-		draw_colored_polygon(PackedVector2Array([
+		_draw_validated_polygon(PackedVector2Array([
 			Vector2(w * (0.31 + frost_shift), h * 0.285),
 			Vector2(w * 0.39, h * 0.235),
 			Vector2(w * (0.54 + frost_shift * 0.4), h * 0.225),
@@ -194,7 +194,7 @@ func _draw() -> void:
 				Vector2(w * 0.52, h * 0.285)
 			]), ice_glint, 1.2, true)
 		if mountain_style == 3 and tile_seed % 4 == 0:
-			draw_colored_polygon(PackedVector2Array([
+			_draw_validated_polygon(PackedVector2Array([
 				Vector2(w * 0.67, h * 0.57), Vector2(w * 0.75, h * 0.59),
 				Vector2(w * 0.72, h * 0.68), Vector2(w * 0.65, h * 0.65)
 			]), Color("#8bd5ee", 0.34))
@@ -251,7 +251,7 @@ func _draw() -> void:
 			var angle: float = TAU * float(spike) / 16.0 - PI * 0.5
 			var radius: float = blast_radius if spike % 2 == 0 else blast_radius * 0.62
 			blast_points.append(blast_center + Vector2(cos(angle), sin(angle)) * radius)
-		draw_colored_polygon(blast_points, Color("#35151c", 0.96))
+		_draw_validated_polygon(blast_points, Color("#35151c", 0.96))
 		draw_polyline(blast_points, Color("#ff9b75", 1.0), 2.4, true)
 		draw_circle(blast_center, blast_radius * 0.30, Color("#ffd1a3", 1.0))
 
@@ -261,7 +261,7 @@ func _draw() -> void:
 		draw_circle(flag_center, minf(w, h) * 0.25, Color("#18232c", 0.94))
 		draw_arc(flag_center, minf(w, h) * 0.31, 0.0, TAU, 28, Color("#ff8585", 0.98), 2.5, true)
 		draw_line(flag_center + Vector2(-w * 0.09, h * 0.14), flag_center + Vector2(-w * 0.09, -h * 0.15), Color("#fff0dc", 1.0), 2.2, true)
-		draw_colored_polygon(PackedVector2Array([flag_center + Vector2(-w * 0.08, -h * 0.14), flag_center + Vector2(w * 0.13, -h * 0.08), flag_center + Vector2(-w * 0.08, -h * 0.01)]), Color("#ff7777", 1.0))
+		_draw_validated_polygon(PackedVector2Array([flag_center + Vector2(-w * 0.08, -h * 0.14), flag_center + Vector2(w * 0.13, -h * 0.08), flag_center + Vector2(-w * 0.08, -h * 0.01)]), Color("#ff7777", 1.0))
 
 	# Uzerinde durulan kaya, diger ipuclarindan bagimsiz sicak bir pariltiyla vurgulanir.
 	if current_position:
@@ -310,4 +310,12 @@ func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	for i in range(24):
 		var angle: float = TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
+	_draw_validated_polygon(points, color)
+
+
+func _draw_validated_polygon(points: PackedVector2Array, color: Color) -> void:
+	var triangles: PackedInt32Array = Geometry2D.triangulate_polygon(points)
+	if triangles.is_empty():
+		push_error("TERRAIN_TILE invalid polygon: %s" % [points])
+		return
 	draw_colored_polygon(points, color)
