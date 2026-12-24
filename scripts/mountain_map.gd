@@ -48,6 +48,29 @@ func _draw() -> void:
 		_draw_mountain_identity(mountain_x, mountain_base, mountain_height, mountain_width, i)
 		_draw_scree_slopes(mountain_x, mountain_base, mountain_height, mountain_width, i)
 
+	# Dört zirveyi tek bir keşif rotasına bağlayan dünya haritası patikası.
+	# Tamamlanan dağların yolu sıcak ışıkla, kilitli bölgeler soğuk taş tonuyla görünür.
+	var expedition_points := PackedVector2Array()
+	for i in range(4):
+		var px: float = w * centers[i]
+		var py: float = h * (0.765 + float(i % 2) * 0.018)
+		expedition_points.append(Vector2(px, py))
+	for i in range(expedition_points.size() - 1):
+		draw_line(expedition_points[i], expedition_points[i + 1], Color("#070d13", 0.88), 8.0, true)
+		draw_line(expedition_points[i], expedition_points[i + 1], Color("#aebbc5", 0.24), 3.0, true)
+		var segment_unlocked: bool = Progression.is_level_unlocked((i + 1) * Progression.LEVELS_PER_MOUNTAIN, completed_levels)
+		if segment_unlocked:
+			draw_line(expedition_points[i], expedition_points[i + 1], Color("#d65a64", 0.78), 1.8, true)
+	for i in range(expedition_points.size()):
+		var point: Vector2 = expedition_points[i]
+		var first_level: int = i * Progression.LEVELS_PER_MOUNTAIN
+		var unlocked: bool = Progression.is_level_unlocked(first_level, completed_levels)
+		var finished: int = Progression.get_mountain_completion_count(completed_levels, i)
+		draw_circle(point + Vector2(0, 2), 9.0, Color("#050a10", 0.82))
+		draw_circle(point, 6.5, Color("#d85a64", 0.22) if unlocked else Color("#7d8b96", 0.18))
+		draw_circle(point, 3.8, Color("#e36a72") if finished == Progression.LEVELS_PER_MOUNTAIN else (Color("#f0c27b") if unlocked else Color("#87939d")))
+		draw_circle(point, 1.2, Color("#fff0e6", 0.92))
+
 	# Dağların arasından geçen ince sis şeritleri; parkurların önüne çizilerek görünür kalır.
 	for i in range(4):
 		var fog_x: float = w * centers[i]
@@ -467,7 +490,8 @@ func _open_mountain(index: int) -> void:
 
 func _card_style(fill: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = fill
+	# Yarı saydam kartlar dağ siluetlerini tamamen kapatmaz; harita arkada okunur kalır.
+	style.bg_color = Color(fill.r, fill.g, fill.b, 0.84)
 	style.corner_radius_top_left = 10
 	style.corner_radius_top_right = 10
 	style.corner_radius_bottom_left = 10
