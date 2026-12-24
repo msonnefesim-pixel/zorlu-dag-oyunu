@@ -49,7 +49,7 @@ static func is_level_unlocked(level_id: int, completed_levels: Array) -> bool:
 		return true
 	return completed_levels.has(level_id - 1)
 
-static func complete_level(completed_levels: Array, level_id: int) -> Array[int]:
+static func sanitize_completed_levels(completed_levels: Array) -> Array[int]:
 	var valid_ids: Array[int] = []
 	for completed in completed_levels:
 		var value: int = int(completed)
@@ -62,7 +62,10 @@ static func complete_level(completed_levels: Array, level_id: int) -> Array[int]
 	for value in valid_ids:
 		if value == 0 or result.has(value - 1):
 			result.append(value)
+	return result
 
+static func complete_level(completed_levels: Array, level_id: int) -> Array[int]:
+	var result := sanitize_completed_levels(completed_levels)
 	if is_level_unlocked(level_id, result) and not result.has(level_id):
 		result.append(level_id)
 	result.sort()
