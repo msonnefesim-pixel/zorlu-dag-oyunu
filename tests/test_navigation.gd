@@ -7,6 +7,10 @@ func _initialize() -> void:
 
 func _run_navigation_checks() -> void:
 	Save.clear_save()
+	assert(Save.save_game({
+		"completed_levels": [0, 0, 5, 20, -3, 99],
+		"current_level_id": 20
+	}), "Bozuk ilerleme senaryosu için test kaydı yazılamadı.")
 	var mountain_scene: PackedScene = load("res://scenes/mountain_map.tscn")
 	assert(mountain_scene != null, "Dağ seçimi sahnesi yüklenmeli.")
 	var mountain_screen := mountain_scene.instantiate()
@@ -14,6 +18,8 @@ func _run_navigation_checks() -> void:
 	await process_frame
 	var mountain_buttons := mountain_screen.find_children("*", "Button", true, false)
 	assert(mountain_buttons.size() == 5, "Dağ ekranında dört dağ ve geri düğmesi olmalı.")
+	assert(not (mountain_buttons[0] as Button).disabled, "İlk dağ kayıt temizliğinden sonra açık kalmalı.")
+	assert((mountain_buttons[1] as Button).disabled, "Atlanmış seviyeler ikinci dağı erken açmamalı.")
 	mountain_screen.queue_free()
 	await process_frame
 
@@ -27,7 +33,9 @@ func _run_navigation_checks() -> void:
 	assert(level_buttons.size() == 11, "Seviye ekranında on seviye ve geri düğmesi olmalı.")
 	assert(not (level_buttons[0] as Button).disabled, "İlk seviye yeni oyuncuya açık olmalı.")
 	assert((level_buttons[0] as Button).text.contains("3 CAN"), "Kayalık Dağ seviyesi 3 can göstermeli.")
+	assert((level_buttons[1] as Button).disabled, "Bozuk kayıt sonraki seviyeyi erken açmamalı.")
 	for index in range(1, 10):
 		assert((level_buttons[index] as Button).disabled, "Önceki seviye tamamlanmadan sonraki seviye kilitli olmalı.")
-	print("BAŞARILI: Dağ ve seviye seçim ekranları açıldı; 4 dağ ve 10 seviye düğmesi doğrulandı.")
+	print("BAŞARILI: Dağ ve seviye ekranları, bozuk ilerleme kaydıyla güvenli açıldı.")
+	assert(Save.clear_save(), "Navigasyon testi kaydı temizlenemedi.")
 	quit(0)
