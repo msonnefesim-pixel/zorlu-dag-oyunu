@@ -45,7 +45,7 @@ jobs:
         run: godot --headless --path . --script tests/test_encounters.gd
 
       - name: Run mountain and level navigation tests
-        run: godot --headless --path . --script tests/test_navigation.gd
+        run: timeout 60s godot --headless --path . --script tests/test_navigation.gd
 
       - name: Run local statistics screen tests
         run: godot --headless --path . --script tests/test_statistics.gd
