@@ -2045,9 +2045,9 @@ func _draw_cave_crystal_glow(w: float, h: float) -> void:
 func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	# A deep cave mouth cut into the outer cliff; its shape stays away from
 	# the puzzle holds so it reads as scenery rather than a selectable tile.
-	var mouth := Vector2(w * 0.105, h * 0.705)
-	var outer := Vector2(w * 0.092, h * 0.105)
-	var inner := Vector2(w * 0.071, h * 0.082)
+	var mouth := Vector2(w * 0.075, h * 0.735)
+	var outer := Vector2(w * 0.055, h * 0.070)
+	var inner := Vector2(w * 0.042, h * 0.054)
 	draw_ellipse(mouth + Vector2(0, 5), outer * Vector2(1.12, 1.12), Color(palette["shadow"].r, palette["shadow"].g, palette["shadow"].b, 0.92))
 	draw_ellipse(mouth, outer, palette["ridge"].darkened(0.30))
 	draw_ellipse(mouth + Vector2(0, 3), inner, Color("#05090e", 0.98))
