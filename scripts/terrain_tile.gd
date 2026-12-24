@@ -304,7 +304,10 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
-	for i in range(25):
+	# Polygon noktalarında ilk noktayı ikinci kez ekleme; kapalı şekil
+	# draw_colored_polygon tarafından zaten kapatılır. Yinelenen uç nokta
+	# Godot'un triangulation uyarılarına yol açabiliyor.
+	for i in range(24):
 		var angle: float = TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
 	draw_colored_polygon(points, color)
