@@ -45,9 +45,12 @@ static func get_level_display(level_id: int) -> String:
 static func is_level_unlocked(level_id: int, completed_levels: Array) -> bool:
 	if level_id < 0 or level_id >= TOTAL_LEVELS:
 		return false
-	if level_id == 0:
-		return true
-	return completed_levels.has(level_id - 1)
+	# A level is available only when every earlier level is completed.
+	# This keeps malformed or externally modified saves from skipping ahead.
+	for previous_level in range(level_id):
+		if not completed_levels.has(previous_level):
+			return false
+	return true
 
 static func sanitize_completed_levels(completed_levels: Array) -> Array[int]:
 	var valid_ids: Array[int] = []
