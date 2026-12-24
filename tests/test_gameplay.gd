@@ -496,6 +496,11 @@ func _run_gameplay_checks() -> void:
 	mines.fill(false)
 	for i in range(7):
 		mines[i] = true
+	# Buz Dağı 1. seviyesinin kaydı ancak önceki 30 seviye tamamlanmışsa geçerli.
+	var valid_completed_levels: Array[int] = []
+	for level_id in range(30):
+		valid_completed_levels.append(level_id)
+	game.set("completed_levels", valid_completed_levels)
 	game.set("current_level_id", 30)
 	game.set("lives", 2)
 	game.set("snake_encounter_completed", true)
