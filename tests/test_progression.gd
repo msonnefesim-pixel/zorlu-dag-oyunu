@@ -35,8 +35,9 @@ func _initialize() -> void:
 	assert(not Progression.is_level_unlocked(1, completed), "İkinci seviye kilitli olmalı.")
 	var rejected_early := Progression.complete_level(completed, 2)
 	assert(not rejected_early.has(2), "Önceki seviye bitmeden ileri seviye tamamlanmamalı.")
-	var cleaned := Progression.complete_level([0, 0, -4, 45, 2], 1)
-	assert(cleaned == [0, 1], "Kayıt temizliği tekrarları ve geçersiz seviye kimliklerini ayıklamalı.")
+	var cleaned := Progression.sanitize_completed_levels([0, 0, -4, 45, 2, 9, 10])
+	assert(cleaned == [0], "Kayıt temizliği tekrarları, geçersiz ve atlanmış seviyeleri ayıklamalı.")
+	assert(Progression.sanitize_completed_levels([0, 1, 2, 9, 10]) == [0, 1, 2], "Ardışık olmayan ilerleme zinciri dağ kilidini açmamalı.")
 
 	completed = Progression.complete_level(completed, 0)
 	assert(completed.has(0), "İlk seviye tamamlandı olarak kaydedilmeli.")
