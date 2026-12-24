@@ -184,7 +184,7 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.635, h * 0.19),
 		Vector2(w * 0.695, h * 0.32), Vector2(w * 0.795, h * 0.40),
 		Vector2(w * 0.845, h * 0.56), Vector2(w * 0.94, h * 0.72),
-		Vector2(w * 0.985, h), Vector2(w * 0.055, h)
+		Vector2(w * 0.985, h)
 	])
 	draw_colored_polygon(mountain, p["rock"])
 
