@@ -178,14 +178,16 @@ func _draw() -> void:
 	if mountain_style >= 1:
 		var frost_tint: Color = Color("#d9e8ef", 0.30) if mountain_style == 1 else Color("#e8f8ff", 0.58)
 		var frost_shift: float = float(tile_seed % 4) * 0.035
+		# Kar kaplamasinin dis siniri basit ve saat yonunde bir poligon
+		# olarak cizilir; icteki kirik hat ayri bir cizgiye tasinir.
 		_draw_validated_polygon(PackedVector2Array([
 			Vector2(w * (0.31 + frost_shift), h * 0.285),
 			Vector2(w * 0.39, h * 0.235),
 			Vector2(w * (0.54 + frost_shift * 0.4), h * 0.225),
 			Vector2(w * 0.62, h * 0.285),
-			Vector2(w * 0.52, h * 0.265),
 			Vector2(w * 0.40, h * 0.285)
 		]), frost_tint)
+		draw_line(Vector2(w * 0.62, h * 0.285), Vector2(w * 0.52, h * 0.265), Color(frost_tint.r, frost_tint.g, frost_tint.b, 0.72), 0.8, true)
 		if mountain_style >= 2 and tile_seed % 3 != 1:
 			var ice_glint: Color = Color("#f4fcff", 0.66) if mountain_style == 3 else Color("#d9f2fb", 0.48)
 			draw_polyline(PackedVector2Array([
