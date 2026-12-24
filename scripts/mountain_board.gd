@@ -396,6 +396,17 @@ func _draw() -> void:
 		if mountain_style >= 2:
 			draw_line(Vector2(px + pw * 0.18, py + h * 0.004), Vector2(px + pw * 0.72, py + h * 0.008), Color("#f4fdff", 0.68), 1.2, true)
 
+	# Kaya yuzeylerinde dogal asinma catlaklari; rota ve hucre alanlarindan uzak.
+	for crack in range(7):
+		var cx: float = w * (0.205 + float((crack * 19) % 59) / 100.0)
+		var cy: float = h * (0.405 + float((crack * 11) % 43) / 100.0)
+		var crack_len: float = h * (0.018 + float(crack % 3) * 0.008)
+		var crack_color: Color = p["shadow"] if mountain_style < 2 else Color("#35505f")
+		draw_line(Vector2(cx, cy), Vector2(cx - w * 0.009, cy + crack_len * 0.55), Color(crack_color.r, crack_color.g, crack_color.b, 0.30), 1.1, true)
+		draw_line(Vector2(cx - w * 0.009, cy + crack_len * 0.55), Vector2(cx + w * 0.004, cy + crack_len), Color(crack_color.r, crack_color.g, crack_color.b, 0.22), 0.9, true)
+		if mountain_style >= 2 and crack % 2 == 0:
+			draw_line(Vector2(cx + w * 0.002, cy + crack_len * 0.18), Vector2(cx + w * 0.013, cy + crack_len * 0.42), Color("#e7f8ff", 0.42), 1.0, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
