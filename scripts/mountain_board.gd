@@ -420,6 +420,17 @@ func _draw() -> void:
 			]), Color("#c9efff", 0.48 if mountain_style == 2 else 0.68))
 			draw_line(Vector2(ix + w * 0.010, iy + ih * 0.12), Vector2(ix + w * 0.014, iy + ih * 0.76), Color("#ffffff", 0.72), 1.0, true)
 
+	# Kaya yuzeylerinde katmanli mineral damar izleri; dagin dokusunu zenginlestirir.
+	for vein in range(5):
+		var vx: float = w * (0.235 + float((vein * 17) % 49) / 100.0)
+		var vy: float = h * (0.505 + float((vein * 9) % 4) * 0.092)
+		var vw: float = w * (0.018 + float(vein % 2) * 0.012)
+		var vein_tone: Color = p["ridge"] if mountain_style < 2 else Color("#a9d7e8")
+		draw_line(Vector2(vx, vy), Vector2(vx + vw * 0.42, vy - h * 0.012), Color(vein_tone.r, vein_tone.g, vein_tone.b, 0.30), 1.5, true)
+		draw_line(Vector2(vx + vw * 0.42, vy - h * 0.012), Vector2(vx + vw, vy + h * 0.006), Color(vein_tone.r, vein_tone.g, vein_tone.b, 0.22), 1.1, true)
+		if mountain_style >= 2 and vein % 2 == 0:
+			draw_line(Vector2(vx + vw * 0.25, vy - h * 0.004), Vector2(vx + vw * 0.72, vy + h * 0.002), Color("#effbff", 0.42), 0.9, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
