@@ -25,6 +25,10 @@ func _run_navigation_checks() -> void:
 	var mountain_screen := mountain_scene.instantiate()
 	root.add_child(mountain_screen)
 	await process_frame
+	var initial_animation_time: float = mountain_screen.animation_time
+	await process_frame
+	if not _expect(mountain_screen.animation_time > initial_animation_time, "Dağ haritasının canlı rota animasyonu ilerlemeli."):
+		return
 	var mountain_buttons := mountain_screen.find_children("*", "Button", true, false)
 	if not _expect(mountain_buttons.size() == 5, "Dağ ekranında dört dağ ve geri düğmesi olmalı."):
 		return
