@@ -382,6 +382,20 @@ func _draw() -> void:
 		var drift_color: Color = p["snow"] if mountain_style >= 1 else p["ridge"]
 		draw_line(Vector2(dx, dy), Vector2(dx + drift_width, dy - h * 0.012), Color(drift_color.r, drift_color.g, drift_color.b, 0.24), 1.4, true)
 
+	# Yamaç çıkıntılarına oturan doğal kar/buz birikintileri.
+	for patch in range(5):
+		var px: float = w * (0.19 + float((patch * 23) % 57) / 100.0)
+		var py: float = h * (0.43 + float((patch * 17) % 42) / 100.0)
+		var pw: float = w * (0.025 + float(patch % 3) * 0.012)
+		var snow_tone: Color = p["snow"] if mountain_style >= 1 else Color("#d6c7bb")
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(px, py), Vector2(px + pw * 0.38, py - h * 0.009),
+			Vector2(px + pw, py + h * 0.004), Vector2(px + pw * 0.72, py + h * 0.012),
+			Vector2(px + pw * 0.18, py + h * 0.008)
+		]), Color(snow_tone.r, snow_tone.g, snow_tone.b, 0.48 if mountain_style >= 1 else 0.26))
+		if mountain_style >= 2:
+			draw_line(Vector2(px + pw * 0.18, py + h * 0.004), Vector2(px + pw * 0.72, py + h * 0.008), Color("#f4fdff", 0.68), 1.2, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
