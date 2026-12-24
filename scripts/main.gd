@@ -11,6 +11,7 @@ const ClimberMarker = preload("res://scripts/climber_marker.gd")
 const ClimberActor = preload("res://scripts/climber_actor.gd")
 const SnakeEncounter = preload("res://scripts/snake_encounter.gd")
 const RockfallEncounter = preload("res://scripts/rockfall_encounter.gd")
+const IceCrevasseEncounter = preload("res://scripts/ice_crevasse_encounter.gd")
 const TrapBlast = preload("res://scripts/trap_blast.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
@@ -55,6 +56,8 @@ var snake_encounter: Control
 var snake_encounter_completed: bool = false
 var rockfall_encounter: Control
 var rockfall_encounter_completed: bool = false
+var ice_crevasse_encounter: Control
+var ice_crevasse_encounter_completed: bool = false
 
 func _ready() -> void:
 	_build_interface()
@@ -293,6 +296,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	game_over = false
 	snake_encounter_completed = false
 	rockfall_encounter_completed = false
+	ice_crevasse_encounter_completed = false
 	status_label.text = "Yeni tırmanış rotası hazır. Kayalıklardaki işaretleri incele ve yüksel."
 	mode_button.text = "İşaretleme: Kapalı"
 	_apply_flag_mode_style()
@@ -335,6 +339,8 @@ func _on_tile_pressed(index: int) -> void:
 	if snake_encounter != null and is_instance_valid(snake_encounter):
 		return
 	if rockfall_encounter != null and is_instance_valid(rockfall_encounter):
+		return
+	if ice_crevasse_encounter != null and is_instance_valid(ice_crevasse_encounter):
 		return
 
 	if revealed[index]:
@@ -411,6 +417,9 @@ func _on_tile_pressed(index: int) -> void:
 		if _should_trigger_rockfall_encounter(index):
 			_show_rockfall_encounter(index)
 			return
+		if _should_trigger_ice_crevasse_encounter(index):
+			_show_ice_crevasse_encounter(index)
+			return
 		if _should_trigger_snake_encounter(index):
 			_show_snake_encounter(index)
 			return
@@ -456,6 +465,50 @@ func _show_rockfall_encounter(target_index: int) -> void:
 func _on_rockfall_encounter_resolved(success: bool, outcome: String, target_index: int) -> void:
 	rockfall_encounter = null
 	rockfall_encounter_completed = true
+	status_label.text = outcome
+	if success:
+		var previous_player_index: int = player_index
+		revealed[target_index] = true
+		player_index = target_index
+		_animate_climber_move(previous_player_index, player_index)
+		_mark_explored_around_player()
+		attempt_points += 10
+		if camp_indices.has(target_index):
+			_reach_camp(target_index)
+		else:
+			_play_step_celebration(_count_neighbour_mines(target_index))
+	else:
+		_play_climber_hit_reaction()
+		lives -= 1
+		_play_life_loss_feedback()
+		if lives <= 0:
+			attempt_points = int(floor(float(attempt_points) * 0.5))
+			var fallen_from_index: int = player_index
+			player_index = checkpoint_index
+			_animate_climber_move(fallen_from_index, player_index, true)
+			_mark_explored_around_player()
+			lives = _get_lives_for_level(current_level_id)
+			status_label.text += " Son kampına geri döndün; deneme puanının yarısı kaybedildi."
+			_play_checkpoint_return_feedback()
+	_refresh_header()
+	_refresh_board()
+	_save_progress()
+
+func _should_trigger_ice_crevasse_encounter(target_index: int) -> bool:
+	# Karlı ve buzlu dağların orta geçidinde çatlak buz bulmacası.
+	var encounter_levels: Array[int] = [22, 32]
+	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == 3 and not ice_crevasse_encounter_completed
+
+func _show_ice_crevasse_encounter(target_index: int) -> void:
+	ice_crevasse_encounter = IceCrevasseEncounter.new()
+	ice_crevasse_encounter.call("set_scenario", current_level_id * 131 + target_index * 23 + attempt_points)
+	ice_crevasse_encounter.connect("resolved", Callable(self, "_on_ice_crevasse_encounter_resolved").bind(target_index))
+	add_child(ice_crevasse_encounter)
+	status_label.text = "Buz çatladı! Güvenli buz köprüsünü mantıkla bul."
+
+func _on_ice_crevasse_encounter_resolved(success: bool, outcome: String, target_index: int) -> void:
+	ice_crevasse_encounter = null
+	ice_crevasse_encounter_completed = true
 	status_label.text = outcome
 	if success:
 		var previous_player_index: int = player_index
@@ -1016,6 +1069,7 @@ func _save_progress() -> void:
 		"game_over": game_over,
 		"snake_encounter_completed": snake_encounter_completed,
 		"rockfall_encounter_completed": rockfall_encounter_completed,
+		"ice_crevasse_encounter_completed": ice_crevasse_encounter_completed,
 		"current_level_id": current_level_id,
 		"completed_levels": completed_levels
 	})
@@ -1071,6 +1125,7 @@ func _load_saved_game() -> bool:
 	game_over = bool(data.get("game_over", false))
 	snake_encounter_completed = bool(data.get("snake_encounter_completed", false))
 	rockfall_encounter_completed = bool(data.get("rockfall_encounter_completed", false))
+	ice_crevasse_encounter_completed = bool(data.get("ice_crevasse_encounter_completed", false))
 	completed_levels = safe_completed_levels
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
 		return false
