@@ -1951,7 +1951,7 @@ func _draw_cliff_serpent(w: float, h: float) -> void:
 
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
-	for i in range(25):
+	for i in range(24):
 		var angle: float = TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
 	draw_colored_polygon(points, color)
