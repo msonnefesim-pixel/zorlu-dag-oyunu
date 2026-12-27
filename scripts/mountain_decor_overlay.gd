@@ -156,6 +156,19 @@ func _draw() -> void:
 				draw_line(stem_point, leaf_end, Color("#7fa66a", 0.88), 1.5, true)
 				draw_line(leaf_end, leaf_end + Vector2(-side * w * 0.003, -h * 0.003), Color("#a8c584", 0.72), 0.9, true)
 
+	# Fine lichen flecks settle into shaded cracks on the exposed green rock.
+	# Their restrained warm/cool tones create close-up texture without visual clutter.
+	if mountain_style == 0:
+		for lichen in range(18):
+			var lichen_left: bool = lichen % 2 == 0
+			var lichen_x: float = w * (0.028 + float(lichen / 2) * 0.012) if lichen_left else w * (0.972 - float(lichen / 2) * 0.012)
+			var lichen_y: float = h * (0.665 + float((lichen * 3) % 9) * 0.027)
+			var lichen_size: float = 1.0 + float(lichen % 3) * 0.55
+			var lichen_color: Color = Color("#a2ad70", 0.66) if lichen % 3 == 0 else Color("#6f9870", 0.62)
+			draw_circle(Vector2(lichen_x, lichen_y), lichen_size, lichen_color)
+			if lichen % 4 == 0:
+				draw_circle(Vector2(lichen_x + 2.0, lichen_y - 1.0), lichen_size * 0.58, Color("#c3bd83", 0.48))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
