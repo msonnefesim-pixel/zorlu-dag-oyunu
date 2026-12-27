@@ -377,4 +377,36 @@ func _draw() -> void:
 		var stone_y: float = tent_base + h * 0.004
 		draw_circle(Vector2(stone_x, stone_y), 2.0 + float(camp_stone % 2), Color("#35463c", 0.96))
 
+	# Small summit-route cairns and weathered trail markers enrich the outer cliff margins.
+	# They remain outside the 7x7 puzzle corridor and never encode a safe route.
+	for cairn in range(3):
+		var cairn_left: bool = cairn % 2 == 0
+		var cairn_x: float = w * (0.075 + float(cairn) * 0.018) if cairn_left else w * (0.925 - float(cairn) * 0.018)
+		var cairn_y: float = h * (0.575 + float(cairn) * 0.105)
+		var cairn_scale: float = 0.72 + float(cairn % 2) * 0.18
+		for stone_layer in range(3):
+			var layer_w: float = w * (0.018 - float(stone_layer) * 0.003) * cairn_scale
+			var layer_h: float = h * (0.010 - float(stone_layer) * 0.0015) * cairn_scale
+			var layer_y: float = cairn_y - float(stone_layer) * layer_h * 1.45
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(cairn_x - layer_w, layer_y + layer_h * 0.20),
+				Vector2(cairn_x - layer_w * 0.68, layer_y - layer_h * 0.52),
+				Vector2(cairn_x + layer_w * 0.48, layer_y - layer_h * 0.62),
+				Vector2(cairn_x + layer_w, layer_y + layer_h * 0.18),
+				Vector2(cairn_x + layer_w * 0.18, layer_y + layer_h * 0.52)
+			]), Color("#263b34", 0.96) if mountain_style == 0 else Color("#344653", 0.94))
+			draw_line(Vector2(cairn_x - layer_w * 0.58, layer_y - layer_h * 0.35), Vector2(cairn_x + layer_w * 0.35, layer_y - layer_h * 0.48), Color("#b6c5ad", 0.62), 1.1, true)
+	# A pair of small red-and-ivory trail blazes on the exposed side rock.
+	for blaze in range(2):
+		var blaze_x: float = w * (0.105 if blaze == 0 else 0.895)
+		var blaze_y: float = h * (0.535 + float(blaze) * 0.155)
+		draw_line(Vector2(blaze_x, blaze_y + h * 0.018), Vector2(blaze_x, blaze_y - h * 0.012), Color("#18251f", 0.92), 3.2, true)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(blaze_x - w * 0.009, blaze_y - h * 0.012),
+			Vector2(blaze_x + w * 0.009, blaze_y - h * 0.012),
+			Vector2(blaze_x + w * 0.007, blaze_y + h * 0.004),
+			Vector2(blaze_x - w * 0.007, blaze_y + h * 0.004)
+		]), Color("#e8dfc7", 0.94))
+		draw_line(Vector2(blaze_x - w * 0.006, blaze_y - h * 0.004), Vector2(blaze_x + w * 0.006, blaze_y - h * 0.004), Color("#a94b4b", 0.96), 2.2, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
