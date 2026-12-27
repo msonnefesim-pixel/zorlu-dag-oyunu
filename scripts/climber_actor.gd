@@ -377,6 +377,24 @@ func _draw() -> void:
 	draw_circle(radio_center + Vector2(1.4, -1.7) * s, 0.65 * s, Color("#a8e6a2"))
 	# Small carabiner and harness buckle.
 	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
+	# Harness gear cluster: chalk pouch, two locking carabiners and a short rope coil.
+	var gear_anchor := center + Vector2(9.0, 8.0) * s
+	draw_colored_polygon(PackedVector2Array([
+		gear_anchor + Vector2(-2.8, -2.0) * s,
+		gear_anchor + Vector2(2.8, -2.0) * s,
+		gear_anchor + Vector2(3.2, 3.2) * s,
+		gear_anchor + Vector2(-3.2, 3.2) * s
+	]), Color("#d0a45f"))
+	draw_line(gear_anchor + Vector2(-2.2, -0.5) * s, gear_anchor + Vector2(2.2, -0.5) * s, Color("#f0d59a"), 0.9 * s, true)
+	for carabiner in range(2):
+		var carabiner_pos := gear_anchor + Vector2(float(carabiner) * 4.0 - 1.0, 4.0 + float(carabiner) * 1.5) * s
+		draw_arc(carabiner_pos, 2.0 * s, 0.2, PI * 1.9, 14, Color("#dce5e8"), 1.15 * s, true)
+		draw_line(carabiner_pos + Vector2(1.0, -1.4) * s, carabiner_pos + Vector2(2.0, -0.4) * s, Color("#e5c27d"), 0.8 * s, true)
+	# A compact rope coil hangs from the opposite hip and sways with each climbing pull.
+	var coil_sway: float = sin(animation_time * 2.0 + 0.8) * (1.2 if climbing else 0.35) * s
+	var coil_center := center + Vector2(-11.0 + coil_sway, 10.0) * s
+	for coil in range(3):
+		draw_arc(coil_center + Vector2(float(coil) * 1.2, float(coil) * 1.1) * s, (2.8 - float(coil) * 0.35) * s, 0.0, TAU, 14, Color("#d7c19c"), 1.0 * s, true)
 	# Emniyet karabinasi ve kemer tokasinda hareketle kayan metal yansimalari.
 	var buckle_glint: float = 0.45 + 0.35 * sin(animation_time * 1.4 + 0.6)
 	var buckle_center := center + Vector2(0, 4) * s
