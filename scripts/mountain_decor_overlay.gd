@@ -184,6 +184,18 @@ func _draw() -> void:
 				draw_circle(bloom_center + Vector2(cos(angle) * 2.4, sin(angle) * 2.4), 1.5, petal)
 			draw_circle(bloom_center, 1.0, Color("#d3ad62", 0.92))
 
+	# A few pale granite chips and warm mineral flecks catch light on the exposed lower cliffs.
+	# Keep the pattern sparse and restricted to the outer margins.
+	for mineral in range(16):
+		var mineral_left: bool = mineral % 2 == 0
+		var mineral_x: float = w * (0.032 + float(mineral / 2) * 0.013) if mineral_left else w * (0.968 - float(mineral / 2) * 0.013)
+		var mineral_y: float = h * (0.625 + float((mineral * 5) % 11) * 0.026)
+		var fleck_size: float = 1.0 + float(mineral % 3) * 0.65
+		var fleck_color: Color = Color("#c3b99a", 0.56) if mineral % 3 == 0 else Color("#a7b58b", 0.48)
+		draw_line(Vector2(mineral_x - fleck_size, mineral_y), Vector2(mineral_x + fleck_size * 1.4, mineral_y - fleck_size * 0.55), fleck_color, 1.0, true)
+		if mineral % 4 == 0:
+			draw_circle(Vector2(mineral_x + 2.0, mineral_y + 1.0), fleck_size * 0.55, Color("#e0d7bd", 0.50))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
