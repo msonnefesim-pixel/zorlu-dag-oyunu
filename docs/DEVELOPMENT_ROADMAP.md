@@ -73,3 +73,8 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Dağ haritası dekoratif animasyon çizimini 20 FPS ile sınırlandırma.
 - [x] Dağ kartlarında derinlik, gölge ve okunabilirlik iyileştirmesi.
 - [ ] Kilit açma anında gerçek oyun içi animasyon; mevcut paket yalnızca harita sunumunu iyileştirir.
+
+
+## Y21 — Dağ haritası doğrulama düzeltmesi
+- Y20 dağ kaideleri çiziminde `centers` dizisinin kullanılmadan önce tanımlanması sağlandı; Godot doğrulamasındaki ayrıştırma hatası giderildi.
+- Kullanıcıya görünen sürüm Y21 olarak artırıldı.

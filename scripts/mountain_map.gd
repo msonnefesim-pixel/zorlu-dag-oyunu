@@ -27,6 +27,7 @@ func _ready() -> void:
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
+	var centers := [0.14, 0.39, 0.64, 0.89]
 	draw_rect(Rect2(Vector2.ZERO, size), Color("#101923"))
 
 	# Uzak sırtlar: derinlik hissi veren sakin arka plan.
@@ -53,7 +54,6 @@ func _draw() -> void:
 		_draw_mountain_pedestal(pedestal_x, pedestal_y, pedestal_w, h * 0.052, pedestal_color, i)
 
 	# Dört dağın her biri kendi iklimine uygun renkte çizilir.
-	var centers := [0.14, 0.39, 0.64, 0.89]
 	var heights := [0.25, 0.32, 0.29, 0.36]
 	var bodies := [Color("#46515a"), Color("#3c4854"), Color("#536575"), Color("#526b7b")]
 	var shadows := [Color("#303b44"), Color("#293642"), Color("#3d5060"), Color("#354f61")]
