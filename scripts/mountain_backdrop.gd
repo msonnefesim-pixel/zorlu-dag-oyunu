@@ -33,6 +33,20 @@ func _draw() -> void:
 	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.48, palette["glow"])
 	# Uzak gökyüzünde dağın mevsimine göre değişen yumuşak ışık.
 	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.19, Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.035))
+	# Faint dawn rays spread from the valley glow across the distant green ridges.
+	if mountain_style == 0:
+		for ray in range(4):
+			var ray_start_x: float = w * (0.72 + float(ray) * 0.045)
+			var ray_end_x: float = w * (0.10 + float(ray) * 0.20)
+			var ray_alpha: float = 0.025 if ray % 2 == 0 else 0.018
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(ray_start_x, h * 0.20),
+				Vector2(ray_start_x + w * 0.025, h * 0.20),
+				Vector2(ray_end_x + w * 0.075, h * 0.67),
+				Vector2(ray_end_x, h * 0.67)
+			]), Color("#d8edc7", ray_alpha))
+		# A soft green horizon glow separates the forest silhouette from the sky.
+		draw_circle(Vector2(w * 0.50, h * 0.61), w * 0.34, Color("#a9cf91", 0.035))
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
 		var y := fmod(float(i * 83 + 17), maxf(h * 0.60, 1.0))
