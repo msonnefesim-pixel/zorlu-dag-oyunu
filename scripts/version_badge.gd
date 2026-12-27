@@ -1,7 +1,7 @@
 extends RefCounted
 
 static func add_to(root: Control) -> void:
-	var version_text := "Y 11"
+	var version_text := "Y 14"
 	if FileAccess.file_exists("res://build_version.txt"):
 		var saved_version := FileAccess.get_file_as_string("res://build_version.txt").strip_edges()
 		if not saved_version.is_empty():
