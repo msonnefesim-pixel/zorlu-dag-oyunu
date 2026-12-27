@@ -253,8 +253,8 @@ func _draw() -> void:
 
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
-	var water_left: float = w * 0.765
-	var water_right: float = w * 0.835
+	var water_left: float = w * 0.755
+	var water_right: float = w * 0.845
 	var water_top: float = h * 0.425
 	var water_bottom: float = h * 0.765
 	var water_color: Color = Color("#72c9dc") if mountain_style == 0 else Color("#a9e8f6")
@@ -281,14 +281,24 @@ func _draw() -> void:
 		Vector2(water_left + w * 0.004, water_bottom - h * 0.012)
 	]), Color("#367f91", 0.82), 3.2, true)
 	draw_line(Vector2(water_left + w * 0.016, water_top), Vector2(water_right - w * 0.010, water_top + h * 0.012), Color("#e6fbff", 0.88), 2.6, true)
-	# Several short animated ribbons slide down the broad water sheet.
-	for stream in range(7):
-		var stream_x: float = water_left + w * (0.012 + float(stream) * 0.008)
-		var travel: float = fposmod(ambience_time * (0.30 + float(stream % 3) * 0.08) + float(stream) * 0.17, 1.0)
-		var stream_y: float = water_top + h * 0.025 + travel * h * 0.285
-		var stream_sway: float = sin(ambience_time * 2.1 + float(stream) * 0.7) * w * 0.003
-		var stream_length: float = h * (0.025 + float(stream % 3) * 0.009)
-		draw_line(Vector2(stream_x, stream_y), Vector2(stream_x + stream_sway, stream_y + stream_length), Color("#e9fcff", 0.72 if stream % 2 == 0 else 0.48), 1.6 if stream % 2 == 0 else 1.1, true)
+	# A shaded central current and long broken ribbons make the cascade read as flowing water.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(water_left + w * 0.034, water_top + h * 0.018),
+		Vector2(water_left + w * 0.052, water_top + h * 0.030),
+		Vector2(water_left + w * 0.061, water_bottom - h * 0.018),
+		Vector2(water_left + w * 0.040, water_bottom - h * 0.008)
+	]), Color("#287b91", 0.34))
+	for stream in range(6):
+		var stream_x: float = water_left + w * (0.012 + float(stream) * 0.012)
+		var sway: float = sin(ambience_time * 1.7 + float(stream) * 0.82) * w * 0.004
+		var phase: float = sin(ambience_time * 1.15 + float(stream) * 0.7)
+		var stream_color: Color = Color("#f0fdff", 0.78) if stream % 2 == 0 else Color("#d4f5fb", 0.58)
+		draw_polyline(PackedVector2Array([
+			Vector2(stream_x, water_top + h * 0.025),
+			Vector2(stream_x + sway, water_top + h * 0.105),
+			Vector2(stream_x - sway * 0.45, water_top + h * 0.195),
+			Vector2(stream_x + sway * 0.7 + phase * w * 0.002, water_bottom - h * 0.018)
+		]), stream_color, 1.4 if stream % 2 == 0 else 1.0, true)
 	# A wider natural plunge pool with a soft turquoise center and moving foam.
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(water_left - w * 0.030, water_bottom - h * 0.006),

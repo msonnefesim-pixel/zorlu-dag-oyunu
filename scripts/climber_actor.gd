@@ -43,7 +43,7 @@ func set_climb_progress(progress: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var s: float = clampf(minf(size.x / 44.0, size.y / 56.0), 0.90, 1.92)
+	var s: float = clampf(minf(size.x / 38.0, size.y / 49.0), 0.96, 2.18)
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
 	center.x -= sin(animation_time * 7.0) * hit_recoil * 2.8
 	center.y += hit_recoil * 2.4
