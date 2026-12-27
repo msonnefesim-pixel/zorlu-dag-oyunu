@@ -431,6 +431,35 @@ func _draw() -> void:
 		if mountain_style >= 2 and vein % 2 == 0:
 			draw_line(Vector2(vx + vw * 0.25, vy - h * 0.004), Vector2(vx + vw * 0.72, vy + h * 0.002), Color("#effbff", 0.42), 0.9, true)
 
+	# Ilk dagin dis yamaçlarinda seyrek cam agaclari ve kaya yosunlari.
+	# Bitkiler kenarlarda kalir; bulmaca hucrelerinin ve tirmanis yolunun ustune gelmez.
+	if mountain_style == 0:
+		for tree in range(5):
+			var side: float = -1.0 if tree % 2 == 0 else 1.0
+			var tx: float = w * (0.105 + float(tree / 2) * 0.035) if side < 0.0 else w * (0.895 - float(tree / 2) * 0.035)
+			var ty: float = h * (0.585 + float(tree % 3) * 0.065)
+			var tree_h: float = h * (0.052 + float(tree % 2) * 0.012)
+			draw_line(Vector2(tx, ty), Vector2(tx, ty - tree_h * 0.72), Color("#493d32", 0.92), 2.0, true)
+			for tier in range(3):
+				var tier_y: float = ty - tree_h * (0.30 + float(tier) * 0.23)
+				var tier_w: float = w * (0.012 + float(2 - tier) * 0.004)
+				draw_colored_polygon(PackedVector2Array([
+					Vector2(tx, tier_y - tree_h * 0.34),
+					Vector2(tx - tier_w, tier_y + tree_h * 0.12),
+					Vector2(tx + tier_w, tier_y + tree_h * 0.12)
+				]), Color("#294b3c", 0.92 - float(tier) * 0.10))
+		for moss in range(7):
+			var mx: float = w * (0.105 + float((moss * 13) % 77) / 100.0)
+			if mx > w * 0.28 and mx < w * 0.72:
+				continue
+			var my: float = h * (0.625 + float((moss * 9) % 19) / 100.0)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(mx, my), Vector2(mx + w * 0.012, my - h * 0.006),
+				Vector2(mx + w * 0.027, my - h * 0.002),
+				Vector2(mx + w * 0.021, my + h * 0.006), Vector2(mx + w * 0.005, my + h * 0.005)
+			]), Color("#52734c", 0.62))
+			draw_line(Vector2(mx + w * 0.006, my), Vector2(mx + w * 0.021, my - h * 0.002), Color("#9ab477", 0.44), 1.0, true)
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
