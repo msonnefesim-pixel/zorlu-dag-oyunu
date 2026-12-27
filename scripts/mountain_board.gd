@@ -1763,6 +1763,25 @@ func _draw() -> void:
 		var bp: Vector2 = rope_points[bolt]
 		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
 
+	# Dogal tirmanis tutamaklari: halatin iki yaninda kaya cikintilari
+	# ve ayak basamaklari belirir; oyuncunun gozune yukari giden bir hat sunar.
+	for hold in range(12):
+		var t: float = (float(hold) + 0.35) / 12.0
+		var route_x: float = w * lerpf(0.79, 0.61, t) + sin(t * PI * 2.0) * w * 0.012
+		var route_y: float = h * lerpf(0.18, 0.88, t)
+		var side: float = -1.0 if hold % 2 == 0 else 1.0
+		var hold_center := Vector2(route_x + side * w * 0.018, route_y - h * 0.012)
+		var hold_w: float = 5.0 + float(hold % 3) * 1.2
+		var hold_h: float = 3.2 + float(hold % 2) * 1.0
+		draw_colored_polygon(PackedVector2Array([
+			hold_center + Vector2(-hold_w, hold_h * 0.35),
+			hold_center + Vector2(-hold_w * 0.45, -hold_h),
+			hold_center + Vector2(hold_w * 0.65, -hold_h * 0.72),
+			hold_center + Vector2(hold_w, hold_h * 0.45),
+			hold_center + Vector2(hold_w * 0.15, hold_h)
+		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.96))
+		draw_line(hold_center + Vector2(-hold_w * 0.45, -hold_h * 0.55), hold_center + Vector2(hold_w * 0.45, -hold_h * 0.42), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.82), 1.5, true)
+
 	# Sag ust duvarda buyuk buz dili: kaya yuzeyinden kopup asagi inen
 	# genis buzul parcasi, ince seritler yerine hacimli ve kirik bir kitle olarak cizilir.
 	draw_colored_polygon(PackedVector2Array([
