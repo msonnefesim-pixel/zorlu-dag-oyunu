@@ -165,6 +165,7 @@ func _draw() -> void:
 		var x := w * (0.035 + float(i) * 0.105)
 		var base := h * (0.88 + float(i % 3) * 0.025)
 		var tree_h := h * (0.055 + float(i % 4) * 0.012)
+		var forest_tone: Color = Color("#102d25") if mountain_style == 0 else Color("#0a1219")
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(x, base - tree_h),
 			Vector2(x - tree_h * 0.32, base - tree_h * 0.34),
@@ -173,4 +174,11 @@ func _draw() -> void:
 			Vector2(x + tree_h * 0.42, base),
 			Vector2(x + tree_h * 0.15, base - tree_h * 0.34),
 			Vector2(x + tree_h * 0.32, base - tree_h * 0.34)
-		]), Color("#0a1219"))
+		]), forest_tone)
+	# Low valley mist creates depth between the distant green forest and cliff.
+	if mountain_style == 0:
+		for mist in range(5):
+			var mist_x: float = w * (0.12 + float(mist) * 0.18)
+			var mist_y: float = h * (0.735 + float(mist % 2) * 0.045)
+			draw_circle(Vector2(mist_x, mist_y), w * 0.055, Color("#b7d0b0", 0.045))
+			draw_circle(Vector2(mist_x + w * 0.028, mist_y + h * 0.012), w * 0.038, Color("#d2e2c9", 0.035))
