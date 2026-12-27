@@ -1,6 +1,8 @@
 extends Control
 
 var mountain_style: int = 0
+var ambience_time: float = 0.0
+var ambience_redraw_accumulator: float = 0.0
 
 func set_mountain_style(style: int) -> void:
 	mountain_style = clampi(style, 0, 3)
@@ -20,6 +22,14 @@ func _palette() -> Dictionary:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_process(true)
+
+func _process(delta: float) -> void:
+	ambience_time += delta
+	ambience_redraw_accumulator += delta
+	if ambience_redraw_accumulator >= 0.08:
+		ambience_redraw_accumulator = 0.0
+		queue_redraw()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
@@ -50,7 +60,7 @@ func _draw() -> void:
 	# Broad, translucent alpine cloud bands soften the sky and add distance.
 	# The clouds remain above the ridge line and never cover the playable mountain.
 	for cloud in range(5):
-		var cloud_x: float = w * (0.08 + float(cloud) * 0.205)
+		var cloud_x: float = w * (0.08 + float(cloud) * 0.205) + sin(ambience_time * 0.035 + float(cloud) * 0.9) * w * 0.012
 		var cloud_y: float = h * (0.20 + float(cloud % 3) * 0.085)
 		var cloud_width: float = w * (0.075 + float(cloud % 2) * 0.025)
 		var cloud_tint: Color = Color("#b8d0bd", 0.055) if mountain_style == 0 else Color("#c5d6e2", 0.045)
@@ -60,7 +70,7 @@ func _draw() -> void:
 		draw_line(Vector2(cloud_x - cloud_width * 0.72, cloud_y + h * 0.025), Vector2(cloud_x + cloud_width * 1.12, cloud_y + h * 0.025), Color(cloud_tint.r, cloud_tint.g, cloud_tint.b, 0.7), 1.2, true)
 	# Tiny distant birds cross the open sky in loose alpine formations.
 	for bird in range(4):
-		var bird_x: float = w * (0.25 + float(bird) * 0.105)
+		var bird_x: float = fposmod(w * (0.25 + float(bird) * 0.105) + ambience_time * (2.0 + float(bird % 2) * 0.7), w * 0.92)
 		var bird_y: float = h * (0.285 + float(bird % 2) * 0.045)
 		var wing: float = w * 0.009
 		var bird_color: Color = Color("#d8e5d2", 0.58) if mountain_style == 0 else Color("#d7e3ee", 0.50)
