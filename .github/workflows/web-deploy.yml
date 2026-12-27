@@ -36,6 +36,61 @@ jobs:
           mkdir -p build/web
           godot --headless --verbose --path . --export-release "Web" build/web/index.html
 
+      - name: Add reliable installed-app update handling
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("build/web/index.html")
+          worker = Path("build/web/index.service.worker.js")
+          page = html.read_text()
+          sw = worker.read_text()
+          page_script = """<script>
+          (() => {
+            if (!('serviceWorker' in navigator)) return;
+            let reloading = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (reloading) return;
+              reloading = true;
+              window.location.reload();
+            });
+            window.addEventListener('load', async () => {
+              try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                for (const registration of registrations) {
+                  registration.addEventListener('updatefound', () => {
+                    const installing = registration.installing;
+                    if (!installing) return;
+                    installing.addEventListener('statechange', () => {
+                      if (installing.state === 'installed' && navigator.serviceWorker.controller && registration.waiting) {
+                        registration.waiting.postMessage({ type: 'YAPAYCIN_SKIP_WAITING' });
+                      }
+                    });
+                  });
+                  await registration.update();
+                  if (registration.waiting && navigator.serviceWorker.controller) {
+                    registration.waiting.postMessage({ type: 'YAPAYCIN_SKIP_WAITING' });
+                  }
+                }
+              } catch (error) {
+                console.warn('Oyun güncelleme kontrolü yapılamadı:', error);
+              }
+            });
+          })();
+          </script>"""
+          if "YAPAYCIN_SKIP_WAITING" not in page:
+              page = page.replace("</body>", page_script + "\\n</body>")
+              html.write_text(page)
+          worker_message = """\nself.addEventListener('message', (event) => {
+            if (event.data && event.data.type === 'YAPAYCIN_SKIP_WAITING') self.skipWaiting();
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          """
+          if "YAPAYCIN_SKIP_WAITING" not in sw:
+              worker.write_text(sw + worker_message)
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

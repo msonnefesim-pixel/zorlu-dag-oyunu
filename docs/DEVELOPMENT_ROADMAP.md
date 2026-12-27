@@ -59,3 +59,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Ulaşılmamış kamp işaretleri boşta animasyon işlemi çalıştırmaz.
 - [x] Kamp animasyonu yalnızca kontrol noktasına ulaşıldığında etkinleşir.
 - [x] Önceki aşamaların yol haritası ve tamamlanma durumu korunur.
+
+
+## Kurulu web uygulaması güncelleme düzeltmesi (Y19)
+- [x] Kurulu PWA açılışında kayıtlı servis çalışanı için güncelleme kontrolü yapılır.
+- [x] Yeni servis çalışanı hazır olduğunda beklemeden etkinleştirilir ve sayfa yeni sürümle yeniden yüklenir.
+- [x] Güncelleme denetimi başarısız olursa oyun mevcut önbellekle açılmaya devam eder.
