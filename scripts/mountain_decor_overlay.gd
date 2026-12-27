@@ -75,6 +75,30 @@ func _draw() -> void:
 			draw_line(Vector2(tuft_x, tuft_y), Vector2(tuft_x - w * 0.006, tuft_y - h * 0.018), tuft_color, 1.5, true)
 			draw_line(Vector2(tuft_x, tuft_y), Vector2(tuft_x + w * 0.006, tuft_y - h * 0.021), tuft_color, 1.5, true)
 
+	# Small alpine wildflowers and moss cushions add scale and life to the lower slopes.
+	# Keep these accents sparse and outside the playable center corridor.
+	if mountain_style == 0:
+		for flower in range(10):
+			var flower_left: bool = flower % 2 == 0
+			var flower_x: float = w * (0.045 + float(flower / 2) * 0.017) if flower_left else w * (0.955 - float(flower / 2) * 0.017)
+			var flower_y: float = h * (0.855 + float(flower % 3) * 0.025)
+			var petal_color: Color = Color("#e8dcae", 0.88) if flower % 2 == 0 else Color("#d8e7d0", 0.86)
+			draw_line(Vector2(flower_x, flower_y + h * 0.008), Vector2(flower_x, flower_y - h * 0.006), Color("#668d54", 0.92), 1.0, true)
+			draw_circle(Vector2(flower_x, flower_y - h * 0.008), 2.0, petal_color)
+			draw_circle(Vector2(flower_x - 2.0, flower_y - h * 0.010), 1.2, petal_color)
+			draw_circle(Vector2(flower_x + 2.0, flower_y - h * 0.010), 1.2, petal_color)
+		for moss_patch in range(9):
+			var patch_left: bool = moss_patch % 2 == 0
+			var patch_x: float = w * (0.025 + float(moss_patch / 2) * 0.021) if patch_left else w * (0.975 - float(moss_patch / 2) * 0.021)
+			var patch_y: float = h * (0.79 + float(moss_patch % 3) * 0.047)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(patch_x - w * 0.010, patch_y),
+				Vector2(patch_x - w * 0.006, patch_y - h * 0.009),
+				Vector2(patch_x + w * 0.004, patch_y - h * 0.012),
+				Vector2(patch_x + w * 0.012, patch_y - h * 0.003),
+				Vector2(patch_x + w * 0.006, patch_y + h * 0.004)
+			]), Color("#527a4b", 0.72))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
