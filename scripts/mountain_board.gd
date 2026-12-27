@@ -60,6 +60,9 @@ func animate_camera_to_row(player_row: int, duration: float) -> float:
 func _set_camera_offset(value: float) -> void:
 	camera_offset = value
 	_layout_terrain_tiles()
+	for child in get_children():
+		if child.has_method("set_camera_offset"):
+			child.call("set_camera_offset", camera_offset)
 	queue_redraw()
 
 func _palette() -> Dictionary:
