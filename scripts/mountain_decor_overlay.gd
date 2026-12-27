@@ -138,6 +138,24 @@ func _draw() -> void:
 			if grass % 4 == 0:
 				draw_circle(grass_base + Vector2(lean * 5.0, -h * 0.008), 1.2, Color("#d9d49b", 0.82))
 
+	# Fern-like alpine plants grow in sheltered cracks along the green cliff margins.
+	# Their fine fronds add detail without crossing the playable center.
+	if mountain_style == 0:
+		for fern in range(8):
+			var fern_left: bool = fern % 2 == 0
+			var fern_x: float = w * (0.045 + float(fern / 2) * 0.025) if fern_left else w * (0.955 - float(fern / 2) * 0.025)
+			var fern_y: float = h * (0.705 + float(fern % 3) * 0.052)
+			var fern_scale: float = 0.72 + float(fern % 3) * 0.16
+			var stem_end := Vector2(fern_x, fern_y - h * 0.020 * fern_scale)
+			draw_line(Vector2(fern_x, fern_y), stem_end, Color("#527a49", 0.90), 1.2, true)
+			for frond in range(4):
+				var t: float = float(frond + 1) / 5.0
+				var stem_point: Vector2 = Vector2(fern_x, fern_y).lerp(stem_end, t)
+				var side: float = -1.0 if frond % 2 == 0 else 1.0
+				var leaf_end := stem_point + Vector2(side * w * 0.010 * fern_scale, -h * 0.004 * fern_scale)
+				draw_line(stem_point, leaf_end, Color("#7fa66a", 0.88), 1.5, true)
+				draw_line(leaf_end, leaf_end + Vector2(-side * w * 0.003, -h * 0.003), Color("#a8c584", 0.72), 0.9, true)
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
