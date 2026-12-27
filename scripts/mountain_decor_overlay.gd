@@ -196,6 +196,61 @@ func _draw() -> void:
 		if mineral % 4 == 0:
 			draw_circle(Vector2(mineral_x + 2.0, mineral_y + 1.0), fleck_size * 0.55, Color("#e0d7bd", 0.50))
 
+	# Integrated lower-slope scenery pass: layered rock shelves, rooted shrubs,
+	# and a few larger alpine plants make the foreground read as one landscape.
+	# All forms stay in the side margins so the 7x7 route remains unobstructed.
+	for shelf in range(6):
+		var shelf_left: bool = shelf % 2 == 0
+		var shelf_x: float = w * (0.025 + float(shelf / 2) * 0.030) if shelf_left else w * (0.975 - float(shelf / 2) * 0.030)
+		var shelf_y: float = h * (0.605 + float(shelf % 3) * 0.092)
+		var shelf_w: float = w * (0.030 + float(shelf % 2) * 0.012)
+		var shelf_h: float = h * (0.012 + float(shelf % 3) * 0.004)
+		var shelf_shape := PackedVector2Array([
+			Vector2(shelf_x - shelf_w, shelf_y + shelf_h * 0.35),
+			Vector2(shelf_x - shelf_w * 0.62, shelf_y - shelf_h * 0.50),
+			Vector2(shelf_x - shelf_w * 0.12, shelf_y - shelf_h),
+			Vector2(shelf_x + shelf_w * 0.56, shelf_y - shelf_h * 0.42),
+			Vector2(shelf_x + shelf_w, shelf_y + shelf_h * 0.45),
+			Vector2(shelf_x + shelf_w * 0.20, shelf_y + shelf_h * 0.82)
+		])
+		var shelf_base: Color = Color("#263f35", 0.96) if mountain_style == 0 else Color("#263847", 0.94)
+		var shelf_lit: Color = Color("#819b70", 0.58) if mountain_style == 0 else Color("#91aebe", 0.48)
+		draw_colored_polygon(shelf_shape, shelf_base)
+		draw_line(Vector2(shelf_x - shelf_w * 0.62, shelf_y - shelf_h * 0.50), Vector2(shelf_x - shelf_w * 0.12, shelf_y - shelf_h), shelf_lit, 1.6, true)
+		draw_line(Vector2(shelf_x - shelf_w * 0.12, shelf_y - shelf_h), Vector2(shelf_x + shelf_w * 0.56, shelf_y - shelf_h * 0.42), shelf_lit.darkened(0.12), 1.2, true)
+		if shelf % 2 == 0:
+			for pebble in range(3):
+				var pebble_pos := Vector2(shelf_x + float(pebble - 1) * shelf_w * 0.34, shelf_y + shelf_h * 0.24)
+				draw_circle(pebble_pos, 1.4 + float(pebble % 2), Color("#a6b49a", 0.55))
+
+	# Fuller clumps of alpine groundcover soften the transition into the forest.
+	for clump in range(10):
+		var clump_left: bool = clump % 2 == 0
+		var clump_x: float = w * (0.035 + float(clump / 2) * 0.020) if clump_left else w * (0.965 - float(clump / 2) * 0.020)
+		var clump_y: float = h * (0.835 + float(clump % 4) * 0.026)
+		var clump_w: float = w * (0.012 + float(clump % 3) * 0.004)
+		var clump_color: Color = Color("#315c3c", 0.94) if mountain_style == 0 else Color("#344b58", 0.88)
+		for tuft in range(3):
+			var tuft_x: float = clump_x + float(tuft - 1) * clump_w * 0.58
+			var tuft_h: float = h * (0.012 + float((clump + tuft) % 3) * 0.004)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(tuft_x - clump_w * 0.52, clump_y),
+				Vector2(tuft_x - clump_w * 0.18, clump_y - tuft_h * 0.70),
+				Vector2(tuft_x, clump_y - tuft_h),
+				Vector2(tuft_x + clump_w * 0.16, clump_y - tuft_h * 0.56),
+				Vector2(tuft_x + clump_w * 0.54, clump_y)
+			]), clump_color.lightened(float(tuft) * 0.08))
+		if clump % 3 == 0:
+			draw_circle(Vector2(clump_x, clump_y - h * 0.006), 1.5, Color("#b7c18b", 0.78) if mountain_style == 0 else Color("#a9c6d4", 0.64))
+
+	# Sun catches a handful of wet stone edges close to the waterfall basin.
+	if mountain_style == 0:
+		for wet_stone in range(5):
+			var wet_x: float = w * (0.735 + float(wet_stone) * 0.022)
+			var wet_y: float = h * (0.755 + float(wet_stone % 2) * 0.018)
+			draw_line(Vector2(wet_x, wet_y), Vector2(wet_x + w * 0.009, wet_y - h * 0.004), Color("#b5d9bd", 0.62), 1.4, true)
+			draw_circle(Vector2(wet_x + w * 0.004, wet_y + h * 0.004), 1.2, Color("#5a9b9b", 0.58))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
