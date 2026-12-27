@@ -16,6 +16,7 @@ const TrapBlast = preload("res://scripts/trap_blast.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
+const MountainDecorOverlay = preload("res://scripts/mountain_decor_overlay.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
 
 var mines: Array[bool] = []
@@ -37,6 +38,7 @@ var current_level_id: int = 0
 
 var board_grid: Control
 var mountain_background: Control
+var mountain_decor_overlay: Control
 var status_label: Label
 var lives_label: Label
 var points_label: Label
@@ -184,6 +186,14 @@ func _build_interface() -> void:
 		camp_marker.call("set_reached", false)
 		camp_markers.append(camp_marker)
 
+	# Foreground decor sits above the puzzle tiles, while the climber stays above it.
+	mountain_decor_overlay = MountainDecorOverlay.new()
+	mountain_decor_overlay.name = "MountainDecorOverlay"
+	mountain_decor_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	mountain_decor_overlay.z_index = 12
+	board_grid.add_child(mountain_decor_overlay)
+
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
 	climber_actor.name = "ClimberActor"
@@ -261,6 +271,8 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mountain_background.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	if mountain_decor_overlay != null:
+		mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	var level_mine_count: int = _get_mine_count_for_level(current_level_id)
@@ -1134,6 +1146,8 @@ func _load_saved_game() -> bool:
 	flag_mode = false
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mountain_background.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	if mountain_decor_overlay != null:
+		mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	mode_button.text = "Bayrak: Kapalı"
