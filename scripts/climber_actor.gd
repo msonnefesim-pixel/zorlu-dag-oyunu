@@ -366,6 +366,15 @@ func _draw() -> void:
 	draw_line(center + Vector2(-7, 5) * s, center + Vector2(-10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
 	draw_line(center + Vector2(7, 5) * s, center + Vector2(10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
 	draw_line(center + Vector2(-5, -5) * s, center + Vector2(5, -5) * s, Color("#e8c9a8"), 1.0 * s, true)
+	# Compact chest-mounted climbing radio with antenna, speaker grille and status LED.
+	var radio_center := center + Vector2(6.2, -1.5) * s
+	draw_rect(Rect2(radio_center + Vector2(-2.8, -3.2) * s, Vector2(5.6, 7.0) * s), Color("#263b43"), true)
+	draw_rect(Rect2(radio_center + Vector2(-2.1, -2.5) * s, Vector2(4.2, 5.6) * s), Color("#405963"), true)
+	draw_line(radio_center + Vector2(1.0, -3.0) * s, radio_center + Vector2(2.1, -6.8) * s, Color("#c5d0d2"), 0.9 * s, true)
+	for radio_line in range(3):
+		var radio_y: float = float(radio_line - 1) * 1.35
+		draw_line(radio_center + Vector2(-1.2, radio_y) * s, radio_center + Vector2(1.2, radio_y) * s, Color("#aabdc0"), 0.65 * s, true)
+	draw_circle(radio_center + Vector2(1.4, -1.7) * s, 0.65 * s, Color("#a8e6a2"))
 	# Small carabiner and harness buckle.
 	draw_arc(center + Vector2(0, 4) * s, 3.2 * s, 0.0, TAU, 16, Color("#e5c27d"), 1.4 * s)
 	# Emniyet karabinasi ve kemer tokasinda hareketle kayan metal yansimalari.
