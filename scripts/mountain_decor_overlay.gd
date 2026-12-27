@@ -169,6 +169,21 @@ func _draw() -> void:
 			if lichen % 4 == 0:
 				draw_circle(Vector2(lichen_x + 2.0, lichen_y - 1.0), lichen_size * 0.58, Color("#c3bd83", 0.48))
 
+	# A few tiny alpine blossoms brighten sheltered ledges above the forest line.
+	# Petals are deliberately small and sparse so the mountain remains the focus.
+	if mountain_style == 0:
+		for bloom in range(9):
+			var bloom_left: bool = bloom % 2 == 0
+			var bloom_x: float = w * (0.055 + float(bloom / 2) * 0.022) if bloom_left else w * (0.945 - float(bloom / 2) * 0.022)
+			var bloom_y: float = h * (0.675 + float((bloom * 2) % 5) * 0.039)
+			var bloom_center := Vector2(bloom_x, bloom_y)
+			var petal: Color = Color("#f0dfb5", 0.88) if bloom % 2 == 0 else Color("#d8e7d5", 0.86)
+			draw_line(bloom_center + Vector2(0.0, 5.0), bloom_center + Vector2(0.0, 1.0), Color("#668d54", 0.90), 1.0, true)
+			for petal_index in range(4):
+				var angle: float = TAU * float(petal_index) / 4.0
+				draw_circle(bloom_center + Vector2(cos(angle) * 2.4, sin(angle) * 2.4), 1.5, petal)
+			draw_circle(bloom_center, 1.0, Color("#d3ad62", 0.92))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
