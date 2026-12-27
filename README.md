@@ -20,13 +20,16 @@ Android ve web için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
 - Seviye kilitleri, zirve tamamlama ve sonraki seviyeye geçiş.
 - Cihazda tutulan yerel kayıt; tahta, sis, bayraklar, oyuncu konumu, can ve puanlar korunur.
 - Ana menü, dağ seçimi, seviye seçimi ve oyun içi rehber.
+- Yerel başarımlar ve koşulları tamamlanana kadar gizli tutulan iki özel başarım.
+- Eski v1 kayıtlarını kaybetmeden açan v2 kayıt uyumluluğu.
+- Yerel istatistikler: tamamlanan seviyeler, dağ ilerlemesi ve biriken puan.
 - Web sürümü Chrome üzerinden oynanabilir; Android debug APK otomatik üretilir.
 
 ## Geliştirme aşamasında
 
 - İzometrik dağ dünya haritası ve daha zengin dağ ortamları.
 - Tırmanıcı ve kamp animasyonları, çevre efektleri.
-- Başarımlar, gizli başarımlar ve yerel oyuncu istatistikleri.
+- Başarım açılışlarına özel kozmetik/oyun içi ödül sunumu.
 - Karakter görünümü ve kozmetik sistemi.
 - Ses efektleri, ayarlar ve erişilebilirlik.
 - Telefon ekranlarında kapsamlı okunabilirlik ve dokunmatik düzen iyileştirmesi.
@@ -40,7 +43,7 @@ Android ve web için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
 - `scripts/main.gd`: Oynanabilir 7×7 oyun döngüsü.
 - `scripts/board_generator.gd`: Rastgele harita, güvenli rota ve kamp üretimi.
 - `scripts/logic_solver.gd`: Mantıksal çözülebilirlik doğrulaması.
-- `scripts/local_save.gd`: Cihaz içi yerel kayıt.
+- `scripts/local_save.gd`: Cihaz içi yerel kayıt ve eski sürüm uyumluluğu.
 - `scripts/progression.gd`: Dört dağ ve 40 seviye ilerleme sistemi.
 - `tests/`: Harita, kayıt, sis, gezinme, ilerleme ve oyun döngüsü testleri.
 - `docs/DEVELOPMENT_ROADMAP.md`: Geliştirme yol haritası.

@@ -16,7 +16,20 @@ func _initialize() -> void:
 	assert(int(loaded.get("attempt_points", -1)) == 120, "Deneme puanı korunmadı.")
 	assert(loaded.get("mines", PackedByteArray()) == payload["mines"], "Mayın haritası korunmadı.")
 	assert(loaded.get("reached_camps", []) == payload["reached_camps"], "Kamp kayıtları korunmadı.")
-	# Gelecek veya eski kayıt sürümleri sessizce reddedilmeli.
+	# Önceki sürümün kayıtları yeni sürümde kayıpsız açılmalı.
+	var legacy := ConfigFile.new()
+	legacy.set_value("meta", "version", 1)
+	legacy.set_value("game", "player_index", 24)
+	legacy.set_value("game", "banked_points", 875)
+	assert(legacy.save(Save.SAVE_PATH) == OK, "Eski sürüm test kaydı yazılamadı.")
+	var migrated: Dictionary = Save.load_game()
+	assert(int(migrated.get("player_index", -1)) == 24, "Eski kayıt konumu korunmalı.")
+	assert(int(migrated.get("banked_points", -1)) == 875, "Eski kayıt puanı korunmalı.")
+	assert(Save.save_game(payload), "Eski kayıt yeni sürümde yeniden yazılabilmeli.")
+	var current := ConfigFile.new()
+	assert(current.load(Save.SAVE_PATH) == OK, "Yeni sürüm kayıt dosyası okunmalı.")
+	assert(int(current.get_value("meta", "version", 0)) == Save.SAVE_VERSION, "Yeni kayıt güncel sürüm numarasını kullanmalı.")
+	# Gelecek veya geçersiz kayıt sürümleri sessizce reddedilmeli.
 	var unsupported := ConfigFile.new()
 	unsupported.set_value("meta", "version", 999)
 	assert(unsupported.save(Save.SAVE_PATH) == OK, "Uyumsuz sürüm test kaydı yazılamadı.")

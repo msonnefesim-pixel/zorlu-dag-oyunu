@@ -2,7 +2,7 @@ extends RefCounted
 class_name LocalSave
 
 const SAVE_PATH: String = "user://zorlu_dag_save.cfg"
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 
 static func save_game(data: Dictionary) -> bool:
 	var config := ConfigFile.new()
@@ -16,7 +16,10 @@ static func load_game() -> Dictionary:
 	var error: Error = config.load(SAVE_PATH)
 	if error != OK:
 		return {}
-	if int(config.get_value("meta", "version", 0)) != SAVE_VERSION:
+	var saved_version: int = int(config.get_value("meta", "version", 0))
+	# Version 1 used the same game-data fields. Accept it in place so existing
+	# player progress survives this release; the next normal save writes v2.
+	if saved_version < 1 or saved_version > SAVE_VERSION:
 		return {}
 	var result: Dictionary = {}
 	for key in config.get_section_keys("game"):

@@ -11,7 +11,9 @@ const ACHIEVEMENTS: Array[Dictionary] = [
 	{"id": "cliff_peak", "title": "UÇURUMU AŞAN", "description": "Uçurum Dağı'ndaki 10 seviyeyi bitir.", "required": 20},
 	{"id": "snow_peak", "title": "KARLARIN EFENDİSİ", "description": "Karlı Dağ'daki 10 seviyeyi bitir.", "required": 30},
 	{"id": "ice_peak", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40},
-	{"id": "point_hunter", "title": "PUAN AVCISI", "description": "Biriktirdiğin puanları 1.000'e ulaştır.", "required": 1000, "metric": "points"}
+	{"id": "point_hunter", "title": "PUAN AVCISI", "description": "Biriktirdiğin puanları 1.000'e ulaştır.", "required": 1000, "metric": "points"},
+	{"id": "hidden_trail_master", "title": "UZUN YOLUN USTASI", "description": "20 seviyeyi tamamla ve 2.000 puan biriktir.", "hidden": true, "required_levels": 20, "required_points": 2000},
+	{"id": "hidden_legend", "title": "DAĞLARIN ÖTESİNDE", "description": "40 seviyeyi tamamla ve 5.000 puan biriktir.", "hidden": true, "required_levels": 40, "required_points": 5000}
 ]
 
 func _ready() -> void:
@@ -71,10 +73,22 @@ func _build_screen() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	achievement_scroll.add_child(list)
 	for achievement in ACHIEVEMENTS:
-		var required := int(achievement["required"])
-		var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else total
-		var progress_amount := mini(progress_value, required)
-		var unlocked := progress_value >= required
+		var hidden: bool = bool(achievement.get("hidden", false))
+		var required: int = int(achievement.get("required", 1))
+		var progress_value: int = banked_points if str(achievement.get("metric", "levels")) == "points" else total
+		var unlocked: bool
+		if hidden:
+			unlocked = total >= int(achievement["required_levels"]) and banked_points >= int(achievement["required_points"])
+		else:
+			unlocked = progress_value >= required
+		var progress_amount: int
+		var progress_max: int
+		if hidden:
+			progress_amount = 1 if unlocked else 0
+			progress_max = 1
+		else:
+			progress_amount = mini(progress_value, required)
+			progress_max = required
 		var card := PanelContainer.new()
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("#38252d") if unlocked else Color("#202b36")
@@ -88,7 +102,7 @@ func _build_screen() -> void:
 		row.add_theme_constant_override("separation", 12)
 		card.add_child(row)
 		var mark := Label.new()
-		mark.text = "★" if unlocked else "◇"
+		mark.text = "★" if unlocked else ("?" if hidden else "◇")
 		mark.custom_minimum_size = Vector2(28, 0)
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -100,12 +114,12 @@ func _build_screen() -> void:
 		text_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(text_column)
 		var name_label := Label.new()
-		name_label.text = str(achievement["title"])
+		name_label.text = str(achievement["title"]) if (not hidden or unlocked) else "GİZLİ BAŞARIM"
 		name_label.add_theme_font_size_override("font_size", 15)
 		name_label.add_theme_color_override("font_color", Color("#fff1f2") if unlocked else Color("#c0c8cf"))
 		text_column.add_child(name_label)
 		var description := Label.new()
-		description.text = str(achievement["description"])
+		description.text = str(achievement["description"]) if (not hidden or unlocked) else "Koşullarını keşfet ve sürprizi aç."
 		description.add_theme_font_size_override("font_size", 12)
 		description.add_theme_color_override("font_color", Color("#b7c0c8"))
 		text_column.add_child(description)
@@ -116,26 +130,27 @@ func _build_screen() -> void:
 		progress_column.add_theme_constant_override("separation", 3)
 		row.add_child(progress_column)
 		var state := Label.new()
-		state.text = "AÇILDI" if unlocked else "%d/%d" % [progress_amount, required]
+		state.text = "AÇILDI" if unlocked else ("???" if hidden else "%d/%d" % [progress_amount, required])
 		state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		state.add_theme_font_size_override("font_size", 10)
 		state.add_theme_color_override("font_color", Color("#ffb7bf") if unlocked else Color("#aeb8c2"))
 		progress_column.add_child(state)
-		var progress := ProgressBar.new()
-		progress.min_value = 0
-		progress.max_value = required
-		progress.value = progress_amount
-		progress.show_percentage = false
-		progress.custom_minimum_size = Vector2(54, 7)
-		var track := StyleBoxFlat.new()
-		track.bg_color = Color("#111a22")
-		track.set_corner_radius_all(3)
-		progress.add_theme_stylebox_override("background", track)
-		var fill := StyleBoxFlat.new()
-		fill.bg_color = Color("#b94b59") if unlocked else Color("#667784")
-		fill.set_corner_radius_all(3)
-		progress.add_theme_stylebox_override("fill", fill)
-		progress_column.add_child(progress)
+		if not hidden or unlocked:
+			var progress := ProgressBar.new()
+			progress.min_value = 0
+			progress.max_value = progress_max
+			progress.value = progress_amount
+			progress.show_percentage = false
+			progress.custom_minimum_size = Vector2(54, 7)
+			var track := StyleBoxFlat.new()
+			track.bg_color = Color("#111a22")
+			track.set_corner_radius_all(3)
+			progress.add_theme_stylebox_override("background", track)
+			var fill := StyleBoxFlat.new()
+			fill.bg_color = Color("#b94b59") if unlocked else Color("#667784")
+			fill.set_corner_radius_all(3)
+			progress.add_theme_stylebox_override("fill", fill)
+			progress_column.add_child(progress)
 
 	var back := Button.new()
 	back.text = "ANA MENÜYE DÖN"
@@ -146,7 +161,11 @@ func _build_screen() -> void:
 func _count_unlocked(completed_count: int, banked_points: int) -> int:
 	var count := 0
 	for achievement in ACHIEVEMENTS:
-		var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else completed_count
-		if progress_value >= int(achievement["required"]):
-			count += 1
+		if bool(achievement.get("hidden", false)):
+			if completed_count >= int(achievement["required_levels"]) and banked_points >= int(achievement["required_points"]):
+				count += 1
+		else:
+			var progress_value := banked_points if str(achievement.get("metric", "levels")) == "points" else completed_count
+			if progress_value >= int(achievement["required"]):
+				count += 1
 	return count

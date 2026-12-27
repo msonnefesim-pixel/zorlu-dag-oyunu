@@ -22,21 +22,21 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Patlamış mayının tekrar can götürmesini engelleme
 - [x] Zirve hedefi, puan ödülü ve seviye tamamlama
 - [x] Cihaz içi kayıt ve kayıtlı oyunu geri yükleme
-- [ ] Kayıt bozulması ve eski kayıt sürümü yükseltme senaryolarını genişletme
+- [x] Bozuk kayıtların güvenli reddi ve v1 kayıtlarının v2'ye geriye uyumlu taşınması
 
 ## Aşama 3 — İçerik ve ilerleme
 - [x] Dört dağ ve 40 seviye için ilerleme/kilit açma veri modeli
 - [x] Seviye tamamlanınca sıradaki seviyeyi açma ve dağ geçişi mantığı
 - [x] Ana menü, dağ seçimi ve seviye seçimi
 - [x] Oyun içi temel rehber
-- [ ] Dağ haritası için izometrik/2.5D görsel dünya ve kilit açma animasyonları
 - [x] Temel başarımlar ve dağ tamamlama rozetleri (cihaz içi ilerlemeden türetilir; ayrı sunucu/kayıt gerektirmez)
-- [ ] Gizli başarımlar ve ödüller
+- [x] İki koşullu gizli başarım; koşullar açılana kadar adları saklanır
+- [ ] Başarım açılışlarına özel kozmetik/oyun içi ödül sunumu
 - [ ] Karakter, kozmetik ve puan mağazası
 - [x] Yerel istatistikler ekranı (tamamlanan seviyeler, dağ ilerlemesi ve biriken puan)
 
 ## Aşama 4 — Sunum ve Android
-- [ ] İzometrik dağ ortamı, katmanlı sis ve çevre detayları
+- [ ] Dağ seçimi için izometrik/2.5D dünya ve kilit açma animasyonları
 - [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
 - [ ] Müziksiz ortam sesleri ve ayarları
 - [ ] Telefon ekranlarında büyük yazılar, rahat dokunma alanları ve erişilebilirlik
