@@ -140,6 +140,20 @@ func _draw() -> void:
 		Vector2(w * 0.46, h * 0.80), Vector2(w * 0.31, h * 0.73)
 	]), Color(dark.r, dark.g, dark.b, 0.22))
 
+	# A clearer warm-lit rim separates each handhold from the mountain face.
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
+		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
+	]), Color("#d5e0bd", 0.42), 1.8, true)
+	# Fine ledge strata and tiny grit give the foothold a carved-rock finish.
+	for stratum in range(2):
+		var stratum_y: float = h * (0.535 + float(stratum) * 0.045)
+		draw_line(Vector2(w * (0.34 + float(stratum) * 0.025), stratum_y), Vector2(w * (0.47 + float(stratum) * 0.035), stratum_y + h * 0.012), Color("#c2cbb4", 0.24), 0.9, true)
+	for grit in range(5):
+		var grit_x: float = w * (0.31 + float((tile_seed * 7 + grit * 9) % 38) / 100.0)
+		var grit_y: float = h * (0.30 + float((tile_seed * 3 + grit * 11) % 42) / 100.0)
+		draw_circle(Vector2(grit_x, grit_y), 0.65 + float(grit % 2) * 0.35, Color("#d8d1bd", 0.38))
+
 	# Tohuma bagli mineral benekleri her kaya tutamagina kucuk farklilik katar.
 	for fleck in range(4):
 		var fleck_x: float = w * (0.34 + float((tile_seed * 3 + fleck * 7) % 29) / 100.0)
