@@ -1762,6 +1762,18 @@ func _draw() -> void:
 	for bolt in range(7):
 		var bp: Vector2 = rope_points[bolt]
 		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
+	# Halatin yakininda kayaya sabitlenmis kisa metal tirmanis basamaklari.
+	# Basamaklar rota hissini guclendirir; bulmaca hucrelerine veya tiklamalara dokunmaz.
+	for rung in range(8):
+		var rung_t: float = 0.12 + float(rung) * 0.105
+		var rung_x: float = w * lerpf(0.79, 0.61, rung_t) + sin(rung_t * PI * 2.0) * w * 0.012
+		var rung_y: float = h * lerpf(0.18, 0.88, rung_t)
+		var rung_center := Vector2(rung_x + w * 0.022, rung_y + h * 0.006)
+		var rung_half: float = w * 0.012
+		draw_line(rung_center + Vector2(-rung_half, -h * 0.003), rung_center + Vector2(rung_half, h * 0.003), Color("#080f16", 0.96), 5.0, true)
+		draw_line(rung_center + Vector2(-rung_half, -h * 0.004), rung_center + Vector2(rung_half, h * 0.002), Color("#b8c5ca", 0.92), 2.0, true)
+		draw_circle(rung_center + Vector2(-rung_half, -h * 0.003), 2.1, Color("#d2dce0", 0.92))
+		draw_circle(rung_center + Vector2(rung_half, h * 0.003), 2.1, Color("#d2dce0", 0.92))
 	# Halat uzerindeki kucuk surtunme dugumleri ve koruyucu kiliflar,
 	# emniyet hattina gercek dagcilik ekipmani ayrintisi kazandirir.
 	for rope_detail in [0, 2, 4, 6]:
