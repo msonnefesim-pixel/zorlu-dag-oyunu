@@ -9,7 +9,7 @@ func set_mountain_style(style: int) -> void:
 func _palette() -> Dictionary:
 	match mountain_style:
 		0:
-			return {"sky": Color("#111923"), "glow": Color("#a94445", 0.16), "far": Color("#27313a"), "near": Color("#151d25"), "ridge": Color("#a66c55", 0.11), "peak": Color("#d9b9a0")}
+			return {"sky": Color("#101a1b"), "glow": Color("#8fbf83", 0.13), "far": Color("#29483b"), "near": Color("#172d26"), "ridge": Color("#9fc18a", 0.16), "peak": Color("#e0e8d7")}
 		1:
 			return {"sky": Color("#0c121d"), "glow": Color("#6b3448", 0.15), "far": Color("#202b39"), "near": Color("#101925"), "ridge": Color("#8394a8", 0.12), "peak": Color("#b8c5d4")}
 		2:
