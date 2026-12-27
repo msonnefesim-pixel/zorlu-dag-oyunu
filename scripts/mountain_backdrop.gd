@@ -47,6 +47,28 @@ func _draw() -> void:
 			]), Color("#d8edc7", ray_alpha))
 		# A soft green horizon glow separates the forest silhouette from the sky.
 		draw_circle(Vector2(w * 0.50, h * 0.61), w * 0.34, Color("#a9cf91", 0.035))
+	# Broad, translucent alpine cloud bands soften the sky and add distance.
+	# The clouds remain above the ridge line and never cover the playable mountain.
+	for cloud in range(5):
+		var cloud_x: float = w * (0.08 + float(cloud) * 0.205)
+		var cloud_y: float = h * (0.20 + float(cloud % 3) * 0.085)
+		var cloud_width: float = w * (0.075 + float(cloud % 2) * 0.025)
+		var cloud_tint: Color = Color("#b8d0bd", 0.055) if mountain_style == 0 else Color("#c5d6e2", 0.045)
+		draw_circle(Vector2(cloud_x, cloud_y), cloud_width, cloud_tint)
+		draw_circle(Vector2(cloud_x + cloud_width * 0.62, cloud_y + h * 0.008), cloud_width * 0.72, cloud_tint)
+		draw_circle(Vector2(cloud_x - cloud_width * 0.58, cloud_y + h * 0.012), cloud_width * 0.64, cloud_tint)
+		draw_line(Vector2(cloud_x - cloud_width * 0.72, cloud_y + h * 0.025), Vector2(cloud_x + cloud_width * 1.12, cloud_y + h * 0.025), Color(cloud_tint.r, cloud_tint.g, cloud_tint.b, 0.7), 1.2, true)
+	# Tiny distant birds cross the open sky in loose alpine formations.
+	for bird in range(4):
+		var bird_x: float = w * (0.25 + float(bird) * 0.105)
+		var bird_y: float = h * (0.285 + float(bird % 2) * 0.045)
+		var wing: float = w * 0.009
+		var bird_color: Color = Color("#d8e5d2", 0.58) if mountain_style == 0 else Color("#d7e3ee", 0.50)
+		draw_polyline(PackedVector2Array([
+			Vector2(bird_x - wing, bird_y), Vector2(bird_x, bird_y - h * 0.006),
+			Vector2(bird_x + wing, bird_y)
+		]), bird_color, 1.1, true)
+
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
 		var y := fmod(float(i * 83 + 17), maxf(h * 0.60, 1.0))
@@ -189,6 +211,31 @@ func _draw() -> void:
 			Vector2(x + tree_h * 0.15, base - tree_h * 0.34),
 			Vector2(x + tree_h * 0.32, base - tree_h * 0.34)
 		]), forest_tone)
+	# Layered pine clusters vary in height and density along the distant valley floor.
+	# This creates a continuous forest edge instead of a row of identical silhouettes.
+	for grove in range(18):
+		var grove_x: float = w * (0.025 + float(grove) * 0.055)
+		var grove_base: float = h * (0.885 + float(grove % 4) * 0.018)
+		var grove_height: float = h * (0.045 + float((grove * 3) % 5) * 0.012)
+		var grove_width: float = grove_height * (0.30 + float(grove % 3) * 0.045)
+		var grove_color: Color = Color("#0d2922", 0.82) if mountain_style == 0 else Color("#0b1520", 0.78)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(grove_x, grove_base - grove_height),
+			Vector2(grove_x - grove_width * 0.30, grove_base - grove_height * 0.43),
+			Vector2(grove_x - grove_width * 0.14, grove_base - grove_height * 0.43),
+			Vector2(grove_x - grove_width * 0.48, grove_base),
+			Vector2(grove_x + grove_width * 0.48, grove_base),
+			Vector2(grove_x + grove_width * 0.14, grove_base - grove_height * 0.43),
+			Vector2(grove_x + grove_width * 0.30, grove_base - grove_height * 0.43)
+		]), grove_color)
+	# Long, low mist ribbons sit in front of the distant tree line.
+	for ribbon in range(4):
+		var ribbon_y: float = h * (0.765 + float(ribbon) * 0.035)
+		var ribbon_x: float = w * (0.10 + float(ribbon % 2) * 0.22)
+		var ribbon_width: float = w * (0.18 + float(ribbon % 2) * 0.04)
+		var mist_tint: Color = Color("#c8d9c2", 0.035) if mountain_style == 0 else Color("#c8d7e3", 0.03)
+		draw_line(Vector2(ribbon_x, ribbon_y), Vector2(ribbon_x + ribbon_width, ribbon_y - h * 0.006), mist_tint, h * 0.012, true)
+
 	# Low valley mist creates depth between the distant green forest and cliff.
 	if mountain_style == 0:
 		for mist in range(5):
