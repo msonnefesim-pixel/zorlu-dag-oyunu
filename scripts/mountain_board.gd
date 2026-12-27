@@ -68,7 +68,9 @@ func _set_camera_offset(value: float) -> void:
 func _palette() -> Dictionary:
 	match mountain_style:
 		0:
-			return {"rock": Color("#6f5147"), "face": Color("#9c6b56"), "shadow": Color("#171d25"), "ridge": Color("#c28b70"), "snow": Color("#d6c7bb"), "fog": Color("#b7c3cb")}
+			# Lush first mountain: deep forest rock, sunlit mossy faces and a
+			# restrained pale summit cap so the peak remains clearly readable.
+			return {"rock": Color("#385b43"), "face": Color("#668b59"), "shadow": Color("#172c25"), "ridge": Color("#a9c58a"), "snow": Color("#e0e8d7"), "fog": Color("#aebfc0")}
 		1:
 			return {"rock": Color("#46515e"), "face": Color("#7c8794"), "shadow": Color("#101923"), "ridge": Color("#aeb9c3"), "snow": Color("#d5e0e8"), "fog": Color("#c3d0d9")}
 		2:
@@ -241,9 +243,9 @@ func _draw() -> void:
 	# Ana zirvede genis, kirik bir kar tacı: doruk uzaktan tek bir kaya
 	# ucundan ibaret kalmasin; kar/buzla kapli yuksek bir alp zirvesi gibi okunsun.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.405, h * 0.155), Vector2(w * 0.445, h * 0.13),
+		Vector2(w * 0.405, h * 0.155), Vector2(w * 0.452, h * 0.115),
 		Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
-		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.595, h * 0.145),
+		Vector2(w * 0.548, h * 0.075), Vector2(w * 0.595, h * 0.145),
 		Vector2(w * 0.565, h * 0.132), Vector2(w * 0.548, h * 0.166),
 		Vector2(w * 0.525, h * 0.128), Vector2(w * 0.505, h * 0.175),
 		Vector2(w * 0.482, h * 0.126), Vector2(w * 0.458, h * 0.17),
