@@ -10,8 +10,14 @@ var mountain_buttons: Array[Button] = []
 var current_level_id: int = 0
 var animation_time: float = 0.0
 
+var redraw_accumulator: float = 0.0
+
 func _process(delta: float) -> void:
-	animation_time = fmod(animation_time + delta, TAU)
+	redraw_accumulator += delta
+	if redraw_accumulator < 0.05:
+		return
+	animation_time = fmod(animation_time + redraw_accumulator, TAU)
+	redraw_accumulator = 0.0
 	queue_redraw()
 
 func _ready() -> void:
@@ -36,6 +42,15 @@ func _draw() -> void:
 		Vector2(w * 0.77, h * 0.65), Vector2(w, h * 0.47),
 		Vector2(w, h), Vector2(0, h)
 	]), Color("#17232d"))
+
+	# Dağların altında katmanlı kaya kaideleri: harita artık düz bir siluet değil,
+	# farklı yüksekliklerde duran küçük 2.5D arazi adaları gibi görünür.
+	for i in range(4):
+		var pedestal_x: float = w * centers[i]
+		var pedestal_y: float = h * 0.675
+		var pedestal_w: float = w * 0.105
+		var pedestal_color := Color("#56616a") if i < 2 else Color("#627989")
+		_draw_mountain_pedestal(pedestal_x, pedestal_y, pedestal_w, h * 0.052, pedestal_color, i)
 
 	# Dört dağın her biri kendi iklimine uygun renkte çizilir.
 	var centers := [0.14, 0.39, 0.64, 0.89]
@@ -116,6 +131,41 @@ func _draw() -> void:
 
 
 
+
+func _draw_mountain_pedestal(center_x: float, base_y: float, half_width: float, depth: float, base_color: Color, mountain_index: int) -> void:
+	# Üst yüzey, ön kaya yüzü ve gölge ayrı çizilerek yükseltilmiş platform etkisi verir.
+	var top := PackedVector2Array([
+		Vector2(center_x - half_width, base_y - depth * 0.22),
+		Vector2(center_x - half_width * 0.56, base_y - depth * 0.72),
+		Vector2(center_x + half_width * 0.58, base_y - depth * 0.72),
+		Vector2(center_x + half_width, base_y - depth * 0.18),
+		Vector2(center_x + half_width * 0.72, base_y + depth * 0.16),
+		Vector2(center_x - half_width * 0.68, base_y + depth * 0.16)
+	])
+	var front := PackedVector2Array([
+		Vector2(center_x - half_width, base_y - depth * 0.22),
+		Vector2(center_x - half_width * 0.68, base_y + depth * 0.16),
+		Vector2(center_x + half_width * 0.72, base_y + depth * 0.16),
+		Vector2(center_x + half_width, base_y - depth * 0.18),
+		Vector2(center_x + half_width * 0.76, base_y + depth * 0.72),
+		Vector2(center_x - half_width * 0.48, base_y + depth * 0.72)
+	])
+	var shadow := Color("#080e14", 0.72)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(center_x - half_width * 0.82, base_y + depth * 0.65),
+		Vector2(center_x + half_width * 0.90, base_y + depth * 0.65),
+		Vector2(center_x + half_width * 1.18, base_y + depth * 1.05),
+		Vector2(center_x - half_width * 1.04, base_y + depth * 1.05)
+	]), shadow)
+	draw_colored_polygon(front, base_color.darkened(0.34))
+	draw_colored_polygon(top, base_color.lightened(0.08))
+	draw_line(top[1], top[2], Color("#dce5eb", 0.26), 1.4, true)
+	draw_line(front[1], front[2], Color("#0b1118", 0.56), 2.0, true)
+	for seam in range(3):
+		var seam_x: float = center_x - half_width * 0.35 + float(seam) * half_width * 0.36
+		draw_line(Vector2(seam_x, base_y + depth * 0.28), Vector2(seam_x - half_width * 0.08, base_y + depth * 0.58), Color("#d5dfe5", 0.16), 1.0, true)
+	if Progression.is_level_unlocked(mountain_index * Progression.LEVELS_PER_MOUNTAIN, completed_levels):
+		draw_line(Vector2(center_x - half_width * 0.52, base_y - depth * 0.50), Vector2(center_x + half_width * 0.50, base_y - depth * 0.50), Color("#e06b73", 0.34), 1.2, true)
 
 func _draw_scree_slopes(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
 	# Yamaç diplerinde biriken küçük taş döküntüleri dağın eteğini doğal gösterir.
@@ -508,5 +558,12 @@ func _card_style(fill: Color) -> StyleBoxFlat:
 	style.border_width_top = 2 if highlighted else 1
 	style.border_width_right = 2 if highlighted else 1
 	style.border_width_bottom = 2 if highlighted else 1
-	style.border_color = Color("#d66a72") if highlighted else (Color("#8f3a45") if fill.r > 0.1 else Color("#3b4650"))
+	style.border_color = Color("#f08a91") if highlighted else (Color("#8f3a45") if fill.r > 0.1 else Color("#657482"))
+	style.shadow_color = Color("#05090e", 0.48)
+	style.shadow_size = 7 if highlighted else 4
+	style.shadow_offset = Vector2(0, 3)
+	style.content_margin_left = 9.0
+	style.content_margin_right = 9.0
+	style.content_margin_top = 9.0
+	style.content_margin_bottom = 9.0
 	return style

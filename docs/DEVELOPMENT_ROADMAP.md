@@ -65,3 +65,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Kurulu PWA açılışında kayıtlı servis çalışanı için güncelleme kontrolü yapılır.
 - [x] Yeni servis çalışanı hazır olduğunda beklemeden etkinleştirilir ve sayfa yeni sürümle yeniden yüklenir.
 - [x] Güncelleme denetimi başarısız olursa oyun mevcut önbellekle açılmaya devam eder.
+
+
+## 2.5D dağ haritası görsel paketi (Y20)
+- [x] Dört dağ için yükseltilmiş, katmanlı kaya kaideleri ve ön yüz gölgeleri.
+- [x] Açık dağ rotalarında kaide üstü ince kızıl yön ışığı.
+- [x] Dağ haritası dekoratif animasyon çizimini 20 FPS ile sınırlandırma.
+- [x] Dağ kartlarında derinlik, gölge ve okunabilirlik iyileştirmesi.
+- [ ] Kilit açma anında gerçek oyun içi animasyon; mevcut paket yalnızca harita sunumunu iyileştirir.
