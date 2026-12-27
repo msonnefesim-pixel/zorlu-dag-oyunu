@@ -203,6 +203,29 @@ func _draw() -> void:
 			Vector2(fx, fy), Vector2(fx + w * 0.012, fy + h * 0.035),
 			Vector2(fx + w * 0.008, fy + h * 0.075)
 		]), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.20), 1.2, true)
+	# Moving cloud shadows glide across the distant alpine faces.
+	# Their low opacity adds changing depth without touching the playable mountain.
+	var shadow_tone: Color = Color("#101d20", 0.075) if mountain_style == 0 else Color("#091522", 0.095)
+	for shadow_band in range(3):
+		var shadow_phase: float = sin(ambience_time * 0.055 + float(shadow_band) * 1.7)
+		var shadow_x: float = w * (0.12 + float(shadow_band) * 0.29) + shadow_phase * w * 0.045
+		var shadow_y: float = h * (0.405 + float(shadow_band % 2) * 0.075)
+		var shadow_width: float = w * (0.105 + float(shadow_band % 2) * 0.035)
+		var shadow_height: float = h * (0.018 + float(shadow_band % 2) * 0.008)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(shadow_x, shadow_y),
+			Vector2(shadow_x + shadow_width * 0.34, shadow_y - shadow_height * 0.42),
+			Vector2(shadow_x + shadow_width, shadow_y + shadow_height * 0.18),
+			Vector2(shadow_x + shadow_width * 0.72, shadow_y + shadow_height),
+			Vector2(shadow_x + shadow_width * 0.18, shadow_y + shadow_height * 0.72)
+		]), shadow_tone)
+	# Thin sunlit edges shimmer gently as the high cloud cover moves.
+	var ridge_glint_alpha: float = 0.12 + 0.035 * (0.5 + 0.5 * sin(ambience_time * 0.16))
+	for glint in range(3):
+		var glint_x: float = w * (0.17 + float(glint) * 0.155)
+		var glint_y: float = h * (0.345 + float(glint % 2) * 0.055)
+		draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.035, glint_y + h * 0.012), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, ridge_glint_alpha), 1.1, true)
+
 	var near := PackedVector2Array([
 		Vector2(0, h * 0.86), Vector2(w * 0.17, h * 0.67),
 		Vector2(w * 0.31, h * 0.78), Vector2(w * 0.49, h * 0.58),
