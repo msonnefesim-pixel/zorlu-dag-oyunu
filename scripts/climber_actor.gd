@@ -70,13 +70,7 @@ func _draw() -> void:
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
 	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
-	# Safety rope reacts to the same high-altitude gusts as the climber's clothing.
-	var rope_wind: float = sin(animation_time * 0.82 + 0.35) * (2.4 if climbing else 1.1) * s
-	var rope_start := center + Vector2(1, -1) * s
-	var rope_mid := center + Vector2(7 + reach * 0.18 + rope_wind, -17) * s
-	var rope_anchor := center + Vector2(12 + reach * 0.35 + rope_wind * 0.55, -31) * s
-	draw_polyline(PackedVector2Array([rope_start, rope_mid, rope_anchor]), Color("#181f24"), 3.2 * s, true)
-	draw_polyline(PackedVector2Array([rope_start, rope_mid, rope_anchor]), Color("#dfc9a5"), 1.5 * s, true)
+	# The detailed harness rope below carries the wind response.
 	# Backpack with straps and side pocket.
 	draw_colored_polygon(PackedVector2Array([
 		center + Vector2(-8, -9) * s, center + Vector2(-15, -6) * s,
@@ -407,8 +401,9 @@ func _draw() -> void:
 	draw_circle(buckle_center + Vector2(2.0, 2.0) * s, 0.65 * s, Color("#fff0c5", buckle_glint * 0.85))
 	# Yuk cekiste emniyet ipi hafif gerilir; gevseme aninda kucuk bir yay cizer.
 	var rope_sway: float = sin(animation_time * 1.1 + 0.8) * (1.2 if climbing else 2.4)
-	var rope_anchor := center + Vector2(12 + reach * 0.35, -31) * s
-	var rope_mid := center + Vector2(7 + reach * 0.18 + rope_sway, -17) * s
+	var rope_wind: float = sin(animation_time * 0.82 + 0.35) * (2.4 if climbing else 1.1) * s
+	var rope_anchor := center + Vector2(12 + reach * 0.35 + rope_wind * 0.55, -31) * s
+	var rope_mid := center + Vector2(7 + reach * 0.18 + rope_sway + rope_wind, -17) * s
 	draw_line(center + Vector2(1, -1) * s, rope_mid, Color("#dfc9a5", 0.46), 1.0 * s, true)
 	draw_line(rope_mid, rope_anchor, Color("#dfc9a5", 0.46), 1.0 * s, true)
 	# Tiny grit kicks away from the boots as body weight settles onto the ledge.
