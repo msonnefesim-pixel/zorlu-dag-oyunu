@@ -454,23 +454,23 @@ func _draw() -> void:
 		if mountain_style >= 2 and vein % 2 == 0:
 			draw_line(Vector2(vx + vw * 0.25, vy - h * 0.004), Vector2(vx + vw * 0.72, vy + h * 0.002), Color("#effbff", 0.42), 0.9, true)
 
-	# Ilk dagin dis yamaçlarinda seyrek cam agaclari ve kaya yosunlari.
-	# Bitkiler kenarlarda kalir; bulmaca hucrelerinin ve tirmanis yolunun ustune gelmez.
+	# Ilk dagin dis yamaclarinda ekranda rahat secilen cam agaclari ve kaya yosunlari.
+	# Buyuk agaclar yalnizca dis kenarlarda kalir; tirmanis rotasini kapatmaz.
 	if mountain_style == 0:
-		for tree in range(5):
-			var side: float = -1.0 if tree % 2 == 0 else 1.0
-			var tx: float = w * (0.105 + float(tree / 2) * 0.035) if side < 0.0 else w * (0.895 - float(tree / 2) * 0.035)
-			var ty: float = h * (0.585 + float(tree % 3) * 0.065)
-			var tree_h: float = h * (0.052 + float(tree % 2) * 0.012)
-			draw_line(Vector2(tx, ty), Vector2(tx, ty - tree_h * 0.72), Color("#493d32", 0.92), 2.0, true)
-			for tier in range(3):
-				var tier_y: float = ty - tree_h * (0.30 + float(tier) * 0.23)
-				var tier_w: float = w * (0.012 + float(2 - tier) * 0.004)
+		for tree in range(7):
+			var left_side: bool = tree % 2 == 0
+			var tx: float = w * (0.075 + float(tree / 2) * 0.045) if left_side else w * (0.925 - float(tree / 2) * 0.045)
+			var ty: float = h * (0.605 + float(tree % 3) * 0.045)
+			var tree_h: float = h * (0.095 + float(tree % 2) * 0.018)
+			draw_line(Vector2(tx, ty), Vector2(tx, ty - tree_h * 0.78), Color("#493d32", 0.98), 3.0, true)
+			for tier in range(4):
+				var tier_y: float = ty - tree_h * (0.22 + float(tier) * 0.19)
+				var tier_w: float = w * (0.020 + float(3 - tier) * 0.006)
 				draw_colored_polygon(PackedVector2Array([
 					Vector2(tx, tier_y - tree_h * 0.34),
-					Vector2(tx - tier_w, tier_y + tree_h * 0.12),
-					Vector2(tx + tier_w, tier_y + tree_h * 0.12)
-				]), Color("#294b3c", 0.92 - float(tier) * 0.10))
+					Vector2(tx - tier_w, tier_y + tree_h * 0.13),
+					Vector2(tx + tier_w, tier_y + tree_h * 0.13)
+				]), Color("#294b3c", 0.98 - float(tier) * 0.08))
 		for moss in range(7):
 			var mx: float = w * (0.105 + float((moss * 13) % 77) / 100.0)
 			if mx > w * 0.28 and mx < w * 0.72:
@@ -483,26 +483,26 @@ func _draw() -> void:
 			]), Color("#52734c", 0.62))
 			draw_line(Vector2(mx + w * 0.006, my), Vector2(mx + w * 0.021, my - h * 0.002), Color("#9ab477", 0.44), 1.0, true)
 
-	# Uzak yamaç kenarinda ince su akintisi; soguk daglarda buz mavisi parilti.
-	if mountain_style >= 1:
-		var water_x: float = w * 0.865
-		var water_top: float = h * 0.455
-		var water_bottom: float = h * 0.735
-		var water_tone: Color = Color("#8fc8d8", 0.34) if mountain_style == 1 else Color("#b9efff", 0.48)
-		for flow in range(3):
-			var flow_x: float = water_x + float(flow) * w * 0.009
-			var flow_top: float = water_top + float(flow % 2) * h * 0.035
-			var flow_bottom: float = water_bottom - float(flow % 2) * h * 0.025
-			draw_line(Vector2(flow_x, flow_top), Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Color(water_tone.r, water_tone.g, water_tone.b, 0.72), 2.2 if flow == 1 else 1.3, true)
-			draw_line(Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Vector2(flow_x + w * 0.003, flow_bottom), Color(water_tone.r, water_tone.g, water_tone.b, 0.58), 1.5, true)
-		if mountain_style >= 2:
-			draw_line(Vector2(water_x + w * 0.012, water_top + h * 0.018), Vector2(water_x + w * 0.009, water_bottom - h * 0.012), Color("#f0fcff", 0.62), 1.0, true)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(water_x - w * 0.018, water_bottom - h * 0.006),
-			Vector2(water_x + w * 0.026, water_bottom - h * 0.006),
-			Vector2(water_x + w * 0.038, water_bottom + h * 0.008),
-			Vector2(water_x - w * 0.028, water_bottom + h * 0.008)
-		]), Color(water_tone.r, water_tone.g, water_tone.b, 0.18))
+	# Ilk dag dahil her dagda gorunur, parlak bir su/buz selalesi.
+	var water_x: float = w * 0.865
+	var water_top: float = h * 0.455
+	var water_bottom: float = h * 0.735
+	var water_tone: Color = Color("#9bd8e8", 0.72) if mountain_style == 0 else (Color("#8fc8d8", 0.58) if mountain_style == 1 else Color("#b9efff", 0.68))
+	draw_line(Vector2(water_x - w * 0.012, water_top), Vector2(water_x - w * 0.020, water_bottom), Color("#d9f7ff", 0.42), 7.0, true)
+	for flow in range(4):
+		var flow_x: float = water_x + float(flow) * w * 0.008
+		var flow_top: float = water_top + float(flow % 2) * h * 0.025
+		var flow_bottom: float = water_bottom - float(flow % 2) * h * 0.018
+		draw_line(Vector2(flow_x, flow_top), Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Color(water_tone.r, water_tone.g, water_tone.b, 0.92), 2.8 if flow == 1 else 2.0, true)
+		draw_line(Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Vector2(flow_x + w * 0.003, flow_bottom), Color(water_tone.r, water_tone.g, water_tone.b, 0.82), 2.0, true)
+	if mountain_style >= 2:
+		draw_line(Vector2(water_x + w * 0.012, water_top + h * 0.018), Vector2(water_x + w * 0.009, water_bottom - h * 0.012), Color("#f0fcff", 0.82), 1.4, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(water_x - w * 0.025, water_bottom - h * 0.006),
+		Vector2(water_x + w * 0.030, water_bottom - h * 0.006),
+		Vector2(water_x + w * 0.044, water_bottom + h * 0.010),
+		Vector2(water_x - w * 0.034, water_bottom + h * 0.010)
+	]), Color(water_tone.r, water_tone.g, water_tone.b, 0.32))
 
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
