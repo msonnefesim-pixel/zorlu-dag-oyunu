@@ -28,3 +28,10 @@ Bu liste, otomatik derleme başarısı ile gerçek cihaz/yayın hazır oluşunu 
 
 ## Yayın kapısı
 Debug APK veya Web dağıtımının başarılı olması, tek başına Google Play yayına hazır olunduğu anlamına gelmez. Gerçek cihaz kontrolleri ve üretim imzalı AAB doğrulanmadan yayın hazır olduğu söylenmez.
+
+
+## Mobil kullanım iyileştirmesi (Y13)
+- [x] Oyun içi can, bayrak ve puan metinleri büyütüldü.
+- [x] Tırmanış alanı karelerinin dokunma yüksekliği artırıldı.
+- [x] İşaretleme, yeni deneme ve menü düğmelerinin yüksekliği artırıldı.
+- [ ] Farklı Android ekran oranlarında gerçek cihaz dokunmatik testi yapılmalı.

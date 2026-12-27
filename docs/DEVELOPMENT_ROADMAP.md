@@ -39,7 +39,8 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [ ] Dağ seçimi için izometrik/2.5D dünya ve kilit açma animasyonları
 - [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
 - [ ] Müziksiz ortam sesleri ve ayarları
-- [ ] Telefon ekranlarında büyük yazılar, rahat dokunma alanları ve erişilebilirlik
+- [ ] Telefon ekranlarında tam erişilebilirlik ve ölçek ayarları
+- [x] Oyun içi temel HUD yazıları ve ana dokunmatik kontroller için büyütülmüş hedef alanları
 - [x] Android debug APK otomatik derleme hattı
 - [x] Web sürümü otomatik yayın hattı
 - [ ] Gerçek Android cihazında son dokunmatik kullanım ve performans testi

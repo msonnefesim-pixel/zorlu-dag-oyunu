@@ -97,7 +97,7 @@ func _build_interface() -> void:
 
 	# Üst HUD: dağ/seviye bilgisi ve temel istatistikler tek bakışta.
 	var header := PanelContainer.new()
-	header.custom_minimum_size = Vector2(0, 72)
+	header.custom_minimum_size = Vector2(0, 84)
 	var header_style := StyleBoxFlat.new()
 	header_style.bg_color = Color("#101923", 0.94)
 	header_style.border_color = Color("#71343e", 0.9)
@@ -134,22 +134,22 @@ func _build_interface() -> void:
 	title_row.add_child(level_label)
 
 	var stats_row := HBoxContainer.new()
-	stats_row.add_theme_constant_override("separation", 16)
+	stats_row.add_theme_constant_override("separation", 10)
 	header_content.add_child(stats_row)
 
-	lives_label = _make_label("CAN: 3", 12)
-	flags_label = _make_label("İŞARET: 0", 12)
-	points_label = _make_label("PUAN: 0", 12)
+	lives_label = _make_label("CAN: 3", 14)
+	flags_label = _make_label("İŞARET: 0", 14)
+	points_label = _make_label("PUAN: 0", 14)
 	for stat in [lives_label, flags_label, points_label]:
 		stat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		stat.add_theme_color_override("font_color", Color("#f0d9d9"))
 		stats_row.add_child(stat)
 
-	route_label = _make_label("ZİRVEYE  •  6 SIRA", 12)
+	route_label = _make_label("ZİRVEYE  •  6 SIRA", 13)
 	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
 	header_content.add_child(route_label)
 
-	status_label = _make_label("Dağın eteğindesin. Kayalıkları incele ve tırmanışına karar ver.", 11)
+	status_label = _make_label("Dağın eteğindesin. Kayalıkları incele ve tırmanışına karar ver.", 13)
 	status_label.add_theme_color_override("font_color", Color("#c8d1d9"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	header_content.add_child(status_label)
@@ -161,12 +161,12 @@ func _build_interface() -> void:
 	board_grid.call("set_snow_active", current_level_id >= 20)
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_grid.custom_minimum_size = Vector2(0, 250)
+	board_grid.custom_minimum_size = Vector2(0, 260)
 	screen.add_child(board_grid)
 
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		var tile: Button = TerrainTile.new()
-		tile.custom_minimum_size = Vector2(90, 44)
+		tile.custom_minimum_size = Vector2(90, 52)
 		tile.call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 		tile.add_theme_font_size_override("font_size", 22)
 		tile.add_theme_color_override("font_color", Color("#f4f4f4"))
@@ -214,12 +214,12 @@ func _build_interface() -> void:
 	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
 	var toolbar := HBoxContainer.new()
 	toolbar.add_theme_constant_override("separation", 8)
-	toolbar.custom_minimum_size = Vector2(0, 40)
+	toolbar.custom_minimum_size = Vector2(0, 56)
 	screen.add_child(toolbar)
 
 	mode_button = Button.new()
 	mode_button.text = "İŞARETLEME: KAPALI"
-	mode_button.custom_minimum_size = Vector2(0, 40)
+	mode_button.custom_minimum_size = Vector2(0, 56)
 	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mode_button.pressed.connect(_toggle_flag_mode)
 	toolbar.add_child(mode_button)
@@ -227,14 +227,14 @@ func _build_interface() -> void:
 
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
-	attempt_button.custom_minimum_size = Vector2(0, 40)
+	attempt_button.custom_minimum_size = Vector2(0, 56)
 	attempt_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	attempt_button.pressed.connect(_request_new_attempt)
 	toolbar.add_child(attempt_button)
 
 	var menu_button := Button.new()
 	menu_button.text = "MENÜ"
-	menu_button.custom_minimum_size = Vector2(0, 40)
+	menu_button.custom_minimum_size = Vector2(0, 56)
 	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_button.pressed.connect(_return_to_menu)
 	toolbar.add_child(menu_button)
