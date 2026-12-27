@@ -28,7 +28,7 @@ func _draw() -> void:
 	var pulse: float = 0.5 + 0.5 * sin(ambience_time * 2.4)
 
 	# Kucuk kaya platformu ve kamp isigi.
-	draw_ellipse(center + Vector2(1.0, 7.0) * scale_factor, Vector2(12.0, 3.8) * scale_factor, Color("#071017", 0.42))
+	draw_circle(center + Vector2(1.0, 7.0) * scale_factor, 5.0 * scale_factor, Color("#071017", 0.42))
 	draw_circle(center, (10.0 + pulse * 1.2 if reached else 8.5) * scale_factor,
 		Color(1.0, 0.55, 0.2, 0.10 + pulse * 0.10) if reached else Color("#17212b", 0.92))
 
