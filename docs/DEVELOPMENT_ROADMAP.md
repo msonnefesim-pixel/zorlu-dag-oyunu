@@ -1,12 +1,61 @@
+# ZORLU DAĞ – Geliştirme Yol Haritası
+
+Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinden ayırır.
+
+## Aşama 1 — 7×7 mantık prototipi
+- [x] 7×7 temel tahta arayüzü
+- [x] Yedi mayın ve ilk başlangıç karesinin güvenli olması
+- [x] Sekiz komşu kare ipucu ve renkli sayı gösterimi
+- [x] Bayrak modu ve canlı bayrak sayacı
+- [x] Rastgele harita üreticisi
+- [x] Tahmin yapmadan çıkarım yapan mantık çözücüsü
+- [x] Otomatik harita ve oyun testleri
+- [x] Godot 4.4.1 otomatik doğrulama iş akışı
+
+## Aşama 2 — Doğru parkur ve oyun döngüsü
+- [x] Her denemede değişen, güvenli ve fiziksel olarak yürünebilir rota
+- [x] Oyuncunun yalnızca bir üst sıradaki komşu kareye ilerlemesi
+- [x] Sis ve kalıcı keşif sistemi
+- [x] İki güvenli kamp konumu ve son kampı kontrol noktası olarak kaydetme
+- [x] Dağa göre can kuralı: ilk iki dağ 3, son iki dağ 2 can
+- [x] Can bitince son kampta yeniden doğma ve deneme puanının yarısını kaybetme
+- [x] Patlamış mayının tekrar can götürmesini engelleme
+- [x] Zirve hedefi, puan ödülü ve seviye tamamlama
+- [x] Cihaz içi kayıt ve kayıtlı oyunu geri yükleme
+- [x] Bozuk kayıtların güvenli reddi ve v1 kayıtlarının v2'ye geriye uyumlu taşınması
+
+## Aşama 3 — İçerik ve ilerleme
+- [x] Dört dağ ve 40 seviye için ilerleme/kilit açma veri modeli
+- [x] Seviye tamamlanınca sıradaki seviyeyi açma ve dağ geçişi mantığı
+- [x] Ana menü, dağ seçimi ve seviye seçimi
+- [x] Oyun içi temel rehber
+- [x] Temel başarımlar ve dağ tamamlama rozetleri (cihaz içi ilerlemeden türetilir; ayrı sunucu/kayıt gerektirmez)
+- [x] İki koşullu gizli başarım; koşullar açılana kadar adları saklanır
+- [ ] Başarım açılışlarına özel kozmetik/oyun içi ödül sunumu
+- [ ] Karakter, kozmetik ve puan mağazası
+- [x] Yerel istatistikler ekranı (tamamlanan seviyeler, dağ ilerlemesi ve biriken puan)
+
+## Aşama 4 — Sunum ve Android
+- [ ] Dağ seçimi için izometrik/2.5D dünya ve kilit açma animasyonları
+- [x] Kayalık Dağ için katmanlı kaya yüzeyleri, ışıklı ledgeler ve şelale kıyı detayları (Y15 görsel paketi)\n- [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
+- [ ] Müziksiz ortam sesleri ve ayarları
+- [ ] Telefon ekranlarında tam erişilebilirlik ve ölçek ayarları
+- [x] Oyun içi temel HUD yazıları ve ana dokunmatik kontroller için büyütülmüş hedef alanları
+- [x] Android debug APK otomatik derleme hattı
+- [x] Web sürümü otomatik yayın hattı
+- [ ] Gerçek Android cihazında son dokunmatik kullanım ve performans testi
+- [ ] Google Play üretim imzası, gizlilik ve yayın kontrolleri
+
+## Değişmez ürün kuralları
+- Tek oyunculu ve çevrimdışı.
+- Oyun kayıtları cihazda tutulur.
+- Ücretli API, sunucu, bulut aboneliği veya zorunlu satın alma yoktur.
+- Gerçek para ile oyun içi güç/avantaj satılmaz.
+- Kozmetik paketler ve geliştirici destek satın alımı ancak oyun tamamlandıktan sonra değerlendirilir.
+- Godot veya Android derlemesi çalıştırılmadan başarılı olduğu söylenmez.
 
 
-
-## Kamp görsel paketi (Y16)
-- [x] Kamp işaretleri küçük çadır, bayrak ve kaya platformuyla daha okunaklı hâle getirildi.
-- [x] Kontrol noktasına ulaşıldığında sıcak kamp ateşi parıltısı ve hafif nabız animasyonu gösterilir.
-- [x] Değişiklik yalnızca kamp işaretinin çizimini etkiler; rota, mayınlar, kayıt ve ilerleme mantığı korunur.
-
-
-## Görsel katman performans paketi (Y17)
-- [x] Dağ kenarı dekorasyonları, kar zerrecikleri ve bayrak animasyonlarının yeniden çizimi yaklaşık 12,5 FPS ile sınırlandı.
-- [x] Oyun kontrolleri ve dağcı animasyonu bu sınırlandırmadan etkilenmez.
+## Kamp ve görsel performans iyileştirmesi (Y18)
+- [x] Ulaşılmamış kamp işaretleri boşta animasyon işlemi çalıştırmaz.
+- [x] Kamp animasyonu yalnızca kontrol noktasına ulaşıldığında etkinleşir.
+- [x] Önceki aşamaların yol haritası ve tamamlanma durumu korunur.

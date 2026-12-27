@@ -8,13 +8,13 @@ func set_reached(value: bool) -> void:
 	if reached == value:
 		return
 	reached = value
-	set_process(true)
+	set_process(reached)
 	queue_redraw()
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	set_process(true)
+	set_process(reached)
 	queue_redraw()
 
 func _process(delta: float) -> void:
