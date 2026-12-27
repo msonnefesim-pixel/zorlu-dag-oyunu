@@ -409,4 +409,42 @@ func _draw() -> void:
 		]), Color("#e8dfc7", 0.94))
 		draw_line(Vector2(blaze_x - w * 0.006, blaze_y - h * 0.004), Vector2(blaze_x + w * 0.006, blaze_y - h * 0.004), Color("#a94b4b", 0.96), 2.2, true)
 
+	# Weathered safety-rope sections frame the outer climbing approach.
+	# They are scenic boundary details only, not a suggested route or safe-tile hint.
+	for rail_side in range(2):
+		var rail_x: float = w * (0.055 if rail_side == 0 else 0.945)
+		var rail_top: float = h * 0.485
+		var rail_bottom: float = h * 0.715
+		var rail_points := PackedVector2Array()
+		for post in range(5):
+			var post_t: float = float(post) / 4.0
+			var post_x: float = rail_x + sin(post_t * PI * 1.4 + float(rail_side)) * w * 0.012
+			var post_y: float = lerpf(rail_top, rail_bottom, post_t)
+			rail_points.append(Vector2(post_x, post_y - h * 0.018))
+			# Dark iron foot and weathered timber/metal upright.
+			draw_line(Vector2(post_x, post_y + h * 0.012), Vector2(post_x, post_y - h * 0.025), Color("#18231f", 0.98), 4.2, true)
+			draw_line(Vector2(post_x - 1.0, post_y + h * 0.006), Vector2(post_x - 1.0, post_y - h * 0.022), Color("#8b9a83", 0.82), 1.2, true)
+			draw_circle(Vector2(post_x, post_y - h * 0.025), 2.6, Color("#c3c9b7", 0.94))
+			draw_circle(Vector2(post_x, post_y - h * 0.025), 1.0, Color("#39443e", 0.98))
+		draw_polyline(rail_points, Color("#171d20", 0.94), 4.0, true)
+		draw_polyline(rail_points + PackedVector2Array([Vector2(0.0, -1.2)]), Color("#d2b18a", 0.82), 1.5, true)
+		# Short hanging rope tails and bright knots make the boundary hardware legible.
+		for knot in range(4):
+			var knot_pos: Vector2 = rail_points[knot + 1].lerp(rail_points[knot], 0.28)
+			draw_circle(knot_pos, 2.2, Color("#d8c29d", 0.96))
+			draw_line(knot_pos, knot_pos + Vector2(0.0, h * 0.014), Color("#b99a77", 0.88), 1.4, true)
+	# Small reflective route pennants sit on the outer posts, away from the puzzle cells.
+	for pennant in range(2):
+		var pennant_x: float = w * (0.055 if pennant == 0 else 0.945)
+		var pennant_y: float = h * 0.515
+		var pennant_dir: float = 1.0 if pennant == 0 else -1.0
+		draw_line(Vector2(pennant_x, pennant_y + h * 0.012), Vector2(pennant_x, pennant_y - h * 0.055), Color("#26302c", 0.98), 2.0, true)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(pennant_x, pennant_y - h * 0.052),
+			Vector2(pennant_x + pennant_dir * w * 0.034, pennant_y - h * 0.043),
+			Vector2(pennant_x + pennant_dir * w * 0.024, pennant_y - h * 0.020),
+			Vector2(pennant_x, pennant_y - h * 0.028)
+		]), Color("#a9474b", 0.96))
+		draw_line(Vector2(pennant_x, pennant_y - h * 0.052), Vector2(pennant_x + pennant_dir * w * 0.027, pennant_y - h * 0.043), Color("#f0d9c0", 0.78), 1.0, true)
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
