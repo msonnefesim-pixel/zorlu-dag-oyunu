@@ -78,3 +78,5 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 ## Y21 — Dağ haritası doğrulama düzeltmesi
 - Y20 dağ kaideleri çiziminde `centers` dizisinin kullanılmadan önce tanımlanması sağlandı; Godot doğrulamasındaki ayrıştırma hatası giderildi.
 - Kullanıcıya görünen sürüm Y21 olarak artırıldı.
+
+- Y22: Dağ haritası animasyon saatinin her karede ilerlemesi, görsel yeniden çizimin ise 20 FPS sınırında kalması sağlandı; animasyon zamanlaması çizim sıklığından ayrıldı.

@@ -13,11 +13,13 @@ var animation_time: float = 0.0
 var redraw_accumulator: float = 0.0
 
 func _process(delta: float) -> void:
+	# Animasyon saati her karede ilerler; yalnızca pahalı arka plan çizimi
+	# 20 FPS ile sınırlandırılır. Böylece oyun mantığı/testler kare hızından etkilenmez.
+	animation_time = fmod(animation_time + delta, TAU)
 	redraw_accumulator += delta
 	if redraw_accumulator < 0.05:
 		return
-	animation_time = fmod(animation_time + redraw_accumulator, TAU)
-	redraw_accumulator = 0.0
+	redraw_accumulator = fmod(redraw_accumulator, 0.05)
 	queue_redraw()
 
 func _ready() -> void:
