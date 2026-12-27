@@ -460,6 +460,27 @@ func _draw() -> void:
 			]), Color("#52734c", 0.62))
 			draw_line(Vector2(mx + w * 0.006, my), Vector2(mx + w * 0.021, my - h * 0.002), Color("#9ab477", 0.44), 1.0, true)
 
+	# Uzak yamaç kenarinda ince su akintisi; soguk daglarda buz mavisi parilti.
+	if mountain_style >= 1:
+		var water_x: float = w * 0.865
+		var water_top: float = h * 0.455
+		var water_bottom: float = h * 0.735
+		var water_tone: Color = Color("#8fc8d8", 0.34) if mountain_style == 1 else Color("#b9efff", 0.48)
+		for flow in range(3):
+			var flow_x: float = water_x + float(flow) * w * 0.009
+			var flow_top: float = water_top + float(flow % 2) * h * 0.035
+			var flow_bottom: float = water_bottom - float(flow % 2) * h * 0.025
+			draw_line(Vector2(flow_x, flow_top), Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Color(water_tone.r, water_tone.g, water_tone.b, 0.72), 2.2 if flow == 1 else 1.3, true)
+			draw_line(Vector2(flow_x - w * 0.006, (flow_top + flow_bottom) * 0.5), Vector2(flow_x + w * 0.003, flow_bottom), Color(water_tone.r, water_tone.g, water_tone.b, 0.58), 1.5, true)
+		if mountain_style >= 2:
+			draw_line(Vector2(water_x + w * 0.012, water_top + h * 0.018), Vector2(water_x + w * 0.009, water_bottom - h * 0.012), Color("#f0fcff", 0.62), 1.0, true)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(water_x - w * 0.018, water_bottom - h * 0.006),
+			Vector2(water_x + w * 0.026, water_bottom - h * 0.006),
+			Vector2(water_x + w * 0.038, water_bottom + h * 0.008),
+			Vector2(water_x - w * 0.028, water_bottom + h * 0.008)
+		]), Color(water_tone.r, water_tone.g, water_tone.b, 0.18))
+
 	# Anchor ropes stay subtle and never indicate a safe puzzle route.
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
