@@ -309,4 +309,41 @@ func _draw() -> void:
 		var drop_x: float = water_left + w * (0.012 + float(drop) * 0.014)
 		var drop_y: float = water_bottom - h * (0.018 + sin(drop_phase * PI) * 0.035)
 		draw_circle(Vector2(drop_x, drop_y), 1.2, Color("#dffaff", 0.74))
+
+	# The plunge pool feeds a narrow alpine stream along the outer right margin.
+	# Its curved banks, shallow stones and moving highlights make the waterfall
+	# feel connected to the surrounding landscape rather than ending abruptly.
+	if mountain_style == 0:
+		var stream_start := Vector2(water_right + w * 0.006, water_bottom + h * 0.012)
+		var stream_end := Vector2(w * 0.985, h * 0.965)
+		var stream_mid := Vector2(w * 0.925, h * 0.865)
+		draw_colored_polygon(PackedVector2Array([
+			stream_start + Vector2(-w * 0.010, 0.0),
+			Vector2(w * 0.875, h * 0.815),
+			Vector2(w * 0.905, h * 0.855),
+			Vector2(w * 0.945, h * 0.915),
+			stream_end + Vector2(0.0, h * 0.008),
+			stream_end + Vector2(-w * 0.035, h * 0.004),
+			Vector2(w * 0.915, h * 0.895),
+			Vector2(w * 0.885, h * 0.845),
+			stream_start + Vector2(w * 0.008, h * 0.010)
+		]), Color("#347f91", 0.78))
+		draw_polyline(PackedVector2Array([
+			stream_start, Vector2(w * 0.885, h * 0.825), stream_mid, stream_end
+		]), Color("#9fe1e4", 0.62), 2.0, true)
+		for ripple in range(6):
+			var ripple_t: float = fposmod(ambience_time * 0.22 + float(ripple) * 0.17, 1.0)
+			var ripple_pos: Vector2 = stream_start.lerp(stream_end, ripple_t)
+			var ripple_width: float = w * (0.008 + float(ripple % 3) * 0.003)
+			draw_line(ripple_pos + Vector2(-ripple_width, 0.0), ripple_pos + Vector2(ripple_width, -h * 0.003), Color("#e1fbf5", 0.55), 1.3, true)
+		for bank_rock in range(5):
+			var bank_x: float = w * (0.875 + float(bank_rock) * 0.022)
+			var bank_y: float = h * (0.825 + float(bank_rock) * 0.028)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(bank_x - w * 0.009, bank_y + h * 0.006),
+				Vector2(bank_x - w * 0.006, bank_y - h * 0.008),
+				Vector2(bank_x + w * 0.006, bank_y - h * 0.006),
+				Vector2(bank_x + w * 0.010, bank_y + h * 0.005)
+			]), Color("#29483d", 0.94))
+			draw_line(Vector2(bank_x - w * 0.004, bank_y - h * 0.005), Vector2(bank_x + w * 0.004, bank_y - h * 0.006), Color("#91ad7b", 0.62), 1.2, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
