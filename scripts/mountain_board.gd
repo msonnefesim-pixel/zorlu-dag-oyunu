@@ -256,6 +256,17 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.525, h * 0.085),
 		Vector2(w * 0.508, h * 0.112), Vector2(w * 0.495, h * 0.082)
 	]), Color("#ffffff", 0.62))
+	# Thin wind-sculpted cornice shadows add depth beneath the summit snow lip.
+	for cornice in range(3):
+		var cornice_y: float = h * (0.082 + float(cornice) * 0.012)
+		var cornice_x: float = w * (0.455 + float(cornice) * 0.026)
+		var cornice_len: float = w * (0.035 + float(cornice % 2) * 0.012)
+		draw_polyline(PackedVector2Array([
+			Vector2(cornice_x, cornice_y),
+			Vector2(cornice_x + cornice_len * 0.42, cornice_y + h * 0.006),
+			Vector2(cornice_x + cornice_len, cornice_y + h * 0.002)
+		]), Color("#647b82", 0.28 if mountain_style == 0 else 0.34), 1.2, true)
+		draw_line(Vector2(cornice_x + cornice_len * 0.12, cornice_y - h * 0.003), Vector2(cornice_x + cornice_len * 0.70, cornice_y - h * 0.004), Color("#ffffff", 0.34), 0.9, true)
 	# Fine wind-carved snow ribs and tiny glints make the summit cap feel crisp.
 	var snow_glint: float = 0.5 + 0.5 * sin(ambience_time * 1.7)
 	draw_polyline(PackedVector2Array([
