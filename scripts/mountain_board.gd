@@ -1762,6 +1762,12 @@ func _draw() -> void:
 	for bolt in range(7):
 		var bp: Vector2 = rope_points[bolt]
 		draw_circle(bp + Vector2(0.0, 5.0), 2.1, Color("#05090d", 0.82))
+	# Halat uzerindeki kucuk surtunme dugumleri ve koruyucu kiliflar,
+	# emniyet hattina gercek dagcilik ekipmani ayrintisi kazandirir.
+	for rope_detail in [0, 2, 4, 6]:
+		var rp: Vector2 = rope_points[rope_detail]
+		draw_line(rp + Vector2(-4.0, -3.0), rp + Vector2(4.0, 3.0), Color("#b58b58", 0.96), 2.2, true)
+		draw_line(rp + Vector2(-3.0, 3.0), rp + Vector2(3.0, -3.0), Color("#d6b27a", 0.82), 1.3, true)
 
 	# Dogal tirmanis tutamaklari: halatin iki yaninda kaya cikintilari
 	# ve ayak basamaklari belirir; oyuncunun gozune yukari giden bir hat sunar.
