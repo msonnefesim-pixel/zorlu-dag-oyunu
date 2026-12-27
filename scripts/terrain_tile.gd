@@ -112,6 +112,34 @@ func _draw() -> void:
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
 	]), Color("#e4c4a8", 0.52), 1.2, true)
 
+	# Extra chipped ledge planes give each foothold a more physical, climbable profile.
+	_draw_validated_polygon(PackedVector2Array([
+		Vector2(w * 0.34, h * 0.29), Vector2(w * 0.48, h * 0.20),
+		Vector2(w * 0.66, h * 0.31), Vector2(w * 0.59, h * 0.38),
+		Vector2(w * 0.43, h * 0.36)
+	]), Color(lit.r, lit.g, lit.b, 0.22))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.30, h * 0.61), Vector2(w * 0.43, h * 0.68),
+		Vector2(w * 0.60, h * 0.66), Vector2(w * 0.72, h * 0.57)
+	]), Color("#0b141b", 0.58), 1.1, true)
+	# Tiny steel piton heads and worn grip scratches make the rock holds readable.
+	for bolt in range(2):
+		var bolt_pos := Vector2(w * (0.39 + float(bolt) * 0.22), h * (0.405 + float(bolt % 2) * 0.035))
+		draw_circle(bolt_pos + Vector2(0.0, 1.0), 2.2, Color("#111a21", 0.82))
+		draw_circle(bolt_pos, 1.7, Color("#aebdc4", 0.92))
+		draw_circle(bolt_pos + Vector2(-0.45, -0.45), 0.55, Color("#f1f4e9", 0.96))
+		draw_line(bolt_pos + Vector2(-1.0, 0.0), bolt_pos + Vector2(1.0, 0.0), Color("#52616a", 0.92), 0.7, true)
+	for scratch in range(3):
+		var scratch_x: float = w * (0.36 + float((tile_seed + scratch * 5) % 19) * 0.012)
+		var scratch_y: float = h * (0.54 + float(scratch % 2) * 0.035)
+		draw_line(Vector2(scratch_x, scratch_y), Vector2(scratch_x + w * 0.035, scratch_y - h * 0.012), Color("#d6c3a9", 0.32), 0.9, true)
+	# A short lower-face shadow anchors the hold to the cliff instead of making it float.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.25, h * 0.67), Vector2(w * 0.48, h * 0.75),
+		Vector2(w * 0.72, h * 0.65), Vector2(w * 0.65, h * 0.72),
+		Vector2(w * 0.46, h * 0.80), Vector2(w * 0.31, h * 0.73)
+	]), Color(dark.r, dark.g, dark.b, 0.22))
+
 	# Tohuma bagli mineral benekleri her kaya tutamagina kucuk farklilik katar.
 	for fleck in range(4):
 		var fleck_x: float = w * (0.34 + float((tile_seed * 3 + fleck * 7) % 29) / 100.0)
