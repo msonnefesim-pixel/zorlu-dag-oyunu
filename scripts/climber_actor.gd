@@ -59,7 +59,8 @@ func _draw() -> void:
 	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 2.5) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 1.05) * s
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 1.1) * s
-	center.x += body_sway
+	var wind_lean: float = sin(animation_time * 0.38 + 0.9) * (1.5 if climbing else 0.7) * s
+	center.x += body_sway + wind_lean
 	# Uzanilan kolun tersine hafif agirlik aktarimi: dagci tutunurken govdesini dengeler.
 	center.x += (right_reach - left_reach) * 0.075
 	center.y += body_bob - body_pull
@@ -69,9 +70,13 @@ func _draw() -> void:
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
 	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
-	# Safety rope runs from harness toward an anchor above the climber.
-	draw_line(center + Vector2(1, -1) * s, center + Vector2(12 + reach * 0.35, -31) * s, Color("#181f24"), 3.2 * s, true)
-	draw_line(center + Vector2(1, -1) * s, center + Vector2(12 + reach * 0.35, -31) * s, Color("#dfc9a5"), 1.5 * s, true)
+	# Safety rope reacts to the same high-altitude gusts as the climber's clothing.
+	var rope_wind: float = sin(animation_time * 0.82 + 0.35) * (2.4 if climbing else 1.1) * s
+	var rope_start := center + Vector2(1, -1) * s
+	var rope_mid := center + Vector2(7 + reach * 0.18 + rope_wind, -17) * s
+	var rope_anchor := center + Vector2(12 + reach * 0.35 + rope_wind * 0.55, -31) * s
+	draw_polyline(PackedVector2Array([rope_start, rope_mid, rope_anchor]), Color("#181f24"), 3.2 * s, true)
+	draw_polyline(PackedVector2Array([rope_start, rope_mid, rope_anchor]), Color("#dfc9a5"), 1.5 * s, true)
 	# Backpack with straps and side pocket.
 	draw_colored_polygon(PackedVector2Array([
 		center + Vector2(-8, -9) * s, center + Vector2(-15, -6) * s,

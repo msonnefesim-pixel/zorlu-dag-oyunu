@@ -488,12 +488,35 @@ func _draw() -> void:
 		var pennant_y: float = h * 0.515
 		var pennant_dir: float = 1.0 if pennant == 0 else -1.0
 		draw_line(Vector2(pennant_x, pennant_y + h * 0.012), Vector2(pennant_x, pennant_y - h * 0.055), Color("#26302c", 0.98), 2.0, true)
+		var pennant_wave: float = sin(ambience_time * 2.25 + float(pennant) * 0.8) * w * 0.006
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(pennant_x, pennant_y - h * 0.052),
-			Vector2(pennant_x + pennant_dir * w * 0.034, pennant_y - h * 0.043),
-			Vector2(pennant_x + pennant_dir * w * 0.024, pennant_y - h * 0.020),
+			Vector2(pennant_x + pennant_dir * w * 0.034 + pennant_wave, pennant_y - h * 0.043),
+			Vector2(pennant_x + pennant_dir * w * 0.024 + pennant_wave * 0.72, pennant_y - h * 0.020),
 			Vector2(pennant_x, pennant_y - h * 0.028)
 		]), Color("#a9474b", 0.96))
-		draw_line(Vector2(pennant_x, pennant_y - h * 0.052), Vector2(pennant_x + pennant_dir * w * 0.027, pennant_y - h * 0.043), Color("#f0d9c0", 0.78), 1.0, true)
+		draw_line(Vector2(pennant_x, pennant_y - h * 0.052), Vector2(pennant_x + pennant_dir * w * 0.027 + pennant_wave * 0.85, pennant_y - h * 0.043), Color("#f0d9c0", 0.78), 1.0, true)
+
+	# High-altitude crosswind carries fine snow across the exposed outer margins.
+	# The central 7x7 climbing route stays clear and readable.
+	var gust_strength: float = 0.5 + 0.5 * sin(ambience_time * 0.62)
+	for stream in range(5):
+		var stream_phase: float = fposmod(ambience_time * (0.045 + float(stream % 3) * 0.012) + float(stream) * 0.21, 1.0)
+		var stream_x: float = w * (0.08 + stream_phase * 0.80)
+		var stream_y: float = h * (0.105 + float(stream % 3) * 0.032)
+		var stream_length: float = w * (0.022 + float(stream % 2) * 0.012)
+		var stream_alpha: float = (0.07 + gust_strength * 0.09) if mountain_style >= 2 else (0.035 + gust_strength * 0.055)
+		draw_polyline(PackedVector2Array([
+			Vector2(stream_x, stream_y),
+			Vector2(stream_x + stream_length * 0.55, stream_y - h * 0.004),
+			Vector2(stream_x + stream_length, stream_y + h * 0.002)
+		]), Color("#eaf7fb", stream_alpha), 1.0 + gust_strength * 0.45, true)
+	for flake in range(18):
+		var flake_phase: float = fposmod(ambience_time * (0.07 + float(flake % 4) * 0.018) + float(flake) * 0.137, 1.0)
+		var flake_x: float = w * (0.035 if flake % 2 == 0 else 0.965) + sin(ambience_time * 0.55 + float(flake)) * w * 0.012
+		var flake_y: float = h * (0.20 + flake_phase * 0.48)
+		var flake_alpha: float = (0.16 + gust_strength * 0.20) if mountain_style >= 2 else (0.09 + gust_strength * 0.12)
+		draw_circle(Vector2(flake_x, flake_y), 0.65 + float(flake % 3) * 0.22, Color("#edf8fb", flake_alpha))
+		draw_line(Vector2(flake_x - w * 0.003, flake_y), Vector2(flake_x + w * 0.003, flake_y - h * 0.003), Color("#edf8fb", flake_alpha * 0.55), 0.7, true)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
