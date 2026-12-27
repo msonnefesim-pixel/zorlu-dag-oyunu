@@ -436,8 +436,8 @@ func _draw() -> void:
 			draw_line(Vector2(post_x - 1.0, post_y + h * 0.006), Vector2(post_x - 1.0, post_y - h * 0.022), Color("#8b9a83", 0.82), 1.2, true)
 			draw_circle(Vector2(post_x, post_y - h * 0.025), 2.6, Color("#c3c9b7", 0.94))
 			draw_circle(Vector2(post_x, post_y - h * 0.025), 1.0, Color("#39443e", 0.98))
-		draw_polyline(rail_points, Color("#171d20", 0.94), 4.0, true)
-		draw_polyline(rail_points + PackedVector2Array([Vector2(0.0, -1.2)]), Color("#d2b18a", 0.82), 1.5, true)
+		draw_polyline(rail_points, Color("#171d20", 0.94), 4.0, false)
+		draw_polyline(rail_points + PackedVector2Array([Vector2(0.0, -1.2)]), Color("#d2b18a", 0.82), 1.5, false)
 		# Short hanging rope tails and bright knots make the boundary hardware legible.
 		for knot in range(4):
 			var knot_pos: Vector2 = rail_points[knot + 1].lerp(rail_points[knot], 0.28)
