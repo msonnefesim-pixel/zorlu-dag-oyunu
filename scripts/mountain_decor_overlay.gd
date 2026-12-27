@@ -3,6 +3,7 @@ extends Control
 var mountain_style: int = 0
 var camera_offset: float = 0.0
 var ambience_time: float = 0.0
+var ambience_redraw_accumulator: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -19,7 +20,12 @@ func set_camera_offset(value: float) -> void:
 
 func _process(delta: float) -> void:
 	ambience_time = fmod(ambience_time + delta, 60.0)
-	queue_redraw()
+	ambience_redraw_accumulator += delta
+	# Scenic particles and pennants are subtle; cap this layer at ~12.5 redraws/sec.
+	# Gameplay controls and climber animation remain independently responsive.
+	if ambience_redraw_accumulator >= 0.08:
+		ambience_redraw_accumulator = 0.0
+		queue_redraw()
 
 func draw_ellipse(cx: float, cy: float, rx: float, ry: float, color: Color) -> void:
 	var points := PackedVector2Array()
