@@ -256,6 +256,20 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.525, h * 0.085),
 		Vector2(w * 0.508, h * 0.112), Vector2(w * 0.495, h * 0.082)
 	]), Color("#ffffff", 0.62))
+	# Fine wind-carved snow ribs and tiny glints make the summit cap feel crisp.
+	var snow_glint: float = 0.5 + 0.5 * sin(ambience_time * 1.7)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.425, h * 0.145),
+		Vector2(w * 0.455, h * 0.125),
+		Vector2(w * 0.482, h * 0.082)
+	]), Color("#ffffff", 0.42), 1.6, true)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.535, h * 0.092),
+		Vector2(w * 0.558, h * 0.128),
+		Vector2(w * 0.579, h * 0.146)
+	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.58), 1.4, true)
+	draw_circle(Vector2(w * 0.485, h * 0.070), 1.4 + snow_glint * 0.8, Color("#ffffff", 0.28 + snow_glint * 0.34))
+	draw_circle(Vector2(w * 0.548, h * 0.112), 1.1 + snow_glint * 0.6, Color("#effbff", 0.22 + snow_glint * 0.30))
 
 	# Devasa orta yamaç yarığı: zirveden aşağı inen geniş, derin bir
 	# buzul/kaya vadisi. Dağın yüzeyini yatay desenlerden ayırıp dikey
