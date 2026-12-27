@@ -324,6 +324,23 @@ func _draw() -> void:
 		Vector2(w * 0.365, h * 0.24), Vector2(w * 0.305, h * 0.43),
 		Vector2(w * 0.205, h * 0.66), Vector2(w * 0.15, h * 0.83)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.46), 3.0, true)
+	# Subtle sunlit rock facets: broad translucent planes add form without
+	# cluttering the climbing route or hiding any puzzle tiles.
+	if mountain_style == 0:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.19, h * 0.61), Vector2(w * 0.285, h * 0.405),
+			Vector2(w * 0.345, h * 0.285), Vector2(w * 0.315, h * 0.48),
+			Vector2(w * 0.255, h * 0.665), Vector2(w * 0.205, h * 0.75)
+		]), Color("#b6d18c", 0.12))
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(w * 0.62, h * 0.29), Vector2(w * 0.70, h * 0.37),
+			Vector2(w * 0.79, h * 0.53), Vector2(w * 0.735, h * 0.49),
+			Vector2(w * 0.675, h * 0.405)
+		]), Color("#a7c985", 0.10))
+		for glint in range(6):
+			var glint_x: float = w * (0.20 + float(glint) * 0.095)
+			var glint_y: float = h * (0.54 + float(glint % 3) * 0.105)
+			draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.018, glint_y - h * 0.012), Color("#c6d99e", 0.24), 1.1, true)
 
 	# Iki yandaki derin ucurum; merkezdeki dag govdesini one cikarir.
 	draw_colored_polygon(PackedVector2Array([
