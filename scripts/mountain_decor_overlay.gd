@@ -99,6 +99,28 @@ func _draw() -> void:
 				Vector2(patch_x + w * 0.006, patch_y + h * 0.004)
 			]), Color("#527a4b", 0.72))
 
+	# Weathered boulders and thin sunlit grass seams make the lower cliff feel less flat.
+	# All stones stay tucked against the outer edges, away from the climbing route.
+	for rock in range(10):
+		var rock_left: bool = rock % 2 == 0
+		var rock_x: float = w * (0.035 + float(rock / 2) * 0.022) if rock_left else w * (0.965 - float(rock / 2) * 0.022)
+		var rock_y: float = h * (0.735 + float(rock % 4) * 0.043)
+		var rock_w: float = w * (0.010 + float(rock % 3) * 0.003)
+		var rock_h: float = h * (0.010 + float(rock % 2) * 0.006)
+		var stone := PackedVector2Array([
+			Vector2(rock_x - rock_w, rock_y + rock_h * 0.35),
+			Vector2(rock_x - rock_w * 0.72, rock_y - rock_h * 0.42),
+			Vector2(rock_x - rock_w * 0.12, rock_y - rock_h),
+			Vector2(rock_x + rock_w * 0.66, rock_y - rock_h * 0.54),
+			Vector2(rock_x + rock_w, rock_y + rock_h * 0.38),
+			Vector2(rock_x + rock_w * 0.18, rock_y + rock_h * 0.72)
+		])
+		var stone_color: Color = Color("#263f35", 0.96) if mountain_style == 0 else Color("#344653", 0.94)
+		draw_colored_polygon(stone, stone_color)
+		draw_line(Vector2(rock_x - rock_w * 0.58, rock_y - rock_h * 0.30), Vector2(rock_x - rock_w * 0.10, rock_y - rock_h * 0.82), Color("#9ab58a", 0.48) if mountain_style == 0 else Color("#a9c6d4", 0.40), 1.2, true)
+		if rock % 3 == 0:
+			draw_line(Vector2(rock_x + rock_w * 0.12, rock_y - rock_h * 0.05), Vector2(rock_x + rock_w * 0.58, rock_y + rock_h * 0.25), Color("#101f1d", 0.72), 1.0, true)
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
