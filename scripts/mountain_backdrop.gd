@@ -95,6 +95,23 @@ func _draw() -> void:
 		var wisp_len: float = w * (0.045 + float(wisp % 3) * 0.012)
 		draw_line(Vector2(wisp_x, wisp_y), Vector2(wisp_x + wisp_len, wisp_y - h * 0.004), Color(sun_color.r, sun_color.g, sun_color.b, 0.12), 1.3, true)
 
+	# Slow, translucent sunbeams shift behind the distant ridgelines.
+	# They stay in the sky layer, so the playable cliff remains unobscured.
+	var beam_cycle: float = 0.5 + 0.5 * sin(ambience_time * 0.075)
+	var beam_tint: Color = Color("#f3e5bd") if mountain_style == 0 else Color("#d8e8f3")
+	for beam in range(4):
+		var beam_phase: float = sin(ambience_time * 0.045 + float(beam) * 1.25)
+		var beam_top_x: float = w * (0.70 + float(beam) * 0.035) + beam_phase * w * 0.012
+		var beam_bottom_x: float = w * (0.38 + float(beam) * 0.105) + beam_phase * w * 0.025
+		var beam_width: float = w * (0.018 + float(beam % 2) * 0.012)
+		var beam_alpha: float = (0.012 + beam_cycle * 0.014) if mountain_style == 0 else (0.010 + beam_cycle * 0.012)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(beam_top_x, h * 0.205),
+			Vector2(beam_top_x + beam_width, h * 0.205),
+			Vector2(beam_bottom_x + beam_width * 1.8, h * 0.565),
+			Vector2(beam_bottom_x, h * 0.565)
+		]), Color(beam_tint.r, beam_tint.g, beam_tint.b, beam_alpha))
+
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
 		var y := fmod(float(i * 83 + 17), maxf(h * 0.60, 1.0))
