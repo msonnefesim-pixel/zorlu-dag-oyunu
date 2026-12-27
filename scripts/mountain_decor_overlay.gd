@@ -346,4 +346,35 @@ func _draw() -> void:
 				Vector2(bank_x + w * 0.010, bank_y + h * 0.005)
 			]), Color("#29483d", 0.94))
 			draw_line(Vector2(bank_x - w * 0.004, bank_y - h * 0.005), Vector2(bank_x + w * 0.004, bank_y - h * 0.006), Color("#91ad7b", 0.62), 1.2, true)
+	# Dis sol etekte kucuk bir dagci mola noktasi: cadir, fener ve tas sinir.
+	# Kamp yalnizca dekoratif katmandadir; bulmaca hucrelerine girmez.
+	var camp_center := Vector2(w * 0.125, h * 0.925)
+	var tent_base: float = camp_center.y
+	var tent_width: float = w * 0.075
+	var tent_height: float = h * 0.055
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(camp_center.x - tent_width * 0.58, tent_base),
+		Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92),
+		Vector2(camp_center.x + tent_width * 0.58, tent_base)
+	]), Color("#a94e2c", 0.98))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92),
+		Vector2(camp_center.x + tent_width * 0.58, tent_base),
+		Vector2(camp_center.x + tent_width * 0.10, tent_base)
+	]), Color("#e0a34c", 0.98))
+	draw_line(Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92), Vector2(camp_center.x - tent_width * 0.12, tent_base), Color("#f4d49a", 0.86), 1.4, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(camp_center.x - tent_width * 0.10, tent_base),
+		Vector2(camp_center.x + tent_width * 0.08, tent_base - tent_height * 0.43),
+		Vector2(camp_center.x + tent_width * 0.23, tent_base)
+	]), Color("#3b2520", 0.96))
+	var lantern_pos := camp_center + Vector2(tent_width * 0.82, -tent_height * 0.42)
+	draw_circle(lantern_pos, 6.0, Color("#ffc66e", 0.12))
+	draw_circle(lantern_pos, 2.2, Color("#ffd58a", 0.94))
+	draw_line(lantern_pos + Vector2(0.0, -7.0), lantern_pos + Vector2(0.0, 5.0), Color("#b9c4c5", 0.88), 1.3, true)
+	for camp_stone in range(5):
+		var stone_x: float = camp_center.x - tent_width * 0.60 + float(camp_stone) * tent_width * 0.30
+		var stone_y: float = tent_base + h * 0.004
+		draw_circle(Vector2(stone_x, stone_y), 2.0 + float(camp_stone % 2), Color("#35463c", 0.96))
+
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
