@@ -212,6 +212,29 @@ func _draw() -> void:
 		Vector2(w * 0.32, h * 0.355), Vector2(w * 0.38, h * 0.235)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48), 3.0, true)
 
+	# Ana dagin arkasinda iki uzak zirve silueti; kenarlarda derinlik hissi.
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, h * 0.34), Vector2(w * 0.075, h * 0.22),
+		Vector2(w * 0.145, h * 0.30), Vector2(w * 0.205, h * 0.205),
+		Vector2(w * 0.285, h * 0.34), Vector2(w * 0.30, h * 0.49),
+		Vector2(0, h * 0.55)
+	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.24))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(w * 0.72, h * 0.36), Vector2(w * 0.79, h * 0.245),
+		Vector2(w * 0.845, h * 0.31), Vector2(w * 0.91, h * 0.19),
+		Vector2(w, h * 0.33), Vector2(w, h * 0.55), Vector2(w * 0.73, h * 0.52)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.30))
+	for ridge_mark in range(4):
+		var rx: float = w * (0.035 + float(ridge_mark) * 0.055)
+		var ry: float = h * (0.32 - float(ridge_mark % 2) * 0.055)
+		draw_line(Vector2(rx, ry), Vector2(rx + w * 0.035, ry + h * 0.045), Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.28), 1.8, true)
+	# Vadinin kenarlarinda dagilan hafif sis katmanlari.
+	for mist in range(3):
+		var mist_y: float = h * (0.49 + float(mist) * 0.095)
+		var mist_alpha: float = 0.055 + float(mist) * 0.018
+		draw_line(Vector2(w * 0.015, mist_y), Vector2(w * 0.245, mist_y - h * 0.012), Color(p["fog"].r, p["fog"].g, p["fog"].b, mist_alpha), 7.0 + float(mist) * 2.0, true)
+		draw_line(Vector2(w * 0.755, mist_y - h * 0.018), Vector2(w * 0.985, mist_y), Color(p["fog"].r, p["fog"].g, p["fog"].b, mist_alpha), 7.0 + float(mist) * 2.0, true)
+
 	# Ana zirvede genis, kirik bir kar tacı: doruk uzaktan tek bir kaya
 	# ucundan ibaret kalmasin; kar/buzla kapli yuksek bir alp zirvesi gibi okunsun.
 	draw_colored_polygon(PackedVector2Array([
