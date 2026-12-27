@@ -254,6 +254,16 @@ func _draw() -> void:
 			Vector2(grove_x + grove_width * 0.14, grove_base - grove_height * 0.43),
 			Vector2(grove_x + grove_width * 0.30, grove_base - grove_height * 0.43)
 		]), grove_color)
+	# Valley mist slowly drifts across the forest floor in overlapping translucent layers.
+	for drift in range(6):
+		var drift_phase: float = fposmod(ambience_time * (0.018 + float(drift % 3) * 0.006) + float(drift) * 0.19, 1.0)
+		var drift_x: float = fposmod(float(drift) * w * 0.19 + drift_phase * w * 0.72, w * 1.12) - w * 0.06
+		var drift_y: float = h * (0.755 + float(drift % 3) * 0.034)
+		var drift_width: float = w * (0.045 + float(drift % 2) * 0.018)
+		var drift_alpha: float = 0.025 + 0.018 * (0.5 + 0.5 * sin(ambience_time * 0.12 + float(drift)))
+		var drift_color: Color = Color("#d8e7cf", drift_alpha) if mountain_style == 0 else Color("#d5e3ec", drift_alpha * 0.85)
+		draw_circle(Vector2(drift_x, drift_y), drift_width, drift_color)
+		draw_circle(Vector2(drift_x + drift_width * 0.72, drift_y - h * 0.006), drift_width * 0.72, drift_color)
 	# Long, low mist ribbons sit in front of the distant tree line.
 	for ribbon in range(4):
 		var ribbon_y: float = h * (0.765 + float(ribbon) * 0.035)

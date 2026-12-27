@@ -21,6 +21,13 @@ func _process(delta: float) -> void:
 	ambience_time = fmod(ambience_time + delta, 60.0)
 	queue_redraw()
 
+func draw_ellipse(cx: float, cy: float, rx: float, ry: float, color: Color) -> void:
+	var points := PackedVector2Array()
+	for i in range(17):
+		var angle: float = TAU * float(i) / 16.0
+		points.append(Vector2(cx + cos(angle) * rx, cy + sin(angle) * ry))
+	draw_colored_polygon(points, color)
+
 func _draw() -> void:
 	var w: float = size.x
 	var h: float = size.y
@@ -428,6 +435,28 @@ func _draw() -> void:
 			Vector2(blaze_x - w * 0.007, blaze_y + h * 0.004)
 		]), Color("#e8dfc7", 0.94))
 		draw_line(Vector2(blaze_x - w * 0.006, blaze_y - h * 0.004), Vector2(blaze_x + w * 0.006, blaze_y - h * 0.004), Color("#a94b4b", 0.96), 2.2, true)
+
+	# Rich alpine cliff-edge groundcover: layered moss pads, hardy grass and tiny flowers.
+	# All clusters stay on the outer margins, clear of the climbing grid.
+	for patch in range(8):
+		var patch_left: bool = patch % 2 == 0
+		var patch_x: float = w * (0.035 + float(patch / 2) * 0.018) if patch_left else w * (0.965 - float(patch / 2) * 0.018)
+		var patch_y: float = h * (0.49 + float((patch * 3) % 5) * 0.075)
+		var patch_scale: float = 0.72 + float(patch % 3) * 0.16
+		var moss_tint: Color = Color("#527b4b", 0.82) if mountain_style == 0 else Color("#71818a", 0.68)
+		draw_ellipse(patch_x, patch_y, w * 0.016 * patch_scale, h * 0.006 * patch_scale, moss_tint)
+		for blade in range(4):
+			var blade_x: float = patch_x + w * (float(blade) - 1.5) * 0.004 * patch_scale
+			var blade_h: float = h * (0.012 + float((blade + patch) % 3) * 0.004) * patch_scale
+			var blade_dir: float = -1.0 if (blade + patch) % 2 == 0 else 1.0
+			draw_line(Vector2(blade_x, patch_y), Vector2(blade_x + blade_dir * w * 0.004, patch_y - blade_h), Color("#9ebd75", 0.76) if mountain_style == 0 else Color("#b5c5ca", 0.58), 1.1, true)
+		if patch % 3 == 0:
+			var bloom_center := Vector2(patch_x + w * 0.006, patch_y - h * 0.008)
+			draw_line(bloom_center + Vector2(0.0, h * 0.008), bloom_center + Vector2(0.0, h * 0.018), Color("#6c8954", 0.9), 1.0, true)
+			for petal in range(5):
+				var petal_angle: float = TAU * float(petal) / 5.0
+				draw_circle(bloom_center + Vector2(cos(petal_angle), sin(petal_angle)) * 2.0, 1.0, Color("#f0dfb8", 0.92))
+			draw_circle(bloom_center, 0.9, Color("#d3a65d", 0.98))
 
 	# Weathered safety-rope sections frame the outer climbing approach.
 	# They are scenic boundary details only, not a suggested route or safe-tile hint.
