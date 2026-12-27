@@ -1946,6 +1946,14 @@ func _draw() -> void:
 	draw_circle(beacon_center, 2.0 + beacon_pulse, Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.58 + beacon_pulse * 0.24))
 	draw_line(beacon_center + Vector2(-8.0, 0.0), beacon_center + Vector2(8.0, 0.0), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.18 + beacon_pulse * 0.16), 1.0, true)
 	draw_line(beacon_center + Vector2(0.0, -7.0), beacon_center + Vector2(0.0, 7.0), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.18 + beacon_pulse * 0.16), 1.0, true)
+	# Zirve fenerinin cevresinde ince, nefes alan isik huzmeleri.
+	for ray in range(8):
+		var ray_angle: float = TAU * float(ray) / 8.0 + ambience_time * 0.12
+		var ray_inner: Vector2 = beacon_center + Vector2(cos(ray_angle), sin(ray_angle)) * (5.0 + beacon_pulse * 1.5)
+		var ray_outer: Vector2 = beacon_center + Vector2(cos(ray_angle), sin(ray_angle)) * (12.0 + beacon_pulse * 4.0)
+		draw_line(ray_inner, ray_outer, Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.12 + beacon_pulse * 0.12), 1.0, true)
+	# Zirveden asagi cok hafif bir yansima, kar tacini sicak bir pariltiyla ayirir.
+	draw_line(Vector2(beacon_center.x, beacon_center.y + 5.0), Vector2(beacon_center.x - w * 0.018, h * 0.115), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.10 + beacon_pulse * 0.08), 1.2, true)
 
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
