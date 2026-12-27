@@ -355,6 +355,13 @@ func _draw() -> void:
 		var tread_y: float = float(tread - 1) * 1.25
 		draw_line(left_toe + Vector2(-3.0, tread_y) * s, left_toe + Vector2(-1.8, tread_y + 0.4) * s, Color("#87939a"), 0.65 * s, true)
 		draw_line(right_toe + Vector2(3.0, tread_y) * s, right_toe + Vector2(1.8, tread_y + 0.4) * s, Color("#87939a"), 0.65 * s, true)
+	# Metal crampon points beneath both boots catch the rock and ice visually.
+	for tooth in range(3):
+		var tooth_offset: float = float(tooth - 1) * 2.1
+		draw_line(left_toe + Vector2(tooth_offset - 0.8, 1.6) * s, left_toe + Vector2(tooth_offset, 3.6) * s, Color("#c2cbd0"), 1.0 * s, true)
+		draw_line(right_toe + Vector2(tooth_offset + 0.8, 1.6) * s, right_toe + Vector2(tooth_offset, 3.6) * s, Color("#c2cbd0"), 1.0 * s, true)
+	draw_line(left_toe + Vector2(-4.0, 2.2) * s, left_toe + Vector2(4.0, 2.2) * s, Color("#d5a95f"), 0.8 * s, true)
+	draw_line(right_toe + Vector2(-4.0, 2.2) * s, right_toe + Vector2(4.0, 2.2) * s, Color("#d5a95f"), 0.8 * s, true)
 	# Climbing harness thigh loops and chest strap.
 	draw_line(center + Vector2(-7, 5) * s, center + Vector2(-10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
 	draw_line(center + Vector2(7, 5) * s, center + Vector2(10, 10) * s, Color("#d9c5a8"), 1.5 * s, true)
