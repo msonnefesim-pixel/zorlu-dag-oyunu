@@ -243,6 +243,24 @@ func _draw() -> void:
 		var glint_y: float = h * (0.345 + float(glint % 2) * 0.055)
 		draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.035, glint_y + h * 0.012), Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, ridge_glint_alpha), 1.1, true)
 
+	# Kis ve buz temalarinda ruzgar, uzak zirvelerin karini ince spindrift bulutlariyla tasir.
+	# Bu efekt yalnizca arka plan daglarinda kalir; tirmanis rotasina dokunmaz.
+	if mountain_style >= 2:
+		var spindrift_tone: Color = Color("#e7f5fb", 0.15) if mountain_style == 2 else Color("#b9e8f7", 0.19)
+		for plume in range(3):
+			var plume_phase: float = fposmod(ambience_time * (0.018 + float(plume) * 0.004) + float(plume) * 0.31, 1.0)
+			var plume_origin_x: float = w * (0.17 + float(plume) * 0.31)
+			var plume_origin_y: float = h * (0.245 if plume == 0 else (0.12 if plume == 1 else 0.265))
+			var plume_length: float = w * (0.055 + float(plume % 2) * 0.025)
+			var plume_lift: float = h * (0.012 + 0.008 * sin(ambience_time * 0.11 + float(plume)))
+			var plume_x: float = plume_origin_x + plume_phase * w * 0.018
+			draw_polyline(PackedVector2Array([
+				Vector2(plume_x, plume_origin_y),
+				Vector2(plume_x + plume_length * 0.38, plume_origin_y - plume_lift),
+				Vector2(plume_x + plume_length, plume_origin_y - plume_lift * 0.72)
+			]), spindrift_tone, 2.0, true)
+			draw_line(Vector2(plume_x + plume_length * 0.16, plume_origin_y + h * 0.006), Vector2(plume_x + plume_length * 0.78, plume_origin_y - plume_lift * 0.28), Color(spindrift_tone.r, spindrift_tone.g, spindrift_tone.b, 0.55), 1.0, true)
+
 	var near := PackedVector2Array([
 		Vector2(0, h * 0.86), Vector2(w * 0.17, h * 0.67),
 		Vector2(w * 0.31, h * 0.78), Vector2(w * 0.49, h * 0.58),
