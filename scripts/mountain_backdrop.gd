@@ -35,6 +35,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		queue_redraw()
 
+func _draw_cliff_facet(points: PackedVector2Array, tint: Color) -> void:
+	if points.size() < 3:
+		return
+	draw_colored_polygon(points, tint)
+
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
@@ -268,6 +273,31 @@ func _draw() -> void:
 		Vector2(w, h * 0.77), Vector2(w, h), Vector2(0, h)
 	])
 	draw_colored_polygon(near, palette["near"])
+	# Layered alpine cliff facets: broad planes add readable depth behind the climbing grid.
+	var face_light: Color = Color("#b1ca8b", 0.12) if mountain_style == 0 else Color("#c5d9e5", 0.10)
+	var face_shadow: Color = Color("#081b19", 0.22) if mountain_style == 0 else Color("#071522", 0.24)
+	var face_mid: Color = Color("#73956b", 0.10) if mountain_style == 0 else Color("#91aab9", 0.09)
+	_draw_cliff_facet(PackedVector2Array([
+		Vector2(w * 0.02, h * 0.88), Vector2(w * 0.17, h * 0.67),
+		Vector2(w * 0.28, h * 0.77), Vector2(w * 0.20, h * 0.96)
+	]), face_light)
+	_draw_cliff_facet(PackedVector2Array([
+		Vector2(w * 0.30, h * 0.80), Vector2(w * 0.49, h * 0.58),
+		Vector2(w * 0.59, h * 0.76), Vector2(w * 0.48, h * 0.98)
+	]), face_shadow)
+	_draw_cliff_facet(PackedVector2Array([
+		Vector2(w * 0.64, h * 0.80), Vector2(w * 0.82, h * 0.61),
+		Vector2(w * 0.98, h * 0.79), Vector2(w * 0.91, h * 0.97)
+	]), face_mid)
+	# Broken sunlit ledges and narrow cracks make the foreground rock less flat.
+	for ledge in range(4):
+		var ledge_x: float = w * (0.08 + float(ledge) * 0.235)
+		var ledge_y: float = h * (0.79 + float(ledge % 2) * 0.055)
+		draw_polyline(PackedVector2Array([
+			Vector2(ledge_x, ledge_y), Vector2(ledge_x + w * 0.045, ledge_y - h * 0.018),
+			Vector2(ledge_x + w * 0.092, ledge_y - h * 0.006)
+		]), face_light, 2.0, true)
+		draw_line(Vector2(ledge_x + w * 0.052, ledge_y + h * 0.012), Vector2(ledge_x + w * 0.071, ledge_y + h * 0.044), face_shadow, 1.2, true)
 	# On plandaki paralel yatay seritleri kaldir; dag etegini kirik,
 	# capraz kaya sirtlariyla kurarak katmanli ama duz cizgili olmayan
 	# bir alp yamaci gorunumu ver.

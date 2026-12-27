@@ -37,7 +37,7 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 
 ## Aşama 4 — Sunum ve Android
 - [ ] Dağ seçimi için izometrik/2.5D dünya ve kilit açma animasyonları
-- [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
+- [x] Kayalık Dağ için katmanlı kaya yüzeyleri, ışıklı ledgeler ve şelale kıyı detayları (Y15 görsel paketi)\n- [ ] Tırmanıcı animasyonları, kamp görselleri ve çevre efektleri
 - [ ] Müziksiz ortam sesleri ve ayarları
 - [ ] Telefon ekranlarında tam erişilebilirlik ve ölçek ayarları
 - [x] Oyun içi temel HUD yazıları ve ana dokunmatik kontroller için büyütülmüş hedef alanları

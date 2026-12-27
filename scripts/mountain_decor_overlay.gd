@@ -280,6 +280,33 @@ func _draw() -> void:
 		Vector2(water_left + w * 0.008, water_top + h * 0.105)
 	])
 	draw_colored_polygon(cascade, Color(water_color.r, water_color.g, water_color.b, 0.90))
+	# Natural rock shoulders frame the cascade and visually anchor it to the cliff.
+	var bank_dark: Color = Color("#1b352e", 0.94) if mountain_style == 0 else Color("#263d4b", 0.92)
+	var bank_lit: Color = Color("#8ca77a", 0.66) if mountain_style == 0 else Color("#a8c7d6", 0.58)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(water_left - w * 0.025, water_top + h * 0.035),
+		Vector2(water_left + w * 0.005, water_top - h * 0.018),
+		Vector2(water_left + w * 0.018, water_top + h * 0.012),
+		Vector2(water_left + w * 0.004, water_top + h * 0.095),
+		Vector2(water_left - w * 0.030, water_top + h * 0.115)
+	]), bank_dark)
+	draw_polyline(PackedVector2Array([
+		Vector2(water_left - w * 0.022, water_top + h * 0.045),
+		Vector2(water_left - w * 0.004, water_top + h * 0.008),
+		Vector2(water_left + w * 0.012, water_top + h * 0.020)
+	]), bank_lit, 2.0, true)
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(water_right - w * 0.012, water_top + h * 0.018),
+		Vector2(water_right + w * 0.020, water_top + h * 0.045),
+		Vector2(water_right + w * 0.032, water_top + h * 0.145),
+		Vector2(water_right + w * 0.008, water_top + h * 0.185),
+		Vector2(water_right - w * 0.012, water_top + h * 0.120)
+	]), bank_dark)
+	draw_polyline(PackedVector2Array([
+		Vector2(water_right + w * 0.014, water_top + h * 0.060),
+		Vector2(water_right + w * 0.024, water_top + h * 0.105),
+		Vector2(water_right + w * 0.010, water_top + h * 0.155)
+	]), bank_lit, 1.7, true)
 	# Deep turquoise edge and bright broken crest tie the water to the rock.
 	draw_polyline(PackedVector2Array([
 		Vector2(water_left + w * 0.014, water_top + h * 0.008),
@@ -315,6 +342,18 @@ func _draw() -> void:
 		Vector2(water_right + w * 0.018, water_bottom + h * 0.020),
 		Vector2(water_left + w * 0.006, water_bottom + h * 0.026)
 	]), Color("#3f91a6", 0.78))
+	# Foreground stones and reflected light give the plunge pool a clear shoreline.
+	for pool_stone in range(7):
+		var stone_t: float = float(pool_stone) / 6.0
+		var stone_x: float = lerpf(water_left - w * 0.018, water_right + w * 0.020, stone_t)
+		var stone_y: float = water_bottom + h * (0.018 + float(pool_stone % 2) * 0.010)
+		var stone_w: float = w * (0.006 + float(pool_stone % 3) * 0.002)
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(stone_x - stone_w, stone_y), Vector2(stone_x - stone_w * 0.55, stone_y - h * 0.010),
+			Vector2(stone_x + stone_w * 0.52, stone_y - h * 0.008), Vector2(stone_x + stone_w, stone_y + h * 0.003),
+			Vector2(stone_x, stone_y + h * 0.006)
+		]), bank_dark)
+		draw_line(Vector2(stone_x - stone_w * 0.45, stone_y - h * 0.006), Vector2(stone_x + stone_w * 0.32, stone_y - h * 0.007), bank_lit, 1.0, true)
 	draw_arc(Vector2((water_left + water_right) * 0.5, water_bottom + h * 0.004), w * 0.043, 0.12, 3.02, 24, Color("#dffaff", 0.72), 1.8, true)
 	for foam in range(8):
 		var foam_x: float = water_left - w * 0.018 + float(foam) * w * 0.012

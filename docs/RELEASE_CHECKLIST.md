@@ -35,3 +35,9 @@ Debug APK veya Web dağıtımının başarılı olması, tek başına Google Pla
 - [x] Tırmanış alanı karelerinin dokunma yüksekliği artırıldı.
 - [x] İşaretleme, yeni deneme ve menü düğmelerinin yüksekliği artırıldı.
 - [ ] Farklı Android ekran oranlarında gerçek cihaz dokunmatik testi yapılmalı.
+
+
+## Görsel paket (Y15)
+- [x] Ana kaya yüzeyine düşük opaklıklı derinlik katmanları ve kırık ışık kenarları eklendi.
+- [x] Şelale çevresine kaya omuzları ve su havuzu kıyı taşları eklendi.
+- [ ] Görsel düzen gerçek Android ekranında doğrulanmalı.
