@@ -190,7 +190,11 @@ func _build_interface() -> void:
 	mountain_decor_overlay = MountainDecorOverlay.new()
 	mountain_decor_overlay.name = "MountainDecorOverlay"
 	mountain_decor_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mountain_decor_overlay.position = Vector2.ZERO
+	mountain_decor_overlay.size = board_grid.size
+	mountain_decor_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	mountain_decor_overlay.z_as_relative = false
 	mountain_decor_overlay.z_index = 12
 	board_grid.add_child(mountain_decor_overlay)
 
@@ -968,6 +972,10 @@ func _refresh_board() -> void:
 	_sync_climber_actor()
 
 func _on_board_resized() -> void:
+	if mountain_decor_overlay != null and is_instance_valid(mountain_decor_overlay):
+		mountain_decor_overlay.position = Vector2.ZERO
+		mountain_decor_overlay.size = board_grid.size
+		mountain_decor_overlay.queue_redraw()
 	if climber_actor != null and is_instance_valid(climber_actor):
 		var actor_width: float = clampf(board_grid.size.x * 0.20, 72.0, 100.0)
 		var actor_height: float = clampf(actor_width * 1.22, 88.0, 122.0)
