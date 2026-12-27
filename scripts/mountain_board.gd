@@ -2007,6 +2007,16 @@ func _draw() -> void:
 	# Zirveden asagi cok hafif bir yansima, kar tacini sicak bir pariltiyla ayirir.
 	draw_line(Vector2(beacon_center.x, beacon_center.y + 5.0), Vector2(beacon_center.x - w * 0.018, h * 0.115), Color(beacon_color.r, beacon_color.g, beacon_color.b, 0.10 + beacon_pulse * 0.08), 1.2, true)
 
+	# Fine windblown snow drifts around the summit beacon, confined to the upper peak.
+	for flake in range(16):
+		var flake_seed: float = float(flake)
+		var flake_phase: float = fposmod(ambience_time * (0.10 + float(flake % 4) * 0.025) + flake_seed * 0.173, 1.0)
+		var flake_x: float = w * (0.435 + float((flake * 17) % 13) * 0.010) + sin(ambience_time * 0.22 + flake_seed) * w * 0.008
+		var flake_y: float = h * (0.018 + flake_phase * 0.105)
+		var flake_alpha: float = 0.24 + 0.30 * (0.5 + 0.5 * sin(ambience_time * 1.4 + flake_seed))
+		draw_circle(Vector2(flake_x, flake_y), 0.7 + float(flake % 3) * 0.28, Color("#f3fbff", flake_alpha))
+		draw_line(Vector2(flake_x - 1.0, flake_y), Vector2(flake_x + 1.0, flake_y - 0.6), Color("#e4f6ff", flake_alpha * 0.55), 0.65, true)
+
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
