@@ -49,6 +49,32 @@ func _draw() -> void:
 				draw_line(Vector2(tree_x, tier_y - tree_h * 0.22), Vector2(tree_x - tier_w * 0.42, tier_y + tree_h * 0.07), Color("#527b58", 0.62), 1.2, true)
 				draw_line(Vector2(tree_x, tier_y - tree_h * 0.22), Vector2(tree_x + tier_w * 0.42, tier_y + tree_h * 0.07), Color("#527b58", 0.62), 1.2, true)
 
+	# Low alpine shrubs and grass tufts soften the transition between forest and rock.
+	# They stay on the outer margins, clear of the puzzle route and mine markers.
+	if mountain_style == 0:
+		for bush in range(8):
+			var bush_left: bool = bush % 2 == 0
+			var bush_x: float = w * (0.035 + float(bush / 2) * 0.025) if bush_left else w * (0.965 - float(bush / 2) * 0.025)
+			var bush_y: float = h * (0.865 + float(bush % 3) * 0.025)
+			var bush_w: float = w * (0.020 + float(bush % 2) * 0.006)
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(bush_x - bush_w, bush_y + h * 0.010),
+				Vector2(bush_x - bush_w * 0.78, bush_y - h * 0.006),
+				Vector2(bush_x - bush_w * 0.28, bush_y - h * 0.018),
+				Vector2(bush_x + bush_w * 0.12, bush_y - h * 0.026),
+				Vector2(bush_x + bush_w, bush_y - h * 0.006),
+				Vector2(bush_x + bush_w * 0.78, bush_y + h * 0.014)
+			]), Color("#315d3d", 0.96))
+			draw_line(Vector2(bush_x - bush_w * 0.55, bush_y), Vector2(bush_x - bush_w * 0.08, bush_y - h * 0.012), Color("#82a96b", 0.76), 1.4, true)
+			draw_line(Vector2(bush_x + bush_w * 0.10, bush_y - h * 0.004), Vector2(bush_x + bush_w * 0.62, bush_y - h * 0.016), Color("#9abd7a", 0.68), 1.2, true)
+		for tuft in range(12):
+			var tuft_left: bool = tuft % 2 == 0
+			var tuft_x: float = w * (0.025 + float(tuft / 2) * 0.018) if tuft_left else w * (0.975 - float(tuft / 2) * 0.018)
+			var tuft_y: float = h * (0.91 + float(tuft % 3) * 0.012)
+			var tuft_color: Color = Color("#789d61", 0.82) if tuft % 2 == 0 else Color("#a4bb78", 0.74)
+			draw_line(Vector2(tuft_x, tuft_y), Vector2(tuft_x - w * 0.006, tuft_y - h * 0.018), tuft_color, 1.5, true)
+			draw_line(Vector2(tuft_x, tuft_y), Vector2(tuft_x + w * 0.006, tuft_y - h * 0.021), tuft_color, 1.5, true)
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
