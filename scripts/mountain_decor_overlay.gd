@@ -313,6 +313,16 @@ func _draw() -> void:
 		var foam_x: float = water_left - w * 0.018 + float(foam) * w * 0.012
 		var foam_y: float = water_bottom + sin(ambience_time * 3.0 + float(foam) * 0.8) * h * 0.006
 		draw_circle(Vector2(foam_x, foam_y), 1.6 + float(foam % 3) * 0.6, Color("#effcff", 0.84))
+	# Fine waterfall mist drifts sideways above the plunge pool in soft, changing veils.
+	for veil in range(3):
+		var veil_phase: float = fposmod(ambience_time * (0.10 + float(veil) * 0.025) + float(veil) * 0.31, 1.0)
+		var veil_x: float = water_left + w * (0.012 + veil_phase * 0.11)
+		var veil_y: float = water_bottom - h * (0.018 + float(veil) * 0.012) - sin(veil_phase * PI) * h * 0.025
+		var veil_alpha: float = 0.045 + sin(veil_phase * PI) * 0.055
+		var veil_color: Color = Color("#dffaff", veil_alpha)
+		draw_circle(Vector2(veil_x, veil_y), w * 0.010, veil_color)
+		draw_circle(Vector2(veil_x + w * 0.012, veil_y - h * 0.008), w * 0.007, Color("#eafcff", veil_alpha * 0.72))
+		draw_line(Vector2(veil_x - w * 0.008, veil_y + h * 0.006), Vector2(veil_x + w * 0.018, veil_y + h * 0.002), Color("#dffaff", veil_alpha * 0.9), 1.2, true)
 	# Tiny spray droplets rise and fall around the impact point.
 	for drop in range(4):
 		var drop_phase: float = fposmod(ambience_time * 0.65 + float(drop) * 0.25, 1.0)
