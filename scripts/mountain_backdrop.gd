@@ -69,6 +69,22 @@ func _draw() -> void:
 			Vector2(bird_x + wing, bird_y)
 		]), bird_color, 1.1, true)
 
+	# A low alpine sunrise adds a clear focal light behind the distant peaks.
+	# Layered translucent halos keep it atmospheric rather than a flat bright disc.
+	var sun_center := Vector2(w * 0.79, h * 0.335)
+	var sun_color: Color = Color("#f0d8a2") if mountain_style == 0 else Color("#d5e2ef")
+	draw_circle(sun_center, h * 0.105, Color(sun_color.r, sun_color.g, sun_color.b, 0.025))
+	draw_circle(sun_center, h * 0.068, Color(sun_color.r, sun_color.g, sun_color.b, 0.045))
+	draw_circle(sun_center, h * 0.032, Color(sun_color.r, sun_color.g, sun_color.b, 0.11))
+	# A slim crescent-like rim suggests the sun through high mountain haze.
+	draw_arc(sun_center, h * 0.040, PI * 1.08, PI * 1.92, 32, Color(sun_color.r, sun_color.g, sun_color.b, 0.24), 1.5, true)
+	# Fine high-altitude cloud wisps catch the same warm light.
+	for wisp in range(4):
+		var wisp_x: float = w * (0.57 + float(wisp) * 0.075)
+		var wisp_y: float = h * (0.245 + float(wisp % 2) * 0.035)
+		var wisp_len: float = w * (0.045 + float(wisp % 3) * 0.012)
+		draw_line(Vector2(wisp_x, wisp_y), Vector2(wisp_x + wisp_len, wisp_y - h * 0.004), Color(sun_color.r, sun_color.g, sun_color.b, 0.12), 1.3, true)
+
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
 		var y := fmod(float(i * 83 + 17), maxf(h * 0.60, 1.0))
