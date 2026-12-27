@@ -49,51 +49,62 @@ func _draw() -> void:
 				draw_line(Vector2(tree_x, tier_y - tree_h * 0.22), Vector2(tree_x - tier_w * 0.42, tier_y + tree_h * 0.07), Color("#527b58", 0.62), 1.2, true)
 				draw_line(Vector2(tree_x, tier_y - tree_h * 0.22), Vector2(tree_x + tier_w * 0.42, tier_y + tree_h * 0.07), Color("#527b58", 0.62), 1.2, true)
 
-	# A real cascade attached to the right shoulder of the mountain.
-	# Its filled silhouette, irregular edges and moving foam make the water read
-	# as flowing water rather than a row of detached vertical strokes.
-	var water_left: float = w * 0.785
-	var water_right: float = w * 0.823
-	var water_top: float = h * 0.435
-	var water_bottom: float = h * 0.755
-	var water_color: Color = Color("#73c7dc") if mountain_style == 0 else Color("#a9e8f6")
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(water_left + w * 0.010, water_top),
-		Vector2(water_right + w * 0.004, water_top + h * 0.012),
-		Vector2(water_right - w * 0.003, water_top + h * 0.060),
-		Vector2(water_right - w * 0.014, water_top + h * 0.105),
-		Vector2(water_right - w * 0.008, water_top + h * 0.165),
-		Vector2(water_right - w * 0.020, water_top + h * 0.225),
-		Vector2(water_right - w * 0.014, water_bottom - h * 0.012),
-		Vector2(water_left - w * 0.006, water_bottom),
-		Vector2(water_left + w * 0.004, water_top + h * 0.205),
-		Vector2(water_left - w * 0.002, water_top + h * 0.115)
-	]), Color(water_color.r, water_color.g, water_color.b, 0.82))
-	# Dark wet-rock edge anchors the cascade to the slope.
+	# Broad alpine waterfall embedded in the right-hand green cliff.
+	# A filled, curved water sheet replaces the thin fence-like appearance.
+	var water_left: float = w * 0.765
+	var water_right: float = w * 0.835
+	var water_top: float = h * 0.425
+	var water_bottom: float = h * 0.765
+	var water_color: Color = Color("#72c9dc") if mountain_style == 0 else Color("#a9e8f6")
+	var water_sway: float = sin(ambience_time * 0.72) * w * 0.004
+	var cascade := PackedVector2Array([
+		Vector2(water_left + w * 0.018, water_top),
+		Vector2(water_right - w * 0.008, water_top + h * 0.012),
+		Vector2(water_right + water_sway, water_top + h * 0.075),
+		Vector2(water_right - w * 0.018 + water_sway, water_top + h * 0.135),
+		Vector2(water_right - w * 0.006, water_top + h * 0.205),
+		Vector2(water_right - w * 0.026, water_top + h * 0.275),
+		Vector2(water_right - w * 0.012, water_bottom),
+		Vector2(water_left - w * 0.018, water_bottom - h * 0.006),
+		Vector2(water_left + w * 0.002, water_top + h * 0.265),
+		Vector2(water_left - w * 0.012, water_top + h * 0.185),
+		Vector2(water_left + w * 0.008, water_top + h * 0.105)
+	])
+	draw_colored_polygon(cascade, Color(water_color.r, water_color.g, water_color.b, 0.90))
+	# Deep turquoise edge and bright broken crest tie the water to the rock.
 	draw_polyline(PackedVector2Array([
-		Vector2(water_left + w * 0.008, water_top - h * 0.006),
-		Vector2(water_left + w * 0.002, water_top + h * 0.12),
-		Vector2(water_left + w * 0.010, water_top + h * 0.24),
-		Vector2(water_left + w * 0.004, water_bottom)
-	]), Color("#254d42", 0.78), 3.0, true)
-	# Moving white ribbons travel down the cascade at different speeds.
-	for stream in range(4):
-		var stream_x: float = water_left + w * (0.010 + float(stream) * 0.007)
-		var travel: float = fposmod(ambience_time * (0.22 + float(stream) * 0.035) + float(stream) * 0.23, 1.0)
-		var stream_y: float = water_top + h * 0.025 + travel * h * 0.245
-		var stream_sway: float = sin(ambience_time * 2.0 + float(stream)) * w * 0.003
-		draw_line(Vector2(stream_x, stream_y), Vector2(stream_x + stream_sway, stream_y + h * 0.035), Color("#e8fbff", 0.84), 1.7 if stream == 1 else 1.2, true)
-	# Natural splash pool at the foot of the fall, shaped as a shallow oval.
+		Vector2(water_left + w * 0.014, water_top + h * 0.008),
+		Vector2(water_left + w * 0.004, water_top + h * 0.12),
+		Vector2(water_left + w * 0.015, water_top + h * 0.235),
+		Vector2(water_left + w * 0.004, water_bottom - h * 0.012)
+	]), Color("#367f91", 0.82), 3.2, true)
+	draw_line(Vector2(water_left + w * 0.016, water_top), Vector2(water_right - w * 0.010, water_top + h * 0.012), Color("#e6fbff", 0.88), 2.6, true)
+	# Several short animated ribbons slide down the broad water sheet.
+	for stream in range(7):
+		var stream_x: float = water_left + w * (0.012 + float(stream) * 0.008)
+		var travel: float = fposmod(ambience_time * (0.30 + float(stream % 3) * 0.08) + float(stream) * 0.17, 1.0)
+		var stream_y: float = water_top + h * 0.025 + travel * h * 0.285
+		var stream_sway: float = sin(ambience_time * 2.1 + float(stream) * 0.7) * w * 0.003
+		var stream_length: float = h * (0.025 + float(stream % 3) * 0.009)
+		draw_line(Vector2(stream_x, stream_y), Vector2(stream_x + stream_sway, stream_y + stream_length), Color("#e9fcff", 0.72 if stream % 2 == 0 else 0.48), 1.6 if stream % 2 == 0 else 1.1, true)
+	# A wider natural plunge pool with a soft turquoise center and moving foam.
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(water_left - w * 0.022, water_bottom - h * 0.004),
-		Vector2(water_left - w * 0.006, water_bottom - h * 0.022),
-		Vector2(water_left + w * 0.025, water_bottom - h * 0.020),
-		Vector2(water_right + w * 0.020, water_bottom - h * 0.006),
-		Vector2(water_right + w * 0.010, water_bottom + h * 0.018),
-		Vector2(water_left + w * 0.006, water_bottom + h * 0.022)
-	]), Color("#4e9bb0", 0.62))
-	for foam in range(5):
-		var foam_x: float = water_left - w * 0.008 + float(foam) * w * 0.012
-		var foam_y: float = water_bottom + sin(ambience_time * 2.8 + float(foam)) * h * 0.004
-		draw_circle(Vector2(foam_x, foam_y), 1.5 + float(foam % 2), Color("#e9fbff", 0.82))
+		Vector2(water_left - w * 0.030, water_bottom - h * 0.006),
+		Vector2(water_left - w * 0.012, water_bottom - h * 0.030),
+		Vector2(water_left + w * 0.028, water_bottom - h * 0.034),
+		Vector2(water_right + w * 0.030, water_bottom - h * 0.012),
+		Vector2(water_right + w * 0.018, water_bottom + h * 0.020),
+		Vector2(water_left + w * 0.006, water_bottom + h * 0.026)
+	]), Color("#3f91a6", 0.78))
+	draw_arc(Vector2((water_left + water_right) * 0.5, water_bottom + h * 0.004), w * 0.043, 0.12, 3.02, 24, Color("#dffaff", 0.72), 1.8, true)
+	for foam in range(8):
+		var foam_x: float = water_left - w * 0.018 + float(foam) * w * 0.012
+		var foam_y: float = water_bottom + sin(ambience_time * 3.0 + float(foam) * 0.8) * h * 0.006
+		draw_circle(Vector2(foam_x, foam_y), 1.6 + float(foam % 3) * 0.6, Color("#effcff", 0.84))
+	# Tiny spray droplets rise and fall around the impact point.
+	for drop in range(4):
+		var drop_phase: float = fposmod(ambience_time * 0.65 + float(drop) * 0.25, 1.0)
+		var drop_x: float = water_left + w * (0.012 + float(drop) * 0.014)
+		var drop_y: float = water_bottom - h * (0.018 + sin(drop_phase * PI) * 0.035)
+		draw_circle(Vector2(drop_x, drop_y), 1.2, Color("#dffaff", 0.74))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
