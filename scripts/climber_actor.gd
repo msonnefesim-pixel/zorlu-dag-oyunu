@@ -47,7 +47,7 @@ func _draw() -> void:
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
 	center.x -= sin(animation_time * 7.0) * hit_recoil * 2.8
 	center.y += hit_recoil * 2.4
-	var motion_strength: float = 1.0 if climbing else 0.18
+	var motion_strength: float = 1.0 if climbing else 0.32
 	var climb_phase: float = sin(animation_time)
 	var left_reach: float = pow(maxf(0.0, climb_phase), 0.68) * 20.0 * motion_strength * s
 	var right_reach: float = pow(maxf(0.0, -climb_phase), 0.68) * 20.0 * motion_strength * s
@@ -56,9 +56,9 @@ func _draw() -> void:
 	var body_pull: float = pull_phase * (7.2 if climbing else 0.35) * s
 	# Tutunma aninda iki el de kayaya yuklenir; dirsekler ve eldivenler birlikte yukari cekilir.
 	var grip_tension: float = pull_phase * (2.0 if climbing else 0.0) * s
-	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 0.7) * s
-	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.45) * s
-	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.35) * s
+	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 1.6) * s
+	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 0.75) * s
+	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 0.8) * s
 	center.x += body_sway
 	# Uzanilan kolun tersine hafif agirlik aktarimi: dagci tutunurken govdesini dengeler.
 	center.x += (right_reach - left_reach) * 0.075
