@@ -121,6 +121,23 @@ func _draw() -> void:
 		if rock % 3 == 0:
 			draw_line(Vector2(rock_x + rock_w * 0.12, rock_y - rock_h * 0.05), Vector2(rock_x + rock_w * 0.58, rock_y + rock_h * 0.25), Color("#101f1d", 0.72), 1.0, true)
 
+	# Soft sunlight catches the upper edges of the lower-slope rocks.
+	# Small, irregular grass tufts break up the stone-to-forest transition.
+	if mountain_style == 0:
+		for grass in range(14):
+			var grass_left: bool = grass % 2 == 0
+			var grass_x: float = w * (0.035 + float(grass / 2) * 0.014) if grass_left else w * (0.965 - float(grass / 2) * 0.014)
+			var grass_y: float = h * (0.755 + float(grass % 4) * 0.044)
+			var lean: float = -1.0 if grass % 3 == 0 else 1.0
+			var grass_base := Vector2(grass_x, grass_y)
+			var grass_tint: Color = Color("#789d61", 0.82) if grass % 2 == 0 else Color("#a3b978", 0.74)
+			for blade in range(3):
+				var blade_start := grass_base + Vector2(float(blade - 1) * 2.0, 0.0)
+				var blade_tip := blade_start + Vector2(lean * (3.0 + float(blade) * 1.2), -h * (0.010 + float((grass + blade) % 3) * 0.003))
+				draw_line(blade_start, blade_tip, grass_tint, 1.2, true)
+			if grass % 4 == 0:
+				draw_circle(grass_base + Vector2(lean * 5.0, -h * 0.008), 1.2, Color("#d9d49b", 0.82))
+
 	# Broad alpine waterfall embedded in the right-hand green cliff.
 	# A filled, curved water sheet replaces the thin fence-like appearance.
 	var water_left: float = w * 0.765
