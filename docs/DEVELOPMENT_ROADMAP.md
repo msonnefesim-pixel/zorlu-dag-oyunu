@@ -115,3 +115,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Katmanlı yeşil dağlar, kar zirveleri, güneş, bulutlar, şelaleler, turkuaz nehir, çam ormanı, kır çiçekleri ve patikadaki dağcı çizimle eklendi.
 - Menü metinleri ve dokunmatik düğmeler doğa paletine göre yeniden düzenlendi; oyun akışı ve kayıt sistemi korunur.
 - Kullanıcıya görünen sürüm Y29 olarak artırıldı.
+
+
+## Y30 — Ana menü doğa animasyonları
+- Bulutlar yavaşça gökyüzünde kayar; şelale akışında hareketli su parıltıları görünür.
+- Nehir yüzeyindeki ışık çizgileri aşağı akış yönünde hareket eder.
+- Yeniden çizim yaklaşık 11 FPS ile sınırlandırılarak düşük maliyetli animasyon hedeflenir.
+- Navigasyon testi ana menü ambiyans saatinin ilerlediğini doğrular.
+- Kullanıcıya görünen sürüm Y30 olarak artırıldı.

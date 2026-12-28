@@ -3,10 +3,21 @@ extends Control
 const MOUNTAIN_SCENE: PackedScene = preload("res://scenes/mountain_map.tscn")
 const VersionBadge = preload("res://scripts/version_badge.gd")
 
+var ambience_time: float = 0.0
+var ambience_redraw_accumulator: float = 0.0
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_menu()
 	VersionBadge.add_to(self)
+	set_process(true)
+
+func _process(delta: float) -> void:
+	ambience_time += delta
+	ambience_redraw_accumulator += delta
+	if ambience_redraw_accumulator >= 0.09:
+		ambience_redraw_accumulator = 0.0
+		queue_redraw()
 
 func _draw() -> void:
 	var w: float = size.x
@@ -19,7 +30,7 @@ func _draw() -> void:
 	draw_circle(Vector2(w * 0.83, h * 0.19), h * 0.115, Color("#fff2b5", 0.42))
 	draw_circle(Vector2(w * 0.83, h * 0.19), h * 0.075, Color("#fff5c8"))
 	for cloud in range(4):
-		var cx: float = w * (0.10 + float(cloud) * 0.22)
+		var cx: float = fposmod(w * (0.10 + float(cloud) * 0.22) + ambience_time * (3.0 + float(cloud % 2) * 1.2), w + h * 0.16) - h * 0.08
 		var cy: float = h * (0.16 + float(cloud % 2) * 0.10)
 		var cloud_color := Color("#ffffff", 0.72)
 		draw_circle(Vector2(cx, cy), h * 0.035, cloud_color)
@@ -68,6 +79,11 @@ func _draw() -> void:
 		var bottom_y: float = h * (0.72 + float(fall) * 0.035)
 		draw_line(Vector2(fx, top_y), Vector2(fx - w * 0.018, bottom_y), Color("#e7fbff", 0.92), maxf(3.0, w * 0.003), true)
 		draw_line(Vector2(fx + w * 0.008, top_y + h * 0.02), Vector2(fx - w * 0.006, bottom_y - h * 0.015), Color("#8de7f5", 0.85), maxf(2.0, w * 0.0018), true)
+		for stream in range(5):
+			var stream_phase: float = fposmod(ambience_time * (0.18 + float(stream) * 0.025) + float(stream) * 0.19, 1.0)
+			var stream_y: float = lerpf(top_y, bottom_y, stream_phase)
+			var stream_x: float = lerpf(fx, fx - w * 0.018, stream_phase)
+			draw_circle(Vector2(stream_x, stream_y), maxf(1.2, w * 0.0015), Color("#ffffff", 0.82))
 		draw_circle(Vector2(fx - w * 0.018, bottom_y), h * 0.022, Color("#d9fbff", 0.7))
 
 	# A winding turquoise river leads the eye through the valley.
@@ -82,6 +98,13 @@ func _draw() -> void:
 		Vector2(w * 0.785, h), Vector2(w * 0.745, h * 0.88), Vector2(w * 0.675, h * 0.82),
 		Vector2(w * 0.695, h * 0.75), Vector2(w * 0.65, h * 0.70)
 	]), Color("#c8fbff", 0.8), 2.2, true)
+	# Short highlights slide downstream to make the river visibly flow.
+	for ripple in range(12):
+		var phase: float = fposmod(ambience_time * (0.12 + float(ripple % 3) * 0.025) + float(ripple) * 0.083, 1.0)
+		var river_x: float = lerpf(w * 0.64, w * 0.79, phase)
+		var river_y: float = lerpf(h * 0.70, h * 0.98, phase)
+		var ripple_width: float = w * (0.008 + float(ripple % 3) * 0.003)
+		draw_line(Vector2(river_x, river_y), Vector2(river_x + ripple_width, river_y - h * 0.004), Color("#e4ffff", 0.62), 1.5, true)
 
 	# Pine forests frame the valley; small trunks and layered boughs add warmth.
 	for tree in range(34):

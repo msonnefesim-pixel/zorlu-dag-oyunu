@@ -14,6 +14,19 @@ func _expect(condition: bool, message: String) -> bool:
 	return true
 
 func _run_navigation_checks() -> void:
+	var title_scene: PackedScene = load("res://scenes/main.tscn")
+	if not _expect(title_scene != null, "Canlı doğa ana menüsü sahnesi yüklenmeli."):
+		return
+	var title_screen := title_scene.instantiate()
+	root.add_child(title_screen)
+	await process_frame
+	var title_initial_time: float = title_screen.ambience_time
+	await create_timer(0.20).timeout
+	if not _expect(title_screen.ambience_time > title_initial_time, "Ana menü bulut ve su ambiyansı zamanla ilerlemeli."):
+		return
+	title_screen.queue_free()
+	await process_frame
+
 	Save.clear_save()
 	if not _expect(Save.save_game({
 		"completed_levels": [0, 0, 5, 20, -3, 99],
