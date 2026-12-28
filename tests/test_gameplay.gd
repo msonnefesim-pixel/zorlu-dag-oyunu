@@ -601,6 +601,6 @@ func _upward_neighbors(index: int) -> Array[int]:
 
 func test_build_version_badge_uses_embedded_version() -> void:
 	var source := FileAccess.get_file_as_string("res://scripts/version_badge.gd")
-	assert(source.contains('const BUILD_VERSION := "Y 61"'), "Sürüm rozeti güncel sürümü derleme içine sabitlemeli.")
+	assert(source.contains('const BUILD_VERSION := "Y 62"'), "Sürüm rozeti güncel sürümü derleme içine sabitlemeli.")
 	var version_file := FileAccess.get_file_as_string("res://build_version.txt").strip_edges()
-	assert(version_file == "Y 61", "Sürüm dosyası ile derleme içi sürüm aynı olmalı.")
+	assert(version_file == "Y 62", "Sürüm dosyası ile derleme içi sürüm aynı olmalı.")
