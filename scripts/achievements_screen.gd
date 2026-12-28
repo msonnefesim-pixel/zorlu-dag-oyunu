@@ -5,15 +5,15 @@ const Progression = preload("res://scripts/progression.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
 
 const ACHIEVEMENTS: Array[Dictionary] = [
-	{"id": "first_summit", "title": "İLK ZİRVE", "description": "İlk seviyeni tamamla.", "required": 1},
-	{"id": "five_steps", "title": "İSTİKRARLI TIRMANIŞ", "description": "Toplam 5 seviyeyi tamamla.", "required": 5},
-	{"id": "rocky_peak", "title": "KAYALIK DAĞ FATİHİ", "description": "Kayalık Dağ'daki 10 seviyeyi bitir.", "required": 10},
-	{"id": "cliff_peak", "title": "UÇURUMU AŞAN", "description": "Uçurum Dağı'ndaki 10 seviyeyi bitir.", "required": 20},
-	{"id": "snow_peak", "title": "KARLARIN EFENDİSİ", "description": "Karlı Dağ'daki 10 seviyeyi bitir.", "required": 30},
-	{"id": "ice_peak", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40},
-	{"id": "point_hunter", "title": "PUAN AVCISI", "description": "Biriktirdiğin puanları 1.000'e ulaştır.", "required": 1000, "metric": "points"},
-	{"id": "hidden_trail_master", "title": "UZUN YOLUN USTASI", "description": "20 seviyeyi tamamla ve 2.000 puan biriktir.", "hidden": true, "required_levels": 20, "required_points": 2000},
-	{"id": "hidden_legend", "title": "DAĞLARIN ÖTESİNDE", "description": "40 seviyeyi tamamla ve 5.000 puan biriktir.", "hidden": true, "required_levels": 40, "required_points": 5000}
+	{"id": "first_summit", "reward": "ZİRVE ÇAYLAĞI", "title": "İLK ZİRVE", "description": "İlk seviyeni tamamla.", "required": 1},
+	{"id": "five_steps", "reward": "AZİMLİ TIRMANICI", "title": "İSTİKRARLI TIRMANIŞ", "description": "Toplam 5 seviyeyi tamamla.", "required": 5},
+	{"id": "rocky_peak", "reward": "KAYALIK DAĞ FATİHİ", "title": "KAYALIK DAĞ FATİHİ", "description": "Kayalık Dağ'daki 10 seviyeyi bitir.", "required": 10},
+	{"id": "cliff_peak", "reward": "UÇURUMUN EFENDİSİ", "title": "UÇURUMU AŞAN", "description": "Uçurum Dağı'ndaki 10 seviyeyi bitir.", "required": 20},
+	{"id": "snow_peak", "reward": "KAR FIRTINASI", "title": "KARLARIN EFENDİSİ", "description": "Karlı Dağ'daki 10 seviyeyi bitir.", "required": 30},
+	{"id": "ice_peak", "reward": "BUZLARIN EFSANESİ", "title": "BUZLARIN EFSANESİ", "description": "Buz Dağı'ndaki 10 seviyeyi bitir.", "required": 40},
+	{"id": "point_hunter", "reward": "PUAN USTASI", "title": "PUAN AVCISI", "description": "Biriktirdiğin puanları 1.000'e ulaştır.", "required": 1000, "metric": "points"},
+	{"id": "hidden_trail_master", "reward": "GİZLİ PATİKA KAŞİFİ", "title": "UZUN YOLUN USTASI", "description": "20 seviyeyi tamamla ve 2.000 puan biriktir.", "hidden": true, "required_levels": 20, "required_points": 2000},
+	{"id": "hidden_legend", "reward": "DAĞLARIN EFSANESİ", "title": "DAĞLARIN ÖTESİNDE", "description": "40 seviyeyi tamamla ve 5.000 puan biriktir.", "hidden": true, "required_levels": 40, "required_points": 5000}
 ]
 
 func _ready() -> void:
@@ -125,6 +125,12 @@ func _build_screen() -> void:
 		description.add_theme_font_size_override("font_size", 12)
 		description.add_theme_color_override("font_color", Color("#b7c0c8"))
 		text_column.add_child(description)
+		var reward_label := Label.new()
+		reward_label.name = "Reward_" + str(achievement["id"])
+		reward_label.text = "ÖDÜL: " + (str(achievement["reward"]) if unlocked else "KİLİTLİ")
+		reward_label.add_theme_font_size_override("font_size", 11)
+		reward_label.add_theme_color_override("font_color", Color("#f3c879") if unlocked else Color("#7f8b95"))
+		text_column.add_child(reward_label)
 
 		var progress_column := VBoxContainer.new()
 		progress_column.custom_minimum_size = Vector2(58, 0)

@@ -101,3 +101,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Geri düğmesinin dokunma yüksekliği 48 piksele çıkarıldı; seviye kartlarının mevcut geniş dokunma alanı korundu.
 - Navigasyon testlerine kaydırma davranışı ve dokunma alanı kontrolleri eklendi.
 - Kullanıcıya görünen sürüm Y27 olarak artırıldı.
+
+
+## Y28 — Başarım koleksiyonu ödül sunumu
+- Her başarım için benzersiz, oyun içi koleksiyon unvanı tanımlandı.
+- Açılan başarımlarda kazanılan unvan gösterilir; kilitli ödüllerin adı sürpriz olarak saklanır.
+- Ödül sunumu mevcut cihaz içi ilerlemeden türetilir; yeni kayıt alanı, sunucu veya ücretli servis eklenmez.
+- Başarım testleri kilitli ödüllerin gizliliğini ve açılan ödüllerin görünmesini doğrular.
