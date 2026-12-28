@@ -29,10 +29,20 @@ func _process(delta: float) -> void:
 
 func draw_ellipse(cx: float, cy: float, rx: float, ry: float, color: Color) -> void:
 	var points := PackedVector2Array()
-	for i in range(17):
+	for i in range(16):
 		var angle: float = TAU * float(i) / 16.0
 		points.append(Vector2(cx + cos(angle) * rx, cy + sin(angle) * ry))
-	draw_colored_polygon(points, color)
+	_draw_safe_polygon(points, color)
+
+func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
+	if points.size() < 3:
+		return
+	for point in points:
+		if not is_finite(point.x) or not is_finite(point.y):
+			return
+	if Geometry2D.triangulate_polygon(points).is_empty():
+		return
+	draw_colored_polygon(points, tint)
 
 func _draw() -> void:
 	var w: float = size.x
@@ -54,7 +64,7 @@ func _draw() -> void:
 			for tier in range(4):
 				var tier_y: float = tree_y - tree_h * (0.22 + float(tier) * 0.19)
 				var tier_w: float = w * (0.018 + float(3 - tier) * 0.006)
-				draw_colored_polygon(PackedVector2Array([
+				_draw_safe_polygon(PackedVector2Array([
 					Vector2(tree_x, tier_y - tree_h * 0.34),
 					Vector2(tree_x - tier_w, tier_y + tree_h * 0.13),
 					Vector2(tree_x + tier_w, tier_y + tree_h * 0.13)
@@ -70,7 +80,7 @@ func _draw() -> void:
 			var bush_x: float = w * (0.035 + float(bush / 2) * 0.025) if bush_left else w * (0.965 - float(bush / 2) * 0.025)
 			var bush_y: float = h * (0.865 + float(bush % 3) * 0.025)
 			var bush_w: float = w * (0.020 + float(bush % 2) * 0.006)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(bush_x - bush_w, bush_y + h * 0.010),
 				Vector2(bush_x - bush_w * 0.78, bush_y - h * 0.006),
 				Vector2(bush_x - bush_w * 0.28, bush_y - h * 0.018),
@@ -104,7 +114,7 @@ func _draw() -> void:
 			var patch_left: bool = moss_patch % 2 == 0
 			var patch_x: float = w * (0.025 + float(moss_patch / 2) * 0.021) if patch_left else w * (0.975 - float(moss_patch / 2) * 0.021)
 			var patch_y: float = h * (0.79 + float(moss_patch % 3) * 0.047)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(patch_x - w * 0.010, patch_y),
 				Vector2(patch_x - w * 0.006, patch_y - h * 0.009),
 				Vector2(patch_x + w * 0.004, patch_y - h * 0.012),
@@ -129,7 +139,7 @@ func _draw() -> void:
 			Vector2(rock_x + rock_w * 0.18, rock_y + rock_h * 0.72)
 		])
 		var stone_color: Color = Color("#263f35", 0.96) if mountain_style == 0 else Color("#344653", 0.94)
-		draw_colored_polygon(stone, stone_color)
+		_draw_safe_polygon(stone, stone_color)
 		draw_line(Vector2(rock_x - rock_w * 0.58, rock_y - rock_h * 0.30), Vector2(rock_x - rock_w * 0.10, rock_y - rock_h * 0.82), Color("#9ab58a", 0.48) if mountain_style == 0 else Color("#a9c6d4", 0.40), 1.2, true)
 		if rock % 3 == 0:
 			draw_line(Vector2(rock_x + rock_w * 0.12, rock_y - rock_h * 0.05), Vector2(rock_x + rock_w * 0.58, rock_y + rock_h * 0.25), Color("#101f1d", 0.72), 1.0, true)
@@ -228,7 +238,7 @@ func _draw() -> void:
 		])
 		var shelf_base: Color = Color("#263f35", 0.96) if mountain_style == 0 else Color("#263847", 0.94)
 		var shelf_lit: Color = Color("#819b70", 0.58) if mountain_style == 0 else Color("#91aebe", 0.48)
-		draw_colored_polygon(shelf_shape, shelf_base)
+		_draw_safe_polygon(shelf_shape, shelf_base)
 		draw_line(Vector2(shelf_x - shelf_w * 0.62, shelf_y - shelf_h * 0.50), Vector2(shelf_x - shelf_w * 0.12, shelf_y - shelf_h), shelf_lit, 1.6, true)
 		draw_line(Vector2(shelf_x - shelf_w * 0.12, shelf_y - shelf_h), Vector2(shelf_x + shelf_w * 0.56, shelf_y - shelf_h * 0.42), shelf_lit.darkened(0.12), 1.2, true)
 		if shelf % 2 == 0:
@@ -246,7 +256,7 @@ func _draw() -> void:
 		for tuft in range(3):
 			var tuft_x: float = clump_x + float(tuft - 1) * clump_w * 0.58
 			var tuft_h: float = h * (0.012 + float((clump + tuft) % 3) * 0.004)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(tuft_x - clump_w * 0.52, clump_y),
 				Vector2(tuft_x - clump_w * 0.18, clump_y - tuft_h * 0.70),
 				Vector2(tuft_x, clump_y - tuft_h),
@@ -285,11 +295,11 @@ func _draw() -> void:
 		Vector2(water_left - w * 0.012, water_top + h * 0.185),
 		Vector2(water_left + w * 0.008, water_top + h * 0.105)
 	])
-	draw_colored_polygon(cascade, Color(water_color.r, water_color.g, water_color.b, 0.90))
+	_draw_safe_polygon(cascade, Color(water_color.r, water_color.g, water_color.b, 0.90))
 	# Natural rock shoulders frame the cascade and visually anchor it to the cliff.
 	var bank_dark: Color = Color("#1b352e", 0.94) if mountain_style == 0 else Color("#263d4b", 0.92)
 	var bank_lit: Color = Color("#8ca77a", 0.66) if mountain_style == 0 else Color("#a8c7d6", 0.58)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(water_left - w * 0.025, water_top + h * 0.035),
 		Vector2(water_left + w * 0.005, water_top - h * 0.018),
 		Vector2(water_left + w * 0.018, water_top + h * 0.012),
@@ -301,7 +311,7 @@ func _draw() -> void:
 		Vector2(water_left - w * 0.004, water_top + h * 0.008),
 		Vector2(water_left + w * 0.012, water_top + h * 0.020)
 	]), bank_lit, 2.0, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(water_right - w * 0.012, water_top + h * 0.018),
 		Vector2(water_right + w * 0.020, water_top + h * 0.045),
 		Vector2(water_right + w * 0.032, water_top + h * 0.145),
@@ -322,7 +332,7 @@ func _draw() -> void:
 	]), Color("#367f91", 0.82), 3.2, true)
 	draw_line(Vector2(water_left + w * 0.016, water_top), Vector2(water_right - w * 0.010, water_top + h * 0.012), Color("#e6fbff", 0.88), 2.6, true)
 	# A shaded central current and long broken ribbons make the cascade read as flowing water.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(water_left + w * 0.034, water_top + h * 0.018),
 		Vector2(water_left + w * 0.052, water_top + h * 0.030),
 		Vector2(water_left + w * 0.061, water_bottom - h * 0.018),
@@ -340,7 +350,7 @@ func _draw() -> void:
 			Vector2(stream_x + sway * 0.7 + phase * w * 0.002, water_bottom - h * 0.018)
 		]), stream_color, 1.4 if stream % 2 == 0 else 1.0, true)
 	# A wider natural plunge pool with a soft turquoise center and moving foam.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(water_left - w * 0.030, water_bottom - h * 0.006),
 		Vector2(water_left - w * 0.012, water_bottom - h * 0.030),
 		Vector2(water_left + w * 0.028, water_bottom - h * 0.034),
@@ -354,7 +364,7 @@ func _draw() -> void:
 		var stone_x: float = lerpf(water_left - w * 0.018, water_right + w * 0.020, stone_t)
 		var stone_y: float = water_bottom + h * (0.018 + float(pool_stone % 2) * 0.010)
 		var stone_w: float = w * (0.006 + float(pool_stone % 3) * 0.002)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(stone_x - stone_w, stone_y), Vector2(stone_x - stone_w * 0.55, stone_y - h * 0.010),
 			Vector2(stone_x + stone_w * 0.52, stone_y - h * 0.008), Vector2(stone_x + stone_w, stone_y + h * 0.003),
 			Vector2(stone_x, stone_y + h * 0.006)
@@ -389,7 +399,7 @@ func _draw() -> void:
 		var stream_start := Vector2(water_right + w * 0.006, water_bottom + h * 0.012)
 		var stream_end := Vector2(w * 0.985, h * 0.965)
 		var stream_mid := Vector2(w * 0.925, h * 0.865)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			stream_start + Vector2(-w * 0.010, 0.0),
 			Vector2(w * 0.875, h * 0.815),
 			Vector2(w * 0.905, h * 0.855),
@@ -411,7 +421,7 @@ func _draw() -> void:
 		for bank_rock in range(5):
 			var bank_x: float = w * (0.875 + float(bank_rock) * 0.022)
 			var bank_y: float = h * (0.825 + float(bank_rock) * 0.028)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(bank_x - w * 0.009, bank_y + h * 0.006),
 				Vector2(bank_x - w * 0.006, bank_y - h * 0.008),
 				Vector2(bank_x + w * 0.006, bank_y - h * 0.006),
@@ -424,18 +434,18 @@ func _draw() -> void:
 	var tent_base: float = camp_center.y
 	var tent_width: float = w * 0.075
 	var tent_height: float = h * 0.055
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(camp_center.x - tent_width * 0.58, tent_base),
 		Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92),
 		Vector2(camp_center.x + tent_width * 0.58, tent_base)
 	]), Color("#a94e2c", 0.98))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92),
 		Vector2(camp_center.x + tent_width * 0.58, tent_base),
 		Vector2(camp_center.x + tent_width * 0.10, tent_base)
 	]), Color("#e0a34c", 0.98))
 	draw_line(Vector2(camp_center.x - tent_width * 0.12, tent_base - tent_height * 0.92), Vector2(camp_center.x - tent_width * 0.12, tent_base), Color("#f4d49a", 0.86), 1.4, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(camp_center.x - tent_width * 0.10, tent_base),
 		Vector2(camp_center.x + tent_width * 0.08, tent_base - tent_height * 0.43),
 		Vector2(camp_center.x + tent_width * 0.23, tent_base)
@@ -460,7 +470,7 @@ func _draw() -> void:
 			var layer_w: float = w * (0.018 - float(stone_layer) * 0.003) * cairn_scale
 			var layer_h: float = h * (0.010 - float(stone_layer) * 0.0015) * cairn_scale
 			var layer_y: float = cairn_y - float(stone_layer) * layer_h * 1.45
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(cairn_x - layer_w, layer_y + layer_h * 0.20),
 				Vector2(cairn_x - layer_w * 0.68, layer_y - layer_h * 0.52),
 				Vector2(cairn_x + layer_w * 0.48, layer_y - layer_h * 0.62),
@@ -473,7 +483,7 @@ func _draw() -> void:
 		var blaze_x: float = w * (0.105 if blaze == 0 else 0.895)
 		var blaze_y: float = h * (0.535 + float(blaze) * 0.155)
 		draw_line(Vector2(blaze_x, blaze_y + h * 0.018), Vector2(blaze_x, blaze_y - h * 0.012), Color("#18251f", 0.92), 3.2, true)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(blaze_x - w * 0.009, blaze_y - h * 0.012),
 			Vector2(blaze_x + w * 0.009, blaze_y - h * 0.012),
 			Vector2(blaze_x + w * 0.007, blaze_y + h * 0.004),
@@ -534,7 +544,7 @@ func _draw() -> void:
 		var pennant_dir: float = 1.0 if pennant == 0 else -1.0
 		draw_line(Vector2(pennant_x, pennant_y + h * 0.012), Vector2(pennant_x, pennant_y - h * 0.055), Color("#26302c", 0.98), 2.0, true)
 		var pennant_wave: float = sin(ambience_time * 2.25 + float(pennant) * 0.8) * w * 0.006
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(pennant_x, pennant_y - h * 0.052),
 			Vector2(pennant_x + pennant_dir * w * 0.034 + pennant_wave, pennant_y - h * 0.043),
 			Vector2(pennant_x + pennant_dir * w * 0.024 + pennant_wave * 0.72, pennant_y - h * 0.020),
