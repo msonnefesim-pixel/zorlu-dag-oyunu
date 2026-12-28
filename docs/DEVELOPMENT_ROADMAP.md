@@ -279,3 +279,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Kontrol noktasina ulasildiginda ates isigi, duman ve ates animasyonu korunup yeni kamp kompozisyonuna tasindi.
 - [x] Kamp gorseli yalnizca dekoratiftir; checkpoint, puan, can, mayin, 7×7 mantik ve kayit sistemi degismez.
 - [x] Sürüm etiketi, test ve build_version.txt Y65 olarak eşitlendi.
+
+
+## Y66 — Derin kaya omurgasi ve kesintili kaya katmanlari
+- [x] Dag duvarinin arkasina yedi genis, kirik kaya omurgasi eklendi; golge ve isik yuzleriyle kaya hacmi guclendirildi.
+- [x] Omurgalari birbirine baglayan dort genis, kesintili jeolojik tabaka eklendi; dag yuzeyi tek parca kaya duvari gibi okunur.
+- [x] Dört dağın mevcut renk paleti kullanilir; Kayalık, Uçurum, Karlı ve Buz dağlarının kimliği korunur.
+- [x] Yeni çizimler yalnızca dekoratiftir; 7×7 mantık, mayınlar, güvenli rota, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları değişmez.
+- [x] Sürüm etiketi, otomatik test beklentileri ve build_version.txt Y66 olarak eşitlendi.

@@ -889,6 +889,7 @@ func _draw() -> void:
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
 	_draw_wall_surface_details(w, h, p)
+	_draw_vertical_rock_ribs(w, h, p)
 	_draw_mountain_identity_details(w, h, p)
 	_draw_cliff_bridge_network(w, h, p)
 	_draw_climbing_route_details(w, h, p)
@@ -2648,3 +2649,65 @@ func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 			draw_line(Vector2(ix - half_width * 0.35, base_y + 2.0), Vector2(ix, base_y + drop * 0.78), Color("#e5faff", 0.72), 0.9, true)
 	else:
 		draw_line(mouth + Vector2(-outer.x * 0.68, -outer.y * 0.72), mouth + Vector2(-outer.x * 0.22, -outer.y * 0.84), Color("#71805a", 0.82), 2.2, true)
+
+
+func _draw_vertical_rock_ribs(w: float, h: float, palette: Dictionary) -> void:
+	# Y66: broad, broken rock ribs add a strong 3D cliff structure behind
+	# the climbing holds. They are scenery only and never encode safe routes.
+	var shadow: Color = palette["shadow"]
+	var face: Color = palette["face"]
+	var ridge: Color = palette["ridge"]
+	for rib in range(7):
+		var base_x: float = w * (0.105 + float(rib) * 0.132)
+		var drift: float = sin(float(rib) * 1.73) * w * 0.018
+		var points := PackedVector2Array([
+			Vector2(base_x + drift, h * 0.18),
+			Vector2(base_x - w * 0.018, h * 0.29),
+			Vector2(base_x + w * 0.012, h * 0.405),
+			Vector2(base_x - w * 0.024, h * 0.535),
+			Vector2(base_x + w * 0.008, h * 0.675),
+			Vector2(base_x - w * 0.016, h * 0.82),
+			Vector2(base_x - w * 0.045, h * 0.96)
+		])
+		var width: float = w * (0.018 + float(rib % 3) * 0.006)
+		var facet := PackedVector2Array([
+			points[0] + Vector2(-width, 0.0),
+			points[1] + Vector2(-width * 0.72, 0.0),
+			points[2] + Vector2(-width, 0.0),
+			points[3] + Vector2(-width * 0.68, 0.0),
+			points[4] + Vector2(-width, 0.0),
+			points[5] + Vector2(-width * 0.72, 0.0),
+			points[6] + Vector2(-width * 0.35, 0.0),
+			points[6] + Vector2(width * 0.9, 0.0),
+			points[5] + Vector2(width * 0.45, 0.0),
+			points[4] + Vector2(width * 0.72, 0.0),
+			points[3] + Vector2(width * 0.45, 0.0),
+			points[2] + Vector2(width * 0.70, 0.0),
+			points[1] + Vector2(width * 0.45, 0.0),
+			points[0] + Vector2(width * 0.65, 0.0)
+		])
+		_draw_safe_polygon(facet, Color(shadow.r, shadow.g, shadow.b, 0.22))
+		draw_polyline(points, Color(shadow.r, shadow.g, shadow.b, 0.52), maxf(2.0, w * 0.006), true)
+		var lit_points := PackedVector2Array()
+		for point in points:
+			lit_points.append(point + Vector2(-width * 0.38, -1.0))
+		draw_polyline(lit_points, Color(face.r, face.g, face.b, 0.30), maxf(1.0, w * 0.0025), true)
+		if rib % 2 == 0:
+			var shelf_y: float = h * (0.39 + float(rib % 3) * 0.16)
+			var shelf_x: float = base_x + drift
+			draw_polyline(PackedVector2Array([
+				Vector2(shelf_x - width * 1.2, shelf_y),
+				Vector2(shelf_x - width * 0.35, shelf_y - h * 0.012),
+				Vector2(shelf_x + width * 1.25, shelf_y + h * 0.006)
+			]), Color(ridge.r, ridge.g, ridge.b, 0.26), maxf(1.0, w * 0.002), true)
+	# A few wide, interrupted strata connect the ribs into one continuous wall.
+	for band in range(4):
+		var y: float = h * (0.31 + float(band) * 0.17)
+		var offset: float = sin(float(band) * 1.9) * w * 0.025
+		var strata := PackedVector2Array([
+			Vector2(w * 0.09, y), Vector2(w * 0.27, y + h * 0.018),
+			Vector2(w * 0.43, y - h * 0.009), Vector2(w * 0.61, y + h * 0.021),
+			Vector2(w * 0.79, y - h * 0.012), Vector2(w * 0.94, y + h * 0.014)
+		])
+		strata = strata + PackedVector2Array([Vector2(offset, 0.0)])
+		draw_polyline(strata, Color(shadow.r, shadow.g, shadow.b, 0.24), maxf(1.0, w * 0.003), true)

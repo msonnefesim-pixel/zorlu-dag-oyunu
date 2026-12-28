@@ -86,7 +86,7 @@ func _run_movement_checks() -> void:
 	tile.call("set_climb_target", true, true)
 	_check(tile.climb_target and tile.climb_target_safe, "Önceden güvenli olduğu bilinen tutamak mint hedef olarak işaretlenmeli.")
 	tile.queue_free()
-	# Y65: camp marker contains a grounded, detailed rest-site illustration.
+	# Y66: camp marker contains a grounded, detailed rest-site illustration.
 	const CampMarker = preload("res://scripts/camp_marker.gd")
 	var camp = CampMarker.new()
 	root.add_child(camp)
