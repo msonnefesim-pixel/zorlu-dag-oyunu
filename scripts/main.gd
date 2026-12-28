@@ -449,16 +449,15 @@ func _on_tile_pressed(index: int) -> void:
 		if camp_indices.has(index):
 			_reach_camp(index)
 		elif index == summit_index:
-			var mountain_bonus: int = Progression.get_mountain_completion_bonus(current_level_id)
-			banked_points += attempt_points + 500 + mountain_bonus
+			banked_points += attempt_points + 500
 			attempt_points = 0
 			game_over = true
 			completed_levels = Progression.complete_level(completed_levels, current_level_id)
 			var next_level: int = Progression.get_next_unlocked_level(completed_levels)
 			if next_level >= 0:
-				status_label.text = "ZİRVE SENİN! +%d puan. Sonraki: %s" % [500 + mountain_bonus, Progression.get_level_display(next_level)]
+				status_label.text = "ZİRVE SENİN! +500 puan. Sonraki: %s" % Progression.get_level_display(next_level)
 			else:
-				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +%d puan!" % (500 + mountain_bonus)
+				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
 			_play_summit_celebration()
 		else:
 			status_label.text = "Sağlam bir tutamak buldun. Tırmanış sürüyor."

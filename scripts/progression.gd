@@ -80,11 +80,6 @@ static func get_next_unlocked_level(completed_levels: Array) -> int:
 			return level_id
 	return -1
 
-static func get_mountain_completion_bonus(level_id: int) -> int:
-	if get_level_number(level_id) == LEVELS_PER_MOUNTAIN:
-		return 250
-	return 0
-
 static func get_mountain_completion_count(completed_levels: Array, mountain_index: int) -> int:
 	if mountain_index < 0 or mountain_index >= MOUNTAIN_NAMES.size():
 		return 0
