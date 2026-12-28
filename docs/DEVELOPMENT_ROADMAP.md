@@ -211,3 +211,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Düzensiz rota yerleşiminde tutamak merkezleri tahta yüksekliği içinde sınırlandırılır.
 - [x] 400×560 telefon görünümü için dikey taşma kontrolü korunur.
 - [x] Görünür sürüm etiketi Y56 ile eşitlenir.
+
+
+## Y57 — Kaya tutamağı dikey sınırının kesin hesabı
+- [x] Tutamak merkezinin dikey konumu, taban boyutu yerine değişken gerçek tutamak yüksekliğinin yarısıyla sınırlandırılır.
+- [x] 400×560 mobil görünüm testinde alt/üst taşma önlenir.
+- [x] Sürüm etiketi Y57 olarak güncellenir.

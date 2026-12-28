@@ -120,11 +120,12 @@ func _layout_terrain_tiles() -> void:
 		var y: float = start_y + y_ratio * vertical_span
 		y += sin(float(i) * 1.91) * base_h * 0.34
 		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.16
-		# Telefon ekraninda son satirin kaya tutamagi tasmasin.
-		y = clampf(y, base_h * 0.5, maxf(base_h * 0.5, size.y - base_h * 0.5))
+
 		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
 		var tile_w: float = maxf(44.0, base_w * size_variation)
 		var tile_h: float = maxf(44.0, base_h * (0.88 + float((i * 7) % 5) * 0.065))
+		# Merkez, gerçek tutamak yüksekliğinin yarısı kadar içeride kalmalı.
+		y = clampf(y, tile_h * 0.5, maxf(tile_h * 0.5, size.y - tile_h * 0.5))
 		var tile := get_child(i) as Control
 		tile.position = Vector2(x - tile_w * 0.5, y - tile_h * 0.5 + camera_offset)
 		tile.size = Vector2(tile_w, tile_h)
