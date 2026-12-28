@@ -28,6 +28,11 @@ func _ready() -> void:
 	VersionBadge.add_to(self)
 
 func _draw() -> void:
+	# Kontrol henüz yerleşim boyutu almadan çizim yapılırsa tüm çokgenler
+	# aynı noktaya çöker ve Godot triangulation hatası üretir. İlk gerçek
+	# boyut atanıncaya kadar çizimi güvenle ertele.
+	if size.x < 2.0 or size.y < 2.0:
+		return
 	var w := size.x
 	var h := size.y
 	var centers := [0.14, 0.39, 0.64, 0.89]
