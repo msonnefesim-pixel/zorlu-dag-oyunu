@@ -57,17 +57,17 @@ func _run_gameplay_checks() -> void:
 	await process_frame
 
 	# Android dikey ekranda tüm kaya tutamakları dokunulabilir boyutta ve tahta sınırları içinde kalmalı.
-	var board: Control = game.get("board_grid")
-	var original_board_size: Vector2 = board.size
-	board.size = Vector2(400.0, 560.0)
-	board.call("_layout_terrain_tiles")
+	var mobile_board: Control = game.get("board_grid")
+	var original_board_size: Vector2 = mobile_board.size
+	mobile_board.size = Vector2(400.0, 560.0)
+	mobile_board.call("_layout_terrain_tiles")
 	for tile_index in range(49):
 		var touch_tile: Control = game.get("tile_buttons")[tile_index]
 		assert(touch_tile.size.x >= 44.0 and touch_tile.size.y >= 44.0, "Telefon dokunma hedefi en az 44x44 olmalı.")
-		assert(touch_tile.position.x >= -1.0 and touch_tile.position.x + touch_tile.size.x <= board.size.x + 1.0, "Kaya tutamağı telefon ekranında yatay taşmamalı.")
-		assert(touch_tile.position.y >= -1.0 and touch_tile.position.y + touch_tile.size.y <= board.size.y + 1.0, "Kaya tutamağı telefon ekranında dikey taşmamalı.")
-	board.size = original_board_size
-	board.call("_layout_terrain_tiles")
+		assert(touch_tile.position.x >= -1.0 and touch_tile.position.x + touch_tile.size.x <= mobile_board.size.x + 1.0, "Kaya tutamağı telefon ekranında yatay taşmamalı.")
+		assert(touch_tile.position.y >= -1.0 and touch_tile.position.y + touch_tile.size.y <= mobile_board.size.y + 1.0, "Kaya tutamağı telefon ekranında dikey taşmamalı.")
+	mobile_board.size = original_board_size
+	mobile_board.call("_layout_terrain_tiles")
 	var start: int = int(game.get("player_index"))
 	print("OYUN TESTI: yilan karsilasmasi tetikleyicisi")
 	var saved_level_for_snake_test: int = int(game.get("current_level_id"))
