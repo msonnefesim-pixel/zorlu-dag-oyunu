@@ -40,7 +40,7 @@ func _run_movement_checks() -> void:
 	for route_point in route_points:
 		_check(route_point.x >= 0.0 and route_point.x <= 400.0 and route_point.y >= 0.0 and route_point.y <= 300.0, "Emniyet halatı mobil sahne sınırları içinde kalmalı.")
 	_check(board.has_method("_draw_climbing_route_details"), "Dağ sahnesi sabit halat, ankraj ve via ferrata merdivenini çizmeli.")
-board.queue_free()
+	board.queue_free()
 	# Dağcının uzanma/çekme pozu, hareket tween'inin ilerlemesine kilitlenmeli.
 	const ClimberActor = preload("res://scripts/climber_actor.gd")
 	var actor = ClimberActor.new()
