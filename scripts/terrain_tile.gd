@@ -4,6 +4,7 @@ var terrain_color: Color = Color("#46515c")
 var mountain_style: int = 0
 var tile_seed: int = 0
 var climb_target: bool = false
+var climb_target_safe: bool = false
 var climbed_path: bool = false
 var current_position: bool = false
 var camp_reached: bool = false
@@ -45,8 +46,9 @@ func set_mountain_style(style: int, seed_value: int) -> void:
 	tile_seed = seed_value
 	queue_redraw()
 
-func set_climb_target(value: bool) -> void:
+func set_climb_target(value: bool, known_safe: bool = true) -> void:
 	climb_target = value
+	climb_target_safe = known_safe
 	queue_redraw()
 
 func _ready() -> void:
@@ -342,9 +344,11 @@ func _draw() -> void:
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.43, 0.08, TAU - 0.08, 24, Color("#f2b0b4", 0.92), 1.8, true)
 		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.36, PI * 0.12, PI * 0.88, 16, Color("#fff0e8", 0.46), 1.0, true)
 	if climb_target:
-		# Guvenli ve bir adimlik sonraki hamleler yesil/mint halkayla ayrilir.
-		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, Color("#8fe0bd", 0.98), 2.6, true)
-		draw_circle(Vector2(w * 0.5, h * 0.49), 2.2, Color("#c8ffe5", 0.92))
+		# Altin: siradaki bilinmeyen tutamak. Mint: daha once guvenli oldugu gorulmus tutamak.
+		var target_color: Color = Color("#8fe0bd", 0.98) if climb_target_safe else Color("#ffd477", 0.98)
+		var target_core: Color = Color("#c8ffe5", 0.92) if climb_target_safe else Color("#fff0bd", 0.96)
+		draw_arc(Vector2(w * 0.5, h * 0.49), minf(w, h) * 0.40, 0.0, TAU, 24, target_color, 2.8, true)
+		draw_circle(Vector2(w * 0.5, h * 0.49), 2.5, target_core)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()

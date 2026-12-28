@@ -50,6 +50,10 @@ func _run_movement_checks() -> void:
 	root.add_child(tile)
 	tile.call("play_contact_impact")
 	_check(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
+	tile.call("set_climb_target", true, false)
+	_check(tile.climb_target and not tile.climb_target_safe, "Bilinmeyen ama erişilebilir tutamak altın hedef olarak işaretlenmeli.")
+	tile.call("set_climb_target", true, true)
+	_check(tile.climb_target and tile.climb_target_safe, "Önceden güvenli olduğu bilinen tutamak mint hedef olarak işaretlenmeli.")
 	tile.queue_free()
 	print("HAREKET TESTI: kontroller tamamlandi.")
 	if checks_passed:
