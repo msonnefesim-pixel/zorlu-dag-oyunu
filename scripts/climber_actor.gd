@@ -43,7 +43,7 @@ func set_climb_progress(progress: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var s: float = clampf(minf(size.x / 38.0, size.y / 49.0), 0.96, 2.18)
+	var s: float = clampf(minf(size.x / 38.0, size.y / 49.0), 0.96, 2.42)
 	var center := Vector2(size.x * 0.5, size.y * 0.57)
 	center.x -= sin(animation_time * 7.0) * hit_recoil * 2.8
 	center.y += hit_recoil * 2.4
@@ -72,6 +72,24 @@ func _draw() -> void:
 	# Strong contact shadow and a small ledge under the boots.
 	draw_ellipse(center + Vector2(0, 18.0) * s, Vector2(17.0, 4.0) * s, Color(0.015, 0.025, 0.035, 0.34))
 	draw_line(center + Vector2(-14, 16) * s, center + Vector2(14, 16) * s, Color("#252c32"), 3.0 * s, true)
+	# A real safety tether leaves the harness and clips into a wall anchor.
+	# It is scenery only and never affects the climbing route or input targets.
+	var tether_harness := center + Vector2(1.0, 5.0) * s
+	var tether_mid := center + Vector2(15.0, -9.0) * s
+	var tether_anchor := center + Vector2(21.0, -27.0) * s
+	draw_line(tether_harness, tether_mid, Color("#111a20", 0.92), 3.2 * s, true)
+	draw_line(tether_mid, tether_anchor, Color("#111a20", 0.92), 3.2 * s, true)
+	draw_line(tether_harness, tether_mid, Color("#d9c49f", 0.96), 1.25 * s, true)
+	draw_line(tether_mid, tether_anchor, Color("#d9c49f", 0.96), 1.25 * s, true)
+	var tether_plate := PackedVector2Array([
+		tether_anchor + Vector2(-4.0, -2.0) * s,
+		tether_anchor + Vector2(3.0, -3.0) * s,
+		tether_anchor + Vector2(5.0, 2.0) * s,
+		tether_anchor + Vector2(-2.0, 4.0) * s
+	])
+	draw_colored_polygon(tether_plate, Color("#26343b", 0.96))
+	draw_arc(tether_anchor, 2.8 * s, 0.0, TAU, 14, Color("#dce5e8"), 1.25 * s, true)
+	draw_circle(tether_anchor, 0.9 * s, Color("#e5c27d"))
 	# The detailed harness rope below carries the wind response.
 	# Backpack with straps and side pocket.
 	draw_colored_polygon(PackedVector2Array([
@@ -103,6 +121,20 @@ func _draw() -> void:
 	var toe_roll_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (1.8 if climbing else 0.0)
 	var boot_left := knee_left + Vector2(-3 - lift_left * 0.18 - toe_roll_left, 4 - lift_left * 0.72) * s
 	var boot_right := knee_right + Vector2(4 + lift_right * 0.18 + toe_roll_right, 4 - lift_right * 0.72) * s
+	# Two irregular foothold lips catch the boot toes and cast a short contact shadow.
+	for boot_contact in [boot_left, boot_right]:
+		var foot_center: Vector2 = boot_contact + Vector2(0.0, 4.0) * s
+		var foot_shelf := PackedVector2Array([
+			foot_center + Vector2(-7.0, 1.0) * s,
+			foot_center + Vector2(-4.0, -2.0) * s,
+			foot_center + Vector2(2.0, -2.5) * s,
+			foot_center + Vector2(7.0, 0.5) * s,
+			foot_center + Vector2(4.0, 3.0) * s,
+			foot_center + Vector2(-5.0, 3.0) * s
+		])
+		draw_colored_polygon(foot_shelf, Color("#0d151c", 0.7))
+		draw_colored_polygon(foot_shelf, Color("#46514e", 0.98))
+		draw_line(foot_shelf[1], foot_shelf[2], Color("#b5b39c", 0.72), 1.0 * s, true)
 	# Kalin, eklemli dagci pantolonu: uyluk ve baldirlar ayri hacimlerle cizilir.
 	draw_colored_polygon(PackedVector2Array([
 		hip_left + Vector2(-2.8, -1.0) * s,
@@ -195,6 +227,22 @@ func _draw() -> void:
 	var hand_left := center + Vector2(-15 - left_reach * 0.45, -24 - left_reach - grip_tension) * s
 	var elbow_right := center + Vector2(12 + right_reach * 0.28, -3 - right_reach * 0.48 - grip_tension * 0.45) * s
 	var hand_right := center + Vector2(17 + right_reach * 0.45, -9 - right_reach - grip_tension) * s
+	# Small fractured handholds sit directly behind the gloves, so the climber
+	# visibly loads the rock instead of floating in front of the wall.
+	for grip_point in [hand_left, hand_right]:
+		var grip_center: Vector2 = grip_point + Vector2(0.0, 3.0) * s
+		var grip_shape := PackedVector2Array([
+			grip_center + Vector2(-7.0, 1.0) * s,
+			grip_center + Vector2(-4.0, -3.0) * s,
+			grip_center + Vector2(3.0, -4.0) * s,
+			grip_center + Vector2(8.0, 0.0) * s,
+			grip_center + Vector2(4.0, 4.0) * s,
+			grip_center + Vector2(-5.0, 4.0) * s
+		])
+		draw_colored_polygon(grip_shape, Color("#101820", 0.72))
+		draw_colored_polygon(grip_shape, Color("#59635f", 0.96))
+		draw_polyline(PackedVector2Array([grip_shape[1], grip_shape[2], grip_shape[3]]), Color("#b5b6a2", 0.78), 1.0 * s, true)
+		draw_line(grip_center + Vector2(-2.0, 1.0) * s, grip_center + Vector2(2.0, 3.0) * s, Color("#273139", 0.9), 1.0 * s, true)
 	# Thick insulated sleeves have dark seams and red fabric highlights.
 	draw_line(shoulder_left, elbow_left, Color("#202a32"), 7.0 * s, true)
 	draw_line(elbow_left, hand_left, Color("#202a32"), 6.0 * s, true)

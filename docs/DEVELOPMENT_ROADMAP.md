@@ -253,3 +253,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Görsel bağlantıların mayın/güvenli rota bilgisi taşımaması; yalnızca dağ yüzeyini bütünleştirmesi.
 - [x] 400×560 telefon sahnesinde tüm bağlantı noktalarının tahta sınırında kaldığını doğrulayan hareket testleri.
 - [x] Y62 sürüm etiketi ve derleme sürümünün eşitlenmesi.
+
+
+## Y63 — Dağcı kaya teması ve emniyet bağlantısı
+- [x] Dağcının iki elinin arkasına ayrı, kırık kaya tutamakları çizilerek el-kaya teması görünür hâle getirilir.
+- [x] Botların altında küçük kaya basamakları ve temas gölgeleri eklenir.
+- [x] Emniyet kemerinden kaya ankrajına uzanan çift dokulu güvenlik ipi ve metal ankraj plakası eklenir.
+- [x] Dağcı çizim ölçeği kontrollü artırılır; mevcut hareket eğrisi ve oyun hedefleri korunur.
+- [x] Sürüm etiketi, test ve build_version.txt Y63 olarak eşitlenir.
