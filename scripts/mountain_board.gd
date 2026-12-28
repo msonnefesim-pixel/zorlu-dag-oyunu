@@ -134,6 +134,93 @@ func _layout_terrain_tiles() -> void:
 		tile.custom_minimum_size = Vector2(tile_w, tile_h)
 		tile.add_theme_font_size_override("font_size", int(clampf(tile_h * 0.55, 15.0, 25.0)))
 
+
+func _get_climbing_route_points(viewport_size: Vector2) -> PackedVector2Array:
+	# Fixed rope follows a broken diagonal line up the cliff; it is scenery only.
+	return PackedVector2Array([
+		Vector2(viewport_size.x * 0.235, viewport_size.y * 0.835),
+		Vector2(viewport_size.x * 0.305, viewport_size.y * 0.735),
+		Vector2(viewport_size.x * 0.285, viewport_size.y * 0.625),
+		Vector2(viewport_size.x * 0.365, viewport_size.y * 0.525),
+		Vector2(viewport_size.x * 0.345, viewport_size.y * 0.415),
+		Vector2(viewport_size.x * 0.435, viewport_size.y * 0.305),
+		Vector2(viewport_size.x * 0.485, viewport_size.y * 0.175)
+	])
+
+func _draw_climbing_route_details(w: float, h: float, palette: Dictionary) -> void:
+	var route_points: PackedVector2Array = _get_climbing_route_points(Vector2(w, h))
+	var rope_dark: Color = Color("#171c20", 0.96)
+	var rope_light: Color = Color("#d7b58d", 0.92) if mountain_style < 2 else Color("#d8eaf1", 0.96)
+	var metal: Color = Color("#d1d9dc") if mountain_style < 2 else Color("#b8d5e2")
+	var metal_shadow: Color = Color("#25323a", 0.98)
+
+	# A thick fixed line with a narrow highlight reads as braided climbing rope.
+	draw_polyline(route_points, rope_dark, 6.0, true)
+	draw_polyline(route_points, rope_light, 1.35, true)
+
+	# Bolt plates, expansion bolts and small carabiner loops at each station.
+	for anchor_index in range(route_points.size()):
+		var anchor: Vector2 = route_points[anchor_index]
+		var plate := PackedVector2Array([
+			anchor + Vector2(-5.0, -3.2), anchor + Vector2(3.8, -4.0),
+			anchor + Vector2(6.0, 1.0), anchor + Vector2(1.0, 4.5),
+			anchor + Vector2(-5.2, 2.8)
+		])
+		var plate_shadow := PackedVector2Array()
+		for plate_point in plate:
+			plate_shadow.append(plate_point + Vector2(1.5, 2.0))
+		_draw_safe_polygon(plate_shadow, Color("#05090d", 0.58))
+		_draw_safe_polygon(plate, metal_shadow)
+		draw_polyline(PackedVector2Array([plate[0], plate[1], plate[2]]), metal, 1.2, true)
+		draw_circle(anchor, 1.8, Color("#101820"))
+		draw_circle(anchor + Vector2(-0.4, -0.5), 0.8, metal)
+		draw_arc(anchor + Vector2(5.0, 2.0), 3.2, -1.1, 2.2, 12, metal, 1.25, true)
+		if anchor_index < route_points.size() - 1:
+			var next_anchor: Vector2 = route_points[anchor_index + 1]
+			var clip_point: Vector2 = anchor.lerp(next_anchor, 0.24) + Vector2(2.5, 1.0)
+			draw_arc(clip_point, 3.0, 0.15, TAU - 0.15, 14, rope_light, 1.0, true)
+
+	# A short diagonal via-ferrata ladder is fixed to the exposed right wall.
+	var ladder_top := Vector2(w * 0.755, h * 0.565)
+	var ladder_bottom := Vector2(w * 0.835, h * 0.805)
+	var ladder_left_top := ladder_top + Vector2(-w * 0.026, 0.0)
+	var ladder_right_top := ladder_top + Vector2(w * 0.026, 0.0)
+	var ladder_left_bottom := ladder_bottom + Vector2(-w * 0.026, 0.0)
+	var ladder_right_bottom := ladder_bottom + Vector2(w * 0.026, 0.0)
+	draw_line(ladder_left_bottom, ladder_left_top, rope_dark, 5.0, true)
+	draw_line(ladder_right_bottom, ladder_right_top, rope_dark, 5.0, true)
+	draw_line(ladder_left_bottom + Vector2(-1.0, 0.0), ladder_left_top + Vector2(-1.0, 0.0), rope_light, 1.2, true)
+	draw_line(ladder_right_bottom + Vector2(-1.0, 0.0), ladder_right_top + Vector2(-1.0, 0.0), rope_light, 1.2, true)
+	for rung_index in range(8):
+		var rung_t: float = float(rung_index + 1) / 9.0
+		var rung_left: Vector2 = ladder_left_bottom.lerp(ladder_left_top, rung_t)
+		var rung_right: Vector2 = ladder_right_bottom.lerp(ladder_right_top, rung_t)
+		draw_line(rung_left + Vector2(1.0, 2.0), rung_right + Vector2(1.0, 2.0), metal_shadow, 4.2, true)
+		draw_line(rung_left, rung_right, metal, 2.2, true)
+		draw_line(rung_left + Vector2(0.0, -0.8), rung_right + Vector2(0.0, -0.8), Color("#f5f8f8", 0.68), 0.8, true)
+
+	# Two anchor stations tie the ladder into the rock.
+	for station in [ladder_top, ladder_bottom]:
+		draw_circle(station, 6.0, Color("#080e14", 0.72))
+		draw_circle(station, 3.8, metal_shadow)
+		draw_arc(station, 3.0, 0.0, TAU, 16, metal, 1.35, true)
+
+	# A broad fractured rest ledge gives the lower wall a readable scale cue.
+	var ledge_center := Vector2(w * 0.77, h * 0.835)
+	_draw_safe_polygon(PackedVector2Array([
+		ledge_center + Vector2(-w * 0.105, h * 0.018),
+		ledge_center + Vector2(-w * 0.075, -h * 0.022),
+		ledge_center + Vector2(-w * 0.018, -h * 0.035),
+		ledge_center + Vector2(w * 0.078, -h * 0.012),
+		ledge_center + Vector2(w * 0.105, h * 0.025),
+		ledge_center + Vector2(w * 0.025, h * 0.045)
+	]), palette["shadow"])
+	draw_polyline(PackedVector2Array([
+		ledge_center + Vector2(-w * 0.075, -h * 0.022),
+		ledge_center + Vector2(-w * 0.018, -h * 0.035),
+		ledge_center + Vector2(w * 0.078, -h * 0.012)
+	]), palette["ridge"], 2.0, true)
+
 func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
 	if points.size() < 3:
 		return
@@ -566,6 +653,7 @@ func _draw() -> void:
 		for puff in range(4):
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
+	_draw_climbing_route_details(w, h, p)
 	if snake_active:
 		_draw_cliff_serpent(w, h)
 	if rockfall_active:
