@@ -149,7 +149,7 @@ func _build_interface() -> void:
 	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
 	header_content.add_child(route_label)
 
-	status_label = _make_label("Dağın eteğindesin. Kayalıkları incele ve tırmanışına karar ver.", 13)
+	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 13)
 	status_label.add_theme_color_override("font_color", Color("#c8d1d9"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	header_content.add_child(status_label)
