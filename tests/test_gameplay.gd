@@ -504,6 +504,8 @@ func _run_gameplay_checks() -> void:
 	assert(celebration_found, "Zirveye varınca kutlama animasyonu oluşturulmalı.")
 	assert(game.get("completed_levels").has(0), "İlk seviye tamamlandı olarak kaydedilmeli.")
 	assert(str(game.get("route_label").text).contains("Dağ: 1/10"), "Zirve sonrası dağ ilerlemesi 1/10 görünmeli.")
+	assert(str(game.get("route_label").text).contains("Kamp: 2/2"), "Zirve sonrası iki kampın tamamlandığı gösterilmeli.")
+	assert(str(game.get("route_label").text).contains("Zirve!"), "Seviye tamamlandığında zirve durumu gösterilmeli.")
 	assert(int(game.get("banked_points")) == 685, "Zirve ödülü ve güvenli adım puanı doğru eklenmeli.")
 	var next_button: Button = game.get("attempt_button")
 	assert(next_button.text == "SONRAKİ SEVİYE", "Zirvede sonraki seviye düğmesi görünmeli.")

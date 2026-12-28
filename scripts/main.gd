@@ -882,10 +882,12 @@ func _refresh_header() -> void:
 		var player_row: int = int(player_index / BOARD_SIZE)
 		var summit_row: int = int(summit_index / BOARD_SIZE)
 		var rows_left: int = maxi(0, player_row - summit_row)
-		var summit_text := "Zirveye ulaştın!" if game_over else "Zirveye: %d sıra" % rows_left
+		var climb_steps: int = clampi((BOARD_SIZE - 1) - rows_left, 0, BOARD_SIZE - 1)
+		var summit_text := "Zirve!" if game_over else "Tırmanış: %d/%d" % [climb_steps, BOARD_SIZE - 1]
 		var mountain_index: int = Progression.get_mountain_index(current_level_id)
 		var mountain_progress: int = Progression.get_mountain_completion_count(completed_levels, mountain_index)
-		route_label.text = "%s  •  Dağ: %d/10" % [summit_text, mountain_progress]
+		var camp_progress: int = reached_camps.size()
+		route_label.text = "%s  •  Kamp: %d/%d  •  Dağ: %d/10" % [summit_text, camp_progress, camp_indices.size(), mountain_progress]
 	var maximum_lives: int = _get_lives_for_level(current_level_id)
 	lives_label.text = "Can: %d/%d" % [lives, maximum_lives]
 	var flag_count: int = 0
