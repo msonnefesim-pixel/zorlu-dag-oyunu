@@ -62,9 +62,13 @@ func _draw() -> void:
 		pole_top + Vector2(0.0, 4.5) * scale_factor
 	]), Color("#d45b62") if reached else Color("#aeb8bf"))
 
-	# Kamp noktasina ulasildiginda sicak ates isigi ve kivilcimlar belirir.
+	# Kamp noktasina ulasildiginda sicak ates isigi, kivilcimlar ve ince duman belirir.
 	if reached:
 		var fire_center := center + Vector2(-10.0, 5.0) * scale_factor
+		for smoke in range(3):
+			var smoke_phase: float = fposmod(ambience_time * 0.55 + float(smoke) * 0.34, 1.0)
+			var smoke_pos := fire_center + Vector2(-1.5 + sin(ambience_time * 1.7 + float(smoke)) * 2.2, -5.0 - smoke_phase * 11.0) * scale_factor
+			draw_circle(smoke_pos, (1.0 + smoke_phase * 1.4) * scale_factor, Color(0.72, 0.76, 0.78, (1.0 - smoke_phase) * 0.20))
 		draw_circle(fire_center, (3.0 + pulse) * scale_factor, Color(1.0, 0.48, 0.12, 0.18 + pulse * 0.16))
 		draw_colored_polygon(PackedVector2Array([
 			fire_center + Vector2(0.0, -4.0 - pulse * 1.5) * scale_factor,

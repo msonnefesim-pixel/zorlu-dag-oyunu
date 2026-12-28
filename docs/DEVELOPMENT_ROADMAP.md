@@ -80,3 +80,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Kullanıcıya görünen sürüm Y21 olarak artırıldı.
 
 - Y22: Dağ haritası animasyon saatinin her karede ilerlemesi, görsel yeniden çizimin ise 20 FPS sınırında kalması sağlandı; animasyon zamanlaması çizim sıklığından ayrıldı.
+
+
+## Y23 — Dağ açılışı, başarı ve kamp sunum paketi
+- [x] Yeni açılan dağ için tek seferlik, cihaz kaydına yazılan açılış bildirimi ve kart ortaya çıkış animasyonu.
+- [x] Başarım ekranında açılmış başarı kartlarının sıralı, hafif giriş animasyonu.
+- [x] Ulaşılmış kampta ateş üstünde hafif duman çevre animasyonu.
+- [x] Yeni dağ bildiriminin tekrar tekrar gösterilmemesi için mevcut yerel kayda geriye uyumlu alan eklenmesi.
+- [x] Navigasyon doğrulamasına yeni dağ açılış bildirimi ve kayıt kalıcılığı kontrolleri eklenmesi.

@@ -11,6 +11,7 @@ var current_level_id: int = 0
 var animation_time: float = 0.0
 
 var redraw_accumulator: float = 0.0
+var unlock_notice: Label
 
 func _process(delta: float) -> void:
 	# Animasyon saati her karede ilerler; yalnızca pahalı arka plan çizimi
@@ -490,6 +491,14 @@ func _build_screen() -> void:
 	grid.add_theme_constant_override("v_separation", 8)
 	root.add_child(grid)
 
+	unlock_notice = Label.new()
+	unlock_notice.name = "MountainUnlockNotice"
+	unlock_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	unlock_notice.add_theme_font_size_override("font_size", 14)
+	unlock_notice.add_theme_color_override("font_color", Color("#ffd18a"))
+	unlock_notice.visible = false
+	root.add_child(unlock_notice)
+
 	var mountain_status := Label.new()
 	mountain_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mountain_status.add_theme_font_size_override("font_size", 12)
@@ -542,6 +551,40 @@ func _build_screen() -> void:
 	progress.add_theme_color_override("font_color", Color("#e07880"))
 	progress.add_theme_font_size_override("font_size", 13)
 	bottom.add_child(progress)
+	_animate_new_mountain_unlocks(data)
+
+func _animate_new_mountain_unlocks(data: Dictionary) -> void:
+	var seen: Array = data.get("seen_mountain_unlocks", [])
+	var newly_unlocked: Array[int] = []
+	for index in range(1, Progression.MOUNTAIN_NAMES.size()):
+		var first_level: int = index * Progression.LEVELS_PER_MOUNTAIN
+		var previous_finished: int = Progression.get_mountain_completion_count(completed_levels, index - 1)
+		if previous_finished == Progression.LEVELS_PER_MOUNTAIN and Progression.is_level_unlocked(first_level, completed_levels) and not seen.has(index):
+			newly_unlocked.append(index)
+			seen.append(index)
+	if newly_unlocked.is_empty():
+		return
+	data["seen_mountain_unlocks"] = seen
+	Save.save_game(data)
+	var unlocked_name: String = Progression.MOUNTAIN_NAMES[newly_unlocked[0]]
+	unlock_notice.text = "✦ YENİ DAĞ AÇILDI: " + unlocked_name.to_upper() + " ✦"
+	unlock_notice.visible = true
+	unlock_notice.modulate = Color(1, 1, 1, 0)
+	var notice_tween := create_tween()
+	notice_tween.tween_property(unlock_notice, "modulate:a", 1.0, 0.35)
+	for index in newly_unlocked:
+		if index < mountain_buttons.size():
+			var button: Button = mountain_buttons[index]
+			button.pivot_offset = button.size * 0.5
+			button.scale = Vector2(0.86, 0.86)
+			button.modulate = Color(1, 1, 1, 0.72)
+			var reveal := create_tween()
+			reveal.tween_interval(0.12 * float(index - newly_unlocked[0]))
+			reveal.set_trans(Tween.TRANS_BACK)
+			reveal.set_ease(Tween.EASE_OUT)
+			reveal.set_parallel(true)
+			reveal.tween_property(button, "scale", Vector2.ONE, 0.48)
+			reveal.tween_property(button, "modulate", Color.WHITE, 0.48)
 
 func _open_mountain(index: int) -> void:
 	get_tree().set_meta("selected_mountain_index", index)

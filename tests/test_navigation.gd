@@ -39,6 +39,26 @@ func _run_navigation_checks() -> void:
 	mountain_screen.queue_free()
 	await process_frame
 
+	var completed_first_mountain: Array[int] = []
+	for level_id in range(Progression.LEVELS_PER_MOUNTAIN):
+		completed_first_mountain.append(level_id)
+	if not _expect(Save.save_game({"completed_levels": completed_first_mountain, "current_level_id": 10, "banked_points": 500}), "Dağ açılış animasyonu test kaydı yazılamadı."):
+		return
+	mountain_screen = mountain_scene.instantiate()
+	root.add_child(mountain_screen)
+	await process_frame
+	mountain_buttons = mountain_screen.find_children("*", "Button", true, false)
+	if not _expect(not (mountain_buttons[1] as Button).disabled, "İlk dağ tamamlanınca ikinci dağ açılmalı."):
+		return
+	var unlock_notices := mountain_screen.find_children("MountainUnlockNotice", "Label", true, false)
+	if not _expect(unlock_notices.size() == 1 and (unlock_notices[0] as Label).text.contains("UÇURUM DAĞI"), "Yeni dağ açılış bildirimi görünmeli."):
+		return
+	var saved_unlocks: Array = Save.load_game().get("seen_mountain_unlocks", [])
+	if not _expect(saved_unlocks.has(1), "Dağ açılış bildirimi tekrar gösterilmemesi için kaydedilmeli."):
+		return
+	mountain_screen.queue_free()
+	await process_frame
+
 	set_meta("selected_mountain_index", 0)
 	var level_scene: PackedScene = load("res://scenes/level_select.tscn")
 	if not _expect(level_scene != null, "Seviye seçimi sahnesi yüklenmeli."):
