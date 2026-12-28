@@ -237,3 +237,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Halat ve ankrajların mobil sahne sınırları içinde kaldığını doğrulayan hareket testi eklendi.
 - [x] 7×7 mantıksal harita, mayınlar, canlar, puanlar, kayıtlar ve dokunma alanları değiştirilmedi.
 - [x] Görünür sürüm, test beklentisi ve build_version.txt Y60 olarak eşitlendi.
+
+
+## Y61 — Sürekli kaya duvarı ve doğal tutamak paketi
+- [x] Dağ yüzeyine dikey çatlaklar, kırık kaya katmanları ve ışık alan raf çizgileri eklendi.
+- [x] Kayalık Dağ'a seyrek alp çalısı/yosun, Karlı ve Buz Dağı'na uzun buz damarları eklendi.
+- [x] Kare/plaka görünümü veren büyük tutamak yüzeyi kaldırıldı; kaya çıkıntıları ayrı el/ayak temas noktaları olarak çizilir.
+- [x] Mantıksal 7×7 dokunma alanları korunurken görünen kaya yüzeyi sürekli duvarla bütünleşir.
+- [x] Mobil sahne sınırı ve tutamak noktası testleri eklendi.
+- [x] Sürüm etiketi, test ve build_version.txt Y61 olarak eşitlendi.
