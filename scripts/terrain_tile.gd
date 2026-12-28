@@ -78,7 +78,10 @@ func _draw() -> void:
 		return
 	# Kaya cizimini butonun merkezine dogru %14 kucult: dokunma alani
 	# ayni kalir, fakat arka plandaki dag duvari daha genis gorunur.
-	draw_set_transform(Vector2(w * 0.07, h * 0.07), 0.0, Vector2(0.86, 0.86))
+	# Tutamaklar artik buyuk kare plakalar gibi degil, dag yuzeyine
+	# gomulu kucuk kaya cikintilari gibi gorunur. Butonun dokunma alani
+	# ayni kalir; yalnizca cizilen kaya izi kuculur.
+	draw_set_transform(Vector2(w * 0.15, h * 0.15), 0.0, Vector2(0.70, 0.70))
 	var seed_offset: float = float(tile_seed % 5) * 0.025
 	var dark := terrain_color.darkened(0.58)
 	var lit := terrain_color.lightened(0.30)

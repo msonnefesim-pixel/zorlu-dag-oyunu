@@ -174,3 +174,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Her adımda sis yeni yakın çevreye açılır; mayın mantığı ve 7×7 mantıksal harita korunur.
 - [x] Sis testleri başlangıç görünürlüğünü ve ilerledikçe keşif alanının genişlemesini doğrular.
 - [x] Bu paket görsel dönüşümün ilk basamağıdır; nihai 2.5D tırmanış sahnesi tamamlandı anlamına gelmez.
+
+
+## Y51 — Kayaya gömülü küçük tırmanış tutamakları
+- [x] Kaya plakalarının çizim ölçeği küçültülerek büyük hücre/kare hissi azaltıldı.
+- [x] Dokunma alanları korunurken görsel tutamaklar dağ yüzeyinde daha doğal ve aralıklı görünür.
+- [x] Mevcut dağ arka planı, sis, mayın ipuçları ve tırmanış hareketi korunur.
+- [x] Bu, referans görsellere geçişin ara görsel kalıbıdır; nihai sahne dönüşümü değildir.
