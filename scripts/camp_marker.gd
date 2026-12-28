@@ -23,10 +23,14 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	var scale_factor: float = clampf(minf(size.x, size.y) / 54.0, 0.62, 0.9)
-	var center := Vector2(size.x * 0.18, size.y * 0.28)
+	var scale_factor: float = clampf(minf(size.x, size.y) / 46.0, 0.78, 1.08)
+	var center := Vector2(size.x * 0.50, size.y * 0.43)
 	var pulse: float = 0.5 + 0.5 * sin(ambience_time * 2.4)
 
+	# Kamp platformu: ulasilan kamp, dag duvarinda belirgin bir dinlenme noktasi olur.
+	if reached:
+		draw_circle(center + Vector2(0.0, 6.0) * scale_factor, 20.0 * scale_factor, Color("#ffb45c", 0.10 + pulse * 0.07))
+		draw_arc(center + Vector2(0.0, 5.0) * scale_factor, 17.0 * scale_factor, 0.12, TAU - 0.12, 32, Color("#f3c47e", 0.76), 1.6 * scale_factor, true)
 	# Kucuk kaya platformu ve kamp isigi.
 	draw_circle(center + Vector2(1.0, 7.0) * scale_factor, 5.0 * scale_factor, Color("#071017", 0.42))
 	draw_circle(center, (10.0 + pulse * 1.2 if reached else 8.5) * scale_factor,
@@ -69,7 +73,7 @@ func _draw() -> void:
 			var smoke_phase: float = fposmod(ambience_time * 0.55 + float(smoke) * 0.34, 1.0)
 			var smoke_pos := fire_center + Vector2(-1.5 + sin(ambience_time * 1.7 + float(smoke)) * 2.2, -5.0 - smoke_phase * 11.0) * scale_factor
 			draw_circle(smoke_pos, (1.0 + smoke_phase * 1.4) * scale_factor, Color(0.72, 0.76, 0.78, (1.0 - smoke_phase) * 0.20))
-		draw_circle(fire_center, (3.0 + pulse) * scale_factor, Color(1.0, 0.48, 0.12, 0.18 + pulse * 0.16))
+		draw_circle(fire_center, (5.0 + pulse * 1.5) * scale_factor, Color(1.0, 0.48, 0.12, 0.22 + pulse * 0.20))
 		draw_colored_polygon(PackedVector2Array([
 			fire_center + Vector2(0.0, -4.0 - pulse * 1.5) * scale_factor,
 			fire_center + Vector2(-2.5, 2.0) * scale_factor,

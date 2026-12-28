@@ -277,6 +277,9 @@ func _draw() -> void:
 		draw_line(camp_center + Vector2(w * 0.12, h * 0.10), camp_center + Vector2(-w * 0.12, h * 0.10), Color("#f7e5c3", 0.98), 2.2, true)
 	if summit_tile:
 		var summit_center := Vector2(w * 0.50, h * 0.48)
+		# Zirveye yaklasildigini gosteren sicak isik ve kaya tacı.
+		draw_circle(summit_center, minf(w, h) * 0.43, Color("#ffbd72", 0.12))
+		draw_arc(summit_center, minf(w, h) * 0.47, -PI * 0.92, PI * 0.92, 36, Color("#ffe0a1", 0.66), 1.8, true)
 		draw_circle(summit_center, minf(w, h) * 0.32, Color("#32171d", 0.94))
 		draw_arc(summit_center, minf(w, h) * 0.39, 0.0, TAU, 32, Color("#ffcf75", 1.0), 3.2, true)
 		draw_line(summit_center + Vector2(0.0, h * 0.13), summit_center + Vector2(0.0, -h * 0.15), Color("#fff1d1", 1.0), 2.4, true)

@@ -187,3 +187,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Tırmanış sırasında kolların sırayla daha yükseğe uzanması güçlendirildi.
 - [x] Gövde çekişi ve diz/ayak kaldırma hareketi belirginleştirildi.
 - [x] Değişiklik yalnızca karakter animasyonudur; rota, mayın, can ve kayıt sistemleri aynı kalır.
+
+
+## Y53 — Kamp ve zirve odak noktaları
+- [x] Ulaşılan kampta daha geniş sıcak ışık halkası ve belirgin dinlenme platformu çizilir.
+- [x] Kamp ateşinin ışığı güçlendirilir; çadır ve duman animasyonu korunur.
+- [x] Zirve tutamağına yaklaşırken sıcak ışık tacı görünür.
+- [x] Kamp checkpoint, puan bankalama ve zirve kilidi kuralları değiştirilmez.
