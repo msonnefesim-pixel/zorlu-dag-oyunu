@@ -818,7 +818,10 @@ func _reach_camp(index: int) -> void:
 		reached_camps.append(index)
 		banked_points += attempt_points + 100
 		attempt_points = 0
-		status_label.text = "KAMPA ULAŞTIN! +100 kamp ödülü. İlerlemen güvenceye alındı."
+		var previous_lives: int = lives
+		lives = _get_lives_for_level(current_level_id)
+		var restored_lives: int = lives - previous_lives
+		status_label.text = "KAMPA ULAŞTIN! +100 puan. %d can yenilendi; tırmanışın güvenceye alındı." % restored_lives if restored_lives > 0 else "KAMPA ULAŞTIN! +100 puan. İlerlemen güvenceye alındı."
 		_play_camp_celebration()
 	else:
 		status_label.text = "Kamp noktasına döndün. Burası yeni kontrol noktan."

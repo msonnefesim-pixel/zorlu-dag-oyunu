@@ -445,12 +445,15 @@ func _run_gameplay_checks() -> void:
 	assert(checkpoint_return_found, "Canlar bitince kontrol noktasına dönüş bildirimi gösterilmeli.")
 
 	print("OYUN TESTI: kamp kontrol noktasi")
+	game.set("lives", 1)
 	mines[second_mine] = false
 	revealed[second_mine] = false
 	var camp: int = second_mine
 	camp_indices.append(camp)
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")
+	assert(int(game.get("lives")) == 3, "İlk kez ulaşılan kamp eksik canları tamamen yenilemeli.")
+	assert(str(game.get("status_label").text).contains("2 can yenilendi"), "Kamp can yenilemesini oyuncuya bildirmeli.")
 	assert(reached_camps.has(camp), "Ulaşılan kamp kaydedilmeli.")
 	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
