@@ -81,7 +81,7 @@ func _draw() -> void:
 	# Tutamaklar artik buyuk kare plakalar gibi degil, dag yuzeyine
 	# gomulu kucuk kaya cikintilari gibi gorunur. Butonun dokunma alani
 	# ayni kalir; yalnizca cizilen kaya izi kuculur.
-	draw_set_transform(Vector2(w * 0.15, h * 0.15), 0.0, Vector2(0.70, 0.70))
+	draw_set_transform(Vector2(w * 0.04, h * 0.04), 0.0, Vector2(0.92, 0.92))
 	var seed_offset: float = float(tile_seed % 5) * 0.025
 	var dark := terrain_color.darkened(0.58)
 	var lit := terrain_color.lightened(0.30)
@@ -103,8 +103,8 @@ func _draw() -> void:
 	_draw_validated_polygon(core_shadow, Color("#050a10", 0.58))
 	# Tutamak plakasi arka dagdan net ayrilsin: koyu govde, belirgin
 	# dis kontur ve isiga bakan ust yuzey. Butonun dokunma alani degismez.
-	_draw_validated_polygon(core, Color(dark.r, dark.g, dark.b, 0.78))
-	draw_polyline(core, Color("#111a22", 0.94), 1.8, true)
+	_draw_validated_polygon(core, Color(dark.r, dark.g, dark.b, 0.94))
+	draw_polyline(core, Color("#111a22", 1.0), 2.6, true)
 	# Alt kenardaki ince soguk yansima, tutamagi ana kaya yuzeyinden ayirir.
 	draw_polyline(PackedVector2Array([Vector2(w * 0.29, h * 0.63), Vector2(w * 0.51, h * 0.72), Vector2(w * 0.73, h * 0.62)]), Color("#b6c6d0", 0.22), 1.0, true)
 	_draw_validated_polygon(PackedVector2Array([
@@ -149,7 +149,7 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([
 		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
 		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
-	]), Color("#d5e0bd", 0.42), 1.8, true)
+	]), Color("#e6d3ae", 0.78), 2.2, true)
 	# Fine ledge strata and tiny grit give the foothold a carved-rock finish.
 	for stratum in range(2):
 		var stratum_y: float = h * (0.535 + float(stratum) * 0.045)

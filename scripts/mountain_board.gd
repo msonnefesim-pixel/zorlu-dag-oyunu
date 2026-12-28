@@ -97,14 +97,14 @@ func _notification(what: int) -> void:
 func _layout_terrain_tiles() -> void:
 	# Arrange climbing holds like a broken natural cliff face, not horizontal
 	# rows. Logical indices remain unchanged for the Minesweeper solver.
-	var base_w: float = clampf(size.x * 0.105, 44.0, 58.0)
-	var base_h: float = clampf(size.y * 0.105, 44.0, 48.0)
+	var base_w: float = clampf(size.x * 0.145, 58.0, 78.0)
+	var base_h: float = clampf(size.y * 0.135, 54.0, 66.0)
 	var center_x: float = size.x * 0.5
 	var start_y: float = size.y * 0.10
 	# Give each foothold breathing room so the seven-column puzzle reads as
 	# separate rock shelves on the cliff, while the full vertical wall stays visible.
-	var horizontal_span: float = size.x * 0.68
-	var vertical_span: float = size.y * 0.82
+	var horizontal_span: float = size.x * 0.82
+	var vertical_span: float = size.y * 0.86
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
 		var col: int = i % BOARD_SIZE

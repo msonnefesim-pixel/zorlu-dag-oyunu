@@ -199,3 +199,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 ## Y54 — Sürüm etiketi güvenilirliği
 - [x] Görünür sürüm etiketi derleme içine gömülü sürüm değerini kullanır; eski metin dosyası sürümü geriye çekemez.
 - [x] Test, uygulama içi sürüm ile build_version.txt değerinin aynı olduğunu doğrular.
+
+
+## Y55 — Tırmanış rotasını görünür kılma
+- [x] Kaya tutamaklarının ekrandaki boyutu ve aralarındaki yatay yayılım artırıldı.
+- [x] Tutamakların koyu gövde ve açık kenar kontrastı güçlendirildi; rota küçük dekor ayrıntılarının arasında kaybolmaz.
+- [x] 7×7 mantıksal indeksler, mayınlar, keşif, dokunma ve kayıt sistemi korunur.
