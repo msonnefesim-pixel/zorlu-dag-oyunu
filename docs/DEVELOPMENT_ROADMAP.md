@@ -261,3 +261,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Emniyet kemerinden kaya ankrajına uzanan çift dokulu güvenlik ipi ve metal ankraj plakası eklenir.
 - [x] Dağcı çizim ölçeği kontrollü artırılır; mevcut hareket eğrisi ve oyun hedefleri korunur.
 - [x] Sürüm etiketi, test ve build_version.txt Y63 olarak eşitlenir.
+
+
+## Y64 — Dört dağın görsel kimliği
+- [x] Kayalık Dağ'a nemli yosun damarları ve küçük alp eğreltileri eklenir.
+- [x] Uçurum Dağı'na açık arduvaz katmanları, kaya döküntüsü izleri ve tozlu raf çizgileri eklenir.
+- [x] Karlı Dağ'a rüzgârla şekillenmiş kar yastıkları ve kar sırtı izleri eklenir.
+- [x] Buz Dağı'na mavi buzul damarları ve yarı saydam buz sarkıtları eklenir.
+- [x] Dört ayrı görsel kimliğin varlığı otomatik hareket testinde doğrulanır.
+- [x] Sürüm etiketi, test ve build_version.txt Y64 olarak eşitlenir.

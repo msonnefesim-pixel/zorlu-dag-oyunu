@@ -40,6 +40,9 @@ func _run_movement_checks() -> void:
 	for route_point in route_points:
 		_check(route_point.x >= 0.0 and route_point.x <= 400.0 and route_point.y >= 0.0 and route_point.y <= 300.0, "Emniyet halatı mobil sahne sınırları içinde kalmalı.")
 	_check(board.has_method("_draw_climbing_route_details"), "Dağ sahnesi sabit halat, ankraj ve via ferrata merdivenini çizmeli.")
+	_check(board.has_method("_draw_mountain_identity_details"), "Dört dağın kendine özgü çevre detayları çizilmeli.")
+	var identity_source: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
+	_check(identity_source.contains("damp moss seams") and identity_source.contains("exposed slate bands") and identity_source.contains("wind-loaded snow pillows") and identity_source.contains("translucent glacier walls"), "Dört dağ için farklı kaya, yosun, kar ve buzul kimlikleri bulunmalı.")
 	board.queue_free()
 	# Dağcının uzanma/çekme pozu, hareket tween'inin ilerlemesine kilitlenmeli.
 	const ClimberActor = preload("res://scripts/climber_actor.gd")

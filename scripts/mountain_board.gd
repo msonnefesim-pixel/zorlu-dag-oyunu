@@ -376,6 +376,69 @@ func _get_cliff_bridge_paths(viewport_size: Vector2) -> Array[PackedVector2Array
 	return paths
 
 
+
+func _draw_mountain_identity_details(w: float, h: float, palette: Dictionary) -> void:
+	# Four distinct geological/ecological signatures make each mountain readable
+	# before the player notices its level label. These marks are scenery only.
+	match mountain_style:
+		0:
+			# Kayalık Dağ: damp moss seams and small alpine fern clusters.
+			for seam in range(4):
+				var x: float = w * (0.10 + float(seam) * 0.225)
+				var y: float = h * (0.34 + float(seam % 2) * 0.19)
+				draw_polyline(PackedVector2Array([
+					Vector2(x, y), Vector2(x - w * 0.012, y + h * 0.035),
+					Vector2(x + w * 0.006, y + h * 0.066)
+				]), Color("#294b32", 0.78), 2.4, true)
+				for leaf in range(3):
+					var leaf_origin := Vector2(x + float(leaf - 1) * 3.0, y + h * 0.065)
+					draw_line(leaf_origin, leaf_origin + Vector2(float(leaf - 1) * 3.0, -h * 0.018), Color("#8eae68", 0.88), 1.7, true)
+		1:
+			# Uçurum Dağı: exposed slate bands, sharp talus scars and dusty ledges.
+			for band in range(5):
+				var y: float = h * (0.29 + float(band) * 0.125)
+				var x: float = w * (0.08 + float(band % 2) * 0.43)
+				draw_polyline(PackedVector2Array([
+					Vector2(x, y), Vector2(x + w * 0.10, y - h * 0.012),
+					Vector2(x + w * 0.19, y + h * 0.006), Vector2(x + w * 0.27, y - h * 0.008)
+				]), Color("#c0a58b", 0.34), 2.0, true)
+				draw_line(Vector2(x + w * 0.12, y + h * 0.012), Vector2(x + w * 0.17, y + h * 0.035), Color("#111923", 0.48), 1.4, true)
+			for shard in range(6):
+				var sx: float = w * (0.12 + float(shard) * 0.14)
+				var sy: float = h * (0.58 + float(shard % 3) * 0.075)
+				draw_line(Vector2(sx, sy), Vector2(sx + w * 0.018, sy + h * 0.025), Color("#d0b69b", 0.30), 1.2, true)
+		2:
+			# Karlı Dağ: broad wind-loaded snow pillows and drifting cornice streaks.
+			for drift in range(5):
+				var x: float = w * (0.08 + float(drift) * 0.19)
+				var y: float = h * (0.30 + float(drift % 3) * 0.16)
+				draw_polyline(PackedVector2Array([
+					Vector2(x, y), Vector2(x + w * 0.045, y - h * 0.014),
+					Vector2(x + w * 0.105, y - h * 0.010), Vector2(x + w * 0.15, y + h * 0.004)
+				]), Color("#effaff", 0.62), 2.5, true)
+				draw_polyline(PackedVector2Array([
+					Vector2(x + w * 0.025, y + h * 0.012), Vector2(x + w * 0.09, y + h * 0.020)
+				]), Color("#7195a8", 0.42), 1.2, true)
+		_:
+			# Buz Dağı: translucent glacier walls, deep blue crevasses and icicles.
+			for vein in range(5):
+				var x: float = w * (0.12 + float(vein) * 0.18)
+				var y: float = h * (0.25 + float(vein % 2) * 0.14)
+				draw_polyline(PackedVector2Array([
+					Vector2(x, y), Vector2(x + w * 0.018, y + h * 0.08),
+					Vector2(x - w * 0.012, y + h * 0.16), Vector2(x + w * 0.025, y + h * 0.24)
+				]), Color("#8eddf4", 0.48), 2.2, true)
+				draw_polyline(PackedVector2Array([
+					Vector2(x + w * 0.006, y + h * 0.02), Vector2(x + w * 0.035, y + h * 0.11)
+				]), Color("#e1faff", 0.42), 1.0, true)
+			for icicle in range(7):
+				var ix: float = w * (0.08 + float(icicle) * 0.14)
+				var iy: float = h * (0.47 + float(icicle % 3) * 0.10)
+				draw_colored_polygon(PackedVector2Array([
+					Vector2(ix, iy), Vector2(ix + w * 0.012, iy),
+					Vector2(ix + w * 0.006, iy + h * 0.035)
+				]), Color("#9fe8fa", 0.38))
+
 func _draw_cliff_bridge_network(w: float, h: float, palette: Dictionary) -> void:
 	var paths: Array[PackedVector2Array] = _get_cliff_bridge_paths(Vector2(w, h))
 	var ledge_dark: Color = palette["shadow"]
@@ -826,6 +889,7 @@ func _draw() -> void:
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
 	_draw_wall_surface_details(w, h, p)
+	_draw_mountain_identity_details(w, h, p)
 	_draw_cliff_bridge_network(w, h, p)
 	_draw_climbing_route_details(w, h, p)
 	if snake_active:
