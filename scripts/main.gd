@@ -286,7 +286,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
 	var level_mine_count: int = _get_mine_count_for_level(current_level_id)
-	var generated: Dictionary = Generator.generate(BOARD_SIZE, level_mine_count)
+	var generated: Dictionary = Generator.generate(BOARD_SIZE, level_mine_count, current_level_id)
 	if not bool(generated.get("success", false)):
 		status_label.text = "Çözülebilir rota üretilemedi. Yeniden deneyebilirsin."
 		return

@@ -15,6 +15,12 @@ func _initialize() -> void:
 		assert(not bool(rejected.get("success", false)), "Geçersiz tahta ayarı reddedilmeli.")
 		assert(not str(rejected.get("reason", "")).is_empty(), "Geçersiz ayar için açıklayıcı hata nedeni dönmeli.")
 	print("BAŞARILI: Geçersiz harita ayarları güvenli biçimde reddedildi.")
+	var sample_route: Array[int] = [45, 38, 31, 24, 17, 10, 3]
+	assert(Generator.get_camp_indices(sample_route, 0) == [38, 17], "İlk kamp düzeni erken güvence ve daha geç ikinci kamp sunmalı.")
+	assert(Generator.get_camp_indices(sample_route, 1) == [31, 10], "Sonraki kamp düzeni daha yukarıda başlamalı.")
+	assert(Generator.get_camp_indices(sample_route, 2) == [38, 10], "Üçüncü kamp düzeni iki kampı daha geniş aralıkla yerleştirmeli.")
+	assert(Generator.get_camp_indices(sample_route, 3) == [38, 17], "Kamp düzeni üç bölümde bir döngüyle tekrarlanmalı.")
+	assert(Generator.get_camp_indices([45, 38, 31, 24, 17], 0).is_empty(), "Kısa rotada geçersiz kamp noktaları üretilmemeli.")
 	var checked: int = 0
 	# Birkaç bağımsız harita üreterek rastlantısal üretim kararlılığı da sınanır.
 	var route_signatures: Dictionary = {}

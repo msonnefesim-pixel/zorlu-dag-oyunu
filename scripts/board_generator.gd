@@ -28,17 +28,28 @@ static func get_route_indices(board_size: int = DEFAULT_BOARD_SIZE) -> Array[int
 		route.append(next_row * board_size + current_col)
 	return route
 
-static func get_camp_indices(route: Array[int]) -> Array[int]:
+static func get_camp_indices(route: Array[int], level_id: int = 0) -> Array[int]:
 	var camps: Array[int] = []
-	if route.size() >= 5:
-		camps.append(route[int(route.size() / 3)])
-		camps.append(route[int(route.size() * 2 / 3)])
+	if route.size() < 6:
+		return camps
+	# Kamp noktaları bölümden bölüme değişir: erken güvence, geç güvence
+	# veya iki kamp arasında daha uzun bir tırmanış. Her ikisi de ana güvenli rotadadır.
+	var positions: Array[int] = []
+	match posmod(level_id, 3):
+		0:
+			positions = [1, 4]
+		1:
+			positions = [2, 5]
+		_:
+			positions = [1, 5]
+	for route_position in positions:
+		camps.append(route[route_position])
 	return camps
 
 static func get_summit_index(board_size: int = DEFAULT_BOARD_SIZE) -> int:
 	return int(board_size / 2)
 
-static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEFAULT_MINE_COUNT) -> Dictionary:
+static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEFAULT_MINE_COUNT, level_id: int = 0) -> Dictionary:
 	var total_cells: int = board_size * board_size
 	var start_index: int = get_start_index(board_size)
 	if board_size < 5 or mine_count < 1 or mine_count >= total_cells - board_size:
@@ -95,7 +106,7 @@ static func generate(board_size: int = DEFAULT_BOARD_SIZE, mine_count: int = DEF
 				if added_clue:
 					break
 
-		var camp_indices: Array[int] = get_camp_indices(safe_route)
+		var camp_indices: Array[int] = get_camp_indices(safe_route, level_id)
 		var route_clue_values: Dictionary = {}
 		for route_cell in safe_route:
 			var clue: int = Solver._count_mines(mines, board_size, int(route_cell))

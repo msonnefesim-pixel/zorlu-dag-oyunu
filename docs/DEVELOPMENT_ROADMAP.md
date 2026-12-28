@@ -159,3 +159,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Yamaç yılanı görseli yalnızca yılan karşılaşması bulunan seviyelerde etkinleşir.
 - [x] Oyun testleri soğuk dağlarda yılan karşılaşmasının tetiklenmediğini doğrular.
 - [x] Mayın üretimi, puan dengesi, can, seviye kayıtları ve ilerleme kilitleri değiştirilmedi.
+
+
+## Y49 — Bölüme göre kamp ve kontrol noktası rotası
+- [x] Kamp yerleri artık bölüm kimliğine göre üç farklı güvenli rota düzeni kullanır.
+- [x] Erken güvence, daha yukarıda başlayan kamp ve geniş aralıklı kamp düzenleri dönüşümlü uygulanır.
+- [x] Her kamp ana güvenli rota üzerinde kalır; mevcut mantık çözücü yeni kamp yerleşimini de doğrular.
+- [x] Oyun testleri üç düzeni, döngüyü ve kısa rota sınırını doğrular.
+- [x] Can, puan, mayın sayısı, kayıt şeması ve dağ kilitleri değiştirilmedi.
