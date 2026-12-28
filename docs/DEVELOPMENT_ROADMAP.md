@@ -295,3 +295,14 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Karlı ve Buz Dağı'nda rafların üst dudaklarında kar/buz vurgusu, Kayalık Dağ'da yosunlu ışık kenarı kullanılır.
 - [x] 7×7 mantık, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları korunur.
 - [x] Sürüm etiketi, otomatik test beklentileri ve build_version.txt Y67 olarak eşitlenir.
+
+
+## Y68 — Dört dağa özgü hareketli hava ve parçacıklar
+- [x] Kayalık Dağ'da sıcak polen ve rüzgârda dönen küçük yapraklar.
+- [x] Uçurum Dağı'nda keskin arduvaz kırıntıları ve hızlı toz izleri.
+- [x] Karlı Dağ'da yumuşak kar çizgileri ve altı kollu kar taneleri.
+- [x] Buz Dağı'nda mavi buz kristali parçaları ve hareketli ışık parıltıları.
+- [x] Zirve rüzgâr bulutu, her dağın iklimine uygun parçacık rengine dönüştürüldü.
+- [x] Otomatik testler dört ayrı hava efektinin kaynakta bulunduğunu doğrular.
+- [x] 7×7 mantık, mayınlar, güvenli rota, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları değiştirilmedi.
+- [x] Sürüm etiketi, test beklentileri ve build_version.txt Y68 olarak eşitlendi.

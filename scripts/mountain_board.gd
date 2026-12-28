@@ -2510,14 +2510,9 @@ func _draw_snowfall(w: float, h: float) -> void:
 
 
 func _draw_wind_particles(w: float, h: float) -> void:
-	# Wind direction and strength shift with the mountain's climate.
+	# Y68: each mountain gets its own moving weather language and particles.
 	var wind_strength: float = [18.0, 27.0, 38.0, 52.0][mountain_style]
 	var gust: float = 0.72 + 0.28 * sin(ambience_time * 0.9)
-	var particle_color: Color = Color("#c9a17c", 0.34) if mountain_style == 0 else Color("#b8c7d2", 0.30)
-	if mountain_style == 2:
-		particle_color = Color("#e8f7ff", 0.48)
-	elif mountain_style == 3:
-		particle_color = Color("#a8e6f8", 0.58)
 	for i in range(22):
 		var speed: float = wind_strength * (0.65 + float(i % 5) * 0.16) * gust
 		var travel: float = fposmod(float(i) * 53.0 + ambience_time * speed, w + 36.0)
@@ -2525,20 +2520,56 @@ func _draw_wind_particles(w: float, h: float) -> void:
 		var y: float = fposmod(float(i) * 37.0 + ambience_time * (7.0 + float(i % 4) * 2.0), h)
 		var streak: float = 3.0 + float(i % 4) * (1.4 if mountain_style < 2 else 2.2)
 		var drift: float = -streak * (0.45 + gust * 0.55)
-		if mountain_style == 0:
-			draw_circle(Vector2(x, y), 1.0 + float(i % 2) * 0.45, particle_color)
-		else:
-			draw_line(Vector2(x, y), Vector2(x + drift, y + streak * 0.18), particle_color, 1.0 if mountain_style < 3 else 1.4, true)
-	# Zirve sirtindan kopup ruzgarla savrulan ince kar tozu bulutu.
+		match mountain_style:
+			0:
+				# Kayalık Dağ: warm pollen and tiny wind-tossed leaves.
+				var leaf_angle: float = sin(ambience_time * 1.3 + float(i)) * 0.55
+				var leaf := Vector2(x, y)
+				draw_line(leaf + Vector2(-2.2, 0.0).rotated(leaf_angle), leaf + Vector2(2.2, 0.0).rotated(leaf_angle), Color("#829b58", 0.62), 1.0, true)
+				draw_circle(leaf + Vector2(0.8, -0.7), 0.75, Color("#e3c58b", 0.42))
+			1:
+				# Uçurum Dağı: angular slate grit and fast dusty streaks.
+				var grit := PackedVector2Array([
+					Vector2(x - 1.8, y - 0.8), Vector2(x + 1.4, y - 1.2),
+					Vector2(x + 2.2, y + 0.5), Vector2(x - 0.8, y + 1.4)
+				])
+				_draw_safe_polygon(grit, Color("#c1b2a2", 0.42))
+				draw_line(Vector2(x - 4.0, y - 1.0), Vector2(x + drift * 1.5, y + 1.0), Color("#d0bda8", 0.24), 1.0, true)
+			2:
+				# Karlı Dağ: soft snow streaks and occasional six-point flakes.
+				draw_line(Vector2(x, y), Vector2(x + drift, y + streak), Color("#e8f7ff", 0.52), 1.15, true)
+				if i % 4 == 0:
+					draw_line(Vector2(x - 2.0, y), Vector2(x + 2.0, y), Color("#ffffff", 0.68), 0.8, true)
+					draw_line(Vector2(x, y - 2.0), Vector2(x, y + 2.0), Color("#ffffff", 0.68), 0.8, true)
+			_:
+				# Buz Dağı: sharp blue ice splinters with a bright moving glint.
+				var shard := PackedVector2Array([
+					Vector2(x, y - 3.0), Vector2(x + 1.6, y),
+					Vector2(x, y + 3.0), Vector2(x - 1.6, y)
+				])
+				_draw_safe_polygon(shard, Color("#8edcf2", 0.52))
+				draw_line(Vector2(x, y - 2.0), Vector2(x, y + 2.0), Color("#e4fbff", 0.78), 0.8, true)
+				draw_line(Vector2(x - 4.0, y + 1.0), Vector2(x + drift, y + 2.0), Color("#9bdcf0", 0.26), 1.0, true)
+
+	# A moving summit plume changes material with the mountain climate.
 	var plume_phase: float = fposmod(ambience_time * (0.34 + gust * 0.12), 1.0)
 	var plume_origin := Vector2(w * 0.515, h * 0.052)
 	var plume_alpha: float = 0.16 + 0.12 * sin(ambience_time * 1.7)
-	for flake in range(9):
-		var progress: float = fposmod(plume_phase + float(flake) / 9.0, 1.0)
+	for particle in range(9):
+		var progress: float = fposmod(plume_phase + float(particle) / 9.0, 1.0)
 		var plume_x: float = plume_origin.x + progress * w * 0.115
-		var plume_y: float = plume_origin.y - progress * h * 0.045 + sin(progress * PI * 2.0 + float(flake)) * h * 0.009
-		var plume_size: float = 1.0 + float(flake % 3) * 0.55
-		var plume_color: Color = Color(particle_color.r, particle_color.g, particle_color.b, plume_alpha * (1.0 - progress * 0.45))
+		var plume_y: float = plume_origin.y - progress * h * 0.045 + sin(progress * PI * 2.0 + float(particle)) * h * 0.009
+		var plume_size: float = 1.0 + float(particle % 3) * 0.55
+		var plume_color: Color
+		match mountain_style:
+			0:
+				plume_color = Color("#d8c28b", plume_alpha * (1.0 - progress * 0.45))
+			1:
+				plume_color = Color("#b9a897", plume_alpha * 0.82 * (1.0 - progress * 0.45))
+			2:
+				plume_color = Color("#e8f7ff", plume_alpha * (1.0 - progress * 0.45))
+			_:
+				plume_color = Color("#a8e6f8", plume_alpha * 1.15 * (1.0 - progress * 0.45))
 		draw_circle(Vector2(plume_x, plume_y), plume_size, plume_color)
 
 

@@ -97,6 +97,8 @@ func _run_movement_checks() -> void:
 	var camp_source: String = FileAccess.get_file_as_string("res://scripts/camp_marker.gd")
 	_check(camp_source.contains("erzak sandigi") and camp_source.contains("kamp feneri") and camp_source.contains("gergi ipleri"), "Kamp sahnesinde cadir, erzak sandigi, fener ve gergi ipleri bulunmali.")
 	camp.queue_free()
+	var weather_source: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
+	_check(weather_source.contains("warm pollen") and weather_source.contains("angular slate grit") and weather_source.contains("six-point flakes") and weather_source.contains("blue ice splinters"), "Dört dağın iklimine özgü hareketli parçacık efektleri bulunmalı.")
 	print("HAREKET TESTI: kontroller tamamlandi.")
 	if checks_passed:
 		print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
