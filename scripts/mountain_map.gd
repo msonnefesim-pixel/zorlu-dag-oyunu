@@ -31,7 +31,12 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y
 	var centers := [0.14, 0.39, 0.64, 0.89]
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#101923"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#8bd2ee"))
+	draw_circle(Vector2(w * 0.86, h * 0.16), h * 0.075, Color("#fff3b9", 0.92))
+	draw_circle(Vector2(w * 0.86, h * 0.16), h * 0.105, Color("#fff3b9", 0.22))
+	for cloud in [Vector2(w * 0.18, h * 0.17), Vector2(w * 0.54, h * 0.13), Vector2(w * 0.76, h * 0.27)]:
+		for puff in range(3):
+			draw_circle(cloud + Vector2(float(puff) * w * 0.012, float(puff % 2) * -h * 0.009), h * 0.018, Color("#ffffff", 0.70))
 
 	# Uzak sırtlar: derinlik hissi veren sakin arka plan.
 	draw_colored_polygon(PackedVector2Array([
@@ -39,13 +44,13 @@ func _draw() -> void:
 		Vector2(w * 0.27, h * 0.52), Vector2(w * 0.43, h * 0.28),
 		Vector2(w * 0.61, h * 0.53), Vector2(w * 0.78, h * 0.34),
 		Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)
-	]), Color("#1a2935"))
+	]), Color("#79a99a"))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(0, h * 0.68), Vector2(w * 0.20, h * 0.48),
 		Vector2(w * 0.38, h * 0.66), Vector2(w * 0.58, h * 0.45),
 		Vector2(w * 0.77, h * 0.65), Vector2(w, h * 0.47),
 		Vector2(w, h), Vector2(0, h)
-	]), Color("#17232d"))
+	]), Color("#5e9a76"))
 
 	# Dağların altında katmanlı kaya kaideleri: harita artık düz bir siluet değil,
 	# farklı yüksekliklerde duran küçük 2.5D arazi adaları gibi görünür.
@@ -53,14 +58,14 @@ func _draw() -> void:
 		var pedestal_x: float = w * centers[i]
 		var pedestal_y: float = h * 0.675
 		var pedestal_w: float = w * 0.105
-		var pedestal_color := Color("#56616a") if i < 2 else Color("#627989")
+		var pedestal_color := [Color("#b48a62"), Color("#679578"), Color("#8bb7c9"), Color("#6da7c2")][i]
 		_draw_mountain_pedestal(pedestal_x, pedestal_y, pedestal_w, h * 0.052, pedestal_color, i)
 
 	# Dört dağın her biri kendi iklimine uygun renkte çizilir.
 	var heights := [0.25, 0.32, 0.29, 0.36]
-	var bodies := [Color("#46515a"), Color("#3c4854"), Color("#536575"), Color("#526b7b")]
-	var shadows := [Color("#303b44"), Color("#293642"), Color("#3d5060"), Color("#354f61")]
-	var snows := [Color("#b9c4cc"), Color("#c4cbd0"), Color("#e2edf2"), Color("#edf7fb")]
+	var bodies := [Color("#b07d54"), Color("#668b70"), Color("#91b7c8"), Color("#76a9c5")]
+	var shadows := [Color("#815b42"), Color("#426b55"), Color("#739eaf"), Color("#4d829f")]
+	var snows := [Color("#f7e5c7"), Color("#e8f3e9"), Color("#f2fbff"), Color("#e8f8ff")]
 	for i in range(4):
 		var mountain_x: float = w * centers[i]
 		var mountain_base: float = h * 0.66
@@ -474,13 +479,13 @@ func _build_screen() -> void:
 	heading.text = "DAĞLARIN ÇAĞRISI"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 28)
-	heading.add_theme_color_override("font_color", Color("#f1f3f5"))
+	heading.add_theme_color_override("font_color", Color("#164b3b"))
 	root.add_child(heading)
 	var subtitle := Label.new()
 	subtitle.text = "Tırmanacağın dağı seç  •  İlk zirve seni bekliyor"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 14)
-	subtitle.add_theme_color_override("font_color", Color("#aeb8c2"))
+	subtitle.add_theme_color_override("font_color", Color("#285e56"))
 	root.add_child(subtitle)
 
 	var grid := GridContainer.new()
@@ -495,7 +500,7 @@ func _build_screen() -> void:
 	unlock_notice.name = "MountainUnlockNotice"
 	unlock_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	unlock_notice.add_theme_font_size_override("font_size", 14)
-	unlock_notice.add_theme_color_override("font_color", Color("#ffd18a"))
+	unlock_notice.add_theme_color_override("font_color", Color("#fff1b7"))
 	unlock_notice.visible = false
 	root.add_child(unlock_notice)
 
@@ -519,10 +524,10 @@ func _build_screen() -> void:
 		button.text = ("▲\n" if unlocked else "🔒\n") + Progression.MOUNTAIN_NAMES[i] + "\n" + mountain_state
 		button.add_theme_font_size_override("font_size", 16 if screen_width < 560.0 else 19)
 		button.add_theme_color_override("font_color", Color("#f1f3f5") if unlocked else Color("#818b95"))
-		var card_fill := Color("#71313a") if is_current else (Color("#26323d") if unlocked else Color("#171e26"))
+		var card_fill := Color("#238b59") if is_current else (Color("#d8f0d7") if unlocked else Color("#78918b"))
 		button.add_theme_stylebox_override("normal", _card_style(card_fill))
-		button.add_theme_stylebox_override("hover", _card_style(Color("#344451")))
-		button.add_theme_stylebox_override("pressed", _card_style(Color("#8f303b")))
+		button.add_theme_stylebox_override("hover", _card_style(Color("#3ba96d")))
+		button.add_theme_stylebox_override("pressed", _card_style(Color("#176b48")))
 		if unlocked:
 			button.pressed.connect(_open_mountain.bind(i))
 		grid.add_child(button)
@@ -548,7 +553,7 @@ func _build_screen() -> void:
 	var progress := Label.new()
 	var total_progress := int(round(float(completed_levels.size()) / float(Progression.TOTAL_LEVELS) * 100.0))
 	progress.text = "GENEL İLERLEME  %d / 40  •  %d%%" % [completed_levels.size(), total_progress]
-	progress.add_theme_color_override("font_color", Color("#e07880"))
+	progress.add_theme_color_override("font_color", Color("#fff2bf"))
 	progress.add_theme_font_size_override("font_size", 13)
 	bottom.add_child(progress)
 	_animate_new_mountain_unlocks(data)
@@ -602,7 +607,7 @@ func _card_style(fill: Color) -> StyleBoxFlat:
 	style.border_width_top = 2 if highlighted else 1
 	style.border_width_right = 2 if highlighted else 1
 	style.border_width_bottom = 2 if highlighted else 1
-	style.border_color = Color("#f08a91") if highlighted else (Color("#8f3a45") if fill.r > 0.1 else Color("#657482"))
+	style.border_color = Color("#fff0b0") if highlighted else (Color("#4d9b70") if fill.g > 0.5 else Color("#b6d7ce"))
 	style.shadow_color = Color("#05090e", 0.48)
 	style.shadow_size = 7 if highlighted else 4
 	style.shadow_offset = Vector2(0, 3)

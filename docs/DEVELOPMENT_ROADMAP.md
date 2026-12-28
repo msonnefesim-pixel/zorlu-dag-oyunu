@@ -123,3 +123,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Yeniden çizim yaklaşık 11 FPS ile sınırlandırılarak düşük maliyetli animasyon hedeflenir.
 - Navigasyon testi ana menü ambiyans saatinin ilerlediğini doğrular.
 - Kullanıcıya görünen sürüm Y30 olarak artırıldı.
+
+
+## Y31 — Dağ seçimi ekranı renk yenilemesi
+- Dağ haritası gece/koyu panel görünümünden aydınlık alp gökyüzü, güneş ve bulutlarla gündüz manzarasına dönüştürüldü.
+- Dört dağ; kaya, orman, kar ve buz iklimlerini ayırt eden doğal renklerle yeniden boyandı.
+- Açık dağ kartları yeşil, mevcut tırmanış kartı canlı yeşil, kilitli kartlar soluk taş tonlarında gösterilir.
+- Başlık, açıklama ve ilerleme metinleri açık arka planda okunabilir kontrasta taşındı; ilerleme ve kilit mantığı değişmedi.
+- Kullanıcıya görünen sürüm Y31 olarak artırıldı.
