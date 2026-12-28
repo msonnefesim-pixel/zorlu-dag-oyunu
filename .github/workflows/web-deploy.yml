@@ -85,7 +85,7 @@ jobs:
           </script>"""
 
           if "YAPAYCIN_SKIP_WAITING" not in page:
-              page = page.replace("</body>", page_script + "\\n</body>")
+              page = page.replace("</body>", page_script + "\n</body>")
               html.write_text(page)
 
           worker_message = """
@@ -97,14 +97,14 @@ jobs:
           });
           """
           if "YAPAYCIN_SKIP_WAITING" not in sw:
-              sw = sw.rstrip() + "\\n" + worker_message
+              sw = sw.rstrip() + "\n" + worker_message
 
           build_version = Path("build_version.txt").read_text().strip().replace(" ", "-")
-          sw = "\\n".join(
+          sw = "\n".join(
               line for line in sw.splitlines()
               if not line.startswith("// YAPAYCIN_BUILD_VERSION:")
           )
-          worker.write_text(sw.rstrip() + f"\\n// YAPAYCIN_BUILD_VERSION:{build_version}\\n")
+          worker.write_text(sw.rstrip() + f"\n// YAPAYCIN_BUILD_VERSION:{build_version}\n")
           print(f"Installed-app update support prepared for {build_version}")
           PY
 
