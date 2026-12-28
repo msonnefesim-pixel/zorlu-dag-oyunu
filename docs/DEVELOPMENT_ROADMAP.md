@@ -108,3 +108,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Açılan başarımlarda kazanılan unvan gösterilir; kilitli ödüllerin adı sürpriz olarak saklanır.
 - Ödül sunumu mevcut cihaz içi ilerlemeden türetilir; yeni kayıt alanı, sunucu veya ücretli servis eklenmez.
 - Başarım testleri kilitli ödüllerin gizliliğini ve açılan ödüllerin görünmesini doğrular.
+
+
+## Y29 — Canlı ve ferah ana menü
+- Ana menünün gece/koyu dağ silueti gündüz alp vadisi kompozisyonuyla değiştirildi.
+- Katmanlı yeşil dağlar, kar zirveleri, güneş, bulutlar, şelaleler, turkuaz nehir, çam ormanı, kır çiçekleri ve patikadaki dağcı çizimle eklendi.
+- Menü metinleri ve dokunmatik düğmeler doğa paletine göre yeniden düzenlendi; oyun akışı ve kayıt sistemi korunur.
+- Kullanıcıya görünen sürüm Y29 olarak artırıldı.
