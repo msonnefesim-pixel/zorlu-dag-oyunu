@@ -94,7 +94,7 @@ func _run_movement_checks() -> void:
 	camp.call("set_reached", true)
 	_check(camp.reached and camp.is_processing(), "Ulasilan kamp ates ve duman animasyonunu etkinlestirmeli.")
 	var camp_source: String = FileAccess.get_file_as_string("res://scripts/camp_marker.gd")
-	_check(camp_source.contains("Erzak sandigi") and camp_source.contains("kamp feneri") and camp_source.contains("gergi ipleri"), "Kamp sahnesinde cadir, erzak sandigi, fener ve gergi ipleri bulunmali.")
+	_check(camp_source.contains("erzak sandigi") and camp_source.contains("kamp feneri") and camp_source.contains("gergi ipleri"), "Kamp sahnesinde cadir, erzak sandigi, fener ve gergi ipleri bulunmali.")
 	camp.queue_free()
 	print("HAREKET TESTI: kontroller tamamlandi.")
 	if checks_passed:
