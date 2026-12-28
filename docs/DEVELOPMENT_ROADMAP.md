@@ -144,3 +144,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Dar telefon ekranlarında kaya dizilimi yatay taşmayı önleyecek biçimde yeniden dengelendi.
 - [x] Oyun testine 400×560 telefon görünümünde 49 tutamağın boyut ve ekran sınırı kontrolleri eklendi.
 - Oyun mantığı, mayın yerleşimi, kayıt biçimi ve seviye ilerlemesi değiştirilmedi.
+
+
+## Y47 — Karşılaşma rotası çeşitliliği paketi
+- [x] Yılan, kaya düşmesi ve buz çatlağı karşılaşmaları artık her bölümde aynı sırada tetiklenmez.
+- [x] Özel karşılaşmalar bölüm kimliğine göre 3 farklı geçitten birinde çıkar; karşılaşmanın güvenli rota üzerindeki konumu değişir.
+- [x] Oyun testleri farklı dağ ve bölüm örneklerinde alt/orta/üst geçit tetiklerini doğrular.
+- [x] Mayın sayısı, can, puan, kayıt yapısı ve ücretli/ücretsiz ekonomi değiştirilmedi.

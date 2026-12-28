@@ -473,9 +473,14 @@ func _on_tile_pressed(index: int) -> void:
 	_refresh_board()
 	_save_progress()
 
+func _get_encounter_row(level_id: int) -> int:
+	# Özel karşılaşmalar her bölümde aynı noktada çıkmasın; dağ rotası
+	# seviyeye göre alt, orta veya üst geçitte farklılaşsın.
+	return 2 + posmod(level_id, 3)
+
 func _should_trigger_rockfall_encounter(target_index: int) -> bool:
 	var encounter_levels: Array[int] = [1, 6, 11, 16, 21, 26, 31, 36]
-	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == 3 and not rockfall_encounter_completed
+	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == _get_encounter_row(current_level_id) and not rockfall_encounter_completed
 
 func _show_rockfall_encounter(target_index: int) -> void:
 	rockfall_encounter = RockfallEncounter.new()
@@ -519,7 +524,7 @@ func _on_rockfall_encounter_resolved(success: bool, outcome: String, target_inde
 func _should_trigger_ice_crevasse_encounter(target_index: int) -> bool:
 	# Karlı ve buzlu dağların orta geçidinde çatlak buz bulmacası.
 	var encounter_levels: Array[int] = [22, 27, 32, 37]
-	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == 3 and not ice_crevasse_encounter_completed
+	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == _get_encounter_row(current_level_id) and not ice_crevasse_encounter_completed
 
 func _show_ice_crevasse_encounter(target_index: int) -> void:
 	ice_crevasse_encounter = IceCrevasseEncounter.new()
@@ -562,7 +567,7 @@ func _on_ice_crevasse_encounter_resolved(success: bool, outcome: String, target_
 
 func _should_trigger_snake_encounter(target_index: int) -> bool:
 	var encounter_levels: Array[int] = [4, 9, 14, 19, 24, 29, 34, 39]
-	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == 3 and not snake_encounter_completed
+	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == _get_encounter_row(current_level_id) and not snake_encounter_completed
 
 func _show_snake_encounter(target_index: int) -> void:
 	snake_encounter = SnakeEncounter.new()
