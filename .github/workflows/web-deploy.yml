@@ -88,7 +88,13 @@ jobs:
           });
           """
           if "YAPAYCIN_SKIP_WAITING" not in sw:
-              worker.write_text(sw + worker_message)
+              sw = sw + worker_message
+          build_version = Path("build_version.txt").read_text().strip().replace(" ", "-")
+          sw = "\\n".join(
+              line for line in sw.splitlines()
+              if not line.startswith("// YAPAYCIN_BUILD_VERSION:")
+          )
+          worker.write_text(sw.rstrip() + f"\\n// YAPAYCIN_BUILD_VERSION:{build_version}\\n")
           PY
 
       - name: Upload Pages artifact
