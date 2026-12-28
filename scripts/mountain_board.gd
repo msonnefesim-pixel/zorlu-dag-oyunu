@@ -318,6 +318,81 @@ func _draw_wall_surface_details(w: float, h: float, palette: Dictionary) -> void
 			]), Color("#dff8ff", 0.34 if mountain_style == 2 else 0.48), 1.5, true)
 			draw_line(Vector2(ice_x - 2.0, ice_y + h * 0.10), Vector2(ice_x + 2.0, ice_y + h * 0.115), Color("#f4fdff", 0.42), 1.0, true)
 
+
+func _get_climbing_hold_centers(viewport_size: Vector2) -> PackedVector2Array:
+	# Aynı 7x7 dokunma yerleşimini kullanır; çizim katmanında kare/ızgara
+	# çizmeden yalnızca doğal kaya çıkıntıları arasındaki bağlantıları kurar.
+	var centers := PackedVector2Array()
+	var base_w: float = clampf(viewport_size.x * 0.145, 58.0, 78.0)
+	var base_h: float = clampf(viewport_size.y * 0.135, 54.0, 66.0)
+	var center_x: float = viewport_size.x * 0.5
+	var start_y: float = viewport_size.y * 0.10
+	var horizontal_span: float = viewport_size.x * 0.82
+	var vertical_span: float = viewport_size.y * 0.86
+	for i in range(BOARD_SIZE * BOARD_SIZE):
+		var row: int = int(i / BOARD_SIZE)
+		var col: int = i % BOARD_SIZE
+		var row_phase: float = float(row) * 1.13
+		var col_phase: float = float(col) * 1.47 + row_phase
+		var stagger: float = sin(row_phase + float(col) * 0.82) * viewport_size.x * 0.065
+		var ledge_break: float = cos(col_phase * 0.73) * viewport_size.x * 0.035
+		var x_ratio: float = (float(col) - 3.0) / 3.0
+		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
+		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break
+		var y: float = start_y + y_ratio * vertical_span
+		y += sin(float(i) * 1.91) * base_h * 0.34
+		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.16
+		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
+		var tile_w: float = maxf(44.0, base_w * size_variation)
+		var tile_h: float = maxf(44.0, base_h * (0.88 + float((i * 7) % 5) * 0.065))
+		x = clampf(x, tile_w * 0.5, maxf(tile_w * 0.5, viewport_size.x - tile_w * 0.5))
+		y = clampf(y, tile_h * 0.5, maxf(tile_h * 0.5, viewport_size.y - tile_h * 0.5))
+		centers.append(Vector2(x, y + camera_offset * 0.76))
+	return centers
+
+
+func _get_cliff_bridge_paths(viewport_size: Vector2) -> Array[PackedVector2Array]:
+	var centers: PackedVector2Array = _get_climbing_hold_centers(viewport_size)
+	var paths: Array[PackedVector2Array] = []
+	# Seyrek, şaşırtmalı kaya eşikleri tutamakları tek bir duvar üzerinde
+	# birleştirir. Desen mayın/safe rota bilgisi taşımaz.
+	for row in range(BOARD_SIZE - 1):
+		for col in range(1, BOARD_SIZE - 1):
+			if (row + col) % 2 != 0:
+				continue
+			var from_index: int = row * BOARD_SIZE + col
+			var to_col: int = col + (1 if row % 2 == 0 else -1)
+			var to_index: int = (row + 1) * BOARD_SIZE + to_col
+			var start: Vector2 = centers[from_index]
+			var finish: Vector2 = centers[to_index]
+			var bend: float = sin(float(row * 7 + col) * 1.31) * viewport_size.x * 0.018
+			var direction: float = 1.0 if finish.x >= start.x else -1.0
+			paths.append(PackedVector2Array([
+				start + Vector2(direction * 8.0, 13.0),
+				start.lerp(finish, 0.34) + Vector2(bend, 8.0),
+				start.lerp(finish, 0.70) + Vector2(-bend * 0.55, -5.0),
+				finish + Vector2(-direction * 8.0, 12.0)
+			]))
+	return paths
+
+
+func _draw_cliff_bridge_network(w: float, h: float, palette: Dictionary) -> void:
+	var paths: Array[PackedVector2Array] = _get_cliff_bridge_paths(Vector2(w, h))
+	var ledge_dark: Color = palette["shadow"]
+	var ledge_base: Color = palette["rock"].lightened(0.12)
+	var ledge_lit: Color = palette["ridge"]
+	for path_index in range(paths.size()):
+		var path: PackedVector2Array = paths[path_index]
+		# Derin alt yüz ve kırık üst dudak, aradaki boşlukları tek kaya
+		# kütlesine bağlar; kalın kontur veya kare kenarı oluşturmaz.
+		draw_polyline(path + PackedVector2Array([Vector2(1.0, 3.0)]), Color(ledge_dark.r, ledge_dark.g, ledge_dark.b, 0.72), 8.0, true)
+		draw_polyline(path, Color(ledge_base.r, ledge_base.g, ledge_base.b, 0.82), 5.0, true)
+		var highlight := PackedVector2Array([path[0], path[1], path[2]])
+		draw_polyline(highlight + PackedVector2Array([Vector2(-1.0, -1.2)]), Color(ledge_lit.r, ledge_lit.g, ledge_lit.b, 0.48), 1.35, true)
+		if path_index % 3 == 0:
+			var chip: Vector2 = path[1].lerp(path[2], 0.5)
+			draw_line(chip, chip + Vector2(-4.0, 5.0), Color(ledge_dark.r, ledge_dark.g, ledge_dark.b, 0.62), 1.4, true)
+
 func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
 	if points.size() < 3:
 		return
@@ -751,6 +826,7 @@ func _draw() -> void:
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
 	_draw_wall_surface_details(w, h, p)
+	_draw_cliff_bridge_network(w, h, p)
 	_draw_climbing_route_details(w, h, p)
 	if snake_active:
 		_draw_cliff_serpent(w, h)
