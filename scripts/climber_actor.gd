@@ -49,11 +49,13 @@ func _draw() -> void:
 	center.y += hit_recoil * 2.4
 	var motion_strength: float = 1.0 if climbing else 0.46
 	var climb_phase: float = sin(animation_time)
-	var left_reach: float = pow(maxf(0.0, climb_phase), 0.68) * 20.0 * motion_strength * s
-	var right_reach: float = pow(maxf(0.0, -climb_phase), 0.68) * 20.0 * motion_strength * s
+	# Her adimda bir el yukari uzanirken digeri kaya tutusunu korur.
+	# Hareket genligi artirilir; mantiksal hedef ve oyuncu konumu degismez.
+	var left_reach: float = pow(maxf(0.0, climb_phase), 0.68) * 24.0 * motion_strength * s
+	var right_reach: float = pow(maxf(0.0, -climb_phase), 0.68) * 24.0 * motion_strength * s
 	var reach: float = climb_phase * 6.0 * motion_strength * s
 	var pull_phase: float = pow(maxf(0.0, sin(animation_time * 0.5 + 0.35)), 1.35)
-	var body_pull: float = pull_phase * (7.2 if climbing else 0.35) * s
+	var body_pull: float = pull_phase * (9.0 if climbing else 0.35) * s
 	# Tutunma aninda iki el de kayaya yuklenir; dirsekler ve eldivenler birlikte yukari cekilir.
 	var grip_tension: float = pull_phase * (2.0 if climbing else 0.0) * s
 	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 2.5) * s
@@ -92,8 +94,8 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (12.0 if climbing else 0.4)
-	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (10.0 if climbing else 0.4)
+	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (14.0 if climbing else 0.4)
+	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (13.0 if climbing else 0.4)
 	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25 + landing_compression * 0.85) * s
 	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25 + landing_compression * 0.85) * s
 	# Yukari basan bot, kaya tutusuna yaklasirken ayak bileginden hafif doner.

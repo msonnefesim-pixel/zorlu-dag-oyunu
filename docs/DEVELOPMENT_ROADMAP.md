@@ -181,3 +181,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Dokunma alanları korunurken görsel tutamaklar dağ yüzeyinde daha doğal ve aralıklı görünür.
 - [x] Mevcut dağ arka planı, sis, mayın ipuçları ve tırmanış hareketi korunur.
 - [x] Bu, referans görsellere geçişin ara görsel kalıbıdır; nihai sahne dönüşümü değildir.
+
+
+## Y52 — Daha belirgin el tutuşu ve yukarı çekiş
+- [x] Tırmanış sırasında kolların sırayla daha yükseğe uzanması güçlendirildi.
+- [x] Gövde çekişi ve diz/ayak kaldırma hareketi belirginleştirildi.
+- [x] Değişiklik yalnızca karakter animasyonudur; rota, mayın, can ve kayıt sistemleri aynı kalır.
