@@ -60,6 +60,11 @@ func _run_navigation_checks() -> void:
 	mountain_screen.queue_free()
 	await process_frame
 
+	# Dağ açılış senaryosunun kayıt verisini sonraki seviye kilidi testinden ayır.
+	# Aksi halde ilk dağın 10 seviyesi tamamlanmış kaldığından 2–10. seviyeler
+	# doğru biçimde açık olur ve test yanlışlıkla hata verir.
+	if not _expect(Save.save_game({"completed_levels": [0], "current_level_id": 1}), "Seviye kilidi test kaydı yazılamadı."):
+		return
 	set_meta("selected_mountain_index", 0)
 	var level_scene: PackedScene = load("res://scenes/level_select.tscn")
 	if not _expect(level_scene != null, "Seviye seçimi sahnesi yüklenmeli."):

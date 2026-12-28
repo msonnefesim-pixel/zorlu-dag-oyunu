@@ -88,3 +88,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Ulaşılmış kampta ateş üstünde hafif duman çevre animasyonu.
 - [x] Yeni dağ bildiriminin tekrar tekrar gösterilmemesi için mevcut yerel kayda geriye uyumlu alan eklenmesi.
 - [x] Navigasyon doğrulamasına yeni dağ açılış bildirimi ve kayıt kalıcılığı kontrolleri eklenmesi.
+
+
+## Y26 — Navigasyon test senaryosu izolasyonu
+- Y23 dağ açılış testi sonrasında yerel test kaydı sıfırlanarak seviye kilidi testinin bağımsız ve doğru ilerleme verisiyle çalışması sağlandı.
+- Oyunun ilerleme/kilit açma mantığı değiştirilmedi; yalnızca birbirini etkileyen otomatik test senaryoları ayrıştırıldı.
+- Kullanıcıya görünen sürüm Y26 olarak artırıldı.
