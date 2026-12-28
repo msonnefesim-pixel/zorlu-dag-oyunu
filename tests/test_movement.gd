@@ -33,7 +33,14 @@ func _run_movement_checks() -> void:
 	_check(board.camera_tween.is_running(), "Aynı hedefli tahta yenilemesi kamera tween'ini kesmemeli.")
 	board.call("set_camera_row", 1)
 	_check(not board.camera_tween.is_running(), "Farklı kamera hedefi eski tween'i durdurmalı.")
-	board.queue_free()
+	
+	# Y60: fixed-rope geometry remains inside the 400x300 mobile board.
+	var route_points: PackedVector2Array = board.call("_get_climbing_route_points", Vector2(400.0, 300.0))
+	_check(route_points.size() == 7, "Sabit tırmanış hattında yedi emniyet ankrajı bulunmalı.")
+	for route_point in route_points:
+		_check(route_point.x >= 0.0 and route_point.x <= 400.0 and route_point.y >= 0.0 and route_point.y <= 300.0, "Emniyet halatı mobil sahne sınırları içinde kalmalı.")
+	_check(board.has_method("_draw_climbing_route_details"), "Dağ sahnesi sabit halat, ankraj ve via ferrata merdivenini çizmeli.")
+board.queue_free()
 	# Dağcının uzanma/çekme pozu, hareket tween'inin ilerlemesine kilitlenmeli.
 	const ClimberActor = preload("res://scripts/climber_actor.gd")
 	var actor = ClimberActor.new()
