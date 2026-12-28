@@ -94,3 +94,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Y23 dağ açılış testi sonrasında yerel test kaydı sıfırlanarak seviye kilidi testinin bağımsız ve doğru ilerleme verisiyle çalışması sağlandı.
 - Oyunun ilerleme/kilit açma mantığı değiştirilmedi; yalnızca birbirini etkileyen otomatik test senaryoları ayrıştırıldı.
 - Kullanıcıya görünen sürüm Y26 olarak artırıldı.
+
+
+## Y27 — Telefon ekranlarında seviye seçimi erişilebilirliği
+- Seviye kartları dar/kısa ekranlarda dikey kaydırılabilir bir alana alındı; yatay taşma kapatıldı.
+- Geri düğmesinin dokunma yüksekliği 48 piksele çıkarıldı; seviye kartlarının mevcut geniş dokunma alanı korundu.
+- Navigasyon testlerine kaydırma davranışı ve dokunma alanı kontrolleri eklendi.
+- Kullanıcıya görünen sürüm Y27 olarak artırıldı.

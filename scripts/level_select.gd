@@ -116,7 +116,7 @@ func _build_screen() -> void:
 	root.add_child(bottom)
 	var back := Button.new()
 	back.text = "DAĞLARA DÖN"
-	back.custom_minimum_size = Vector2(180, 42)
+	back.custom_minimum_size = Vector2(180, 48)
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/mountain_map.tscn"))
 	bottom.add_child(back)
 
