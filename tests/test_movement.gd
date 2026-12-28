@@ -61,6 +61,8 @@ func _run_movement_checks() -> void:
 	# Y61: the cliff is one continuous wall with natural surface detail, not a row grid.
 	_check(board.has_method("_draw_wall_surface_details"), "Dağ duvarı çatlak, kaya katmanı ve bölgesel çevre ayrıntılarını çizmeli.")
 	# Y62: irregular ledge bridges connect the scattered holds into one climbable cliff.
+	# Reset the prior camera test's scroll offset before checking the base mobile geometry.
+	board.camera_offset = 0.0
 	_check(board.has_method("_get_cliff_bridge_paths"), "Dağ yüzeyinde doğal tutamak bağlantıları üretilmeli.")
 	var bridge_paths: Array = board.call("_get_cliff_bridge_paths", Vector2(400.0, 560.0))
 	_check(bridge_paths.size() == 15, "Kaya duvarında kare ızgara oluşturmayan on beş şaşırtmalı bağlantı bulunmalı.")
