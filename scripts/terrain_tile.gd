@@ -71,114 +71,58 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_MOUSE_ENTER or what == NOTIFICATION_MOUSE_EXIT or what == NOTIFICATION_FOCUS_ENTER or what == NOTIFICATION_FOCUS_EXIT:
 		queue_redraw()
 
+
+func _get_hold_anchor_points(viewport_size: Vector2) -> PackedVector2Array:
+	var shift: float = float(tile_seed % 3) * 0.025
+	return PackedVector2Array([
+		Vector2(viewport_size.x * (0.27 + shift), viewport_size.y * 0.62),
+		Vector2(viewport_size.x * (0.69 - shift), viewport_size.y * 0.57),
+		Vector2(viewport_size.x * 0.48, viewport_size.y * 0.78)
+	])
+
 func _draw() -> void:
 	var w: float = size.x
 	var h: float = size.y
 	if w < 8.0 or h < 8.0:
 		return
-	# Kaya cizimini butonun merkezine dogru %14 kucult: dokunma alani
-	# ayni kalir, fakat arka plandaki dag duvari daha genis gorunur.
-	# Tutamaklar artik buyuk kare plakalar gibi degil, dag yuzeyine
-	# gomulu kucuk kaya cikintilari gibi gorunur. Butonun dokunma alani
-	# ayni kalir; yalnizca cizilen kaya izi kuculur.
+	# Dokunma kontrolu butonun tamaminda kalir; gorunen kaya ise kare degil,
+	# ana duvardan kopan kucuk, kirik cikintilar halinde cizilir.
 	draw_set_transform(Vector2(w * 0.04, h * 0.04), 0.0, Vector2(0.92, 0.92))
 	var seed_offset: float = float(tile_seed % 5) * 0.025
-	var dark := terrain_color.darkened(0.58)
-	var lit := terrain_color.lightened(0.30)
+	var dark: Color = terrain_color.darkened(0.62)
+	var lit: Color = terrain_color.lightened(0.34)
 
-	# Her hucre artik buyuk bir kaya plakasi degil; ana dag yuzeyine
-	# oturan kucuk bir tutamak ve altindaki dogal golgedir.
-	var core := PackedVector2Array([
-		Vector2(w * (0.23 + seed_offset), h * 0.43),
-		Vector2(w * 0.34, h * 0.22),
-		Vector2(w * 0.57, h * 0.17),
-		Vector2(w * 0.77, h * 0.34),
-		Vector2(w * 0.73, h * 0.62),
-		Vector2(w * 0.51, h * 0.72),
-		Vector2(w * 0.29, h * 0.63)
-	])
-	var core_shadow := PackedVector2Array()
-	for point in core:
-		core_shadow.append(point + Vector2(0.0, h * 0.10))
-	_draw_validated_polygon(core_shadow, Color("#050a10", 0.58))
-	# Tutamak plakasi arka dagdan net ayrilsin: koyu govde, belirgin
-	# dis kontur ve isiga bakan ust yuzey. Butonun dokunma alani degismez.
-	_draw_validated_polygon(core, Color(dark.r, dark.g, dark.b, 0.94))
-	draw_polyline(core, Color("#111a22", 1.0), 2.6, true)
-	# Alt kenardaki ince soguk yansima, tutamagi ana kaya yuzeyinden ayirir.
-	draw_polyline(PackedVector2Array([Vector2(w * 0.29, h * 0.63), Vector2(w * 0.51, h * 0.72), Vector2(w * 0.73, h * 0.62)]), Color("#b6c6d0", 0.22), 1.0, true)
-	_draw_validated_polygon(PackedVector2Array([
-		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
-		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36),
-		Vector2(w * 0.51, h * 0.49), Vector2(w * 0.34, h * 0.57)
-	]), Color(lit.r, lit.g, lit.b, 0.34))
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
-		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
-	]), Color("#e4c4a8", 0.52), 1.2, true)
+	# Tutamak altinda kaya yuzeyine gomulen kucuk bir oyuk.
+	var inset_center := Vector2(w * (0.50 + seed_offset), h * 0.53)
+	draw_ellipse(inset_center + Vector2(0.0, h * 0.035), Vector2(w * 0.29, h * 0.17), Color(dark.r, dark.g, dark.b, 0.48))
+	draw_arc(inset_center, w * 0.22, 0.12, PI - 0.12, 20, Color("#111a22", 0.42), 2.0, true)
 
-	# Extra chipped ledge planes give each foothold a more physical, climbable profile.
-	_draw_validated_polygon(PackedVector2Array([
-		Vector2(w * 0.34, h * 0.29), Vector2(w * 0.48, h * 0.20),
-		Vector2(w * 0.66, h * 0.31), Vector2(w * 0.59, h * 0.38),
-		Vector2(w * 0.43, h * 0.36)
-	]), Color(lit.r, lit.g, lit.b, 0.22))
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.30, h * 0.61), Vector2(w * 0.43, h * 0.68),
-		Vector2(w * 0.60, h * 0.66), Vector2(w * 0.72, h * 0.57)
-	]), Color("#0b141b", 0.58), 1.1, true)
-	# Tiny steel piton heads and worn grip scratches make the rock holds readable.
-	for bolt in range(2):
-		var bolt_pos := Vector2(w * (0.39 + float(bolt) * 0.22), h * (0.405 + float(bolt % 2) * 0.035))
-		draw_circle(bolt_pos + Vector2(0.0, 1.0), 2.2, Color("#111a21", 0.82))
-		draw_circle(bolt_pos, 1.7, Color("#aebdc4", 0.92))
-		draw_circle(bolt_pos + Vector2(-0.45, -0.45), 0.55, Color("#f1f4e9", 0.96))
-		draw_line(bolt_pos + Vector2(-1.0, 0.0), bolt_pos + Vector2(1.0, 0.0), Color("#52616a", 0.92), 0.7, true)
-	for scratch in range(3):
-		var scratch_x: float = w * (0.36 + float((tile_seed + scratch * 5) % 19) * 0.012)
-		var scratch_y: float = h * (0.54 + float(scratch % 2) * 0.035)
-		draw_line(Vector2(scratch_x, scratch_y), Vector2(scratch_x + w * 0.035, scratch_y - h * 0.012), Color("#d6c3a9", 0.32), 0.9, true)
-	# A short lower-face shadow anchors the hold to the cliff instead of making it float.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(w * 0.25, h * 0.67), Vector2(w * 0.48, h * 0.75),
-		Vector2(w * 0.72, h * 0.65), Vector2(w * 0.65, h * 0.72),
-		Vector2(w * 0.46, h * 0.80), Vector2(w * 0.31, h * 0.73)
-	]), Color(dark.r, dark.g, dark.b, 0.22))
+	# Farkli yonlere uzanan dogal kaya kiriklari; hucre/plaka cevresi yok.
+	for fracture_index in range(4):
+		var fracture_x: float = w * (0.22 + float((tile_seed * 3 + fracture_index * 13) % 52) / 100.0)
+		var fracture_y: float = h * (0.22 + float((tile_seed + fracture_index * 7) % 43) / 100.0)
+		var fracture_len: float = w * (0.045 + float(fracture_index % 2) * 0.025)
+		draw_polyline(PackedVector2Array([
+			Vector2(fracture_x, fracture_y),
+			Vector2(fracture_x - fracture_len * 0.35, fracture_y + h * 0.055),
+			Vector2(fracture_x + fracture_len * 0.18, fracture_y + h * 0.105)
+		]), Color(dark.r, dark.g, dark.b, 0.58), 1.1, true)
+		draw_line(Vector2(fracture_x + 1.0, fracture_y), Vector2(fracture_x - fracture_len * 0.30, fracture_y + h * 0.052), Color(lit.r, lit.g, lit.b, 0.22), 0.7, true)
 
-	# A clearer warm-lit rim separates each handhold from the mountain face.
-	draw_polyline(PackedVector2Array([
-		Vector2(w * 0.28, h * 0.42), Vector2(w * 0.38, h * 0.26),
-		Vector2(w * 0.57, h * 0.21), Vector2(w * 0.69, h * 0.36)
-	]), Color("#e6d3ae", 0.78), 2.2, true)
-	# Fine ledge strata and tiny grit give the foothold a carved-rock finish.
-	for stratum in range(2):
-		var stratum_y: float = h * (0.535 + float(stratum) * 0.045)
-		draw_line(Vector2(w * (0.34 + float(stratum) * 0.025), stratum_y), Vector2(w * (0.47 + float(stratum) * 0.035), stratum_y + h * 0.012), Color("#c2cbb4", 0.24), 0.9, true)
-	for grit in range(5):
-		var grit_x: float = w * (0.31 + float((tile_seed * 7 + grit * 9) % 38) / 100.0)
-		var grit_y: float = h * (0.30 + float((tile_seed * 3 + grit * 11) % 42) / 100.0)
-		draw_circle(Vector2(grit_x, grit_y), 0.65 + float(grit % 2) * 0.35, Color("#d8d1bd", 0.38))
-
-	# Tohuma bagli mineral benekleri her kaya tutamagina kucuk farklilik katar.
-	for fleck in range(4):
-		var fleck_x: float = w * (0.34 + float((tile_seed * 3 + fleck * 7) % 29) / 100.0)
-		var fleck_y: float = h * (0.34 + float((tile_seed + fleck * 5) % 23) / 100.0)
-		draw_circle(Vector2(fleck_x, fleck_y), 0.8 + float(fleck % 2) * 0.45, Color("#d4c1ad", 0.24))
-
-	# Iki kisa kaya kirigi, hucre siniri cizmeden tutunma hissi verir.
-	var crack_x: float = w * (0.42 + seed_offset)
-	draw_line(Vector2(crack_x, h * 0.30), Vector2(crack_x - w * 0.07, h * 0.49), Color(dark.r, dark.g, dark.b, 0.55), 1.0, true)
-	draw_line(Vector2(crack_x - w * 0.07, h * 0.49), Vector2(crack_x + w * 0.015, h * 0.62), Color(dark.r, dark.g, dark.b, 0.48), 0.9, true)
+	# Ust yuze dagilmis kucuk mineral noktalar ve kirik isik izleri.
+	for grit in range(9):
+		var grit_x: float = w * (0.18 + float((tile_seed * 7 + grit * 11) % 64) / 100.0)
+		var grit_y: float = h * (0.18 + float((tile_seed * 3 + grit * 9) % 62) / 100.0)
+		draw_circle(Vector2(grit_x, grit_y), 0.65 + float(grit % 3) * 0.35, Color("#d8d1bd", 0.34))
+	for glint in range(3):
+		var glint_x: float = w * (0.27 + float((tile_seed * 5 + glint * 17) % 43) / 100.0)
+		var glint_y: float = h * (0.29 + float((tile_seed * 2 + glint * 7) % 33) / 100.0)
+		draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.028, glint_y - h * 0.018), Color("#f1d8bd", 0.30), 0.8, true)
 
 	# Uc farkli boyutta cikinti: dagcinin el ve bot tutunma noktasi.
 	var hold_tint: Color = terrain_color.lightened(0.38)
 	var hold_shadow: Color = terrain_color.darkened(0.72)
-	var hold_shift: float = float(tile_seed % 3) * 0.025
-	var holds: Array[Vector2] = [
-		Vector2(w * (0.27 + hold_shift), h * 0.62),
-		Vector2(w * (0.69 - hold_shift), h * 0.57),
-		Vector2(w * 0.48, h * 0.78)
-	]
+	var holds: PackedVector2Array = _get_hold_anchor_points(Vector2(w, h))
 	for i in range(holds.size()):
 		var point: Vector2 = holds[i] + Vector2(0.0, contact_impact * 1.8)
 		var half_width: float = w * (0.085 + float((tile_seed + i) % 2) * 0.018)
