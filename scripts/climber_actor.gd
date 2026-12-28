@@ -218,6 +218,34 @@ func _draw() -> void:
 	draw_circle(center + Vector2(0, -3) * s, 0.8 * s, Color("#d9c5a8"))
 	draw_rect(Rect2(center + Vector2(3.0, -8.0) * s, Vector2(3.8, 4.2) * s), Color("#87343e"))
 	draw_line(center + Vector2(3.0, -8.0) * s, center + Vector2(6.8, -8.0) * s, Color("#e0a2a0"), 0.8 * s, true)
+
+	# Y70: a clearly readable climbing harness sits over the parka and joins
+	# the safety system with a belay loop, leg loops and clipped hardware.
+	var harness_belt := PackedVector2Array([
+		center + Vector2(-9.0, 3.0) * s, center + Vector2(-7.0, 1.0) * s,
+		center + Vector2(7.0, 1.0) * s, center + Vector2(9.0, 3.0) * s,
+		center + Vector2(7.0, 6.0) * s, center + Vector2(-7.0, 6.0) * s
+	])
+	draw_colored_polygon(harness_belt, Color("#202b32"))
+	draw_polyline(PackedVector2Array([
+		harness_belt[0], harness_belt[1], harness_belt[2], harness_belt[3]
+	]), Color("#d7c49c"), 1.25 * s, true)
+	draw_line(center + Vector2(-7.0, 5.0) * s, center + Vector2(7.0, 5.0) * s, Color("#c5a96f"), 1.4 * s, true)
+	draw_rect(Rect2(center + Vector2(-2.0, 2.0) * s, Vector2(4.0, 3.2) * s), Color("#8c9ba0"))
+	draw_rect(Rect2(center + Vector2(-1.0, 2.6) * s, Vector2(2.0, 2.0) * s), Color("#29343b"))
+	# Two padded leg loops follow the hips and remain visible during the kick.
+	draw_arc(center + Vector2(-4.0, 9.0) * s, 5.0 * s, 0.12, PI - 0.12, 18, Color("#d2bd91"), 2.0 * s, true)
+	draw_arc(center + Vector2(4.0, 9.0) * s, 5.0 * s, 0.12, PI - 0.12, 18, Color("#d2bd91"), 2.0 * s, true)
+	draw_line(center + Vector2(-8.0, 5.0) * s, center + Vector2(-7.0, 9.0) * s, Color("#27333a"), 2.0 * s, true)
+	draw_line(center + Vector2(8.0, 5.0) * s, center + Vector2(7.0, 9.0) * s, Color("#27333a"), 2.0 * s, true)
+	# Belay loop and two clipped carabiners add a visible connection point.
+	draw_line(center + Vector2(0.0, 5.0) * s, center + Vector2(0.0, 11.0) * s, Color("#d9c49a"), 2.0 * s, true)
+	draw_arc(center + Vector2(0.0, 12.0) * s, 3.2 * s, 0.0, TAU, 16, Color("#c6d2d5"), 1.35 * s, true)
+	for clip_offset in [Vector2(-7.0, 3.0), Vector2(7.0, 3.0)]:
+		var clip_center: Vector2 = center + clip_offset * s
+		draw_arc(clip_center, 2.7 * s, 0.0, TAU, 14, Color("#d8c18e"), 1.2 * s, true)
+		draw_line(clip_center + Vector2(-1.4, -2.0) * s, clip_center + Vector2(1.6, 2.0) * s, Color("#34434a"), 0.9 * s, true)
+
 	# Arms alternate between a high rock grip and a lower balance hold.
 	# Omuz kusagi yukari cekiste gerilir; govdeyi kollarin kuvvetine baglar.
 	var shoulder_lift: float = grip_tension * 0.32

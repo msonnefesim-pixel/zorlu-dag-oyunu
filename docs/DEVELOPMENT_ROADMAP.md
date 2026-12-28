@@ -308,3 +308,5 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Sürüm etiketi, test beklentileri ve build_version.txt Y68 olarak eşitlendi.
 
 - **Y69:** Added broad, faceted cliff buttresses and long broken ledges along both sides of the main wall to strengthen the mountain's continuous rock-face silhouette. Decorative only; climbing logic, mines, touch targets, checkpoints, and saves unchanged.
+
+- **Y70:** Added a visible climbing harness over the climber's parka, padded leg loops, belay loop and clipped carabiners. Added a source-level movement test for the new climbing equipment. Decorative only; movement, safety tether, lives, route logic and saves unchanged.

@@ -48,6 +48,8 @@ func _run_movement_checks() -> void:
 	board.queue_free()
 	# Dağcının uzanma/çekme pozu, hareket tween'inin ilerlemesine kilitlenmeli.
 	const ClimberActor = preload("res://scripts/climber_actor.gd")
+	var climber_source: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
+	_check(climber_source.contains("belay loop") and climber_source.contains("padded leg loops") and climber_source.contains("clipped carabiners"), "Dağcının kemeri, bacak halkaları ve karabinaları görünür olmalı.")
 	var actor = ClimberActor.new()
 	root.add_child(actor)
 	actor.call("set_climbing", true)
