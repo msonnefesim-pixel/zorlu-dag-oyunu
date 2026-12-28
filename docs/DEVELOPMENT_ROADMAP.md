@@ -228,3 +228,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Godot tam oyun testinde yakalanan yatay taşma, her kaya tutamağının gerçek genişliğine göre sınırlandırılarak giderildi.
 - [x] Mobil 400×560 testindeki 49 tutamağın yatay ve dikey sınır kontrolleri korunur.
 - [x] Sürüm etiketi Y59 olarak eşitlendi.
+
+
+## Y60 — Sabit emniyet hattı ve via ferrata sahne paketi
+- [x] Kaya duvarına yedi ankrajlı, çift dokulu sabit tırmanış halatı eklendi.
+- [x] Sağ yamaçta metal basamaklı via ferrata merdiveni ve iki sabit istasyon çizildi.
+- [x] Alt yamaçta geniş, kırık dinlenme çıkıntısı oluşturuldu.
+- [x] Halat ve ankrajların mobil sahne sınırları içinde kaldığını doğrulayan hareket testi eklendi.
+- [x] 7×7 mantıksal harita, mayınlar, canlar, puanlar, kayıtlar ve dokunma alanları değiştirilmedi.
+- [x] Görünür sürüm, test beklentisi ve build_version.txt Y60 olarak eşitlendi.
