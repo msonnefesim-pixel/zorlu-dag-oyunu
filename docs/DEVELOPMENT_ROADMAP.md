@@ -287,3 +287,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Dört dağın mevcut renk paleti kullanilir; Kayalık, Uçurum, Karlı ve Buz dağlarının kimliği korunur.
 - [x] Yeni çizimler yalnızca dekoratiftir; 7×7 mantık, mayınlar, güvenli rota, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları değişmez.
 - [x] Sürüm etiketi, otomatik test beklentileri ve build_version.txt Y66 olarak eşitlendi.
+
+
+## Y67 — Ön planda çıkıntılı kaya rafları
+- [x] Dağın iki dış yamacına altı adet hacimli, öne taşan kaya rafı eklendi; üst yüzey, karanlık ön yüz ve temas çatlakları ayrı katmanlarda çizilir.
+- [x] Orta tırmanış koridoru açık bırakılır; yeni raflar güvenli rota veya mayın bilgisi taşımaz.
+- [x] Karlı ve Buz Dağı'nda rafların üst dudaklarında kar/buz vurgusu, Kayalık Dağ'da yosunlu ışık kenarı kullanılır.
+- [x] 7×7 mantık, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları korunur.
+- [x] Sürüm etiketi, otomatik test beklentileri ve build_version.txt Y67 olarak eşitlenir.
