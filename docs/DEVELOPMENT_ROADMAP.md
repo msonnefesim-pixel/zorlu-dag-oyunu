@@ -270,3 +270,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Buz Dağı'na mavi buzul damarları ve yarı saydam buz sarkıtları eklenir.
 - [x] Dört ayrı görsel kimliğin varlığı otomatik hareket testinde doğrulanır.
 - [x] Sürüm etiketi, test ve build_version.txt Y64 olarak eşitlenir.
+
+
+## Y65 — Kaya rafina kurulu kamp sahnesi
+- [x] Kamp isareti, yalnizca bir cadir simgesi yerine kaya platformuna oturan kucuk bir dagci kampina donusturuldu.
+- [x] Cadira hacimli yan yuz, dikis, giris, gergi ipleri ve kaziklar eklendi.
+- [x] Erzak sandigi, katlanmis mat, kamp feneri, sancak ve tas cairn eklendi.
+- [x] Kontrol noktasina ulasildiginda ates isigi, duman ve ates animasyonu korunup yeni kamp kompozisyonuna tasindi.
+- [x] Kamp gorseli yalnizca dekoratiftir; checkpoint, puan, can, mayin, 7×7 mantik ve kayit sistemi degismez.
+- [x] Sürüm etiketi, test ve build_version.txt Y65 olarak eşitlendi.

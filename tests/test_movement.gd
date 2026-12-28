@@ -86,6 +86,16 @@ func _run_movement_checks() -> void:
 	tile.call("set_climb_target", true, true)
 	_check(tile.climb_target and tile.climb_target_safe, "Önceden güvenli olduğu bilinen tutamak mint hedef olarak işaretlenmeli.")
 	tile.queue_free()
+	# Y65: camp marker contains a grounded, detailed rest-site illustration.
+	const CampMarker = preload("res://scripts/camp_marker.gd")
+	var camp = CampMarker.new()
+	root.add_child(camp)
+	camp.size = Vector2(46.0, 46.0)
+	camp.call("set_reached", true)
+	_check(camp.reached and camp.is_processing(), "Ulasilan kamp ates ve duman animasyonunu etkinlestirmeli.")
+	var camp_source: String = FileAccess.get_file_as_string("res://scripts/camp_marker.gd")
+	_check(camp_source.contains("Erzak sandigi") and camp_source.contains("kamp feneri") and camp_source.contains("gergi ipleri"), "Kamp sahnesinde cadir, erzak sandigi, fener ve gergi ipleri bulunmali.")
+	camp.queue_free()
 	print("HAREKET TESTI: kontroller tamamlandi.")
 	if checks_passed:
 		print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
