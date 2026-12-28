@@ -767,7 +767,7 @@ func _play_step_celebration(clue: int) -> void:
 
 func _play_camp_celebration() -> void:
 	var celebration := Label.new()
-	celebration.text = "KAMP GÜVENDE! +100"
+	celebration.text = "KAMP GÜVENDE!"
 	celebration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	celebration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	celebration.custom_minimum_size = Vector2(270.0, 48.0)
@@ -821,13 +821,15 @@ func _play_checkpoint_return_feedback() -> void:
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index
 	if not reached_camps.has(index):
+		var first_camp_bonus: int = 100 if reached_camps.is_empty() else 0
 		reached_camps.append(index)
-		banked_points += attempt_points + 100
+		banked_points += attempt_points + first_camp_bonus
 		attempt_points = 0
 		var previous_lives: int = lives
 		lives = _get_lives_for_level(current_level_id)
 		var restored_lives: int = lives - previous_lives
-		status_label.text = "KAMPA ULAŞTIN! +100 puan. %d can yenilendi; tırmanışın güvenceye alındı." % restored_lives if restored_lives > 0 else "KAMPA ULAŞTIN! +100 puan. İlerlemen güvenceye alındı."
+		var reward_text: String = "+%d puan" % first_camp_bonus if first_camp_bonus > 0 else "puan bonusu yok"
+		status_label.text = "KAMPA ULAŞTIN! %s. %d can yenilendi; tırmanışın güvenceye alındı." % [reward_text, restored_lives] if restored_lives > 0 else "KAMPA ULAŞTIN! %s. İlerlemen güvenceye alındı." % reward_text
 		_play_camp_celebration()
 	else:
 		status_label.text = "Kamp noktasına döndün. Burası yeni kontrol noktan."
