@@ -923,6 +923,7 @@ func _draw() -> void:
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
 	_draw_wall_surface_details(w, h, p)
+	_draw_grand_cliff_buttresses(w, h, p)
 	_draw_vertical_rock_ribs(w, h, p)
 	_draw_overhanging_cliff_shelves(w, h, p)
 	_draw_mountain_identity_details(w, h, p)
@@ -2626,6 +2627,65 @@ func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 	else:
 		draw_line(mouth + Vector2(-outer.x * 0.68, -outer.y * 0.72), mouth + Vector2(-outer.x * 0.22, -outer.y * 0.84), Color("#71805a", 0.82), 2.2, true)
 
+
+
+func _draw_grand_cliff_buttresses(w: float, h: float, palette: Dictionary) -> void:
+	# Y69: broad, continuous rock buttresses give the mountain a massive,
+	# readable cliff structure instead of a collection of small decorative marks.
+	var shadow: Color = palette["shadow"]
+	var face: Color = palette["face"]
+	var ridge: Color = palette["ridge"]
+	var left_spine := PackedVector2Array([
+		Vector2(w * 0.055, h * 0.98), Vector2(w * 0.105, h * 0.79),
+		Vector2(w * 0.155, h * 0.68), Vector2(w * 0.185, h * 0.53),
+		Vector2(w * 0.255, h * 0.43), Vector2(w * 0.305, h * 0.36),
+		Vector2(w * 0.325, h * 0.49), Vector2(w * 0.275, h * 0.62),
+		Vector2(w * 0.245, h * 0.78), Vector2(w * 0.19, h * 0.91)
+	])
+	_draw_safe_polygon(left_spine, Color(shadow.r, shadow.g, shadow.b, 0.58))
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w * 0.105, h * 0.79), Vector2(w * 0.155, h * 0.68),
+		Vector2(w * 0.185, h * 0.53), Vector2(w * 0.255, h * 0.43),
+		Vector2(w * 0.275, h * 0.62), Vector2(w * 0.245, h * 0.78),
+		Vector2(w * 0.19, h * 0.91)
+	]), Color(face.r, face.g, face.b, 0.30))
+	var right_spine := PackedVector2Array([
+		Vector2(w * 0.805, h * 0.96), Vector2(w * 0.765, h * 0.82),
+		Vector2(w * 0.735, h * 0.67), Vector2(w * 0.685, h * 0.56),
+		Vector2(w * 0.705, h * 0.43), Vector2(w * 0.785, h * 0.49),
+		Vector2(w * 0.835, h * 0.62), Vector2(w * 0.885, h * 0.76),
+		Vector2(w * 0.945, h * 0.94)
+	])
+	_draw_safe_polygon(right_spine, Color(shadow.r, shadow.g, shadow.b, 0.54))
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w * 0.785, h * 0.49), Vector2(w * 0.835, h * 0.62),
+		Vector2(w * 0.885, h * 0.76), Vector2(w * 0.845, h * 0.79),
+		Vector2(w * 0.795, h * 0.66), Vector2(w * 0.755, h * 0.55)
+	]), Color(face.r, face.g, face.b, 0.26))
+	# Long broken ledges run across each buttress, with lit upper edges and
+	# deep undersides; they stop short of the central climbing route.
+	for ledge_index in range(4):
+		var y: float = h * (0.53 + float(ledge_index) * 0.105)
+		var left_x: float = w * (0.105 + float(ledge_index % 2) * 0.035)
+		var left_end: float = w * (0.285 - float(ledge_index % 2) * 0.025)
+		var right_start: float = w * (0.715 + float(ledge_index % 2) * 0.025)
+		var right_end: float = w * (0.895 - float(ledge_index % 2) * 0.035)
+		for side in range(2):
+			var x1: float = left_x if side == 0 else right_start
+			var x2: float = left_end if side == 0 else right_end
+			var bend: float = h * (0.012 if ledge_index % 2 == 0 else -0.009)
+			var ledge := PackedVector2Array([
+				Vector2(x1, y + bend), Vector2(x1 + (x2 - x1) * 0.34, y - h * 0.022),
+				Vector2(x1 + (x2 - x1) * 0.72, y - h * 0.012),
+				Vector2(x2, y + h * 0.018), Vector2(x2 - w * 0.012, y + h * 0.043),
+				Vector2(x1 + w * 0.012, y + h * 0.035)
+			])
+			_draw_safe_polygon(ledge, Color(shadow.r, shadow.g, shadow.b, 0.62))
+			draw_polyline(PackedVector2Array([ledge[0], ledge[1], ledge[2], ledge[3]]), Color(ridge.r, ridge.g, ridge.b, 0.42), 1.8, true)
+			if mountain_style >= 2:
+				draw_line(ledge[1], ledge[2], Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.58), 2.0, true)
+			elif mountain_style == 0:
+				draw_line(ledge[1], ledge[2], Color("#9fbd78", 0.52), 1.5, true)
 
 func _draw_vertical_rock_ribs(w: float, h: float, palette: Dictionary) -> void:
 	# Y66: broad, broken rock ribs add a strong 3D cliff structure behind

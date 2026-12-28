@@ -306,3 +306,5 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Otomatik testler dört ayrı hava efektinin kaynakta bulunduğunu doğrular.
 - [x] 7×7 mantık, mayınlar, güvenli rota, dokunma hedefleri, can/puan, kamplar ve cihaz kayıtları değiştirilmedi.
 - [x] Sürüm etiketi, test beklentileri ve build_version.txt Y68 olarak eşitlendi.
+
+- **Y69:** Added broad, faceted cliff buttresses and long broken ledges along both sides of the main wall to strengthen the mountain's continuous rock-face silhouette. Decorative only; climbing logic, mines, touch targets, checkpoints, and saves unchanged.
