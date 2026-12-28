@@ -369,11 +369,13 @@ func _run_gameplay_checks() -> void:
 			route_feedback_found = true
 	assert(route_feedback_found, "Rota dışı hamlede görsel yönlendirme gösterilmeli.")
 
-	print("OYUN TESTI: oyuncuya hedef ipucu verilmemesi")
+	print("OYUN TESTI: erisilebilir kaya hedefleri")
 	game.call("_refresh_board")
-	assert(not bool(game.get("tile_buttons")[upward[0]].get("climb_target")), "Oyuncuya güvenli veya hedef kare görsel olarak işaretlenmemeli.")
+	var next_hold: Button = game.get("tile_buttons")[upward[0]]
+	assert(bool(next_hold.get("climb_target")), "Erişilebilir bilinmeyen kaya sonraki hamle hedefi olarak gösterilmeli.")
+	assert(not bool(next_hold.get("climb_target_safe")), "Bilinmeyen hedef güvenli kaya gibi gösterilmemeli.")
 	game.call("_toggle_flag_mode")
-	assert(not bool(game.get("tile_buttons")[upward[0]].get("climb_target")), "Bayrak modunda da hedef vurgusu gösterilmemeli.")
+	assert(not bool(next_hold.get("climb_target")), "Bayrak modunda tırmanış hedefi vurgusu kapatılmalı.")
 	game.call("_toggle_flag_mode")
 
 	print("OYUN TESTI: guvenli adim bildirimi")

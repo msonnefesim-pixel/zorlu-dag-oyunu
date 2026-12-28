@@ -909,7 +909,7 @@ func _refresh_board() -> void:
 		tile.call("set_current_position", i == player_index and revealed[i] and not mines[i])
 		tile.call("set_landmark_state", camp_indices.has(i) and reached_camps.has(i), i == summit_index)
 		tile.call("set_flag_marker", flagged[i] and not revealed[i] and i != summit_index)
-		var reachable_hold: bool = i != player_index and explored[i] and _is_adjacent(player_index, i)
+		var reachable_hold: bool = not flag_mode and i != player_index and explored[i] and _is_adjacent(player_index, i)
 		if flagged[i] or (revealed[i] and mines[i]):
 			reachable_hold = false
 		if i == summit_index and reached_camps.size() < camp_indices.size():
