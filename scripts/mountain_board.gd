@@ -221,6 +221,103 @@ func _draw_climbing_route_details(w: float, h: float, palette: Dictionary) -> vo
 		ledge_center + Vector2(w * 0.078, -h * 0.012)
 	]), palette["ridge"], 2.0, true)
 
+
+func _get_wall_surface_marks(viewport_size: Vector2) -> PackedVector2Array:
+	return PackedVector2Array([
+		Vector2(viewport_size.x * 0.16, viewport_size.y * 0.30),
+		Vector2(viewport_size.x * 0.29, viewport_size.y * 0.48),
+		Vector2(viewport_size.x * 0.22, viewport_size.y * 0.70),
+		Vector2(viewport_size.x * 0.69, viewport_size.y * 0.25),
+		Vector2(viewport_size.x * 0.79, viewport_size.y * 0.47),
+		Vector2(viewport_size.x * 0.65, viewport_size.y * 0.72),
+		Vector2(viewport_size.x * 0.39, viewport_size.y * 0.88),
+		Vector2(viewport_size.x * 0.55, viewport_size.y * 0.58)
+	])
+
+func _draw_wall_surface_details(w: float, h: float, palette: Dictionary) -> void:
+	var marks: PackedVector2Array = _get_wall_surface_marks(Vector2(w, h))
+	var deep: Color = palette["shadow"]
+	var face: Color = palette["face"]
+	var ridge: Color = palette["ridge"]
+
+	# Long broken fissures make the wall read as one continuous cliff face.
+	for fissure_index in range(6):
+		var x: float = w * (0.12 + float(fissure_index) * 0.145)
+		var drift: float = sin(float(fissure_index) * 1.7) * w * 0.025
+		var fissure := PackedVector2Array([
+			Vector2(x, h * 0.19),
+			Vector2(x + drift, h * 0.30),
+			Vector2(x - w * 0.018, h * 0.39),
+			Vector2(x + w * 0.012, h * 0.51),
+			Vector2(x - w * 0.026, h * 0.63),
+			Vector2(x - w * 0.012, h * 0.77),
+			Vector2(x - w * 0.045, h * 0.91)
+		])
+		draw_polyline(fissure, Color(deep.r, deep.g, deep.b, 0.46), 2.2, true)
+		draw_polyline(fissure + PackedVector2Array([Vector2(2.0, 0.0)]), Color(ridge.r, ridge.g, ridge.b, 0.16), 0.8, true)
+
+	# Broad, broken sediment bands wrap around the cliff rather than forming a grid.
+	for band_index in range(5):
+		var y: float = h * (0.27 + float(band_index) * 0.145)
+		var offset: float = sin(float(band_index) * 2.1) * w * 0.035
+		var strata := PackedVector2Array([
+			Vector2(w * 0.09, y + h * 0.025),
+			Vector2(w * 0.22, y - h * 0.012),
+			Vector2(w * 0.36, y + h * 0.008),
+			Vector2(w * 0.49, y - h * 0.022 + offset * 0.12),
+			Vector2(w * 0.63, y + h * 0.012),
+			Vector2(w * 0.78, y - h * 0.018),
+			Vector2(w * 0.92, y + h * 0.02)
+		])
+		draw_polyline(strata, Color(deep.r, deep.g, deep.b, 0.30), 1.8, true)
+		draw_polyline(PackedVector2Array([
+			strata[1] + Vector2(0.0, -2.0),
+			strata[2] + Vector2(0.0, -2.0),
+			strata[3] + Vector2(0.0, -2.0)
+		]), Color(face.r, face.g, face.b, 0.22), 1.0, true)
+
+	# Rock shelves and angular chips create scale around the climbing holds.
+	for mark_index in range(marks.size()):
+		var point: Vector2 = marks[mark_index]
+		var shelf_width: float = w * (0.035 + float(mark_index % 3) * 0.012)
+		var shelf := PackedVector2Array([
+			point + Vector2(-shelf_width, h * 0.012),
+			point + Vector2(-shelf_width * 0.42, -h * 0.018),
+			point + Vector2(shelf_width * 0.35, -h * 0.012),
+			point + Vector2(shelf_width, h * 0.022),
+			point + Vector2(shelf_width * 0.30, h * 0.035)
+		])
+		_draw_safe_polygon(shelf, Color(deep.r, deep.g, deep.b, 0.32))
+		draw_polyline(PackedVector2Array([shelf[0], shelf[1], shelf[2], shelf[3]]), Color(ridge.r, ridge.g, ridge.b, 0.28), 1.2, true)
+		for chip_index in range(3):
+			var chip_x: float = point.x + float(chip_index - 1) * shelf_width * 0.65
+			var chip_y: float = point.y + float((mark_index + chip_index) % 3) * h * 0.012
+			draw_line(Vector2(chip_x, chip_y), Vector2(chip_x + shelf_width * 0.22, chip_y - h * 0.018), Color(deep.r, deep.g, deep.b, 0.44), 1.0, true)
+
+	# First mountain carries sparse moss and hardy alpine shrubs in wall cracks.
+	if mountain_style == 0:
+		for shrub_index in range(7):
+			var shrub_x: float = w * (0.13 + float((shrub_index * 17) % 71) / 100.0)
+			var shrub_y: float = h * (0.34 + float((shrub_index * 23) % 49) / 100.0)
+			var shrub_base := Vector2(shrub_x, shrub_y)
+			draw_line(shrub_base, shrub_base + Vector2(0.0, -h * 0.018), Color("#263d2b", 0.9), 1.3, true)
+			for leaf_index in range(3):
+				var leaf_dir: float = float(leaf_index - 1)
+				draw_line(shrub_base + Vector2(0.0, -h * 0.008), shrub_base + Vector2(leaf_dir * w * 0.012, -h * (0.025 - absf(leaf_dir) * 0.004)), Color("#8ba96a", 0.72), 1.7, true)
+			draw_circle(shrub_base + Vector2(0.0, -h * 0.025), 1.3, Color("#a4bd75", 0.55))
+
+	# Snow and ice mountains get long vertical frozen seams and hanging ice lips.
+	if mountain_style >= 2:
+		for ice_index in range(6):
+			var ice_x: float = w * (0.16 + float(ice_index) * 0.135)
+			var ice_y: float = h * (0.29 + float(ice_index % 3) * 0.12)
+			draw_polyline(PackedVector2Array([
+				Vector2(ice_x, ice_y),
+				Vector2(ice_x - w * 0.012, ice_y + h * 0.055),
+				Vector2(ice_x + w * 0.006, ice_y + h * 0.11)
+			]), Color("#dff8ff", 0.34 if mountain_style == 2 else 0.48), 1.5, true)
+			draw_line(Vector2(ice_x - 2.0, ice_y + h * 0.10), Vector2(ice_x + 2.0, ice_y + h * 0.115), Color("#f4fdff", 0.42), 1.0, true)
+
 func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
 	if points.size() < 3:
 		return
@@ -653,6 +750,7 @@ func _draw() -> void:
 		for puff in range(4):
 			draw_circle(Vector2(cloud_x + float(puff) * cloud_w * 0.20, cloud_y + sin(ambience_time * 0.55 + float(puff)) * 2.0), 6.0 + float(puff % 2) * 2.5, Color(p["fog"].r, p["fog"].g, p["fog"].b, 0.07))
 
+	_draw_wall_surface_details(w, h, p)
 	_draw_climbing_route_details(w, h, p)
 	if snake_active:
 		_draw_cliff_serpent(w, h)
