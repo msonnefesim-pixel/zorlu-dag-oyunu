@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Save = preload("res://scripts/local_save.gd")
+const Progression = preload("res://scripts/progression.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_navigation_checks")

@@ -153,7 +153,7 @@ func _build_screen() -> void:
 			progress.add_theme_stylebox_override("fill", fill)
 			progress_column.add_child(progress)
 		if unlocked:
-			_animate_unlocked_card(card, total_unlocked_before(index))
+			_animate_unlocked_card(card, index)
 
 	var back := Button.new()
 	back.text = "ANA MENÜYE DÖN"
@@ -161,27 +161,13 @@ func _build_screen() -> void:
 	back.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	layout.add_child(back)
 
-func total_unlocked_before(current_index: int) -> int:
-	var count := 0
-	for index in range(current_index):
-		var achievement: Dictionary = ACHIEVEMENTS[index]
-		var hidden: bool = bool(achievement.get("hidden", false))
-		if hidden:
-			if int(Save.load_game().get("completed_levels", []).size()) >= int(achievement["required_levels"]):
-				count += 1
-		else:
-			count += 1
-	return count
-
 func _animate_unlocked_card(card: Control, order: int) -> void:
 	card.pivot_offset = Vector2(0, 0)
 	card.modulate = Color(1, 1, 1, 0.78)
 	var reveal := create_tween()
-	reveal.tween_interval(0.045 * float(order))
 	reveal.set_trans(Tween.TRANS_BACK)
 	reveal.set_ease(Tween.EASE_OUT)
-	reveal.set_parallel(true)
-	reveal.tween_property(card, "modulate", Color.WHITE, 0.32)
+	reveal.tween_property(card, "modulate", Color.WHITE, 0.32).set_delay(0.045 * float(order))
 
 func _count_unlocked(completed_count: int, banked_points: int) -> int:
 	var count := 0

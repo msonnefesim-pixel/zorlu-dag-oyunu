@@ -579,12 +579,11 @@ func _animate_new_mountain_unlocks(data: Dictionary) -> void:
 			button.scale = Vector2(0.86, 0.86)
 			button.modulate = Color(1, 1, 1, 0.72)
 			var reveal := create_tween()
-			reveal.tween_interval(0.12 * float(index - newly_unlocked[0]))
 			reveal.set_trans(Tween.TRANS_BACK)
 			reveal.set_ease(Tween.EASE_OUT)
-			reveal.set_parallel(true)
-			reveal.tween_property(button, "scale", Vector2.ONE, 0.48)
-			reveal.tween_property(button, "modulate", Color.WHITE, 0.48)
+			var delay: float = 0.12 * float(index - newly_unlocked[0])
+			reveal.parallel().tween_property(button, "scale", Vector2.ONE, 0.48).set_delay(delay)
+			reveal.parallel().tween_property(button, "modulate", Color.WHITE, 0.48).set_delay(delay)
 
 func _open_mountain(index: int) -> void:
 	get_tree().set_meta("selected_mountain_index", index)
