@@ -97,13 +97,13 @@ func _notification(what: int) -> void:
 func _layout_terrain_tiles() -> void:
 	# Arrange climbing holds like a broken natural cliff face, not horizontal
 	# rows. Logical indices remain unchanged for the Minesweeper solver.
-	var base_w: float = clampf(size.x * 0.105, 40.0, 58.0)
-	var base_h: float = clampf(size.y * 0.105, 34.0, 48.0)
+	var base_w: float = clampf(size.x * 0.105, 44.0, 58.0)
+	var base_h: float = clampf(size.y * 0.105, 44.0, 48.0)
 	var center_x: float = size.x * 0.5
 	var start_y: float = size.y * 0.055
 	# Give each foothold breathing room so the seven-column puzzle reads as
 	# separate rock shelves on the cliff, while the full vertical wall stays visible.
-	var horizontal_span: float = size.x * 0.84
+	var horizontal_span: float = size.x * 0.68
 	var vertical_span: float = size.y * 0.89
 	for i in range(mini(get_child_count(), BOARD_SIZE * BOARD_SIZE)):
 		var row: int = int(i / BOARD_SIZE)
@@ -112,8 +112,8 @@ func _layout_terrain_tiles() -> void:
 		# dagilmis tutamaklar gibi saga-sola kirilarak ilerler.
 		var row_phase: float = float(row) * 1.13
 		var col_phase: float = float(col) * 1.47 + row_phase
-		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.095
-		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.045
+		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.065
+		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.035
 		var x_ratio: float = (float(col) - 3.0) / 3.0
 		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
 		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break

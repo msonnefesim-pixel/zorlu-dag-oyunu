@@ -137,3 +137,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Godot 4.4 statik tip çıkarımının dizi indeksinden Color türünü çıkaramaması düzeltildi; pedestal_color açıkça Color olarak tanımlandı.
 - Y31'in dağ renk paleti ve ilerleme mantığı korunur.
 - Kullanıcıya görünen sürüm Y32 olarak artırıldı.
+
+
+## Y46 — Android dokunmatik oynanabilirlik paketi
+- [x] Kaya tutamaklarının dokunma hedefleri en az 44×44 mantıksal piksel olacak şekilde büyütüldü.
+- [x] Dar telefon ekranlarında kaya dizilimi yatay taşmayı önleyecek biçimde yeniden dengelendi.
+- [x] Oyun testine 400×560 telefon görünümünde 49 tutamağın boyut ve ekran sınırı kontrolleri eklendi.
+- Oyun mantığı, mayın yerleşimi, kayıt biçimi ve seviye ilerlemesi değiştirilmedi.
