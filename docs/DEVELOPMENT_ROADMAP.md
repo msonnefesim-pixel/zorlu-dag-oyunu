@@ -131,3 +131,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - Açık dağ kartları yeşil, mevcut tırmanış kartı canlı yeşil, kilitli kartlar soluk taş tonlarında gösterilir.
 - Başlık, açıklama ve ilerleme metinleri açık arka planda okunabilir kontrasta taşındı; ilerleme ve kilit mantığı değişmedi.
 - Kullanıcıya görünen sürüm Y31 olarak artırıldı.
+
+
+## Y32 — Y31 Godot doğrulama düzeltmesi
+- Godot 4.4 statik tip çıkarımının dizi indeksinden Color türünü çıkaramaması düzeltildi; pedestal_color açıkça Color olarak tanımlandı.
+- Y31'in dağ renk paleti ve ilerleme mantığı korunur.
+- Kullanıcıya görünen sürüm Y32 olarak artırıldı.

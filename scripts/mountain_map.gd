@@ -58,7 +58,7 @@ func _draw() -> void:
 		var pedestal_x: float = w * centers[i]
 		var pedestal_y: float = h * 0.675
 		var pedestal_w: float = w * 0.105
-		var pedestal_color := [Color("#b48a62"), Color("#679578"), Color("#8bb7c9"), Color("#6da7c2")][i]
+		var pedestal_color: Color = [Color("#b48a62"), Color("#679578"), Color("#8bb7c9"), Color("#6da7c2")][i]
 		_draw_mountain_pedestal(pedestal_x, pedestal_y, pedestal_w, h * 0.052, pedestal_color, i)
 
 	# Dört dağın her biri kendi iklimine uygun renkte çizilir.
