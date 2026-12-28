@@ -72,7 +72,8 @@ func _build_screen() -> void:
 	list.add_theme_constant_override("separation", 8)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	achievement_scroll.add_child(list)
-	for achievement in ACHIEVEMENTS:
+	for index in range(ACHIEVEMENTS.size()):
+		var achievement: Dictionary = ACHIEVEMENTS[index]
 		var hidden: bool = bool(achievement.get("hidden", false))
 		var required: int = int(achievement.get("required", 1))
 		var progress_value: int = banked_points if str(achievement.get("metric", "levels")) == "points" else total
