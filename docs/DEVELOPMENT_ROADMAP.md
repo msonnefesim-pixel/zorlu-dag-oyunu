@@ -167,3 +167,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Her kamp ana güvenli rota üzerinde kalır; mevcut mantık çözücü yeni kamp yerleşimini de doğrular.
 - [x] Oyun testleri üç düzeni, döngüyü ve kısa rota sınırını doğrular.
 - [x] Can, puan, mayın sayısı, kayıt şeması ve dağ kilitleri değiştirilmedi.
+
+
+## Y50 — Yakın çevre sis perdesi ve tırmanış odağı
+- [x] Dağcı yalnızca hemen çevresindeki 3×3 kaya alanını keşfeder; uzaktaki ızgara hücreleri görünmez kalır.
+- [x] Her adımda sis yeni yakın çevreye açılır; mayın mantığı ve 7×7 mantıksal harita korunur.
+- [x] Sis testleri başlangıç görünürlüğünü ve ilerledikçe keşif alanının genişlemesini doğrular.
+- [x] Bu paket görsel dönüşümün ilk basamağıdır; nihai 2.5D tırmanış sahnesi tamamlandı anlamına gelmez.

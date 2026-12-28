@@ -22,7 +22,7 @@ func _run_fog_checks() -> void:
 	for i in range(49):
 		var row: int = int(i / 7)
 		var col: int = i % 7
-		var expected_visible: bool = abs(row - player_row) <= 2 and abs(col - player_col) <= 2
+		var expected_visible: bool = abs(row - player_row) <= 1 and abs(col - player_col) <= 1
 		if bool(explored[i]) != expected_visible:
 			push_error("Başlangıçta yalnızca iki karelik sis alanı keşfedilmeli.")
 			checks_passed = false
@@ -68,7 +68,7 @@ func _run_fog_checks() -> void:
 		push_error("49 karelik sis verisi kaydedilmeli.")
 		checks_passed = false
 	if checks_passed:
-		print("BAŞARILI: İki karelik sis alanı, hareketle genişleme ve yerel kayıt doğrulandı.")
+		print("BAŞARILI: Yakın çevre sisi, hareketle genişleme ve yerel kayıt doğrulandı.")
 	game.queue_free()
 	await process_frame
 	Save.clear_save()

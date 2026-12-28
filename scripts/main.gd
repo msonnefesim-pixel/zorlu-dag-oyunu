@@ -863,8 +863,10 @@ func _mark_explored_around_player() -> void:
 		return
 	var row: int = int(player_index / BOARD_SIZE)
 	var col: int = player_index % BOARD_SIZE
-	for dy in range(-2, 3):
-		for dx in range(-2, 3):
+	# Sis yalnizca dagcinin yakin cevresini acsin; tum 7x7 alan
+	# ayni anda gorunerek ekrani bir mayin tahtasina cevirmesin.
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
 			var nr: int = row + dy
 			var nc: int = col + dx
 			if nr >= 0 and nr < BOARD_SIZE and nc >= 0 and nc < BOARD_SIZE:
