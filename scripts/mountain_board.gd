@@ -129,6 +129,16 @@ func _layout_terrain_tiles() -> void:
 		tile.custom_minimum_size = Vector2(tile_w, tile_h)
 		tile.add_theme_font_size_override("font_size", int(clampf(tile_h * 0.55, 15.0, 25.0)))
 
+func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
+	if points.size() < 3:
+		return
+	for point in points:
+		if not is_finite(point.x) or not is_finite(point.y):
+			return
+	if Geometry2D.triangulate_polygon(points).is_empty():
+		return
+	draw_colored_polygon(points, tint)
+
 func _draw() -> void:
 	var w: float = size.x
 	var h: float = size.y
@@ -139,13 +149,13 @@ func _draw() -> void:
 	draw_set_transform(Vector2(0.0, camera_offset * 0.24), 0.0, Vector2.ONE)
 
 	# Uzak silsile: ana dagdan ayri, derinlik veren arka plan.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.40), Vector2(w * 0.13, h * 0.16),
 		Vector2(w * 0.25, h * 0.34), Vector2(w * 0.40, h * 0.12),
 		Vector2(w * 0.56, h * 0.35), Vector2(w * 0.75, h * 0.13),
 		Vector2(w, h * 0.39), Vector2(w, h), Vector2(0, h)
 	]), Color("#263746"))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.57), Vector2(w * 0.17, h * 0.37),
 		Vector2(w * 0.31, h * 0.51), Vector2(w * 0.48, h * 0.28),
 		Vector2(w * 0.67, h * 0.53), Vector2(w * 0.84, h * 0.32),
@@ -154,19 +164,19 @@ func _draw() -> void:
 
 	# Zirvenin arka tarafinda ikinci bir sivri kaya tepesi: ana zirveyi
 	# daha buyuk gosteren, kademeli ve buzla kapli uzak bir doruk.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.235, h * 0.43), Vector2(w * 0.315, h * 0.285),
 		Vector2(w * 0.365, h * 0.205), Vector2(w * 0.405, h * 0.265),
 		Vector2(w * 0.445, h * 0.34), Vector2(w * 0.385, h * 0.315),
 		Vector2(w * 0.325, h * 0.405)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.315, h * 0.285), Vector2(w * 0.365, h * 0.205),
 		Vector2(w * 0.405, h * 0.265), Vector2(w * 0.375, h * 0.255),
 		Vector2(w * 0.355, h * 0.31)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
 	# Zirve bacasinin altinda keskin kaya cikintilari ve dusen tas izleri.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.255, h * 0.425), Vector2(w * 0.305, h * 0.375),
 		Vector2(w * 0.345, h * 0.405), Vector2(w * 0.315, h * 0.465),
 		Vector2(w * 0.275, h * 0.49)
@@ -174,7 +184,7 @@ func _draw() -> void:
 	for shard in range(5):
 		var sx: float = w * (0.275 + float(shard) * 0.027)
 		var sy: float = h * (0.455 + float(shard % 3) * 0.025)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx, sy), Vector2(sx + w * 0.012, sy + h * 0.008),
 			Vector2(sx + w * 0.004, sy + h * 0.026)
 		]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
@@ -191,7 +201,7 @@ func _draw() -> void:
 		Vector2(w * 0.845, h * 0.56), Vector2(w * 0.94, h * 0.72),
 		Vector2(w * 0.985, h)
 	])
-	draw_colored_polygon(mountain, p["rock"])
+	_draw_safe_polygon(mountain, p["rock"])
 
 	# Ana dag siluetinin dis kenarina kesintili isik dusur: dik kaya
 	# duvarlari arka siradaglardan ayrilir, zirve daha keskin okunur.
@@ -218,13 +228,13 @@ func _draw() -> void:
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48), 3.0, true)
 
 	# Ana dagin arkasinda iki uzak zirve silueti; kenarlarda derinlik hissi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.34), Vector2(w * 0.075, h * 0.22),
 		Vector2(w * 0.145, h * 0.30), Vector2(w * 0.205, h * 0.205),
 		Vector2(w * 0.285, h * 0.34), Vector2(w * 0.30, h * 0.49),
 		Vector2(0, h * 0.55)
 	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.24))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.72, h * 0.36), Vector2(w * 0.79, h * 0.245),
 		Vector2(w * 0.845, h * 0.31), Vector2(w * 0.91, h * 0.19),
 		Vector2(w, h * 0.33), Vector2(w, h * 0.55), Vector2(w * 0.73, h * 0.52)
@@ -242,7 +252,7 @@ func _draw() -> void:
 
 	# Ana zirvede genis, kirik bir kar tacı: doruk uzaktan tek bir kaya
 	# ucundan ibaret kalmasin; kar/buzla kapli yuksek bir alp zirvesi gibi okunsun.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.155), Vector2(w * 0.452, h * 0.115),
 		Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
 		Vector2(w * 0.548, h * 0.075), Vector2(w * 0.595, h * 0.145),
@@ -251,7 +261,7 @@ func _draw() -> void:
 		Vector2(w * 0.482, h * 0.126), Vector2(w * 0.458, h * 0.17),
 		Vector2(w * 0.438, h * 0.145)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.92))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
 		Vector2(w * 0.555, h * 0.105), Vector2(w * 0.525, h * 0.085),
 		Vector2(w * 0.508, h * 0.112), Vector2(w * 0.495, h * 0.082)
@@ -285,7 +295,7 @@ func _draw() -> void:
 	# Devasa orta yamaç yarığı: zirveden aşağı inen geniş, derin bir
 	# buzul/kaya vadisi. Dağın yüzeyini yatay desenlerden ayırıp dikey
 	# bir uçurum duvarı gibi okutmak için geniş kütleler kullanılır.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.475, h * 0.105), Vector2(w * 0.515, h * 0.075),
 		Vector2(w * 0.555, h * 0.17), Vector2(w * 0.585, h * 0.32),
 		Vector2(w * 0.555, h * 0.49), Vector2(w * 0.505, h * 0.66),
@@ -294,7 +304,7 @@ func _draw() -> void:
 		Vector2(w * 0.465, h * 0.59), Vector2(w * 0.49, h * 0.39),
 		Vector2(w * 0.49, h * 0.23)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.46))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.515, h * 0.12), Vector2(w * 0.548, h * 0.205),
 		Vector2(w * 0.565, h * 0.34), Vector2(w * 0.535, h * 0.48),
 		Vector2(w * 0.495, h * 0.62), Vector2(w * 0.455, h * 0.76),
@@ -311,13 +321,13 @@ func _draw() -> void:
 	# Ana dag yuzeyini sade tut: iki buyuk kaya duzlugu ve tek bir
 	# capraz golge kullan. Cok sayida ust uste binen facet, ekranda dagi
 	# kirik kaya yigini gibi gosteriyordu.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.075, h), Vector2(w * 0.15, h * 0.70),
 		Vector2(w * 0.29, h * 0.40), Vector2(w * 0.365, h * 0.22),
 		Vector2(w * 0.445, h * 0.13), Vector2(w * 0.405, h * 0.42),
 		Vector2(w * 0.32, h * 0.70), Vector2(w * 0.25, h)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.72))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.515, h * 0.055), Vector2(w * 0.56, h * 0.13),
 		Vector2(w * 0.65, h * 0.23), Vector2(w * 0.72, h * 0.39),
 		Vector2(w * 0.83, h * 0.57), Vector2(w * 0.965, h),
@@ -325,7 +335,7 @@ func _draw() -> void:
 		Vector2(w * 0.555, h * 0.47)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.66))
 	# Sol duzlugun ic kenarinda tek derin yarik; zirveden tabana akar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.30), Vector2(w * 0.475, h * 0.16),
 		Vector2(w * 0.455, h * 0.48), Vector2(w * 0.385, h * 0.76),
 		Vector2(w * 0.335, h * 0.93), Vector2(w * 0.365, h * 0.67)
@@ -338,12 +348,12 @@ func _draw() -> void:
 	# Subtle sunlit rock facets: broad translucent planes add form without
 	# cluttering the climbing route or hiding any puzzle tiles.
 	if mountain_style == 0:
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.19, h * 0.61), Vector2(w * 0.285, h * 0.405),
 			Vector2(w * 0.345, h * 0.285), Vector2(w * 0.315, h * 0.48),
 			Vector2(w * 0.255, h * 0.665), Vector2(w * 0.205, h * 0.75)
 		]), Color("#b6d18c", 0.12))
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.62, h * 0.29), Vector2(w * 0.70, h * 0.37),
 			Vector2(w * 0.79, h * 0.53), Vector2(w * 0.735, h * 0.49),
 			Vector2(w * 0.675, h * 0.405)
@@ -354,13 +364,13 @@ func _draw() -> void:
 			draw_line(Vector2(glint_x, glint_y), Vector2(glint_x + w * 0.018, glint_y - h * 0.012), Color("#c6d99e", 0.24), 1.1, true)
 
 	# Iki yandaki derin ucurum; merkezdeki dag govdesini one cikarir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.12), Vector2(w * 0.075, h * 0.20),
 		Vector2(w * 0.105, h * 0.39), Vector2(w * 0.075, h * 0.58),
 		Vector2(w * 0.13, h * 0.78), Vector2(w * 0.09, h),
 		Vector2(0, h)
 	]), Color("#050b12", 0.94))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w, h * 0.10), Vector2(w * 0.925, h * 0.20),
 		Vector2(w * 0.89, h * 0.39), Vector2(w * 0.94, h * 0.58),
 		Vector2(w * 0.87, h * 0.79), Vector2(w * 0.92, h),
@@ -378,20 +388,20 @@ func _draw() -> void:
 	# Zirve tacı: ilk dağda bile zirvenin yüksek ve keskin okunması için
 	# kaya tepesine oturan geniş kar/buz çıkıntıları.
 	if mountain_style < 2:
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.405, h * 0.19), Vector2(w * 0.455, h * 0.105),
 			Vector2(w * 0.485, h * 0.045), Vector2(w * 0.515, h * 0.025),
 			Vector2(w * 0.545, h * 0.095), Vector2(w * 0.575, h * 0.16),
 			Vector2(w * 0.535, h * 0.135), Vector2(w * 0.505, h * 0.105),
 			Vector2(w * 0.475, h * 0.145), Vector2(w * 0.445, h * 0.17)
 		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.66))
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.445, h * 0.14), Vector2(w * 0.485, h * 0.055),
 			Vector2(w * 0.505, h * 0.09), Vector2(w * 0.485, h * 0.16),
 			Vector2(w * 0.455, h * 0.20)
 		]), Color("#f0e5d8", 0.52))
 	# Kar tacının altındaki koyu yarık, zirve çıkıntısına belirgin hacim verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.485, h * 0.17), Vector2(w * 0.515, h * 0.12),
 		Vector2(w * 0.548, h * 0.19), Vector2(w * 0.535, h * 0.235),
 		Vector2(w * 0.505, h * 0.205)
@@ -399,7 +409,7 @@ func _draw() -> void:
 
 	# Zirvede kar sirtlari; yalniz soguk daglarda.
 	if mountain_style >= 2:
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.405, h * 0.19), Vector2(w * 0.485, h * 0.045),
 			Vector2(w * 0.515, h * 0.025), Vector2(w * 0.555, h * 0.105),
 			Vector2(w * 0.59, h * 0.20), Vector2(w * 0.535, h * 0.16),
@@ -407,7 +417,7 @@ func _draw() -> void:
 		]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.94))
 		draw_line(Vector2(w * 0.49, h * 0.045), Vector2(w * 0.44, h * 0.20), Color("#ffffff", 0.88), 3.0, true)
 	else:
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.445, h * 0.13), Vector2(w * 0.485, h * 0.045),
 			Vector2(w * 0.515, h * 0.025), Vector2(w * 0.54, h * 0.11),
 			Vector2(w * 0.51, h * 0.085), Vector2(w * 0.49, h * 0.12)
@@ -423,7 +433,7 @@ func _draw() -> void:
 			Vector2(lx + w * 0.105, ly + h * 0.012),
 			Vector2(lx + w * 0.082, ly + h * 0.027)
 		])
-		draw_colored_polygon(ledge_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
+		_draw_safe_polygon(ledge_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
 		draw_line(ledge_points[0], ledge_points[2], Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.46), 2.0, true)
 
 	# Yeni kaya katmanlari: ana yamaçta doğal, geniş yüzeyler ve aşınmış sırtlar.
@@ -439,7 +449,7 @@ func _draw() -> void:
 			Vector2(sx + w * 0.105, sy + h * 0.032),
 			Vector2(sx + w * 0.025, sy + h * 0.026)
 		])
-		draw_colored_polygon(shelf_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
+		_draw_safe_polygon(shelf_points, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.34))
 		draw_line(shelf_points[0], shelf_points[2], Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.6, true)
 		if mountain_style >= 1 and shelf % 2 == 0:
 			draw_line(shelf_points[1], shelf_points[2], Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.56), 2.0, true)
@@ -458,7 +468,7 @@ func _draw() -> void:
 		var py: float = h * (0.43 + float((patch * 17) % 42) / 100.0)
 		var pw: float = w * (0.025 + float(patch % 3) * 0.012)
 		var snow_tone: Color = p["snow"] if mountain_style >= 1 else Color("#d6c7bb")
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(px, py), Vector2(px + pw * 0.38, py - h * 0.009),
 			Vector2(px + pw, py + h * 0.004), Vector2(px + pw * 0.72, py + h * 0.012),
 			Vector2(px + pw * 0.18, py + h * 0.008)
@@ -483,7 +493,7 @@ func _draw() -> void:
 			var ix: float = w * (0.225 + float((icicle * 13) % 53) / 100.0)
 			var iy: float = h * (0.455 + float((icicle * 7) % 4) * 0.105)
 			var ih: float = h * (0.012 + float(icicle % 3) * 0.006)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(ix, iy), Vector2(ix + w * 0.008, iy + ih * 0.72),
 				Vector2(ix + w * 0.014, iy + ih), Vector2(ix + w * 0.019, iy + ih * 0.68),
 				Vector2(ix + w * 0.024, iy)
@@ -513,7 +523,7 @@ func _draw() -> void:
 			for tier in range(4):
 				var tier_y: float = ty - tree_h * (0.22 + float(tier) * 0.19)
 				var tier_w: float = w * (0.020 + float(3 - tier) * 0.006)
-				draw_colored_polygon(PackedVector2Array([
+				_draw_safe_polygon(PackedVector2Array([
 					Vector2(tx, tier_y - tree_h * 0.34),
 					Vector2(tx - tier_w, tier_y + tree_h * 0.13),
 					Vector2(tx + tier_w, tier_y + tree_h * 0.13)
@@ -523,7 +533,7 @@ func _draw() -> void:
 			if mx > w * 0.28 and mx < w * 0.72:
 				continue
 			var my: float = h * (0.625 + float((moss * 9) % 19) / 100.0)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(mx, my), Vector2(mx + w * 0.012, my - h * 0.006),
 				Vector2(mx + w * 0.027, my - h * 0.002),
 				Vector2(mx + w * 0.021, my + h * 0.006), Vector2(mx + w * 0.005, my + h * 0.005)
@@ -534,7 +544,7 @@ func _draw() -> void:
 	for rope in range(2):
 		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
 		var rope_end := anchor + Vector2(w * 0.025, h * 0.50)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			anchor + Vector2(-5.0, -3.0), anchor + Vector2(5.0, -3.0),
 			anchor + Vector2(6.0, 3.0), anchor + Vector2(-4.0, 4.0)
 		]), Color("#111a22", 0.96))
@@ -566,10 +576,10 @@ func _draw() -> void:
 		for tree_index in range(9):
 			var tree_x: float = w * (0.035 + float(tree_index) * 0.115)
 			var tree_y: float = h * (0.92 + float(tree_index % 3) * 0.018)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(tree_x, tree_y), Vector2(tree_x - 7.0, tree_y + 18.0), Vector2(tree_x + 7.0, tree_y + 18.0)
 			]), Color("#14251f", 0.88))
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(tree_x, tree_y + 8.0), Vector2(tree_x - 9.0, tree_y + 23.0), Vector2(tree_x + 9.0, tree_y + 23.0)
 			]), Color("#1b3028", 0.92))
 		return
@@ -577,25 +587,25 @@ func _draw() -> void:
 	# oturan buyuk kar kitleleri ve asagi dogru kirilan buz oluklari.
 	var glacier_tone: Color = p["snow"]
 	var glacier_shadow: Color = Color("#8fb6c9") if mountain_style >= 2 else Color("#8d9aa4")
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.185), Vector2(w * 0.455, h * 0.105),
 		Vector2(w * 0.485, h * 0.065), Vector2(w * 0.472, h * 0.205),
 		Vector2(w * 0.425, h * 0.335), Vector2(w * 0.365, h * 0.455),
 		Vector2(w * 0.335, h * 0.475), Vector2(w * 0.375, h * 0.335)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.34))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.535, h * 0.115), Vector2(w * 0.575, h * 0.175),
 		Vector2(w * 0.625, h * 0.285), Vector2(w * 0.685, h * 0.405),
 		Vector2(w * 0.665, h * 0.435), Vector2(w * 0.595, h * 0.335),
 		Vector2(w * 0.555, h * 0.235)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.28))
 	# Buzulun derin mavi catlaklari buyuk yuzeyin egimini ve kalinligini okutur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.435, h * 0.235), Vector2(w * 0.455, h * 0.195),
 		Vector2(w * 0.425, h * 0.355), Vector2(w * 0.385, h * 0.435),
 		Vector2(w * 0.402, h * 0.335)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.565, h * 0.205), Vector2(w * 0.585, h * 0.255),
 		Vector2(w * 0.645, h * 0.375), Vector2(w * 0.615, h * 0.345),
 		Vector2(w * 0.58, h * 0.275)
@@ -610,18 +620,18 @@ func _draw() -> void:
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.48), 2.4, true)
 	# Zirvenin sag omzundan inen genis serak/buz duvari: parcalanmis
 	# buz kuleleri ve derin yariklar, kar alanini tek bir duz leke olmaktan cikarir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.585, h * 0.205), Vector2(w * 0.635, h * 0.255),
 		Vector2(w * 0.685, h * 0.355), Vector2(w * 0.735, h * 0.49),
 		Vector2(w * 0.695, h * 0.535), Vector2(w * 0.655, h * 0.435),
 		Vector2(w * 0.615, h * 0.335)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.625, h * 0.285), Vector2(w * 0.665, h * 0.325),
 		Vector2(w * 0.685, h * 0.395), Vector2(w * 0.655, h * 0.425),
 		Vector2(w * 0.625, h * 0.375)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.42))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.695, h * 0.445), Vector2(w * 0.725, h * 0.475),
 		Vector2(w * 0.755, h * 0.555), Vector2(w * 0.715, h * 0.575),
 		Vector2(w * 0.685, h * 0.515)
@@ -641,7 +651,7 @@ func _draw() -> void:
 		var sy: float = h * (0.535 + float(serac % 2) * 0.045)
 		var sw: float = w * (0.018 + float(serac % 2) * 0.006)
 		var sh: float = h * (0.026 + float(serac % 3) * 0.008)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - sw, sy), Vector2(sx - sw * 0.35, sy - sh),
 			Vector2(sx + sw * 0.75, sy - sh * 0.72),
 			Vector2(sx + sw, sy + sh * 0.18), Vector2(sx - sw * 0.45, sy + sh * 0.42)
@@ -650,14 +660,14 @@ func _draw() -> void:
 
 	# Zirve bati yamacinda asili kar cikintisi (cornice): ustte genis
 	# kar kapagi, altinda koyu bosluk ve kopmaya hazir disli buz dudagi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.335, h * 0.245), Vector2(w * 0.375, h * 0.175),
 		Vector2(w * 0.425, h * 0.105), Vector2(w * 0.475, h * 0.075),
 		Vector2(w * 0.515, h * 0.115), Vector2(w * 0.485, h * 0.175),
 		Vector2(w * 0.435, h * 0.205), Vector2(w * 0.385, h * 0.285)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.66))
 	# Kar cikintisinin alt yuzeyi, zirveye dogru uzanan derin bir golge verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.355, h * 0.235), Vector2(w * 0.405, h * 0.205),
 		Vector2(w * 0.455, h * 0.155), Vector2(w * 0.505, h * 0.145),
 		Vector2(w * 0.485, h * 0.205), Vector2(w * 0.435, h * 0.245),
@@ -681,20 +691,20 @@ func _draw() -> void:
 	for tooth in range(4):
 		var tx: float = w * (0.385 + float(tooth) * 0.031)
 		var ty: float = h * (0.255 + float(tooth % 2) * 0.018)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx - w * 0.010, ty), Vector2(tx, ty + h * 0.045),
 			Vector2(tx + w * 0.012, ty - h * 0.006)
 		]), glacier_shadow.lightened(0.18))
 
 	# Orta-sol yüzde devasa kopmuş kaya balkonu: kalın üst tabla,
 	# altındaki sert karanlık boşluk ve dışarı taşan kırık kaya dişleri.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.505), Vector2(w * 0.185, h * 0.455),
 		Vector2(w * 0.275, h * 0.465), Vector2(w * 0.345, h * 0.525),
 		Vector2(w * 0.315, h * 0.585), Vector2(w * 0.225, h * 0.565),
 		Vector2(w * 0.155, h * 0.595), Vector2(w * 0.085, h * 0.565)
 	]), p["face"].lightened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.115, h * 0.555), Vector2(w * 0.205, h * 0.565),
 		Vector2(w * 0.285, h * 0.545), Vector2(w * 0.345, h * 0.525),
 		Vector2(w * 0.305, h * 0.635), Vector2(w * 0.235, h * 0.675),
@@ -705,7 +715,7 @@ func _draw() -> void:
 		var tx: float = w * (0.145 + float(tooth) * 0.041)
 		var ty: float = h * (0.585 + float(tooth % 2) * 0.018)
 		var tw: float = w * (0.018 + float(tooth % 3) * 0.004)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx - tw, ty - h * 0.018),
 			Vector2(tx + tw, ty - h * 0.012),
 			Vector2(tx + tw * 0.18, ty + h * (0.045 + float(tooth % 2) * 0.018))
@@ -715,12 +725,12 @@ func _draw() -> void:
 		Vector2(w * 0.275, h * 0.485), Vector2(w * 0.335, h * 0.535)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62), 3.0, true)
 	# Balkonun altından aşağı kopan iki iri blok, dikey ölçeği güçlendirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.185, h * 0.675), Vector2(w * 0.235, h * 0.655),
 		Vector2(w * 0.265, h * 0.715), Vector2(w * 0.225, h * 0.765),
 		Vector2(w * 0.175, h * 0.735)
 	]), p["rock"].darkened(0.18))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.295, h * 0.665), Vector2(w * 0.335, h * 0.645),
 		Vector2(w * 0.365, h * 0.695), Vector2(w * 0.335, h * 0.745),
 		Vector2(w * 0.285, h * 0.715)
@@ -728,19 +738,19 @@ func _draw() -> void:
 
 	# Sol ana duvarda devasa basamakli kaya burnu: tabandan yukselen
 	# genis kitle ve altindaki karanlik kesik, dagin olcegini buyutur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.055, h * 0.91), Vector2(w * 0.115, h * 0.70),
 		Vector2(w * 0.19, h * 0.59), Vector2(w * 0.275, h * 0.55),
 		Vector2(w * 0.245, h * 0.68), Vector2(w * 0.185, h * 0.79),
 		Vector2(w * 0.145, h * 0.96), Vector2(w * 0.055, h * 0.91)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.115, h * 0.70), Vector2(w * 0.19, h * 0.59),
 		Vector2(w * 0.275, h * 0.55), Vector2(w * 0.245, h * 0.68),
 		Vector2(w * 0.185, h * 0.79), Vector2(w * 0.145, h * 0.83)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.26))
 	# Kaya burnunun altindan tabana dogru acilan yarik.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.235, h * 0.70), Vector2(w * 0.275, h * 0.64),
 		Vector2(w * 0.255, h * 0.82), Vector2(w * 0.205, h * 0.98),
 		Vector2(w * 0.185, h), Vector2(w * 0.215, h * 0.84)
@@ -751,7 +761,7 @@ func _draw() -> void:
 		var by: float = h * (0.955 + float(boulder % 2) * 0.018)
 		var bw: float = w * (0.035 + float(boulder % 3) * 0.009)
 		var bh: float = h * (0.025 + float(boulder % 2) * 0.012)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(bx - bw, by), Vector2(bx - bw * 0.48, by - bh),
 			Vector2(bx + bw * 0.55, by - bh * 0.82),
 			Vector2(bx + bw, by + bh * 0.22), Vector2(bx - bw * 0.35, by + bh * 0.38)
@@ -759,25 +769,25 @@ func _draw() -> void:
 		draw_line(Vector2(bx - bw * 0.42, by - bh * 0.72), Vector2(bx + bw * 0.45, by - bh * 0.58), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30), 1.8, true)
 	# Orta yarigin tabaninda genis buzul-moloz konisi: zirveden kopup
 	# vadi boyunca biriken kar ve kaya kutlesi, dagin tabanini tek duzlem olmaktan cikarir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.355, h * 0.79), Vector2(w * 0.425, h * 0.70),
 		Vector2(w * 0.485, h * 0.72), Vector2(w * 0.545, h * 0.79),
 		Vector2(w * 0.665, h * 0.96), Vector2(w * 0.705, h),
 		Vector2(w * 0.285, h), Vector2(w * 0.325, h * 0.91)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.83), Vector2(w * 0.465, h * 0.76),
 		Vector2(w * 0.515, h * 0.80), Vector2(w * 0.585, h * 0.91),
 		Vector2(w * 0.625, h), Vector2(w * 0.365, h),
 		Vector2(w * 0.385, h * 0.92)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.22))
 	# Koninin iki yanindaki kirik moren sirtlari ve derin yariklar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.325, h * 0.88), Vector2(w * 0.405, h * 0.82),
 		Vector2(w * 0.435, h * 0.86), Vector2(w * 0.385, h * 0.96),
 		Vector2(w * 0.315, h)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.48))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.535, h * 0.84), Vector2(w * 0.605, h * 0.90),
 		Vector2(w * 0.685, h), Vector2(w * 0.595, h),
 		Vector2(w * 0.555, h * 0.93)
@@ -792,18 +802,18 @@ func _draw() -> void:
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.48), 2.4, true)
 	# Sol orta yamacta genis buz sarkiti/serak duvari: tek tek cizgiler
 	# yerine buyuk hacimli buz bloklari, aralarinda koyu yariklar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.055, h * 0.405), Vector2(w * 0.155, h * 0.365),
 		Vector2(w * 0.255, h * 0.425), Vector2(w * 0.305, h * 0.545),
 		Vector2(w * 0.265, h * 0.685), Vector2(w * 0.175, h * 0.735),
 		Vector2(w * 0.105, h * 0.645), Vector2(w * 0.035, h * 0.525)
 	]), Color(glacier_tone.r, glacier_tone.g, glacier_tone.b, 0.50))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.155, h * 0.405), Vector2(w * 0.235, h * 0.455),
 		Vector2(w * 0.275, h * 0.565), Vector2(w * 0.225, h * 0.665),
 		Vector2(w * 0.185, h * 0.625), Vector2(w * 0.205, h * 0.535)
 	]), Color(glacier_shadow.r, glacier_shadow.g, glacier_shadow.b, 0.78))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.065, h * 0.465), Vector2(w * 0.125, h * 0.405),
 		Vector2(w * 0.165, h * 0.485), Vector2(w * 0.145, h * 0.615),
 		Vector2(w * 0.095, h * 0.585)
@@ -825,7 +835,7 @@ func _draw() -> void:
 	for shard in range(3):
 		var sx: float = w * (0.105 + float(shard) * 0.065)
 		var sy: float = h * (0.715 + float(shard % 2) * 0.025)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - w * 0.027, sy), Vector2(sx - w * 0.012, sy - h * 0.045),
 			Vector2(sx + w * 0.026, sy - h * 0.028), Vector2(sx + w * 0.034, sy + h * 0.012),
 			Vector2(sx - w * 0.008, sy + h * 0.026)
@@ -835,20 +845,20 @@ func _draw() -> void:
 	# Sol ust yamacta ana zirveye baglanan buyuk kirik kaya cikintisi.
 	# Genis ust yuzey ve altindaki keskin golge, dag siluetine ikinci bir
 	# belirgin yukseklik katmani kazandirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.205, h * 0.405), Vector2(w * 0.255, h * 0.325),
 		Vector2(w * 0.325, h * 0.265), Vector2(w * 0.405, h * 0.205),
 		Vector2(w * 0.445, h * 0.245), Vector2(w * 0.385, h * 0.325),
 		Vector2(w * 0.325, h * 0.405), Vector2(w * 0.255, h * 0.455)
 	]), p["face"].lightened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.255, h * 0.455), Vector2(w * 0.325, h * 0.405),
 		Vector2(w * 0.385, h * 0.325), Vector2(w * 0.445, h * 0.245),
 		Vector2(w * 0.425, h * 0.365), Vector2(w * 0.365, h * 0.485),
 		Vector2(w * 0.285, h * 0.535), Vector2(w * 0.225, h * 0.515)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.70))
 	# Ust kenarda kirilmis kar kapagi ve disari uzanan kaya disleri.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.245, h * 0.345), Vector2(w * 0.295, h * 0.285),
 		Vector2(w * 0.355, h * 0.245), Vector2(w * 0.405, h * 0.205),
 		Vector2(w * 0.385, h * 0.275), Vector2(w * 0.325, h * 0.325),
@@ -863,12 +873,12 @@ func _draw() -> void:
 		Vector2(w * 0.375, h * 0.505)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.88), 4.0, true)
 	# Kopmus iki kaya parcasi cikintinin altinda asili kalir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.255, h * 0.515), Vector2(w * 0.305, h * 0.495),
 		Vector2(w * 0.325, h * 0.555), Vector2(w * 0.285, h * 0.595),
 		Vector2(w * 0.245, h * 0.565)
 	]), p["shadow"].lightened(0.08))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.365, h * 0.455), Vector2(w * 0.405, h * 0.435),
 		Vector2(w * 0.425, h * 0.495), Vector2(w * 0.385, h * 0.535),
 		Vector2(w * 0.345, h * 0.505)
@@ -876,21 +886,21 @@ func _draw() -> void:
 
 	# Sag orta duvarda yukselen ikinci kaya payandasi: genis omuz,
 	# keskin zirve ve tabana dogru acilan koyu yarik ana dagi daha heybetli yapar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.625, h * 0.565), Vector2(w * 0.665, h * 0.405),
 		Vector2(w * 0.715, h * 0.285), Vector2(w * 0.765, h * 0.345),
 		Vector2(w * 0.825, h * 0.535), Vector2(w * 0.875, h * 0.705),
 		Vector2(w * 0.815, h * 0.675), Vector2(w * 0.755, h * 0.555),
 		Vector2(w * 0.695, h * 0.625)
 	]), p["face"].lightened(0.06))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.715, h * 0.315), Vector2(w * 0.765, h * 0.345),
 		Vector2(w * 0.825, h * 0.535), Vector2(w * 0.875, h * 0.705),
 		Vector2(w * 0.835, h * 0.745), Vector2(w * 0.785, h * 0.585),
 		Vector2(w * 0.745, h * 0.455)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
 	# Payandanin iki yaninda derin, birbirinden ayrilan catlaklar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.685, h * 0.405), Vector2(w * 0.705, h * 0.365),
 		Vector2(w * 0.675, h * 0.535), Vector2(w * 0.635, h * 0.675),
 		Vector2(w * 0.645, h * 0.555)
@@ -907,7 +917,7 @@ func _draw() -> void:
 	for slab in range(3):
 		var sx: float = w * (0.665 + float(slab) * 0.075)
 		var sy: float = h * (0.695 + float(slab % 2) * 0.035)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - w * 0.026, sy), Vector2(sx - w * 0.008, sy - h * 0.042),
 			Vector2(sx + w * 0.030, sy - h * 0.025), Vector2(sx + w * 0.034, sy + h * 0.018),
 			Vector2(sx - w * 0.012, sy + h * 0.030)
@@ -916,13 +926,13 @@ func _draw() -> void:
 	# Sag alt yamaçta disari tasan dev kaya balkonu: ustte aydinlik
 	# kirik yuzey, altinda derin golge ve kopmus bloklar ile gercek bir
 	# dik duvar/burun etkisi olusturur; bulmaca tutamaklarina dokunmaz.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.675, h * 0.585), Vector2(w * 0.765, h * 0.555),
 		Vector2(w * 0.855, h * 0.625), Vector2(w * 0.935, h * 0.765),
 		Vector2(w * 0.895, h * 0.805), Vector2(w * 0.805, h * 0.745),
 		Vector2(w * 0.735, h * 0.685)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.42))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.695, h * 0.665), Vector2(w * 0.775, h * 0.705),
 		Vector2(w * 0.865, h * 0.765), Vector2(w * 0.925, h * 0.795),
 		Vector2(w * 0.895, h * 0.855), Vector2(w * 0.805, h * 0.825),
@@ -947,7 +957,7 @@ func _draw() -> void:
 		var by: float = h * (0.835 + float(block % 2) * 0.035)
 		var bw: float = w * (0.022 + float(block % 2) * 0.008)
 		var bh: float = h * (0.026 + float(block % 3) * 0.009)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(bx - bw, by), Vector2(bx - bw * 0.42, by - bh),
 			Vector2(bx + bw * 0.72, by - bh * 0.68),
 			Vector2(bx + bw, by + bh * 0.30), Vector2(bx - bw * 0.35, by + bh * 0.42)
@@ -956,21 +966,21 @@ func _draw() -> void:
 
 	# Zirvenin solundan asagi sarkan genis buzul dili: kaya yuzeyini
 	# keserek inen acik buz kutlesi ve koyu yariklari dagin yuksekligini vurgular.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.365, h * 0.205), Vector2(w * 0.425, h * 0.145),
 		Vector2(w * 0.465, h * 0.185), Vector2(w * 0.445, h * 0.315),
 		Vector2(w * 0.395, h * 0.455), Vector2(w * 0.335, h * 0.575),
 		Vector2(w * 0.285, h * 0.615), Vector2(w * 0.315, h * 0.495),
 		Vector2(w * 0.345, h * 0.355)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.42))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.425, h * 0.205), Vector2(w * 0.455, h * 0.235),
 		Vector2(w * 0.425, h * 0.365), Vector2(w * 0.375, h * 0.505),
 		Vector2(w * 0.325, h * 0.575), Vector2(w * 0.365, h * 0.425),
 		Vector2(w * 0.395, h * 0.305)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.28))
 	# Buzulun icindeki derin catlaklar tek parca beyaz bir serit olusmasini engeller.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.395, h * 0.285), Vector2(w * 0.412, h * 0.315),
 		Vector2(w * 0.385, h * 0.405), Vector2(w * 0.345, h * 0.505),
 		Vector2(w * 0.355, h * 0.425), Vector2(w * 0.375, h * 0.345)
@@ -987,7 +997,7 @@ func _draw() -> void:
 	for ice_block in range(3):
 		var ix: float = w * (0.285 + float(ice_block) * 0.055)
 		var iy: float = h * (0.605 + float(ice_block % 2) * 0.028)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(ix - w * 0.022, iy), Vector2(ix - w * 0.012, iy - h * 0.038),
 			Vector2(ix + w * 0.025, iy - h * 0.026), Vector2(ix + w * 0.034, iy + h * 0.012),
 			Vector2(ix - w * 0.004, iy + h * 0.027)
@@ -997,13 +1007,13 @@ func _draw() -> void:
 
 	# Sol alt duvarda buyuk moloz yelpazesi: yukaridaki kirik sirtlardan
 	# kopup tabana yayilan iri tas kitleleri, dagin olcegini guclendirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.075, h * 0.815), Vector2(w * 0.165, h * 0.785),
 		Vector2(w * 0.255, h * 0.825), Vector2(w * 0.345, h * 0.905),
 		Vector2(w * 0.425, h), Vector2(w * 0.105, h),
 		Vector2(w * 0.045, h * 0.925)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.50))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.855), Vector2(w * 0.205, h * 0.815),
 		Vector2(w * 0.285, h * 0.875), Vector2(w * 0.355, h * 0.965),
 		Vector2(w * 0.295, h), Vector2(w * 0.075, h)
@@ -1014,7 +1024,7 @@ func _draw() -> void:
 		var ty: float = h * (0.865 + float((talus * 3) % 4) * 0.026)
 		var tw: float = w * (0.028 + float(talus % 3) * 0.006)
 		var th: float = h * (0.030 + float((talus + 1) % 3) * 0.012)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx - tw, ty + th * 0.30),
 			Vector2(tx - tw * 0.48, ty - th),
 			Vector2(tx + tw * 0.36, ty - th * 0.72),
@@ -1035,21 +1045,21 @@ func _draw() -> void:
 
 	# Orta alt duvarda buzulun genisleyen dili ve kirilmis moren yatagi.
 	# Acik buz kütlesi koyu kaya yarigindan cikarak tabana dogru yayilir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.665), Vector2(w * 0.465, h * 0.625),
 		Vector2(w * 0.525, h * 0.665), Vector2(w * 0.555, h * 0.765),
 		Vector2(w * 0.615, h * 0.885), Vector2(w * 0.655, h),
 		Vector2(w * 0.355, h), Vector2(w * 0.385, h * 0.865),
 		Vector2(w * 0.425, h * 0.765)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.455, h * 0.685), Vector2(w * 0.505, h * 0.705),
 		Vector2(w * 0.535, h * 0.815), Vector2(w * 0.585, h * 0.955),
 		Vector2(w * 0.535, h), Vector2(w * 0.405, h),
 		Vector2(w * 0.435, h * 0.855)
 	]), Color("#79a9bd", 0.34) if mountain_style >= 2 else Color("#b9c8d0", 0.22))
 	# Buzul boyunca uzanan koyu yariklar, duz beyaz bir serit goruntusunu kirar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.475, h * 0.705), Vector2(w * 0.493, h * 0.735),
 		Vector2(w * 0.465, h * 0.835), Vector2(w * 0.435, h * 0.925),
 		Vector2(w * 0.442, h * 0.835)
@@ -1064,7 +1074,7 @@ func _draw() -> void:
 		var my: float = h * (0.925 + float(moraine % 2) * 0.025)
 		var mw: float = w * (0.022 + float(moraine % 3) * 0.006)
 		var mh: float = h * (0.022 + float((moraine + 1) % 3) * 0.010)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(mx - mw, my + mh * 0.25),
 			Vector2(mx - mw * 0.35, my - mh),
 			Vector2(mx + mw * 0.72, my - mh * 0.58),
@@ -1076,13 +1086,13 @@ func _draw() -> void:
 
 	# Orta sag duvarda devasa kopuk kaya cikintisi: genis ust raf,
 	# karanlik alt dudak ve asagi sarkan kirik kaya disleri.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.575, h * 0.535), Vector2(w * 0.665, h * 0.505),
 		Vector2(w * 0.755, h * 0.545), Vector2(w * 0.825, h * 0.625),
 		Vector2(w * 0.785, h * 0.675), Vector2(w * 0.705, h * 0.635),
 		Vector2(w * 0.635, h * 0.605)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.595, h * 0.605), Vector2(w * 0.665, h * 0.625),
 		Vector2(w * 0.735, h * 0.675), Vector2(w * 0.805, h * 0.655),
 		Vector2(w * 0.775, h * 0.725), Vector2(w * 0.705, h * 0.715),
@@ -1107,7 +1117,7 @@ func _draw() -> void:
 		var hy: float = h * (0.715 + float(hanging_block % 2) * 0.035)
 		var hw: float = w * (0.018 + float(hanging_block % 3) * 0.006)
 		var hh: float = h * (0.022 + float((hanging_block + 1) % 3) * 0.009)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(hx - hw, hy - hh * 0.25),
 			Vector2(hx - hw * 0.30, hy - hh),
 			Vector2(hx + hw * 0.85, hy - hh * 0.55),
@@ -1119,19 +1129,19 @@ func _draw() -> void:
 
 	# Sol ust duvarda buyuk catisma izi: karla kapli kirik sirt ve
 	# altina dogru acilan koyu, derin bir kaya yarigi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.115, h * 0.455), Vector2(w * 0.205, h * 0.365),
 		Vector2(w * 0.295, h * 0.325), Vector2(w * 0.365, h * 0.255),
 		Vector2(w * 0.405, h * 0.285), Vector2(w * 0.335, h * 0.385),
 		Vector2(w * 0.255, h * 0.445), Vector2(w * 0.175, h * 0.535)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.62))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.125, h * 0.445), Vector2(w * 0.205, h * 0.365),
 		Vector2(w * 0.295, h * 0.325), Vector2(w * 0.365, h * 0.255),
 		Vector2(w * 0.345, h * 0.315), Vector2(w * 0.275, h * 0.385),
 		Vector2(w * 0.195, h * 0.425), Vector2(w * 0.145, h * 0.485)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.68))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.205, h * 0.445), Vector2(w * 0.275, h * 0.405),
 		Vector2(w * 0.245, h * 0.505), Vector2(w * 0.185, h * 0.555)
 	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.78))
@@ -1148,18 +1158,18 @@ func _draw() -> void:
 
 	# Merkez govdede one cikan dev kaya payandasi: ana yuzeyden ayrilan
 	# genis ucgen omuz, koyu alt kesit ve kisa kar kirigi ile hacim verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.315, h * 0.365), Vector2(w * 0.405, h * 0.295),
 		Vector2(w * 0.505, h * 0.345), Vector2(w * 0.565, h * 0.475),
 		Vector2(w * 0.525, h * 0.625), Vector2(w * 0.435, h * 0.715),
 		Vector2(w * 0.345, h * 0.665), Vector2(w * 0.285, h * 0.535)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.38))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.345, h * 0.665), Vector2(w * 0.435, h * 0.715),
 		Vector2(w * 0.525, h * 0.625), Vector2(w * 0.495, h * 0.755),
 		Vector2(w * 0.405, h * 0.835), Vector2(w * 0.325, h * 0.785)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.64))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.315, h * 0.365), Vector2(w * 0.405, h * 0.295),
 		Vector2(w * 0.505, h * 0.345), Vector2(w * 0.455, h * 0.385),
 		Vector2(w * 0.385, h * 0.405)
@@ -1177,14 +1187,14 @@ func _draw() -> void:
 	# Alt-orta govdeyi ana dag kutlesine baglayan genis kaya omurgasi.
 	# Facetler mevcut kaya yuzeyleriyle ust uste binerek parca parca
 	# gorunumu azaltir ve zirveden tabana inen agir bir sirt olusturur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.285), Vector2(w * 0.505, h * 0.335),
 		Vector2(w * 0.565, h * 0.485), Vector2(w * 0.545, h * 0.655),
 		Vector2(w * 0.605, h * 0.825), Vector2(w * 0.555, h * 0.985),
 		Vector2(w * 0.445, h * 0.955), Vector2(w * 0.395, h * 0.785),
 		Vector2(w * 0.425, h * 0.625), Vector2(w * 0.365, h * 0.465)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.24))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.505, h * 0.335), Vector2(w * 0.565, h * 0.485),
 		Vector2(w * 0.545, h * 0.655), Vector2(w * 0.605, h * 0.825),
 		Vector2(w * 0.555, h * 0.985), Vector2(w * 0.515, h * 0.875),
@@ -1201,24 +1211,24 @@ func _draw() -> void:
 
 	# Sag ust yamacta asili dev serak: buz cikintisi, kar sirtini asarak
 	# bosluga tasar ve altinda keskin mavi-gri kirik buz duvarini gosterir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.235), Vector2(w * 0.735, h * 0.265),
 		Vector2(w * 0.805, h * 0.345), Vector2(w * 0.825, h * 0.435),
 		Vector2(w * 0.785, h * 0.515), Vector2(w * 0.745, h * 0.455),
 		Vector2(w * 0.715, h * 0.375), Vector2(w * 0.675, h * 0.325)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.235), Vector2(w * 0.735, h * 0.265),
 		Vector2(w * 0.805, h * 0.345), Vector2(w * 0.765, h * 0.355),
 		Vector2(w * 0.715, h * 0.315)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.72))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.715, h * 0.315), Vector2(w * 0.765, h * 0.355),
 		Vector2(w * 0.785, h * 0.445), Vector2(w * 0.755, h * 0.495),
 		Vector2(w * 0.735, h * 0.425)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.54))
 	# Serakin altinda koyu kopma boslugu ve uzun kirik buz disleri.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.705, h * 0.405), Vector2(w * 0.755, h * 0.465),
 		Vector2(w * 0.795, h * 0.495), Vector2(w * 0.765, h * 0.535),
 		Vector2(w * 0.725, h * 0.485)
@@ -1228,7 +1238,7 @@ func _draw() -> void:
 		var sy: float = h * (0.465 + float(shard % 3) * 0.012)
 		var sw: float = w * (0.009 + float(shard % 2) * 0.004)
 		var sh: float = h * (0.035 + float((shard * 2) % 3) * 0.014)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - sw, sy), Vector2(sx + sw, sy + h * 0.012),
 			Vector2(sx + sw * 0.28, sy + sh), Vector2(sx - sw * 0.58, sy + sh * 0.72)
 		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.72))
@@ -1242,7 +1252,7 @@ func _draw() -> void:
 	# Merkezdeki dag yuzunu birlestiren dev dikey kaya duvari.
 	# Dusuk alfa, onceki cikintilari silmeden dag kutlesini tek ve agir
 	# bir ana yuzey gibi birbirine baglar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.255, h * 0.405), Vector2(w * 0.365, h * 0.235),
 		Vector2(w * 0.485, h * 0.105), Vector2(w * 0.535, h * 0.145),
 		Vector2(w * 0.605, h * 0.315), Vector2(w * 0.635, h * 0.535),
@@ -1265,14 +1275,14 @@ func _draw() -> void:
 	# Sol orta yamactan tabana inen genis buzul dili.
 	# Katmanli buz yuzeyi ve derin yarik, kaya duvarina dogal bir buzul
 	# koridoru ekler; mevcut tutamaklar cocuk dugumler olarak ustte kalir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.155, h * 0.405), Vector2(w * 0.235, h * 0.445),
 		Vector2(w * 0.315, h * 0.535), Vector2(w * 0.345, h * 0.675),
 		Vector2(w * 0.305, h * 0.825), Vector2(w * 0.265, h * 0.955),
 		Vector2(w * 0.195, h * 0.925), Vector2(w * 0.225, h * 0.785),
 		Vector2(w * 0.205, h * 0.655), Vector2(w * 0.145, h * 0.525)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.22))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.235, h * 0.455), Vector2(w * 0.315, h * 0.535),
 		Vector2(w * 0.345, h * 0.675), Vector2(w * 0.305, h * 0.825),
 		Vector2(w * 0.265, h * 0.955), Vector2(w * 0.245, h * 0.815),
@@ -1298,7 +1308,7 @@ func _draw() -> void:
 		var by: float = h * (0.925 + float(ice_block % 2) * 0.018)
 		var bw: float = w * (0.018 + float(ice_block % 2) * 0.006)
 		var bh: float = h * (0.018 + float((ice_block + 1) % 3) * 0.008)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(bx - bw, by), Vector2(bx - bw * 0.25, by - bh),
 			Vector2(bx + bw, by - bh * 0.30), Vector2(bx + bw * 0.65, by + bh),
 			Vector2(bx - bw * 0.55, by + bh * 0.72)
@@ -1306,14 +1316,14 @@ func _draw() -> void:
 
 	# Zirve tacinin altinda asili kar cikintisi ve dik buz sarkaci.
 	# Ust siluete belirgin bir kar basligi, altina da derin bir golge verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.135), Vector2(w * 0.455, h * 0.075),
 		Vector2(w * 0.515, h * 0.035), Vector2(w * 0.565, h * 0.105),
 		Vector2(w * 0.625, h * 0.175), Vector2(w * 0.585, h * 0.165),
 		Vector2(w * 0.535, h * 0.115), Vector2(w * 0.495, h * 0.095),
 		Vector2(w * 0.455, h * 0.155)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.82))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.465, h * 0.145), Vector2(w * 0.515, h * 0.105),
 		Vector2(w * 0.565, h * 0.155), Vector2(w * 0.595, h * 0.205),
 		Vector2(w * 0.545, h * 0.185), Vector2(w * 0.505, h * 0.155)
@@ -1323,7 +1333,7 @@ func _draw() -> void:
 		Vector2(w * 0.515, h * 0.055), Vector2(w * 0.565, h * 0.12),
 		Vector2(w * 0.615, h * 0.175)
 	]), Color(p["snow"].lightened(0.12), 0.92), 3.6, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.535, h * 0.155), Vector2(w * 0.555, h * 0.17),
 		Vector2(w * 0.548, h * 0.235), Vector2(w * 0.532, h * 0.205)
 	]), Color("#8bc9df", 0.78) if mountain_style >= 2 else Color("#a9bdc8", 0.62))
@@ -1331,14 +1341,14 @@ func _draw() -> void:
 	# Sag ust duvarda zirveden asagi kivrilarak inen genis kar bacasi.
 	# Kar alaninin kenarlari kirik tutulur; ortadaki koyu yarik derin bir
 	# buzul oluk hissi verir ve mevcut kaya yuzeylerini yatay seritlere bolmez.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.575, h * 0.205), Vector2(w * 0.625, h * 0.245),
 		Vector2(w * 0.675, h * 0.325), Vector2(w * 0.715, h * 0.405),
 		Vector2(w * 0.765, h * 0.535), Vector2(w * 0.735, h * 0.565),
 		Vector2(w * 0.695, h * 0.485), Vector2(w * 0.655, h * 0.405),
 		Vector2(w * 0.615, h * 0.325), Vector2(w * 0.585, h * 0.265)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.625, h * 0.275), Vector2(w * 0.655, h * 0.335),
 		Vector2(w * 0.685, h * 0.405), Vector2(w * 0.725, h * 0.505),
 		Vector2(w * 0.705, h * 0.525), Vector2(w * 0.675, h * 0.455),
@@ -1356,13 +1366,13 @@ func _draw() -> void:
 
 	# Devasa cikinti yapan kaya burnu: sol-orta duvarda one gelen agir bir
 	# kaya kütlesi ve altinda keskin bir dusen golge olusturur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.115, h * 0.535), Vector2(w * 0.205, h * 0.455),
 		Vector2(w * 0.315, h * 0.405), Vector2(w * 0.405, h * 0.445),
 		Vector2(w * 0.375, h * 0.535), Vector2(w * 0.295, h * 0.585),
 		Vector2(w * 0.205, h * 0.625), Vector2(w * 0.145, h * 0.605)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.42))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.145, h * 0.605), Vector2(w * 0.205, h * 0.625),
 		Vector2(w * 0.295, h * 0.585), Vector2(w * 0.375, h * 0.535),
 		Vector2(w * 0.345, h * 0.655), Vector2(w * 0.265, h * 0.715),
@@ -1374,7 +1384,7 @@ func _draw() -> void:
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.48), 3.4, true)
 	# Sag orta duvarda derin, daralan bir yarik: kaya yuzeyini iki buyuk
 	# dik duvara ayirir ve tabana dogru kaybolan bir ucurum hissi verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.705, h * 0.455), Vector2(w * 0.735, h * 0.505),
 		Vector2(w * 0.715, h * 0.625), Vector2(w * 0.765, h * 0.755),
 		Vector2(w * 0.735, h * 0.925), Vector2(w * 0.695, h),
@@ -1387,7 +1397,7 @@ func _draw() -> void:
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.36), 2.5, true)
 	# Yarigin yanindaki buyuk kaya plakasi, keskin egimli bir duzlem olarak
 	# isik alir; kucuk cizgiler yerine genis bir dag yuzeyi okunur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.765, h * 0.535), Vector2(w * 0.835, h * 0.625),
 		Vector2(w * 0.925, h * 0.805), Vector2(w * 0.965, h * 0.955),
 		Vector2(w * 0.865, h * 0.895), Vector2(w * 0.805, h * 0.735)
@@ -1395,20 +1405,20 @@ func _draw() -> void:
 
 	# Sag orta duvarda devasa kaya cikintisi ve altinda bosalan ucurum.
 	# Bu buyuk kitle, yuzeye yapisik bir cizgi degil, disari tasan agir bir kaya balkonu gibi okunur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.585), Vector2(w * 0.755, h * 0.535),
 		Vector2(w * 0.865, h * 0.585), Vector2(w * 0.955, h * 0.705),
 		Vector2(w * 0.915, h * 0.755), Vector2(w * 0.815, h * 0.705),
 		Vector2(w * 0.725, h * 0.675)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.48))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.725, h * 0.675), Vector2(w * 0.815, h * 0.705),
 		Vector2(w * 0.915, h * 0.755), Vector2(w * 0.955, h * 0.705),
 		Vector2(w * 0.925, h * 0.835), Vector2(w * 0.855, h * 0.805),
 		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.705, h * 0.735)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.78))
 	# Balkonun altindan asagi dusen uzun golge, duvarin derinligini guclendirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.855, h * 0.805),
 		Vector2(w * 0.925, h * 0.835), Vector2(w * 0.895, h * 0.965),
 		Vector2(w * 0.845, h), Vector2(w * 0.805, h * 0.895)
@@ -1421,14 +1431,14 @@ func _draw() -> void:
 	for fragment in range(3):
 		var fx: float = w * (0.855 + float(fragment) * 0.028)
 		var fy: float = h * (0.79 + float(fragment % 2) * 0.035)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(fx - 5.0, fy), Vector2(fx + 3.0, fy - 7.0),
 			Vector2(fx + 8.0, fy + 2.0), Vector2(fx + 1.0, fy + 8.0)
 		]), Color(p["rock"].darkened(0.18), 0.92))
 
 	# Zirvenin altinda dev dik kaya bacasi: iki buyuk duvar arasinda
 	# asagi dogru daralan bir yarik ve one cikan omuz olusturur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.205), Vector2(w * 0.465, h * 0.155),
 		Vector2(w * 0.515, h * 0.235), Vector2(w * 0.495, h * 0.405),
 		Vector2(w * 0.445, h * 0.575), Vector2(w * 0.385, h * 0.735),
@@ -1436,7 +1446,7 @@ func _draw() -> void:
 		Vector2(w * 0.405, h * 0.445)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.34))
 	# Bacanin sag yuzu isigi keser; sol kenar koyu bir dik yariga doner.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.465, h * 0.155), Vector2(w * 0.515, h * 0.235),
 		Vector2(w * 0.495, h * 0.405), Vector2(w * 0.445, h * 0.575),
 		Vector2(w * 0.425, h * 0.705), Vector2(w * 0.405, h * 0.565),
@@ -1444,12 +1454,12 @@ func _draw() -> void:
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
 	# Buyuk kaya raflari bacayi keser; dar yatay cizgiler yerine kalin
 	# ve kirik kaya cikintilari olarak cizilir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.345, h * 0.485), Vector2(w * 0.405, h * 0.455),
 		Vector2(w * 0.475, h * 0.485), Vector2(w * 0.455, h * 0.535),
 		Vector2(w * 0.385, h * 0.555), Vector2(w * 0.325, h * 0.535)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.305, h * 0.705), Vector2(w * 0.375, h * 0.665),
 		Vector2(w * 0.435, h * 0.695), Vector2(w * 0.405, h * 0.755),
 		Vector2(w * 0.345, h * 0.785), Vector2(w * 0.285, h * 0.765)
@@ -1463,7 +1473,7 @@ func _draw() -> void:
 	for debris in range(5):
 		var dx: float = w * (0.305 + float(debris) * 0.034)
 		var dy: float = h * (0.805 + float(debris % 2) * 0.025)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(dx - 6.0, dy + 2.0), Vector2(dx - 1.0, dy - 7.0),
 			Vector2(dx + 7.0, dy - 2.0), Vector2(dx + 5.0, dy + 6.0)
 		]), Color(p["rock"].darkened(0.22), 0.88))
@@ -1471,26 +1481,26 @@ func _draw() -> void:
 	# Sol ana duvarda dev dik uçurum plakasi: disari tasan ust dudak,
 	# asagi dogru daralan koyu yarik ve genis kaya yuzeyiyle ikinci bir
 	# buyuk dag kutlesi olusturur; ince cizgiler yerine hacimli poligonlar.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.075, h * 0.255), Vector2(w * 0.155, h * 0.315),
 		Vector2(w * 0.245, h * 0.405), Vector2(w * 0.315, h * 0.525),
 		Vector2(w * 0.285, h * 0.635), Vector2(w * 0.215, h * 0.585),
 		Vector2(w * 0.145, h * 0.475), Vector2(w * 0.085, h * 0.375)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.42))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.155, h * 0.315), Vector2(w * 0.245, h * 0.405),
 		Vector2(w * 0.315, h * 0.525), Vector2(w * 0.285, h * 0.635),
 		Vector2(w * 0.255, h * 0.765), Vector2(w * 0.225, h * 0.675),
 		Vector2(w * 0.235, h * 0.565), Vector2(w * 0.175, h * 0.455)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.74))
 	# Ucurumun altinda dagilan genis kaya omzu ve kirilmis cikinti.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.655), Vector2(w * 0.205, h * 0.625),
 		Vector2(w * 0.295, h * 0.685), Vector2(w * 0.345, h * 0.775),
 		Vector2(w * 0.275, h * 0.835), Vector2(w * 0.165, h * 0.795),
 		Vector2(w * 0.085, h * 0.735)
 	]), Color(p["rock"].lightened(0.10).r, p["rock"].lightened(0.10).g, p["rock"].lightened(0.10).b, 0.62))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.165, h * 0.795), Vector2(w * 0.275, h * 0.835),
 		Vector2(w * 0.345, h * 0.775), Vector2(w * 0.315, h * 0.905),
 		Vector2(w * 0.235, h * 0.965), Vector2(w * 0.135, h * 0.905)
@@ -1504,7 +1514,7 @@ func _draw() -> void:
 		Vector2(w * 0.285, h * 0.725)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.42), 2.8, true)
 	# Yarigin icinde kaybolan catlaklar, duvarin derinligini pekistirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.205, h * 0.455), Vector2(w * 0.225, h * 0.485),
 		Vector2(w * 0.195, h * 0.625), Vector2(w * 0.165, h * 0.715),
 		Vector2(w * 0.18, h * 0.585)
@@ -1513,19 +1523,19 @@ func _draw() -> void:
 	# Zirvenin sol omzundan asagi tasan dev buz seraci.
 	# Buyuk buz kitleleri ve alttaki koyu kopus golgesi, yuksek irtifa
 	# buz duvarini kaya yuzeyinden ayirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.245, h * 0.265), Vector2(w * 0.315, h * 0.205),
 		Vector2(w * 0.395, h * 0.165), Vector2(w * 0.455, h * 0.205),
 		Vector2(w * 0.425, h * 0.285), Vector2(w * 0.365, h * 0.335),
 		Vector2(w * 0.295, h * 0.325)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.78))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.285, h * 0.325), Vector2(w * 0.365, h * 0.335),
 		Vector2(w * 0.425, h * 0.285), Vector2(w * 0.405, h * 0.405),
 		Vector2(w * 0.355, h * 0.465), Vector2(w * 0.315, h * 0.425)
 	]), Color("#5b879a", 0.78) if mountain_style >= 2 else Color("#526b78", 0.76))
 	# Seracin altinda derin kopus boslugu.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.305, h * 0.425), Vector2(w * 0.355, h * 0.465),
 		Vector2(w * 0.405, h * 0.405), Vector2(w * 0.435, h * 0.455),
 		Vector2(w * 0.385, h * 0.505), Vector2(w * 0.325, h * 0.495)
@@ -1535,13 +1545,13 @@ func _draw() -> void:
 		var sx: float = w * (0.315 + float(shard) * 0.021)
 		var sy: float = h * (0.405 + float(shard % 2) * 0.025)
 		var drop: float = h * (0.035 + float((shard * 3) % 4) * 0.009)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - 5.0, sy), Vector2(sx + 6.0, sy - 2.0),
 			Vector2(sx + 2.0, sy + drop), Vector2(sx - 3.0, sy + drop * 0.72)
 		]), Color("#a9d8e8", 0.88) if mountain_style >= 2 else Color("#b6cbd2", 0.82))
 		draw_line(Vector2(sx - 1.0, sy + 3.0), Vector2(sx, sy + drop * 0.70), Color("#f0fbff", 0.72), 1.4, true)
 	# Ust yuzeyde ruzgarla oyulmus iki genis kar katmani.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.265, h * 0.275), Vector2(w * 0.325, h * 0.225),
 		Vector2(w * 0.385, h * 0.195), Vector2(w * 0.345, h * 0.255),
 		Vector2(w * 0.295, h * 0.295)
@@ -1554,20 +1564,20 @@ func _draw() -> void:
 	# Sag orta yamacta disari tasan dev kaya balkonu ve altinda gercek bir bosluk.
 	# Ust dudak aydinlik, alt yuzey neredeyse siyah tutulur; boylece ince serit
 	# yerine dagdan kopmus agir bir kaya cikintisi okunur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.555), Vector2(w * 0.735, h * 0.525),
 		Vector2(w * 0.815, h * 0.555), Vector2(w * 0.905, h * 0.625),
 		Vector2(w * 0.955, h * 0.685), Vector2(w * 0.885, h * 0.705),
 		Vector2(w * 0.805, h * 0.665), Vector2(w * 0.735, h * 0.625)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.62))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.735, h * 0.625), Vector2(w * 0.805, h * 0.665),
 		Vector2(w * 0.885, h * 0.705), Vector2(w * 0.955, h * 0.685),
 		Vector2(w * 0.925, h * 0.775), Vector2(w * 0.855, h * 0.805),
 		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.715, h * 0.705)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.86))
 	# Balkonun altinda keskin karanlik bosluk: ucurum derinligi hissi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.785, h * 0.755), Vector2(w * 0.855, h * 0.805),
 		Vector2(w * 0.925, h * 0.775), Vector2(w * 0.895, h * 0.885),
 		Vector2(w * 0.835, h * 0.925), Vector2(w * 0.805, h * 0.855)
@@ -1580,28 +1590,28 @@ func _draw() -> void:
 	for chip in range(4):
 		var cx: float = w * (0.835 + float(chip) * 0.025)
 		var cy: float = h * (0.785 + float(chip % 2) * 0.025)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(cx - 4.0, cy - 2.0), Vector2(cx + 4.0, cy - 5.0),
 			Vector2(cx + 6.0, cy + 4.0), Vector2(cx, cy + 8.0)
 		]), Color(p["rock"].darkened(0.22), 0.94))
 
 	# Zirvenin saginda bosluga dogru uzanan dev kar cikmasi (cornice).
 	# Ustte parlak kar dudagi, altta mavi-gri buz duvari ve derin kopus golgesi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.515, h * 0.075), Vector2(w * 0.565, h * 0.105),
 		Vector2(w * 0.625, h * 0.145), Vector2(w * 0.685, h * 0.205),
 		Vector2(w * 0.735, h * 0.275), Vector2(w * 0.695, h * 0.285),
 		Vector2(w * 0.635, h * 0.235), Vector2(w * 0.575, h * 0.185),
 		Vector2(w * 0.535, h * 0.145)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.94))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.575, h * 0.185), Vector2(w * 0.635, h * 0.235),
 		Vector2(w * 0.695, h * 0.285), Vector2(w * 0.735, h * 0.275),
 		Vector2(w * 0.715, h * 0.355), Vector2(w * 0.675, h * 0.395),
 		Vector2(w * 0.635, h * 0.325), Vector2(w * 0.595, h * 0.265)
 	]), Color("#79a9ba", 0.82) if mountain_style >= 2 else Color("#718895", 0.78))
 	# Kar cikmasinin altinda kesintisiz koyu bosluk, cikintiyi havada gosterir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.635, h * 0.325), Vector2(w * 0.675, h * 0.395),
 		Vector2(w * 0.715, h * 0.355), Vector2(w * 0.745, h * 0.425),
 		Vector2(w * 0.705, h * 0.455), Vector2(w * 0.665, h * 0.425)
@@ -1615,28 +1625,28 @@ func _draw() -> void:
 		var tx: float = w * (0.655 + float(tooth) * 0.018)
 		var ty: float = h * (0.345 + float(tooth % 2) * 0.018)
 		var td: float = h * (0.035 + float((tooth * 2) % 3) * 0.012)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx - 4.0, ty - 3.0), Vector2(tx + 5.0, ty),
 			Vector2(tx + 1.0, ty + td), Vector2(tx - 3.0, ty + td * 0.65)
 		]), Color("#a9d8e8", 0.88) if mountain_style >= 2 else Color("#c4d5dc", 0.84))
 
 	# Orta-sol govdede dev dik kaya kulesi: genis bir on yuz, keskin yan duvar
 	# ve altinda kopuk karanlik bosluk. Bu kitle ana dag siluetini daha heybetli okutur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.205, h * 0.465), Vector2(w * 0.285, h * 0.385),
 		Vector2(w * 0.365, h * 0.405), Vector2(w * 0.415, h * 0.505),
 		Vector2(w * 0.385, h * 0.665), Vector2(w * 0.325, h * 0.805),
 		Vector2(w * 0.245, h * 0.855), Vector2(w * 0.185, h * 0.755),
 		Vector2(w * 0.165, h * 0.605)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.58))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.365, h * 0.405), Vector2(w * 0.415, h * 0.505),
 		Vector2(w * 0.385, h * 0.665), Vector2(w * 0.325, h * 0.805),
 		Vector2(w * 0.355, h * 0.875), Vector2(w * 0.425, h * 0.735),
 		Vector2(w * 0.455, h * 0.555), Vector2(w * 0.415, h * 0.465)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.82))
 	# Kule duvarinin alt dudagi ve dikey kopus golgesi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.185, h * 0.755), Vector2(w * 0.245, h * 0.855),
 		Vector2(w * 0.325, h * 0.805), Vector2(w * 0.355, h * 0.875),
 		Vector2(w * 0.285, h * 0.945), Vector2(w * 0.205, h * 0.915),
@@ -1647,7 +1657,7 @@ func _draw() -> void:
 		Vector2(w * 0.355, h * 0.455), Vector2(w * 0.395, h * 0.535)
 	]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.62), 4.0, true)
 	# Yuzeyden kopan buyuk catlak, duvarin yuksekligini kesintisiz asagi tasir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.285, h * 0.505), Vector2(w * 0.305, h * 0.545),
 		Vector2(w * 0.275, h * 0.665), Vector2(w * 0.235, h * 0.755),
 		Vector2(w * 0.255, h * 0.635)
@@ -1655,21 +1665,21 @@ func _draw() -> void:
 
 	# Orta-sag govdede buyuk dikey yarilma: kaya duvarini iki agir
 	# kitleye ayirir ve aralarinda derin, kesintisiz bir ucurum olusturur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.555, h * 0.405), Vector2(w * 0.625, h * 0.365),
 		Vector2(w * 0.705, h * 0.445), Vector2(w * 0.755, h * 0.585),
 		Vector2(w * 0.715, h * 0.735), Vector2(w * 0.665, h * 0.825),
 		Vector2(w * 0.605, h * 0.745), Vector2(w * 0.575, h * 0.605)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.48))
 	# Yarigin ici, ustten alta dogru daralan karanlik bir kaya bacasi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.625, h * 0.365), Vector2(w * 0.655, h * 0.415),
 		Vector2(w * 0.635, h * 0.545), Vector2(w * 0.605, h * 0.685),
 		Vector2(w * 0.575, h * 0.785), Vector2(w * 0.585, h * 0.635),
 		Vector2(w * 0.605, h * 0.495)
 	]), Color("#03080e", 0.94))
 	# Yarigin sag dudagi disari tasar; altinda kopuk kaya cikintisi kalir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.655, h * 0.415), Vector2(w * 0.705, h * 0.445),
 		Vector2(w * 0.755, h * 0.585), Vector2(w * 0.715, h * 0.735),
 		Vector2(w * 0.685, h * 0.665), Vector2(w * 0.705, h * 0.555)
@@ -1683,21 +1693,21 @@ func _draw() -> void:
 	for fragment in range(3):
 		var fx: float = w * (0.605 + float(fragment) * 0.035)
 		var fy: float = h * (0.785 + float(fragment % 2) * 0.035)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(fx - 10.0, fy), Vector2(fx + 2.0, fy - 7.0),
 			Vector2(fx + 12.0, fy + 4.0), Vector2(fx + 1.0, fy + 11.0)
 		]), Color(p["rock"].darkened(0.30), 0.94))
 
 	# Sol alt balkon artik yatay raf degil: dis kenardan dik inen
 	# kocaman bir kaya duvari ve altinda derin, kesintisiz bir ucurum boslugu.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.665), Vector2(w * 0.175, h * 0.635),
 		Vector2(w * 0.255, h * 0.675), Vector2(w * 0.315, h * 0.735),
 		Vector2(w * 0.295, h * 0.805), Vector2(w * 0.275, h * 0.885),
 		Vector2(w * 0.225, h * 0.865), Vector2(w * 0.195, h * 0.785),
 		Vector2(w * 0.125, h * 0.715)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.78))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.125, h * 0.715), Vector2(w * 0.195, h * 0.785),
 		Vector2(w * 0.225, h * 0.865), Vector2(w * 0.275, h * 0.885),
 		Vector2(w * 0.305, h * 0.925), Vector2(w * 0.215, h * 0.945),
@@ -1712,21 +1722,21 @@ func _draw() -> void:
 	for shard in range(4):
 		var qx: float = w * (0.175 + float(shard) * 0.027)
 		var qy: float = h * (0.795 + float(shard % 2) * 0.022)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(qx - 5.0, qy - 2.0), Vector2(qx + 6.0, qy - 7.0),
 			Vector2(qx + 10.0, qy + 5.0), Vector2(qx - 1.0, qy + 8.0)
 		]), Color(p["rock"].darkened(0.34), 0.94))
 
 	# Sag alt cikinti da disariya dogru uzanan yatay bir kanat yerine
 	# keskin bir dik kaya burnuna ve altinda acilan derin bir duvara donusur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.695, h * 0.705), Vector2(w * 0.765, h * 0.675),
 		Vector2(w * 0.855, h * 0.715), Vector2(w * 0.925, h * 0.775),
 		Vector2(w * 0.905, h * 0.845), Vector2(w * 0.865, h * 0.925),
 		Vector2(w * 0.805, h * 0.895), Vector2(w * 0.795, h * 0.805),
 		Vector2(w * 0.725, h * 0.755)
 	]), Color(p["face"].r, p["face"].g, p["face"].b, 0.74))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.725, h * 0.755), Vector2(w * 0.795, h * 0.805),
 		Vector2(w * 0.805, h * 0.895), Vector2(w * 0.865, h * 0.925),
 		Vector2(w * 0.905, h * 0.945), Vector2(w * 0.815, h * 0.965),
@@ -1741,7 +1751,7 @@ func _draw() -> void:
 	for icicle in range(4):
 		var ix: float = w * (0.825 + float(icicle) * 0.018)
 		var iy: float = h * (0.805 + float(icicle % 2) * 0.012)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(ix - 3.0, iy - 2.0), Vector2(ix + 4.0, iy),
 			Vector2(ix + 1.0, iy + h * 0.025), Vector2(ix - 2.0, iy + h * 0.014)
 		]), Color("#a9d8e8", 0.86) if mountain_style >= 2 else Color("#c4d5dc", 0.78))
@@ -1802,7 +1812,7 @@ func _draw() -> void:
 		var hold_center := Vector2(route_x + side * w * 0.018, route_y - h * 0.012)
 		var hold_w: float = 5.0 + float(hold % 3) * 1.2
 		var hold_h: float = 3.2 + float(hold % 2) * 1.0
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			hold_center + Vector2(-hold_w, hold_h * 0.35),
 			hold_center + Vector2(-hold_w * 0.45, -hold_h),
 			hold_center + Vector2(hold_w * 0.65, -hold_h * 0.72),
@@ -1813,19 +1823,19 @@ func _draw() -> void:
 
 	# Sag ust duvarda buyuk buz dili: kaya yuzeyinden kopup asagi inen
 	# genis buzul parcasi, ince seritler yerine hacimli ve kirik bir kitle olarak cizilir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.245), Vector2(w * 0.715, h * 0.285),
 		Vector2(w * 0.765, h * 0.395), Vector2(w * 0.805, h * 0.525),
 		Vector2(w * 0.785, h * 0.625), Vector2(w * 0.745, h * 0.565),
 		Vector2(w * 0.725, h * 0.475), Vector2(w * 0.685, h * 0.385)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.30))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.705, h * 0.295), Vector2(w * 0.745, h * 0.345),
 		Vector2(w * 0.775, h * 0.455), Vector2(w * 0.765, h * 0.555),
 		Vector2(w * 0.735, h * 0.505), Vector2(w * 0.725, h * 0.415)
 	]), Color("#b9e3f0", 0.48) if mountain_style >= 2 else Color("#d8e0e5", 0.26))
 	# Buzulun altinda kalan karanlik bosluk, duvarin disari tasan cikintisini belirginlestirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.755, h * 0.535), Vector2(w * 0.805, h * 0.525),
 		Vector2(w * 0.845, h * 0.605), Vector2(w * 0.815, h * 0.635),
 		Vector2(w * 0.775, h * 0.595)
@@ -1841,13 +1851,13 @@ func _draw() -> void:
 
 	# Merkezdeki ana bacaya inen genis cig kulvari: karin tek parca bir
 	# yama gibi degil, kayalar arasinda asagi akan dik bir buz-kar vadisi gibi okunmasi.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.425, h * 0.265), Vector2(w * 0.475, h * 0.305),
 		Vector2(w * 0.525, h * 0.425), Vector2(w * 0.555, h * 0.575),
 		Vector2(w * 0.535, h * 0.735), Vector2(w * 0.505, h * 0.665),
 		Vector2(w * 0.485, h * 0.535), Vector2(w * 0.455, h * 0.415)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.38))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.455, h * 0.315), Vector2(w * 0.485, h * 0.365),
 		Vector2(w * 0.515, h * 0.485), Vector2(w * 0.525, h * 0.615),
 		Vector2(w * 0.505, h * 0.685), Vector2(w * 0.485, h * 0.575),
@@ -1866,21 +1876,21 @@ func _draw() -> void:
 	for slab in range(3):
 		var sx: float = w * (0.475 + float(slab) * 0.018)
 		var sy: float = h * (0.455 + float(slab) * 0.095)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(sx - 8.0, sy - 3.0), Vector2(sx + 5.0, sy - 8.0),
 			Vector2(sx + 13.0, sy + 3.0), Vector2(sx + 1.0, sy + 9.0)
 		]), Color("#8eafbd", 0.82) if mountain_style >= 2 else Color("#9baab2", 0.72))
 
 	# Sol ana yamacta disari tasan, yukaridan asagiya kirilan ikinci
 	# dik sirt: ana zirvenin tabanini genisletir ve derin vadi hissi verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.245, h * 0.365), Vector2(w * 0.295, h * 0.405),
 		Vector2(w * 0.325, h * 0.535), Vector2(w * 0.295, h * 0.675),
 		Vector2(w * 0.335, h * 0.825), Vector2(w * 0.305, h * 0.955),
 		Vector2(w * 0.245, h * 0.925), Vector2(w * 0.265, h * 0.765),
 		Vector2(w * 0.225, h * 0.615), Vector2(w * 0.255, h * 0.485)
 	]), Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.54))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.295, h * 0.415), Vector2(w * 0.315, h * 0.545),
 		Vector2(w * 0.285, h * 0.675), Vector2(w * 0.325, h * 0.825),
 		Vector2(w * 0.295, h * 0.925), Vector2(w * 0.275, h * 0.765),
@@ -1895,14 +1905,14 @@ func _draw() -> void:
 	# Sag ana duvarda zirveden tabana inen dev dikey kaya bacasi.
 	# Daralan golge yarigi ve iki keskin sirt, yatay raflar yerine
 	# yukseklik hissi veren tek parca bir dag duvari olusturur.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.665, h * 0.245), Vector2(w * 0.715, h * 0.285),
 		Vector2(w * 0.755, h * 0.405), Vector2(w * 0.735, h * 0.555),
 		Vector2(w * 0.785, h * 0.735), Vector2(w * 0.755, h * 0.915),
 		Vector2(w * 0.695, h * 0.965), Vector2(w * 0.715, h * 0.765),
 		Vector2(w * 0.675, h * 0.595), Vector2(w * 0.695, h * 0.435)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.38))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.715, h * 0.295), Vector2(w * 0.735, h * 0.415),
 		Vector2(w * 0.715, h * 0.565), Vector2(w * 0.755, h * 0.735),
 		Vector2(w * 0.725, h * 0.895), Vector2(w * 0.705, h * 0.765),
@@ -1921,7 +1931,7 @@ func _draw() -> void:
 
 	# Zirve altindaki iki genis buzul dili: kar tacini ana yamaclara
 	# baglayarak dagin yuksekligini ve soguk alp karakterini guclendirir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.405, h * 0.17), Vector2(w * 0.435, h * 0.205),
 		Vector2(w * 0.405, h * 0.315), Vector2(w * 0.365, h * 0.425),
 		Vector2(w * 0.335, h * 0.49), Vector2(w * 0.355, h * 0.365),
@@ -1931,7 +1941,7 @@ func _draw() -> void:
 		Vector2(w * 0.405, h * 0.205), Vector2(w * 0.385, h * 0.315),
 		Vector2(w * 0.355, h * 0.425), Vector2(w * 0.335, h * 0.49)
 	]), Color(p["snow"].r, p["snow"].g, p["snow"].b, 0.62), 3.2, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.565, h * 0.16), Vector2(w * 0.605, h * 0.225),
 		Vector2(w * 0.645, h * 0.345), Vector2(w * 0.675, h * 0.435),
 		Vector2(w * 0.635, h * 0.385), Vector2(w * 0.595, h * 0.285)
@@ -1956,11 +1966,11 @@ func _draw() -> void:
 			Vector2(fx - 3.0, fy + 2.0),
 			Vector2(fx + drift - 3.0, fy + h * 0.075)
 		]), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.48), 1.4, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.345, h * 0.535), Vector2(w * 0.365, h * 0.575),
 		Vector2(w * 0.352, h * 0.625), Vector2(w * 0.332, h * 0.605)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.68))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.615, h * 0.585), Vector2(w * 0.642, h * 0.625),
 		Vector2(w * 0.628, h * 0.685), Vector2(w * 0.603, h * 0.655)
 	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.72))
@@ -2032,10 +2042,10 @@ func _draw() -> void:
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
 		var ty: float = h * (0.92 + float(i % 3) * 0.018)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx, ty), Vector2(tx - 7, ty + 18), Vector2(tx + 7, ty + 18)
 		]), Color("#14251f", 0.88))
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9, ty + 23)
 		]), Color("#1b3028", 0.92))
 
@@ -2047,12 +2057,12 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 		Vector2(w * 0.145, h * 0.565), Vector2(w * 0.105, h * 0.605),
 		Vector2(w * 0.065, h * 0.575), Vector2(w * 0.025, h * 0.615)
 	])
-	draw_colored_polygon(left_lip, palette["shadow"].darkened(0.12))
+	_draw_safe_polygon(left_lip, palette["shadow"].darkened(0.12))
 	draw_polyline(PackedVector2Array([
 		Vector2(w * 0.025, h * 0.505), Vector2(w * 0.105, h * 0.475),
 		Vector2(w * 0.205, h * 0.495), Vector2(w * 0.255, h * 0.535)
 	]), palette["ridge"].lightened(0.10), 3.4, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.105, h * 0.49), Vector2(w * 0.205, h * 0.505),
 		Vector2(w * 0.185, h * 0.535), Vector2(w * 0.125, h * 0.545)
 	]), Color(palette["rock"].r, palette["rock"].g, palette["rock"].b, 0.72))
@@ -2064,12 +2074,12 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 		Vector2(w * 0.895, h * 0.715), Vector2(w * 0.855, h * 0.675),
 		Vector2(w * 0.815, h * 0.705), Vector2(w * 0.775, h * 0.665)
 	])
-	draw_colored_polygon(right_lip, palette["shadow"].darkened(0.18))
+	_draw_safe_polygon(right_lip, palette["shadow"].darkened(0.18))
 	draw_polyline(PackedVector2Array([
 		Vector2(w * 0.745, h * 0.615), Vector2(w * 0.805, h * 0.575),
 		Vector2(w * 0.885, h * 0.565), Vector2(w * 0.975, h * 0.595)
 	]), palette["ridge"].lightened(0.08), 3.8, true)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.805, h * 0.59), Vector2(w * 0.885, h * 0.58),
 		Vector2(w * 0.945, h * 0.61), Vector2(w * 0.905, h * 0.635),
 		Vector2(w * 0.845, h * 0.625)
@@ -2080,13 +2090,13 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 	for chip in range(4):
 		var left_chip := Vector2(w * (0.155 + float(chip) * 0.021), h * (0.592 + float(chip % 2) * 0.018))
 		var chip_size: float = 3.0 + float(chip % 3) * 1.4
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			left_chip + Vector2(-chip_size, -chip_size * 0.35),
 			left_chip + Vector2(chip_size * 0.8, -chip_size),
 			left_chip + Vector2(chip_size * 0.45, chip_size * 1.35)
 		]), palette["shadow"].darkened(0.10))
 		var right_chip := Vector2(w * (0.825 + float(chip) * 0.022), h * (0.704 + float(chip % 2) * 0.016))
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			right_chip + Vector2(-chip_size, -chip_size * 0.25),
 			right_chip + Vector2(chip_size, -chip_size * 0.8),
 			right_chip + Vector2(chip_size * 0.35, chip_size * 1.25)
@@ -2115,7 +2125,7 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 			var left_x: float = w * (0.095 + float(icicle) * 0.034)
 			var left_y: float = h * (0.565 + float(icicle % 2) * 0.018)
 			var left_drop: float = h * (0.022 + float((icicle * 3) % 4) * 0.009)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(left_x - 2.0, left_y), Vector2(left_x + 2.0, left_y),
 				Vector2(left_x, left_y + left_drop)
 			]), Color("#477f98", 0.88))
@@ -2123,7 +2133,7 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 			var right_x: float = w * (0.815 + float(icicle) * 0.034)
 			var right_y: float = h * (0.665 + float(icicle % 2) * 0.016)
 			var right_drop: float = h * (0.025 + float((icicle * 2) % 4) * 0.008)
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(right_x - 2.2, right_y), Vector2(right_x + 2.2, right_y),
 				Vector2(right_x, right_y + right_drop)
 			]), Color("#477f98", 0.90))
@@ -2163,7 +2173,7 @@ func _draw_cliff_serpent(w: float, h: float) -> void:
 	head.y += sin(ambience_time * 2.1) * 3.0
 	draw_circle(head + Vector2(4.0, 3.0), 20.0, Color("#05090d", 0.98))
 	draw_ellipse(head + Vector2(2.0, 0.0), Vector2(18.0, 13.0), skin.darkened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		head + Vector2(-10.0, 1.0), head + Vector2(5.0, -8.0),
 		head + Vector2(21.0, -2.0), head + Vector2(17.0, 8.0),
 		head + Vector2(1.0, 11.0), head + Vector2(-8.0, 7.0)
@@ -2183,7 +2193,7 @@ func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
 	for i in range(24):
 		var angle: float = TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle) * radii.x, sin(angle) * radii.y))
-	draw_colored_polygon(points, color)
+	_draw_safe_polygon(points, color)
 
 func _draw_rockfall_ambience(w: float, h: float) -> void:
 	for i in range(3):
@@ -2265,7 +2275,7 @@ func _draw_cave_crystal_glow(w: float, h: float) -> void:
 		var crystal_pos := mouth + Vector2(side * 10.0, 7.0 + float(crystal % 2) * 5.0)
 		var glow_alpha: float = 0.07 + pulse * 0.08
 		draw_circle(crystal_pos, (4.0 + pulse * 1.8) * (1.0 if mountain_style < 2 else 1.15), Color(crystal_color.r, crystal_color.g, crystal_color.b, glow_alpha))
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			crystal_pos + Vector2(-2.0, 2.0), crystal_pos + Vector2(0.0, -5.0 - pulse * 1.2),
 			crystal_pos + Vector2(2.0, 2.0), crystal_pos + Vector2(0.0, 4.0)
 		]), Color(crystal_color.r, crystal_color.g, crystal_color.b, 0.42 + pulse * 0.18))
@@ -2299,7 +2309,7 @@ func _draw_cliff_cave(w: float, h: float, palette: Dictionary) -> void:
 			var base_y: float = mouth.y - outer.y * (0.70 + float(icicle % 2) * 0.10)
 			var drop: float = outer.y * (0.20 + float((icicle * 3) % 4) * 0.075)
 			var half_width: float = 1.4 + float(icicle % 2) * 0.7
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(ix - half_width, base_y),
 				Vector2(ix + half_width, base_y),
 				Vector2(ix, base_y + drop)

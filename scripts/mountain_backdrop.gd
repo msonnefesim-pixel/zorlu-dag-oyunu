@@ -38,6 +38,16 @@ func _notification(what: int) -> void:
 func _draw_cliff_facet(points: PackedVector2Array, tint: Color) -> void:
 	if points.size() < 3:
 		return
+	_draw_safe_polygon(points, tint)
+
+func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
+	if points.size() < 3:
+		return
+	for point in points:
+		if not is_finite(point.x) or not is_finite(point.y):
+			return
+	if Geometry2D.triangulate_polygon(points).is_empty():
+		return
 	draw_colored_polygon(points, tint)
 
 func _draw() -> void:
@@ -54,7 +64,7 @@ func _draw() -> void:
 			var ray_start_x: float = w * (0.72 + float(ray) * 0.045)
 			var ray_end_x: float = w * (0.10 + float(ray) * 0.20)
 			var ray_alpha: float = 0.025 if ray % 2 == 0 else 0.018
-			draw_colored_polygon(PackedVector2Array([
+			_draw_safe_polygon(PackedVector2Array([
 				Vector2(ray_start_x, h * 0.20),
 				Vector2(ray_start_x + w * 0.025, h * 0.20),
 				Vector2(ray_end_x + w * 0.075, h * 0.67),
@@ -110,7 +120,7 @@ func _draw() -> void:
 		var beam_bottom_x: float = w * (0.38 + float(beam) * 0.105) + beam_phase * w * 0.025
 		var beam_width: float = w * (0.018 + float(beam % 2) * 0.012)
 		var beam_alpha: float = (0.012 + beam_cycle * 0.014) if mountain_style == 0 else (0.010 + beam_cycle * 0.012)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(beam_top_x, h * 0.205),
 			Vector2(beam_top_x + beam_width, h * 0.205),
 			Vector2(beam_bottom_x + beam_width * 1.8, h * 0.565),
@@ -128,7 +138,7 @@ func _draw() -> void:
 		Vector2(w * 0.88, h * 0.66), Vector2(w, h * 0.51),
 		Vector2(w, h), Vector2(0, h)
 	])
-	draw_colored_polygon(far, palette["far"])
+	_draw_safe_polygon(far, palette["far"])
 	# Uzak siluetin arkasina keskin alp zirveleri ekle; katmanlar dagi daha
 	# genis ve yuksek gosterirken oynanabilir kaya duvarini kapatmaz.
 	var peak_left := PackedVector2Array([
@@ -147,35 +157,35 @@ func _draw() -> void:
 		Vector2(w * 0.79, h * 0.55), Vector2(w * 0.72, h * 0.50)
 	])
 	var peak_tone: Color = palette["far"].lightened(0.16)
-	draw_colored_polygon(peak_left, peak_tone)
-	draw_colored_polygon(peak_center, palette["far"].lightened(0.24))
-	draw_colored_polygon(peak_right, peak_tone.darkened(0.08))
+	_draw_safe_polygon(peak_left, peak_tone)
+	_draw_safe_polygon(peak_center, palette["far"].lightened(0.24))
+	_draw_safe_polygon(peak_right, peak_tone.darkened(0.08))
 	# Zirvelerin golgeli yuzleri derinlik verir; kar cizgileri soguk daglarda belirginlesir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.17, h * 0.245), Vector2(w * 0.285, h * 0.57),
 		Vector2(w * 0.205, h * 0.49), Vector2(w * 0.17, h * 0.555)
 	]), palette["near"].lightened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.485, h * 0.12), Vector2(w * 0.665, h * 0.57),
 		Vector2(w * 0.565, h * 0.49), Vector2(w * 0.49, h * 0.535)
 	]), palette["near"].lightened(0.12))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(w * 0.79, h * 0.265), Vector2(w * 0.94, h * 0.58),
 		Vector2(w * 0.865, h * 0.50), Vector2(w * 0.79, h * 0.55)
 	]), palette["near"].lightened(0.08))
 	if mountain_style >= 2:
 		var snow_tone: Color = palette["peak"]
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.17, h * 0.245), Vector2(w * 0.135, h * 0.355),
 			Vector2(w * 0.17, h * 0.33), Vector2(w * 0.195, h * 0.36),
 			Vector2(w * 0.215, h * 0.32)
 		]), snow_tone)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.485, h * 0.12), Vector2(w * 0.435, h * 0.275),
 			Vector2(w * 0.485, h * 0.235), Vector2(w * 0.525, h * 0.28),
 			Vector2(w * 0.555, h * 0.255)
 		]), snow_tone)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(w * 0.79, h * 0.265), Vector2(w * 0.75, h * 0.36),
 			Vector2(w * 0.79, h * 0.335), Vector2(w * 0.825, h * 0.37),
 			Vector2(w * 0.85, h * 0.345)
@@ -200,9 +210,9 @@ func _draw() -> void:
 		Vector2(w * 0.91, h * 0.58), Vector2(w * 0.86, h * 0.53),
 		Vector2(w * 0.815, h * 0.42)
 	])
-	draw_colored_polygon(left_gully, palette["near"].lightened(0.08))
-	draw_colored_polygon(center_gully, palette["near"].lightened(0.12))
-	draw_colored_polygon(right_gully, palette["near"].lightened(0.06))
+	_draw_safe_polygon(left_gully, palette["near"].lightened(0.08))
+	_draw_safe_polygon(center_gully, palette["near"].lightened(0.12))
+	_draw_safe_polygon(right_gully, palette["near"].lightened(0.06))
 	# Sirtlarin aydinlik kar kenarlari, uzaklik katmanlarini birbirinden ayirir.
 	var ridge_alpha: float = 0.52 if mountain_style >= 2 else 0.24
 	draw_polyline(PackedVector2Array([
@@ -234,7 +244,7 @@ func _draw() -> void:
 		var shadow_y: float = h * (0.405 + float(shadow_band % 2) * 0.075)
 		var shadow_width: float = w * (0.105 + float(shadow_band % 2) * 0.035)
 		var shadow_height: float = h * (0.018 + float(shadow_band % 2) * 0.008)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(shadow_x, shadow_y),
 			Vector2(shadow_x + shadow_width * 0.34, shadow_y - shadow_height * 0.42),
 			Vector2(shadow_x + shadow_width, shadow_y + shadow_height * 0.18),
@@ -272,7 +282,7 @@ func _draw() -> void:
 		Vector2(w * 0.65, h * 0.80), Vector2(w * 0.82, h * 0.61),
 		Vector2(w, h * 0.77), Vector2(w, h), Vector2(0, h)
 	])
-	draw_colored_polygon(near, palette["near"])
+	_draw_safe_polygon(near, palette["near"])
 	# Layered alpine cliff facets: broad planes add readable depth behind the climbing grid.
 	var face_light: Color = Color("#b1ca8b", 0.12) if mountain_style == 0 else Color("#c5d9e5", 0.10)
 	var face_shadow: Color = Color("#081b19", 0.22) if mountain_style == 0 else Color("#071522", 0.24)
@@ -316,7 +326,7 @@ func _draw() -> void:
 		var base := h * (0.88 + float(i % 3) * 0.025)
 		var tree_h := h * (0.055 + float(i % 4) * 0.012)
 		var forest_tone: Color = Color("#102d25") if mountain_style == 0 else Color("#0a1219")
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(x, base - tree_h),
 			Vector2(x - tree_h * 0.32, base - tree_h * 0.34),
 			Vector2(x - tree_h * 0.15, base - tree_h * 0.34),
@@ -333,7 +343,7 @@ func _draw() -> void:
 		var grove_height: float = h * (0.045 + float((grove * 3) % 5) * 0.012)
 		var grove_width: float = grove_height * (0.30 + float(grove % 3) * 0.045)
 		var grove_color: Color = Color("#0d2922", 0.82) if mountain_style == 0 else Color("#0b1520", 0.78)
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(grove_x, grove_base - grove_height),
 			Vector2(grove_x - grove_width * 0.30, grove_base - grove_height * 0.43),
 			Vector2(grove_x - grove_width * 0.14, grove_base - grove_height * 0.43),
