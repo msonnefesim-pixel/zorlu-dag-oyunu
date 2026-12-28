@@ -246,3 +246,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Mantıksal 7×7 dokunma alanları korunurken görünen kaya yüzeyi sürekli duvarla bütünleşir.
 - [x] Mobil sahne sınırı ve tutamak noktası testleri eklendi.
 - [x] Sürüm etiketi, test ve build_version.txt Y61 olarak eşitlendi.
+
+
+## Y62 — Bütünleşik kaya tutamakları ve doğal tırmanış eşikleri
+- [x] Dağcı tutamaklarının mevcut 7×7 mantığını koruyarak aralarında şaşırtmalı, kırık kaya eşikleri çizilmesi.
+- [x] Görsel bağlantıların mayın/güvenli rota bilgisi taşımaması; yalnızca dağ yüzeyini bütünleştirmesi.
+- [x] 400×560 telefon sahnesinde tüm bağlantı noktalarının tahta sınırında kaldığını doğrulayan hareket testleri.
+- [x] Y62 sürüm etiketi ve derleme sürümünün eşitlenmesi.
