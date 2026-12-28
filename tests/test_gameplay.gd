@@ -467,14 +467,14 @@ func _run_gameplay_checks() -> void:
 	assert(int(game.get("lives")) == 3, "İlk kez ulaşılan kamp eksik canları tamamen yenilemeli.")
 	assert(str(game.get("status_label").text).contains("2 can yenilendi"), "Kamp can yenilemesini oyuncuya bildirmeli.")
 	assert(reached_camps.has(camp), "Ulaşılan kamp kaydedilmeli.")
-	assert(int(game.get("banked_points")) == 150, "Kamp, kalan deneme puanını ve 100 puan ödülünü bankaya aktarmalı.")
+	assert(int(game.get("banked_points")) == 50, "İlk kamp yalnızca kalan deneme puanını bankaya aktarmalı; ikinci kamp bonus vermez.")
 	assert(int(game.get("attempt_points")) == 0, "Kamp sonrası deneme puanı sıfırlanmalı.")
 	var camp_celebration_found: bool = false
 	var camp_board: Control = game.get("board_grid")
 	for child in camp_board.get_children():
-		if child is Label and child.text == "KAMP GÜVENDE! +100":
+		if child is Label and child.text == "KAMP GÜVENDE!":
 			camp_celebration_found = true
-	assert(camp_celebration_found, "İlk kez kampa ulaşınca ödül kutlaması gösterilmeli.")
+	assert(camp_celebration_found, "İlk kez kampa ulaşınca güvenli kamp kutlaması gösterilmeli.")
 	var celebration_count_before_return: int = 0
 	for child in camp_board.get_children():
 		if child is Label and child.text == "KAMP GÜVENDE! +100":
@@ -484,7 +484,7 @@ func _run_gameplay_checks() -> void:
 	for child in camp_board.get_children():
 		if child is Label and child.text == "KAMP GÜVENDE! +100":
 			celebration_count_after_return += 1
-	assert(int(game.get("banked_points")) == 150, "Aynı kampa dönmek ikinci kez ödül vermemeli.")
+	assert(int(game.get("banked_points")) == 50, "Aynı kampa dönmek ikinci kez puan vermemeli.")
 	assert(celebration_count_after_return == celebration_count_before_return, "Kampa dönüşte ödül kutlaması tekrarlanmamalı.")
 	assert(str(game.get("status_label").text).contains("döndün"), "Kampa dönüş mesajı gösterilmeli.")
 	var return_feedback_found: bool = false

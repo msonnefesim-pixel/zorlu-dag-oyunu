@@ -27,6 +27,32 @@ func _ready() -> void:
 	_build_screen()
 	VersionBadge.add_to(self)
 
+func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
+	# Godot'un CanvasItem katmanına bozuk/çökmüş çokgen göndermeden önce
+	# koordinatları, tekrar eden köşeleri ve triangulation sonucunu doğrula.
+	if points.size() < 3:
+		return
+	var clean := PackedVector2Array()
+	for point in points:
+		if not is_finite(point.x) or not is_finite(point.y):
+			return
+		if clean.is_empty() or clean[clean.size() - 1].distance_squared_to(point) > 0.0001:
+			clean.append(point)
+	if clean.size() > 2 and clean[0].distance_squared_to(clean[clean.size() - 1]) <= 0.0001:
+		clean.remove_at(clean.size() - 1)
+	if clean.size() < 3:
+		return
+	var area_twice := 0.0
+	for i in range(clean.size()):
+		var a: Vector2 = clean[i]
+		var b: Vector2 = clean[(i + 1) % clean.size()]
+		area_twice += a.x * b.y - b.x * a.y
+	if absf(area_twice) < 0.01:
+		return
+	if Geometry2D.triangulate_polygon(clean).is_empty():
+		return
+	draw_colored_polygon(clean, tint)
+
 func _draw() -> void:
 	# Kontrol henüz yerleşim boyutu almadan çizim yapılırsa tüm çokgenler
 	# aynı noktaya çöker ve Godot triangulation hatası üretir. İlk gerçek
@@ -44,13 +70,13 @@ func _draw() -> void:
 			draw_circle(cloud + Vector2(float(puff) * w * 0.012, float(puff % 2) * -h * 0.009), h * 0.018, Color("#ffffff", 0.70))
 
 	# Uzak sırtlar: derinlik hissi veren sakin arka plan.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.55), Vector2(w * 0.13, h * 0.31),
 		Vector2(w * 0.27, h * 0.52), Vector2(w * 0.43, h * 0.28),
 		Vector2(w * 0.61, h * 0.53), Vector2(w * 0.78, h * 0.34),
 		Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)
 	]), Color("#79a99a"))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(0, h * 0.68), Vector2(w * 0.20, h * 0.48),
 		Vector2(w * 0.38, h * 0.66), Vector2(w * 0.58, h * 0.45),
 		Vector2(w * 0.77, h * 0.65), Vector2(w, h * 0.47),
@@ -164,14 +190,14 @@ func _draw_mountain_pedestal(center_x: float, base_y: float, half_width: float, 
 		Vector2(center_x - half_width * 0.48, base_y + depth * 0.72)
 	])
 	var shadow := Color("#080e14", 0.72)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(center_x - half_width * 0.82, base_y + depth * 0.65),
 		Vector2(center_x + half_width * 0.90, base_y + depth * 0.65),
 		Vector2(center_x + half_width * 1.18, base_y + depth * 1.05),
 		Vector2(center_x - half_width * 1.04, base_y + depth * 1.05)
 	]), shadow)
-	draw_colored_polygon(front, base_color.darkened(0.34))
-	draw_colored_polygon(top, base_color.lightened(0.08))
+	_draw_safe_polygon(front, base_color.darkened(0.34))
+	_draw_safe_polygon(top, base_color.lightened(0.08))
 	draw_line(top[1], top[2], Color("#dce5eb", 0.26), 1.4, true)
 	draw_line(front[1], front[2], Color("#0b1118", 0.56), 2.0, true)
 	for seam in range(3):
@@ -210,7 +236,7 @@ func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float,
 					Vector2(x + side * half_width * 0.16, y - peak_height * 0.015),
 					Vector2(x + side * half_width * 0.10, y + peak_height * 0.055)
 				])
-				draw_colored_polygon(spur, Color("#687078"))
+				_draw_safe_polygon(spur, Color("#687078"))
 				draw_line(spur[1], spur[2], Color("#a6afb5", 0.55), 1.5, true)
 		1:
 			# Uçurum Dağı: koyu, dik yarıklar ve keskin uçurum çizgileri.
@@ -223,7 +249,7 @@ func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float,
 					Vector2(x - half_width * 0.015, y + peak_height * 0.28),
 					Vector2(x - half_width * 0.075, y + peak_height * 0.10)
 				])
-				draw_colored_polygon(drop, Color("#202d38", 0.48))
+				_draw_safe_polygon(drop, Color("#202d38", 0.48))
 				draw_line(drop[0], drop[2], Color("#a5b1bb", 0.30), 1.2, true)
 		2:
 			# Karlı Dağ: yamaçlara yayılan geniş kar rafları.
@@ -236,7 +262,7 @@ func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float,
 					Vector2(x + half_width * 0.27, y + peak_height * 0.025),
 					Vector2(x - half_width * 0.08, y + peak_height * 0.045)
 				])
-				draw_colored_polygon(shelf, Color("#dce9ef", 0.82))
+				_draw_safe_polygon(shelf, Color("#dce9ef", 0.82))
 				draw_line(shelf[0], shelf[1], Color("#f4fbff", 0.72), 1.5, true)
 		3:
 			# Buz Dağı: açık mavi, uzun ve köşeli buz yüzeyleri.
@@ -249,7 +275,7 @@ func _draw_mountain_identity(center_x: float, base_y: float, peak_height: float,
 					Vector2(x + half_width * 0.035, y + peak_height * 0.16),
 					Vector2(x - half_width * 0.065, y + peak_height * 0.055)
 				])
-				draw_colored_polygon(facet, Color("#a9d5e8", 0.42) if j % 2 == 0 else Color("#d5f1fb", 0.35))
+				_draw_safe_polygon(facet, Color("#a9d5e8", 0.42) if j % 2 == 0 else Color("#d5f1fb", 0.35))
 				draw_line(facet[0], facet[2], Color("#e5f8ff", 0.58), 1.4, true)
 
 func _draw_climate_effects(center_x: float, base_y: float, peak_height: float, half_width: float, mountain_index: int) -> void:
@@ -287,7 +313,7 @@ func _draw_fog_bank(center: Vector2, fog_width: float, fog_height: float, tint: 
 		for point_index in range(20):
 			var angle: float = TAU * float(point_index) / 20.0
 			points.append(center + Vector2(offset_x + cos(angle) * puff_width, sin(angle) * puff_height))
-		draw_colored_polygon(points, tint)
+		_draw_safe_polygon(points, tint)
 
 func _draw_pine_tree(base: Vector2, tree_height: float, tree_width: float, lit_side: bool) -> void:
 	var trunk_top := base - Vector2(0, tree_height * 0.24)
@@ -299,12 +325,12 @@ func _draw_pine_tree(base: Vector2, tree_height: float, tree_width: float, lit_s
 		var left := Vector2(base.x - tier_width, tier_y + tier_height)
 		var tip := Vector2(base.x, tier_y - tier_height * 0.12)
 		var right := Vector2(base.x + tier_width, tier_y + tier_height)
-		draw_colored_polygon(PackedVector2Array([left, tip, right, Vector2(base.x, tier_y + tier_height * 0.62)]), Color("#203b37") if lit_side else Color("#142c2b"))
+		_draw_safe_polygon(PackedVector2Array([left, tip, right, Vector2(base.x, tier_y + tier_height * 0.62)]), Color("#203b37") if lit_side else Color("#142c2b"))
 		draw_line(tip, Vector2(base.x - tier_width * 0.12, tier_y + tier_height * 0.68), Color("#6b8b7c", 0.24), 1.0, true)
 
 func _draw_foothill_rocks(center: Vector2, rock_width: float, rock_height: float, lighter: bool) -> void:
 	var rock := Color("#596873") if lighter else Color("#303f4a")
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		center + Vector2(-rock_width, rock_height * 0.35),
 		center + Vector2(-rock_width * 0.35, -rock_height),
 		center + Vector2(rock_width * 0.55, -rock_height * 0.72),
@@ -377,7 +403,7 @@ func _draw_climbing_route(center_x: float, base_y: float, peak_y: float, half_wi
 		draw_circle(route_position + Vector2(-1.8, -1.8), 2.0, Color("#ffe5e4", 0.95))
 	var flag_pole_top := Vector2(center_x, peak_y - 13.0)
 	draw_line(Vector2(center_x, peak_y), flag_pole_top, Color("#d5dce1"), 2.0)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		flag_pole_top,
 		flag_pole_top + Vector2(15, 5),
 		flag_pole_top + Vector2(0, 10)
@@ -394,13 +420,13 @@ func _draw_mountain_details(center_x: float, base_y: float, peak_height: float, 
 	# Yamaçlara oturan kaya rafları, dağ siluetini daha doğal ve katmanlı gösterir.
 	var ledge_left := Vector2(center_x - half_width * 0.68, base_y - peak_height * 0.29)
 	var ledge_right := Vector2(center_x + half_width * 0.55, base_y - peak_height * 0.38)
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		ledge_left,
 		ledge_left + Vector2(half_width * 0.34, -peak_height * 0.055),
 		ledge_left + Vector2(half_width * 0.43, peak_height * 0.005),
 		ledge_left + Vector2(half_width * 0.12, peak_height * 0.035)
 	]), body.lightened(0.12))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		ledge_right,
 		ledge_right + Vector2(half_width * 0.30, peak_height * 0.045),
 		ledge_right + Vector2(half_width * 0.39, peak_height * 0.09),
@@ -413,7 +439,7 @@ func _draw_mountain_details(center_x: float, base_y: float, peak_height: float, 
 		var stone_y: float = base_y - peak_height * 0.035
 		var stone_w: float = half_width * 0.11
 		var stone_h: float = peak_height * 0.035
-		draw_colored_polygon(PackedVector2Array([
+		_draw_safe_polygon(PackedVector2Array([
 			Vector2(stone_x - stone_w, stone_y),
 			Vector2(stone_x - stone_w * 0.35, stone_y - stone_h),
 			Vector2(stone_x + stone_w * 0.55, stone_y - stone_h * 0.72),
@@ -427,26 +453,26 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 	var left := Vector2(center_x - half_width, base_y)
 	var right := Vector2(center_x + half_width, base_y)
 	# Işık alan sol yüz ve gölgede kalan sağ yüz, zirveye hacim kazandırır.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		left, peak, Vector2(center_x, base_y)
 	]), body.lightened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		peak, right, Vector2(center_x, base_y)
 	]), shadow.darkened(0.04))
 	# Büyük kaya yüzeyleri: üçgenler dağa izometrik/fasetli bir görünüm verir.
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(center_x - half_width * 0.82, base_y - peak_height * 0.22),
 		Vector2(center_x - half_width * 0.18, base_y - peak_height * 0.48),
 		Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.12),
 		Vector2(center_x - half_width * 0.54, base_y - peak_height * 0.06)
 	]), body.lightened(0.18))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(center_x + half_width * 0.12, base_y - peak_height * 0.43),
 		Vector2(center_x + half_width * 0.82, base_y - peak_height * 0.18),
 		Vector2(center_x + half_width * 0.50, base_y - peak_height * 0.06),
 		Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.16)
 	]), shadow.lightened(0.10))
-	draw_colored_polygon(PackedVector2Array([
+	_draw_safe_polygon(PackedVector2Array([
 		Vector2(center_x - half_width * 0.64, base_y - peak_height * 0.36),
 		Vector2(center_x - half_width * 0.30, base_y - peak_height * 0.42),
 		Vector2(center_x - half_width * 0.20, base_y - peak_height * 0.27)
@@ -456,10 +482,10 @@ func _draw_mountain_peak(center_x: float, base_y: float, peak_height: float, hal
 	var snow_notch := Vector2(center_x - half_width * 0.04, base_y - peak_height * 0.62)
 	var snow_center := Vector2(center_x + half_width * 0.02, base_y - peak_height * 0.48)
 	var right_snow := Vector2(center_x + half_width * 0.31, base_y - peak_height * 0.36)
-	draw_colored_polygon(PackedVector2Array([peak, left_snow, snow_center]), snow)
-	draw_colored_polygon(PackedVector2Array([left_snow, snow_notch, snow_center]), snow.lightened(0.08))
-	draw_colored_polygon(PackedVector2Array([peak, snow_center, right_snow]), snow)
-	draw_colored_polygon(PackedVector2Array([peak, left_snow, snow_notch]), snow.lightened(0.12))
+	_draw_safe_polygon(PackedVector2Array([peak, left_snow, snow_center]), snow)
+	_draw_safe_polygon(PackedVector2Array([left_snow, snow_notch, snow_center]), snow.lightened(0.08))
+	_draw_safe_polygon(PackedVector2Array([peak, snow_center, right_snow]), snow)
+	_draw_safe_polygon(PackedVector2Array([peak, left_snow, snow_notch]), snow.lightened(0.12))
 	# İnce kaya çatlakları ve sırt çizgileri.
 	draw_line(peak, Vector2(center_x - half_width * 0.42, base_y - peak_height * 0.12), Color("#d5dce1", 0.34), 2.0, true)
 	draw_line(Vector2(center_x - half_width * 0.54, base_y - peak_height * 0.06), Vector2(center_x - half_width * 0.18, base_y - peak_height * 0.48), Color("#101923", 0.28), 1.5, true)
