@@ -194,3 +194,8 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Kamp ateşinin ışığı güçlendirilir; çadır ve duman animasyonu korunur.
 - [x] Zirve tutamağına yaklaşırken sıcak ışık tacı görünür.
 - [x] Kamp checkpoint, puan bankalama ve zirve kilidi kuralları değiştirilmez.
+
+
+## Y54 — Sürüm etiketi güvenilirliği
+- [x] Görünür sürüm etiketi derleme içine gömülü sürüm değerini kullanır; eski metin dosyası sürümü geriye çekemez.
+- [x] Test, uygulama içi sürüm ile build_version.txt değerinin aynı olduğunu doğrular.

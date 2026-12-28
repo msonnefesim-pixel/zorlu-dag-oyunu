@@ -1,10 +1,11 @@
 extends RefCounted
 
 static func add_to(root: Control) -> void:
-	var version_text := "Y 19"
+	const BUILD_VERSION := "Y 54"
+	var version_text := BUILD_VERSION
 	if FileAccess.file_exists("res://build_version.txt"):
 		var saved_version := FileAccess.get_file_as_string("res://build_version.txt").strip_edges()
-		if not saved_version.is_empty():
+		if saved_version == BUILD_VERSION:
 			version_text = saved_version
 
 	var panel := PanelContainer.new()
