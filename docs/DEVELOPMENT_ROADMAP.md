@@ -205,3 +205,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Kaya tutamaklarının ekrandaki boyutu ve aralarındaki yatay yayılım artırıldı.
 - [x] Tutamakların koyu gövde ve açık kenar kontrastı güçlendirildi; rota küçük dekor ayrıntılarının arasında kaybolmaz.
 - [x] 7×7 mantıksal indeksler, mayınlar, keşif, dokunma ve kayıt sistemi korunur.
+
+
+## Y56 — Telefon ekranı kaya tutamağı sınır düzeltmesi
+- [x] Düzensiz rota yerleşiminde tutamak merkezleri tahta yüksekliği içinde sınırlandırılır.
+- [x] 400×560 telefon görünümü için dikey taşma kontrolü korunur.
+- [x] Görünür sürüm etiketi Y56 ile eşitlenir.
