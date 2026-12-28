@@ -60,6 +60,14 @@ func _run_movement_checks() -> void:
 
 	# Y61: the cliff is one continuous wall with natural surface detail, not a row grid.
 	_check(board.has_method("_draw_wall_surface_details"), "Dağ duvarı çatlak, kaya katmanı ve bölgesel çevre ayrıntılarını çizmeli.")
+	# Y62: irregular ledge bridges connect the scattered holds into one climbable cliff.
+	_check(board.has_method("_get_cliff_bridge_paths"), "Dağ yüzeyinde doğal tutamak bağlantıları üretilmeli.")
+	var bridge_paths: Array = board.call("_get_cliff_bridge_paths", Vector2(400.0, 560.0))
+	_check(bridge_paths.size() == 18, "Kaya duvarında kare ızgara oluşturmayan on sekiz şaşırtmalı bağlantı bulunmalı.")
+	for bridge_path in bridge_paths:
+		_check(bridge_path.size() == 4, "Her doğal kaya eşiği dört kırık çizim noktasından oluşmalı.")
+		for bridge_point in bridge_path:
+			_check(bridge_point.x >= 0.0 and bridge_point.x <= 400.0 and bridge_point.y >= 0.0 and bridge_point.y <= 560.0, "Doğal kaya bağlantıları mobil tahta sınırında kalmalı.")
 	var wall_marks: PackedVector2Array = board.call("_get_wall_surface_marks", Vector2(400.0, 300.0))
 	_check(wall_marks.size() == 8, "Kaya duvarında sekiz doğal yüzey işareti bulunmalı.")
 	for wall_mark in wall_marks:
