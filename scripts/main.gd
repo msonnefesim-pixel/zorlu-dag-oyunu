@@ -268,7 +268,7 @@ func _make_label(value: String, font_size: int) -> Label:
 func _refresh_hazard_ambience() -> void:
 	if board_grid == null:
 		return
-	board_grid.call("set_snake_active", [4, 9, 14, 19, 24, 29, 34, 39].has(current_level_id))
+	board_grid.call("set_snake_active", [4, 9, 14, 19].has(current_level_id))
 	board_grid.call("set_rockfall_active", [1, 6, 11, 16, 21, 26, 31, 36].has(current_level_id))
 	board_grid.call("set_snow_active", current_level_id >= 20)
 
@@ -566,7 +566,7 @@ func _on_ice_crevasse_encounter_resolved(success: bool, outcome: String, target_
 	_save_progress()
 
 func _should_trigger_snake_encounter(target_index: int) -> bool:
-	var encounter_levels: Array[int] = [4, 9, 14, 19, 24, 29, 34, 39]
+	var encounter_levels: Array[int] = [4, 9, 14, 19]
 	return encounter_levels.has(current_level_id) and int(target_index / BOARD_SIZE) == _get_encounter_row(current_level_id) and not snake_encounter_completed
 
 func _show_snake_encounter(target_index: int) -> void:

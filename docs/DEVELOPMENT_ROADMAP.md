@@ -151,3 +151,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Özel karşılaşmalar bölüm kimliğine göre 3 farklı geçitten birinde çıkar; karşılaşmanın güvenli rota üzerindeki konumu değişir.
 - [x] Oyun testleri farklı dağ ve bölüm örneklerinde alt/orta/üst geçit tetiklerini doğrular.
 - [x] Mayın sayısı, can, puan, kayıt yapısı ve ücretli/ücretsiz ekonomi değiştirilmedi.
+
+
+## Y48 — Dağlara özgü tehlike kimliği
+- [x] Yılan karşılaşmaları Kayalık Dağ ve Uçurum Dağı ile sınırlandırıldı.
+- [x] Karlı Dağ ve Buz Dağı kendi buz çatlağı karşılaşmalarını korur; kaya düşmesi dört dağda da ortak çevresel tehlikedir.
+- [x] Yamaç yılanı görseli yalnızca yılan karşılaşması bulunan seviyelerde etkinleşir.
+- [x] Oyun testleri soğuk dağlarda yılan karşılaşmasının tetiklenmediğini doğrular.
+- [x] Mayın üretimi, puan dengesi, can, seviye kayıtları ve ilerleme kilitleri değiştirilmedi.
