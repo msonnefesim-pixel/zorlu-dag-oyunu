@@ -217,3 +217,8 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Tutamak merkezinin dikey konumu, taban boyutu yerine değişken gerçek tutamak yüksekliğinin yarısıyla sınırlandırılır.
 - [x] 400×560 mobil görünüm testinde alt/üst taşma önlenir.
 - [x] Sürüm etiketi Y57 olarak güncellenir.
+
+
+## Y58 — Sürüm kontrol testinin güncellenmesi
+- [x] Oyun döngüsü testindeki gömülü sürüm beklentisi Y58 ile eşitlendi.
+- [x] Testin sonunda eski Y54 değerini arayan sabit kontrol kaldırıldı.
