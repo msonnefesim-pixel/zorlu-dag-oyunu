@@ -378,20 +378,21 @@ func _get_cliff_bridge_paths(viewport_size: Vector2) -> Array[PackedVector2Array
 
 
 func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) -> void:
-	# Y67: deep, projecting rock shelves on the outer wall give the cliff
-	# readable foreground depth without covering the central climbing route.
+	# Y67: projecting ledges add foreground depth without covering the route.
 	var shadow: Color = palette["shadow"]
 	var face: Color = palette["face"]
 	var ridge: Color = palette["ridge"]
 	for shelf_index in range(6):
 		var side: float = -1.0 if shelf_index % 2 == 0 else 1.0
 		var band: int = int(shelf_index / 2)
-		var center_x: float = w * (0.145 + float(band) * 0.355) if side < 0.0 else w * (0.855 - float(band) * 0.355)
+		var center_x: float = w * (0.145 + float(band) * 0.355)
+		if side > 0.0:
+			center_x = w * (0.855 - float(band) * 0.355)
 		var center_y: float = h * (0.43 + float(band) * 0.17 + float(shelf_index % 2) * 0.035)
 		var shelf_width: float = w * (0.105 if band == 0 else 0.082)
 		var shelf_height: float = h * (0.026 + float(shelf_index % 3) * 0.004)
 		var tip: float = side * shelf_width * 0.18
-		var top := PackedVector2Array([
+		var ledge_top: PackedVector2Array = PackedVector2Array([
 			Vector2(center_x - shelf_width, center_y + shelf_height * 0.22),
 			Vector2(center_x - shelf_width * 0.72, center_y - shelf_height * 0.48),
 			Vector2(center_x - shelf_width * 0.18, center_y - shelf_height * 0.66),
@@ -400,17 +401,19 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 			Vector2(center_x + shelf_width * 0.34, center_y + shelf_height * 0.62),
 			Vector2(center_x - shelf_width * 0.54, center_y + shelf_height * 0.54)
 		])
-		var front := PackedVector2Array([
-			top[0], top[6], top[5], top[4],
-			top[4] + Vector2(tip, shelf_height * 0.82),
-			top[5] + Vector2(0.0, shelf_height * 0.95),
-			top[6] + Vector2(-tip * 0.25, shelf_height * 0.72)
+		var ledge_front: PackedVector2Array = PackedVector2Array([
+			ledge_top[0], ledge_top[6], ledge_top[5], ledge_top[4],
+			ledge_top[4] + Vector2(tip, shelf_height * 0.82),
+			ledge_top[5] + Vector2(0.0, shelf_height * 0.95),
+			ledge_top[6] + Vector2(-tip * 0.25, shelf_height * 0.72)
 		])
-		_draw_safe_polygon(front + PackedVector2Array([Vector2(2.0, 3.0)]), Color(shadow.r, shadow.g, shadow.b, 0.58))
-		_draw_safe_polygon(front, Color(shadow.r, shadow.g, shadow.b, 0.82))
-		_draw_safe_polygon(top, Color(face.r, face.g, face.b, 0.76))
-		draw_polyline(PackedVector2Array([top[1], top[2], top[3], top[4]]), Color(ridge.r, ridge.g, ridge.b, 0.72), 1.8, true)
-		# Small fractures descend from the projecting lip into its dark face.
+		var ledge_shadow: PackedVector2Array = PackedVector2Array()
+		for ledge_point in ledge_front:
+			ledge_shadow.append(ledge_point + Vector2(2.0, 3.0))
+		_draw_safe_polygon(ledge_shadow, Color(shadow.r, shadow.g, shadow.b, 0.58))
+		_draw_safe_polygon(ledge_front, Color(shadow.r, shadow.g, shadow.b, 0.82))
+		_draw_safe_polygon(ledge_top, Color(face.r, face.g, face.b, 0.76))
+		draw_polyline(PackedVector2Array([ledge_top[1], ledge_top[2], ledge_top[3], ledge_top[4]]), Color(ridge.r, ridge.g, ridge.b, 0.72), 1.8, true)
 		for crack in range(2):
 			var crack_x: float = center_x + (float(crack) - 0.5) * shelf_width * 0.62
 			var crack_y: float = center_y + shelf_height * 0.38
@@ -420,13 +423,12 @@ func _draw_overhanging_cliff_shelves(w: float, h: float, palette: Dictionary) ->
 				Vector2(crack_x - side * 1.5, crack_y + shelf_height * 0.78)
 			]), Color(shadow.r, shadow.g, shadow.b, 0.72), 1.0, true)
 		if mountain_style >= 2:
-			# Snow/ice clings only to the upper lip, leaving the rock face visible.
 			draw_polyline(PackedVector2Array([
-				top[1] + Vector2(1.0, 1.0), top[2] + Vector2(0.0, -1.0),
-				top[3] + Vector2(-1.0, 1.0)
+				ledge_top[1] + Vector2(1.0, 1.0), ledge_top[2] + Vector2(0.0, -1.0),
+				ledge_top[3] + Vector2(-1.0, 1.0)
 			]), Color(palette["snow"].r, palette["snow"].g, palette["snow"].b, 0.78), 2.0, true)
 		elif mountain_style == 0:
-			draw_line(top[1], top[2] + Vector2(-2.0, 1.0), Color("#9ab879", 0.54), 1.6, true)
+			draw_line(ledge_top[1], ledge_top[2] + Vector2(-2.0, 1.0), Color("#9ab879", 0.54), 1.6, true)
 
 
 func _draw_mountain_identity_details(w: float, h: float, palette: Dictionary) -> void:
