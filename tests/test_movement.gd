@@ -57,7 +57,18 @@ func _run_movement_checks() -> void:
 	root.add_child(tile)
 	tile.call("play_contact_impact")
 	_check(tile.contact_impact > 0.0, "Dağcı tutamağa yerleşince kaya temas tepkisi başlamalı.")
-	tile.call("set_climb_target", true, false)
+
+	# Y61: the cliff is one continuous wall with natural surface detail, not a row grid.
+	_check(board.has_method("_draw_wall_surface_details"), "Dağ duvarı çatlak, kaya katmanı ve bölgesel çevre ayrıntılarını çizmeli.")
+	var wall_marks: PackedVector2Array = board.call("_get_wall_surface_marks", Vector2(400.0, 300.0))
+	_check(wall_marks.size() == 8, "Kaya duvarında sekiz doğal yüzey işareti bulunmalı.")
+	for wall_mark in wall_marks:
+		_check(wall_mark.x >= 0.0 and wall_mark.x <= 400.0 and wall_mark.y >= 0.0 and wall_mark.y <= 300.0, "Kaya yüzeyi işaretleri mobil sahne sınırında kalmalı.")
+	var hold_points: PackedVector2Array = tile.call("_get_hold_anchor_points", Vector2(100.0, 80.0))
+	_check(hold_points.size() == 3, "Her tırmanma tutamağında üç ayrı el/ayak çıkıntısı bulunmalı.")
+	for hold_point in hold_points:
+		_check(hold_point.x >= 0.0 and hold_point.x <= 100.0 and hold_point.y >= 0.0 and hold_point.y <= 80.0, "El ve ayak tutamakları kaya dokusu içinde kalmalı.")
+		tile.call("set_climb_target", true, false)
 	_check(tile.climb_target and not tile.climb_target_safe, "Bilinmeyen ama erişilebilir tutamak altın hedef olarak işaretlenmeli.")
 	tile.call("set_climb_target", true, true)
 	_check(tile.climb_target and tile.climb_target_safe, "Önceden güvenli olduğu bilinen tutamak mint hedef olarak işaretlenmeli.")
