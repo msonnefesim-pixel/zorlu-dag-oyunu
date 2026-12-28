@@ -156,9 +156,7 @@ func _build_interface() -> void:
 
 	board_grid = MountainBoard.new()
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
-	board_grid.call("set_snake_active", current_level_id % 10 >= 4)
-	board_grid.call("set_rockfall_active", [1, 11, 21, 31].has(current_level_id))
-	board_grid.call("set_snow_active", current_level_id >= 20)
+	_refresh_hazard_ambience()
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board_grid.custom_minimum_size = Vector2(0, 260)
@@ -267,6 +265,13 @@ func _make_label(value: String, font_size: int) -> Label:
 	label.add_theme_color_override("font_color", Color("#f0f0f0"))
 	return label
 
+func _refresh_hazard_ambience() -> void:
+	if board_grid == null:
+		return
+	board_grid.call("set_snake_active", [4, 9, 14, 19, 24, 29, 34, 39].has(current_level_id))
+	board_grid.call("set_rockfall_active", [1, 6, 11, 16, 21, 26, 31, 36].has(current_level_id))
+	board_grid.call("set_snow_active", current_level_id >= 20)
+
 func _new_attempt(advance_if_completed: bool = true) -> void:
 	if advance_if_completed and completed_levels.has(current_level_id):
 		var next_level: int = Progression.get_next_unlocked_level(completed_levels)
@@ -275,6 +280,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	level_label.text = "YaPaYCiN sunar  |  " + Progression.get_level_display(current_level_id)
 	mountain_background.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
+	_refresh_hazard_ambience()
 	if mountain_decor_overlay != null:
 		mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
