@@ -222,3 +222,9 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 ## Y58 — Sürüm kontrol testinin güncellenmesi
 - [x] Oyun döngüsü testindeki gömülü sürüm beklentisi Y58 ile eşitlendi.
 - [x] Testin sonunda eski Y54 değerini arayan sabit kontrol kaldırıldı.
+
+
+## Y59 — Godot mobil yatay taşma hatası
+- [x] Godot tam oyun testinde yakalanan yatay taşma, her kaya tutamağının gerçek genişliğine göre sınırlandırılarak giderildi.
+- [x] Mobil 400×560 testindeki 49 tutamağın yatay ve dikey sınır kontrolleri korunur.
+- [x] Sürüm etiketi Y59 olarak eşitlendi.

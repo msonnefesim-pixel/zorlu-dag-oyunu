@@ -124,6 +124,8 @@ func _layout_terrain_tiles() -> void:
 		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
 		var tile_w: float = maxf(44.0, base_w * size_variation)
 		var tile_h: float = maxf(44.0, base_h * (0.88 + float((i * 7) % 5) * 0.065))
+		# Dalgalı rota yatayda tahta dışına taşmasın; dokunma kutusu tamamen içeride kalsın.
+		x = clampf(x, tile_w * 0.5, maxf(tile_w * 0.5, size.x - tile_w * 0.5))
 		# Merkez, gerçek tutamak yüksekliğinin yarısı kadar içeride kalmalı.
 		y = clampf(y, tile_h * 0.5, maxf(tile_h * 0.5, size.y - tile_h * 0.5))
 		var tile := get_child(i) as Control
