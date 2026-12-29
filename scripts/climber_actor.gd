@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 
 func set_climb_progress(progress: float) -> void:
 	climb_progress_driven = true
-	animation_time = clampf(progress, 0.0, 1.0) * TAU
+	animation_time = clampf(progress, 0.0, 1.0) * TAU * 1.5
 	queue_redraw()
 
 func _draw() -> void:

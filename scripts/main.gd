@@ -1040,7 +1040,8 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 		climber_tween.kill()
 	var camera_start_offset: float = float(board_grid.call("get_camera_offset"))
 	var start: Vector2 = _tile_center(from_index)
-	var duration: float = 1.38 if returning else 1.28
+	# Y73: faster, deliberate hand-over-hand movement instead of a long hop.
+	var duration: float = 1.18 if returning else 1.08
 	var camera_target_offset: float = float(board_grid.call("animate_camera_to_row", int(to_index / BOARD_SIZE), duration))
 	var finish: Vector2 = _tile_center(to_index) + Vector2(0.0, camera_target_offset - camera_start_offset)
 	climber_actor.position = _climber_top_left(start)
@@ -1049,8 +1050,8 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	# The climber first leans away from the wall, reaches upward, then pulls
 	# inward onto the next hold. This keeps the puzzle destination unchanged.
 	var travel: Vector2 = finish - start
-	var lift: float = -maxf(34.0, absf(travel.y) * (0.64 if returning else 0.62))
-	var lateral_sway: float = travel.x * 0.24
+	var lift: float = -maxf(30.0, absf(travel.y) * (0.58 if returning else 0.56))
+	var lateral_sway: float = travel.x * 0.20
 	var control: Vector2 = (start + finish) * 0.5 + Vector2(lateral_sway, lift)
 	climber_tween = create_tween()
 	climber_tween.set_trans(Tween.TRANS_CUBIC)
@@ -1065,10 +1066,13 @@ func _update_climber_arc(progress: float, start: Vector2, control: Vector2, fini
 	var inverse: float = 1.0 - progress
 	climber_actor.call("set_climb_progress", progress)
 	var center: Vector2 = inverse * inverse * start + 2.0 * inverse * progress * control + progress * progress * finish
-	# A small outward swing and inward pull make the body feel attached to a wall.
+	# Two distinct reach beats create a pull-up rhythm instead of a single hop.
+	# The torso moves off the wall while reaching, then settles inward on contact.
 	var travel: Vector2 = finish - start
-	var grip_sway: float = sin(progress * PI) * sin(progress * TAU) * minf(12.0, absf(travel.x) * 0.16 + 5.0)
-	var wall_clearance: float = sin(progress * PI) * 5.0
+	var reach_beat: float = absf(sin(progress * TAU))
+	var pull_beat: float = sin(progress * PI)
+	var grip_sway: float = sin(progress * PI) * sin(progress * TAU) * minf(10.0, absf(travel.x) * 0.14 + 4.0)
+	var wall_clearance: float = pull_beat * 4.0 + reach_beat * 1.8
 	center += Vector2(grip_sway, -wall_clearance)
 	center.y += float(board_grid.call("get_camera_offset")) - camera_start_offset
 	climber_actor.position = _climber_top_left(center)

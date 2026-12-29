@@ -34,7 +34,7 @@ func _run_movement_checks() -> void:
 	board.call("set_camera_row", 1)
 	_check(not board.camera_tween.is_running(), "Farklı kamera hedefi eski tween'i durdurmalı.")
 	
-	# Y60: fixed-rope geometry remains inside the 400x300 mobile board.
+	# Y73: hand-over-hand climb cadence and fixed-rope geometry remains inside the 400x300 mobile board.
 	var route_points: PackedVector2Array = board.call("_get_climbing_route_points", Vector2(400.0, 300.0))
 	_check(route_points.size() == 7, "Sabit tırmanış hattında yedi emniyet ankrajı bulunmalı.")
 	for route_point in route_points:
@@ -56,11 +56,14 @@ func _run_movement_checks() -> void:
 	_check(climber_source.contains("belay loop") and climber_source.contains("padded leg loops") and climber_source.contains("clipped carabiners"), "Dağcının kemeri, bacak halkaları ve karabinaları görünür olmalı.")
 	var actor_source: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
 	_check(actor_source.contains("high-visibility reflective safety bands") and actor_source.contains("pack_reflector"), "Dağcının kollarında, bacaklarında ve çantasında görünür reflektif güvenlik şeritleri bulunmalı.")
+	var movement_source: String = FileAccess.get_file_as_string("res://scripts/main.gd")
+	_check(movement_source.contains("var duration: float = 1.18 if returning else 1.08"), "Tırmanış adımları akıcı ve daha seri sürelerle oynatılmalı.")
+	_check(movement_source.contains("reach_beat") and movement_source.contains("pull_beat"), "Dağcı hareketi uzanma ve gövde çekişi aşamalarını içermeli.")
 	var actor = ClimberActor.new()
 	root.add_child(actor)
 	actor.call("set_climbing", true)
 	actor.call("set_climb_progress", 0.5)
-	_check(is_equal_approx(actor.animation_time, PI), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
+	_check(is_equal_approx(actor.animation_time, PI * 1.5), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
 	actor.call("set_climbing", false)
 	actor.call("play_grip_settle")
 	_check(actor.grip_settle > 0.0, "Tırmanış bitince kaya tutuşu temas efekti başlamalı.")

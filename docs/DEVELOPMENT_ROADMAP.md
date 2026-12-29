@@ -314,3 +314,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - **Y71:** Removed two long decorative anchor ropes that crossed the climbing wall and competed with the main safety line. The seven-anchor route rope and via-ferrata ladder remain; a movement-source check guards against reintroducing the redundant lines. Gameplay and saves unchanged.
 
 - **Y72:** Added restrained reflective safety bands to the climber's sleeves, lower legs, backpack and chest line so the character remains readable against dark cliff surfaces. Added a movement-source assertion for the reflective equipment. Decorative only; movement, collisions, route logic, lives and saves unchanged.
+
+
+## Y73 — Gerçek elden ele tırmanış ritmi
+- [x] Dağcı adım animasyonu yük aktarımı, iki uzanma vuruşu ve üst tutamağa yerleşme ritmine dönüştürüldü.
+- [x] Kamera tırmanış adımını daha seri takip eder; geri dönüşte kontrollü süre korunur.
+- [x] Diyagonal hareketlerde gövde salınımı ve duvardan ayrılma/yeniden temas hissi güçlendirildi.
+- [x] Hareket testleri yeni çekiş ritmini, kamera akışını ve sürüm eşitliğini doğrular.
+- [x] 7×7 mantık, mayınlar, güvenli rota, dokunma alanları, can/puan, kamplar ve yerel kayıt biçimi değiştirilmedi.
