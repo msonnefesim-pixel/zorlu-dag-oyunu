@@ -463,3 +463,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Yeni kaya derinliği katmanının varlığı hareket testine eklendi.
 - [x] Mayınlar, güvenli rota, 49 dokunma hedefi, can, puan, kamplar, kayıt biçimi ve çevrimdışı çalışma değiştirilmedi.
 - [x] Görünür sürüm, test beklentileri ve build_version.txt Y90 olarak eşitlendi.
+
+
+## Y91 — Tırmanış sahnesinde kesintisiz görünürlük
+- [x] Durum mesajı dağ sahnesinin üstünden kaldırılarak dağ yüzeyinin hemen altındaki bağımsız, ince bir bilgi satırına taşındı.
+- [x] Dağcı, bot temasları, 49 kaya tutamağı ve gerçek tırmanış izi artık durum bandının arkasında kalmaz.
+- [x] Mobil ekranda okunabilir durum metni ve araç çubuğuyla görsel hiyerarşi korunur.
+- [x] Açılış testi durum satırının dağ sahnesi dışında ve araç çubuğunun üstünde olduğunu doğrular.
+- [x] 7×7 oyun mantığı, mayınlar, güvenli rota, canlar, puan, kamplar, yerel kayıt ve çevrimdışı çalışma değiştirilmedi.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y91 olarak eşitlendi.
