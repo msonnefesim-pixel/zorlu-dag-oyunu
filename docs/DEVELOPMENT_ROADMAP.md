@@ -489,3 +489,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] En iyi seri mevcut deneme boyunca takip edilir; yeni denemede sıfırlanır. Kayıt şeması ve çevrimdışı çalışma değişmez.
 - [x] Oyun açılış testinde seri artışı, üçlü bonus, yeni deneme sıfırlaması ve HUD görünürlüğü doğrulanır.
 - [x] Görünür sürüm ve build_version.txt Y93 olarak eşitlenir.
+
+
+## Y94 — Mağaza ekonomisi için dengeli puan kazanımı
+- [x] Güvenli kaya tutamağı ödülü 10 puandan 2 puana düşürüldü; her beş güvenli adımda yalnızca +3 seri bonusu verilir.
+- [x] İlk kamp bonusu 100 puandan 10 puana, zirve tamamlama ödülü 500 puandan 25 puana indirildi.
+- [x] Kazanılmış puanlar ve mevcut yerel kayıt alanları korunur; Google Play Billing veya ücretli servis eklenmez.
+- [x] Otomatik oynanış testi iki adımın 4 puan, beş adımın toplam 13 puan verdiğini doğrular.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y94 olarak eşitlendi.
