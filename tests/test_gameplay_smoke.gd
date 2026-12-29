@@ -18,7 +18,10 @@ func _run_smoke_test() -> void:
 	assert(game.get("climber_actor").size.x >= 128.0 and game.get("climber_actor").size.y >= 174.0, "Dağcı yeni büyük sahne ölçeğinde görünmeli.")
 	assert(game.get("climb_trace") is Array and game.get("climb_trace").size() == 1, "Yeni deneme başlangıç tutamağını rota kaydına almalı.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıçta görünür olmalı.")
-	assert(game.get("status_label").get_parent().get_parent() == game.get("board_grid"), "Durum bilgisi sahneye gömülü alt HUD üzerinde görünmeli.")
+	var status_panel = game.get("status_label").get_parent()
+	assert(status_panel.get_parent() == game.get("board_grid").get_parent(), "Durum bandı dağ sahnesinin dışında, aynı ekran düzeninde bulunmalı.")
+	assert(status_panel.get_index() == game.get("board_grid").get_index() + 1, "Durum bandı dağ sahnesinin hemen altında ve araç çubuğunun üstünde olmalı.")
+	assert(status_panel.size.y >= 28.0, "Durum bandı telefonda okunabilir bir yüksekliği korumalı.")
 	assert(game.get("climber_actor").z_index > game.get("mountain_decor_overlay").z_index, "Dağcı ön plan dekorunun üzerinde kalmalı.")
 	var hold_positions := {}
 	for hold in game.get("tile_buttons"):
@@ -30,5 +33,5 @@ func _run_smoke_test() -> void:
 
 	game.queue_free()
 	await process_frame
-	print("BAŞARILI: Y90 sahne HUD katmanı, 49 doğal tutamak, dağcı ve can kuralları doğrulandı.")
+	print("BAŞARILI: Y91 bağımsız durum bandı, 49 doğal tutamak, dağcı ve can kuralları doğrulandı.")
 	quit(0)
