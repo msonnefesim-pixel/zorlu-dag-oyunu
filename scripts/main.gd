@@ -95,12 +95,12 @@ func _build_interface() -> void:
 	add_child(margin)
 
 	var screen := VBoxContainer.new()
-	screen.add_theme_constant_override("separation", 3)
+	screen.add_theme_constant_override("separation", 2)
 	margin.add_child(screen)
 
 	# Üst HUD: dağ/seviye bilgisi ve temel istatistikler tek bakışta.
 	var header := PanelContainer.new()
-	header.custom_minimum_size = Vector2(0, 84)
+	header.custom_minimum_size = Vector2(0, 70)
 	var header_style := StyleBoxFlat.new()
 	header_style.bg_color = Color("#101923", 0.94)
 	header_style.border_color = Color("#71343e", 0.9)
@@ -111,8 +111,8 @@ func _build_interface() -> void:
 	header_style.corner_radius_bottom_right = 10
 	header_style.content_margin_left = 10
 	header_style.content_margin_right = 10
-	header_style.content_margin_top = 6
-	header_style.content_margin_bottom = 6
+	header_style.content_margin_top = 4
+	header_style.content_margin_bottom = 4
 	header.add_theme_stylebox_override("panel", header_style)
 	screen.add_child(header)
 
@@ -152,17 +152,12 @@ func _build_interface() -> void:
 	route_label.add_theme_color_override("font_color", Color("#d7dce1"))
 	header_content.add_child(route_label)
 
-	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 13)
-	status_label.add_theme_color_override("font_color", Color("#c8d1d9"))
-	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	header_content.add_child(status_label)
-
 	board_grid = MountainBoard.new()
 	board_grid.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	_refresh_hazard_ambience()
 	board_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	board_grid.custom_minimum_size = Vector2(0, 260)
+	board_grid.custom_minimum_size = Vector2(0, 300)
 	screen.add_child(board_grid)
 
 	climb_trace_overlay = ClimbTraceOverlay.new()
@@ -206,6 +201,40 @@ func _build_interface() -> void:
 	mountain_decor_overlay.z_index = 12
 	board_grid.add_child(mountain_decor_overlay)
 
+	# Y89: oyun durumu artık dağ sahnesinin üzerinde duran hafif bir kaya etiketi.
+	# Böylece üst HUD küçülür, tırmanış duvarı telefonda daha fazla alan kazanır.
+	var status_panel := PanelContainer.new()
+	status_panel.name = "ClimbStatusPanel"
+	status_panel.anchor_left = 0.0
+	status_panel.anchor_top = 1.0
+	status_panel.anchor_right = 1.0
+	status_panel.anchor_bottom = 1.0
+	status_panel.offset_left = 10.0
+	status_panel.offset_top = -48.0
+	status_panel.offset_right = -10.0
+	status_panel.offset_bottom = -8.0
+	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	status_panel.z_as_relative = false
+	status_panel.z_index = 22
+	var status_style := StyleBoxFlat.new()
+	status_style.bg_color = Color("#101923", 0.78)
+	status_style.border_color = Color("#a9bac4", 0.38)
+	status_style.set_border_width_all(1)
+	status_style.corner_radius_top_left = 8
+	status_style.corner_radius_top_right = 8
+	status_style.corner_radius_bottom_left = 8
+	status_style.corner_radius_bottom_right = 8
+	status_style.content_margin_left = 9
+	status_style.content_margin_right = 9
+	status_style.content_margin_top = 3
+	status_style.content_margin_bottom = 3
+	status_panel.add_theme_stylebox_override("panel", status_style)
+	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 12)
+	status_label.add_theme_color_override("font_color", Color("#e0e8ec"))
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_panel.add_child(status_label)
+	board_grid.add_child(status_panel)
+
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
 	climber_actor.name = "ClimberActor"
@@ -222,12 +251,12 @@ func _build_interface() -> void:
 	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
 	var toolbar := HBoxContainer.new()
 	toolbar.add_theme_constant_override("separation", 8)
-	toolbar.custom_minimum_size = Vector2(0, 56)
+	toolbar.custom_minimum_size = Vector2(0, 50)
 	screen.add_child(toolbar)
 
 	mode_button = Button.new()
 	mode_button.text = "İŞARETLEME: KAPALI"
-	mode_button.custom_minimum_size = Vector2(0, 56)
+	mode_button.custom_minimum_size = Vector2(0, 50)
 	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mode_button.pressed.connect(_toggle_flag_mode)
 	toolbar.add_child(mode_button)
@@ -235,14 +264,14 @@ func _build_interface() -> void:
 
 	attempt_button = Button.new()
 	attempt_button.text = "YENİ DENEME"
-	attempt_button.custom_minimum_size = Vector2(0, 56)
+	attempt_button.custom_minimum_size = Vector2(0, 50)
 	attempt_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	attempt_button.pressed.connect(_request_new_attempt)
 	toolbar.add_child(attempt_button)
 
 	var menu_button := Button.new()
 	menu_button.text = "MENÜ"
-	menu_button.custom_minimum_size = Vector2(0, 56)
+	menu_button.custom_minimum_size = Vector2(0, 50)
 	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_button.pressed.connect(_return_to_menu)
 	toolbar.add_child(menu_button)
