@@ -2420,6 +2420,9 @@ func _draw() -> void:
 		]), Color("#14251f", 0.88))
 		_draw_safe_polygon(PackedVector2Array([
 			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9,
+ ty + 23)
+		]), Color("#1b3028", 0.92))
+
 func _draw_foreground_depth_frame(w: float, h: float, p: Dictionary) -> void:
 	# Y90: near-camera rock shoulders frame the playable cliff and create
 	# a stronger foreground/midground separation without covering the route.
@@ -2472,9 +2475,6 @@ func _draw_foreground_depth_frame(w: float, h: float, p: Dictionary) -> void:
 			Vector2(rx, y + h * 0.012), Vector2(rx - w * 0.010, y + h * 0.032),
 			Vector2(rx - w * 0.004, y + h * 0.052)
 		]), Color(left_shadow.r, left_shadow.g, left_shadow.b, 0.78), 1.8, true)
-
- ty + 23)
-		]), Color("#1b3028", 0.92))
 
 func _draw_cliff_serpent(w: float, h: float) -> void:
 	# The serpent clings to the exposed right-hand wall, leaving the central
