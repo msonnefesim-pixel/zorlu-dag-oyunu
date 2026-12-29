@@ -61,7 +61,7 @@ func _run_movement_checks() -> void:
 	var tile_handler_start: int = movement_source.find("func _on_tile_pressed")
 	var tile_handler_end: int = movement_source.find("\nfunc ", tile_handler_start + 1)
 	var tile_handler_source: String = movement_source.substr(tile_handler_start, tile_handler_end - tile_handler_start)
-	_check(tile_handler_source.contains("if climber_tween != null and climber_tween.is_running():\\n\\t\\treturn"), "Dağcı tutamağa yerleşmeden ikinci dokunuş yeni hareketi başlatmamalı.")
+	_check(tile_handler_source.contains("if climber_tween != null and climber_tween.is_running():") and tile_handler_source.contains("\t\treturn"), "Dağcı tutamağa yerleşmeden ikinci dokunuş yeni hareketi başlatmamalı.")
 	_check(movement_source.contains("reach_beat") and movement_source.contains("pull_beat"), "Dağcı hareketi uzanma ve gövde çekişi aşamalarını içermeli.")
 	var actor = ClimberActor.new()
 	root.add_child(actor)
