@@ -50,7 +50,7 @@ func set_climb_progress(progress: float) -> void:
 	animation_time = step * TAU * 1.5
 	# Y75: hands secure the next hold before the opposite boot drives the body upward.
 	weight_transfer = sin(transfer_phase)
-	boot_drive = pow(maxf(0.0, sin(transfer_phase + PI * 0.5)), 1.4)
+	boot_drive = pow(absf(sin(transfer_phase)), 1.4)
 	grip_lock = 1.0 - absf(sin(transfer_phase))
 	queue_redraw()
 

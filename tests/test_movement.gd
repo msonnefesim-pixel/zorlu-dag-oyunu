@@ -80,7 +80,7 @@ func _run_movement_checks() -> void:
 	actor.call("set_climb_progress", 0.5)
 	_check(is_equal_approx(actor.grip_lock, 1.0), "Adım ortasında yeni el tutuşu yeniden kilitlenmeli.")
 	actor.call("set_climb_progress", 0.75)
-	_check(is_zero_approx(actor.grip_lock), "İkinci el aktarımında tutuş basıncı serbest kalmalı.")
+	_check(is_zero_approx(actor.grip_lock) and actor.boot_drive > 0.9, "İkinci el aktarımında karşı bot itişi ve el aktarımı birlikte gerçekleşmeli.")
 	actor.call("set_climb_progress", 1.0)
 	_check(is_equal_approx(actor.grip_lock, 1.0), "Yeni kaya tutamağına varıldığında el kilidi tamamlanmalı.")
 	_check(actor_source_y76.contains("palm_pressure") and actor_source_y76.contains("toe_pressure") and actor_source_y76.contains("contact crescent"), "Eldiven ve bot temas basıncı kaya yüzeyinde görünür çizilmeli.")
