@@ -23,6 +23,7 @@ Android ve web için tek oyunculu, çevrimdışı mantık ve keşif oyunu.
 - Yerel başarımlar ve koşulları tamamlanana kadar gizli tutulan iki özel başarım.
 - Eski v1 kayıtlarını kaybetmeden açan v2 kayıt uyumluluğu.
 - Yerel istatistikler: tamamlanan seviyeler, dağ ilerlemesi ve biriken puan.
+- İlk açılışta oyun rehberi gösterilir; rehbere oyun içinden her zaman ulaşılabilir.
 - Web sürümü Chrome üzerinden oynanabilir; Android debug APK otomatik üretilir.
 
 ## Geliştirme aşamasında

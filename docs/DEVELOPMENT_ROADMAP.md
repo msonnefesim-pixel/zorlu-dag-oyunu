@@ -472,3 +472,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Açılış testi durum satırının dağ sahnesi dışında ve araç çubuğunun üstünde olduğunu doğrular.
 - [x] 7×7 oyun mantığı, mayınlar, güvenli rota, canlar, puan, kamplar, yerel kayıt ve çevrimdışı çalışma değiştirilmedi.
 - [x] Görünür sürüm, test beklentileri ve build_version.txt Y91 olarak eşitlendi.
+
+## Y92 — İlk kez oynayanlar için gerçek oyun başlangıcı
+- [x] İlk kez açılan oyunda tırmanış, sayı ipuçları, bayrak, iki kamp ve zirve kuralları açıklanır.
+- [x] Oyun içinden her zaman açılabilen bir rehber düğmesi eklendi.
+- [x] Dört ana dokunmatik kontrol kısa etiketlerle aynı alt çubukta toplandı: Bayrak, Yeni, Rehber, Menü.
+- [x] Rehberin görüldüğü bilgisi yalnızca cihazda saklanır; çevrimdışı çalışır ve mevcut oyun kaydını değiştirmez.
+- [x] Açılış testi rehberin, temel kontrollerin ve oyun hedefi açıklamalarının varlığını doğrular.
+- [x] Mayın üretimi, güvenli rota, can, puan, kamp, zirve, seviye ilerlemesi ve mevcut kayıt yapısı korunur.
+- [x] Görünür sürüm ve web servis çalışanı işareti Y92 olarak eşitlendi.
