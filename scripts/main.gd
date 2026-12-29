@@ -36,6 +36,8 @@ var flag_mode: bool = false
 var lives: int = 3
 var attempt_points: int = 0
 var banked_points: int = 0
+var climb_streak: int = 0
+var best_climb_streak: int = 0
 var game_over: bool = false
 var completed_levels: Array[int] = []
 var current_level_id: int = 0
@@ -387,6 +389,8 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	flag_mode = false
 	lives = _get_lives_for_level(current_level_id)
 	attempt_points = 0
+	climb_streak = 0
+	best_climb_streak = 0
 	game_over = false
 	snake_encounter_completed = false
 	rockfall_encounter_completed = false
@@ -493,6 +497,7 @@ func _on_tile_pressed(index: int) -> void:
 		return
 
 	if mines[index]:
+		climb_streak = 0
 		revealed[index] = true
 		_play_trap_blast(index)
 		_play_climber_hit_reaction()
@@ -526,7 +531,7 @@ func _on_tile_pressed(index: int) -> void:
 		player_index = index
 		_animate_climber_move(previous_player_index, player_index)
 		_mark_explored_around_player()
-		attempt_points += 10
+		_award_safe_climb_step()
 		var clue: int = _count_neighbour_mines(index)
 		if camp_indices.has(index):
 			_reach_camp(index)
@@ -575,7 +580,7 @@ func _on_rockfall_encounter_resolved(success: bool, outcome: String, target_inde
 		player_index = target_index
 		_animate_climber_move(previous_player_index, player_index)
 		_mark_explored_around_player()
-		attempt_points += 10
+		_award_safe_climb_step()
 		if camp_indices.has(target_index):
 			_reach_camp(target_index)
 		else:
@@ -619,7 +624,7 @@ func _on_ice_crevasse_encounter_resolved(success: bool, outcome: String, target_
 		player_index = target_index
 		_animate_climber_move(previous_player_index, player_index)
 		_mark_explored_around_player()
-		attempt_points += 10
+		_award_safe_climb_step()
 		if camp_indices.has(target_index):
 			_reach_camp(target_index)
 		else:
@@ -662,7 +667,7 @@ func _on_snake_encounter_resolved(success: bool, outcome: String, target_index: 
 		player_index = target_index
 		_animate_climber_move(previous_player_index, player_index)
 		_mark_explored_around_player()
-		attempt_points += 10
+		_award_safe_climb_step()
 		if camp_indices.has(target_index):
 			_reach_camp(target_index)
 		else:
@@ -899,8 +904,17 @@ func _play_checkpoint_return_feedback() -> void:
 	tween.tween_callback(label.queue_free)
 
 
+func _award_safe_climb_step() -> void:
+	climb_streak += 1
+	best_climb_streak = maxi(best_climb_streak, climb_streak)
+	attempt_points += 10
+	if climb_streak % 3 == 0:
+		attempt_points += 15
+		status_label.text = "ÜÇLÜ TIRMANIŞ SERİSİ! +15 bonus puan. Güvenli tutamak zincirini sürdür."
+
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index
+	climb_streak = 0
 	if not reached_camps.has(index):
 		var first_camp_bonus: int = 100 if reached_camps.is_empty() else 0
 		reached_camps.append(index)
@@ -990,6 +1004,8 @@ func _refresh_header() -> void:
 			flag_count += 1
 	flags_label.text = "İşaret: %d/%d" % [flag_count, mine_count_current]
 	points_label.text = "Puan: %d" % (banked_points + attempt_points)
+	if climb_streak >= 2:
+		route_label.text += "  •  Seri x%d" % climb_streak
 	if game_over:
 		attempt_button.text = "SONRAKİ SEVİYE" if Progression.get_next_unlocked_level(completed_levels) >= 0 else "TEKRAR TIRMAN"
 	else:
