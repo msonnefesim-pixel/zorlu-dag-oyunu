@@ -140,7 +140,7 @@ func _run_movement_checks() -> void:
 	var actor_source_y84: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
 	_check(actor_source_y84.contains("0.96, 2.72") and actor_source_y84.contains("larger silhouette scale"), "Dağcı çizim ölçeği sahnede daha büyük ve okunur olmalı.")
 	var main_source_y83: String = FileAccess.get_file_as_string("res://scripts/main.gd")
-	_check(main_source_y83.contains("board_grid.size.x * 0.155, 128.0, 170.0") and main_source_y83.contains("actor_width * 1.38"), "Dağcı oyun alanında daha büyük ve okunur görünmeli.")
+	_check(main_source_y83.contains("board_grid.size.x * 0.155, 128.0, 170.0") and main_source_y83.contains("actor_width * 1.36"), "Dağcı oyun alanında daha büyük ve okunur görünmeli.")
 	var tile_source_y83: String = FileAccess.get_file_as_string("res://scripts/terrain_tile.gd")
 	_check(tile_source_y83.contains("0.125 + float((tile_seed + i) % 2) * 0.022") and tile_source_y83.contains("hold_shadow.r"), "Kaya tutamakları daha geniş, kalın ve katmanlı görünmeli.")
 	var trace_source_y82: String = FileAccess.get_file_as_string("res://scripts/climb_trace_overlay.gd")
