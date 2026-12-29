@@ -282,6 +282,21 @@ func _draw() -> void:
 	draw_line(elbow_right, hand_right, Color("#b94b55"), 4.0 * s, true)
 	draw_line(shoulder_left + Vector2(0, 1) * s, elbow_left + Vector2(0, 1) * s, Color("#e07a7d"), 1.0 * s, true)
 	draw_line(shoulder_right + Vector2(0, 1) * s, elbow_right + Vector2(0, 1) * s, Color("#e07a7d"), 1.0 * s, true)
+
+	# Y72: high-visibility reflective safety bands catch the light on sleeves,
+	# pack and lower legs, making the climber easier to read against dark rock.
+	var reflective := Color("#e8c77d", 0.92)
+	draw_line(shoulder_left.lerp(elbow_left, 0.78) + Vector2(-1.2, -1.0) * s, shoulder_left.lerp(elbow_left, 0.78) + Vector2(1.2, 1.0) * s, reflective, 2.0 * s, true)
+	draw_line(shoulder_right.lerp(elbow_right, 0.78) + Vector2(-1.2, -1.0) * s, shoulder_right.lerp(elbow_right, 0.78) + Vector2(1.2, 1.0) * s, reflective, 2.0 * s, true)
+	draw_line(knee_left.lerp(boot_left, 0.72) + Vector2(-2.2, 0.0) * s, knee_left.lerp(boot_left, 0.72) + Vector2(2.2, 0.0) * s, reflective, 1.5 * s, true)
+	draw_line(knee_right.lerp(boot_right, 0.72) + Vector2(-2.2, 0.0) * s, knee_right.lerp(boot_right, 0.72) + Vector2(2.2, 0.0) * s, reflective, 1.5 * s, true)
+	var pack_reflector := PackedVector2Array([
+		center + Vector2(-15.0, -5.0) * s, center + Vector2(-10.0, -7.0) * s,
+		center + Vector2(-9.0, -4.0) * s, center + Vector2(-14.0, -2.0) * s
+	])
+	draw_colored_polygon(pack_reflector, Color("#e8c77d", 0.88))
+	draw_line(center + Vector2(-8.0, -10.0) * s, center + Vector2(7.0, -10.0) * s, Color("#e8c77d", 0.72), 1.25 * s, true)
+
 	# Dirsek korumalari, kol hareketiyle ayni eklem noktasinda kalir.
 	draw_circle(elbow_left, 2.5 * s, Color("#303a43"))
 	draw_arc(elbow_left, 2.2 * s, PI, TAU, 12, Color("#89959c"), 0.8 * s)

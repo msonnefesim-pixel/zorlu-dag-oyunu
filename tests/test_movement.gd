@@ -54,6 +54,8 @@ func _run_movement_checks() -> void:
 	const ClimberActor = preload("res://scripts/climber_actor.gd")
 	var climber_source: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
 	_check(climber_source.contains("belay loop") and climber_source.contains("padded leg loops") and climber_source.contains("clipped carabiners"), "Dağcının kemeri, bacak halkaları ve karabinaları görünür olmalı.")
+	var actor_source: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
+	_check(actor_source.contains("high-visibility reflective safety bands") and actor_source.contains("pack_reflector"), "Dağcının kollarında, bacaklarında ve çantasında görünür reflektif güvenlik şeritleri bulunmalı.")
 	var actor = ClimberActor.new()
 	root.add_child(actor)
 	actor.call("set_climbing", true)

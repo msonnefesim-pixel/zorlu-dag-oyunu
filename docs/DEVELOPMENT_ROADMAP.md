@@ -312,3 +312,5 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - **Y70:** Added a visible climbing harness over the climber's parka, padded leg loops, belay loop and clipped carabiners. Added a source-level movement test for the new climbing equipment. Decorative only; movement, safety tether, lives, route logic and saves unchanged.
 
 - **Y71:** Removed two long decorative anchor ropes that crossed the climbing wall and competed with the main safety line. The seven-anchor route rope and via-ferrata ladder remain; a movement-source check guards against reintroducing the redundant lines. Gameplay and saves unchanged.
+
+- **Y72:** Added restrained reflective safety bands to the climber's sleeves, lower legs, backpack and chest line so the character remains readable against dark cliff surfaces. Added a movement-source assertion for the reflective equipment. Decorative only; movement, collisions, route logic, lives and saves unchanged.
