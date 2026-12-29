@@ -346,3 +346,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testleri el kilidi ve bot itişinin adımın dört evresindeki değerlerini doğrular.
 - [x] Görsel temas katmanı dekoratiftir; rota, çarpışma, mayın, can, puan, kamp, kayıt ve çevrimdışı oyun değişmez.
 - [x] Görünür sürüm ve test beklentileri Y76 olarak eşitlendi.
+
+
+## Y77 — Dağ sahnesinde görsel sadeleştirme
+- [x] Oynanabilir tırmanış koridorunun iki yanındaki dikkat dağıtan sınır halatları, düğümleri ve flamalar kaldırıldı.
+- [x] Gökyüzündeki dekoratif ışık huzmeleri belirgin biçimde azaltıldı; dağ silueti ve kaya yüzeyi ana odak olarak bırakıldı.
+- [x] Görsel sadeleştirme mayın ipuçlarını, tutamakları, kamp/zirve işaretlerini, oyun mantığını ve kayıtları değiştirmez.
+- [x] Hareket testi, dış sınır halatlarının ve flamaların kaldırıldığını doğrular; sürüm Y77 olarak eşitlendi.

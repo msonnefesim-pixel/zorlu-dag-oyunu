@@ -513,65 +513,7 @@ func _draw() -> void:
 				draw_circle(bloom_center + Vector2(cos(petal_angle), sin(petal_angle)) * 2.0, 1.0, Color("#f0dfb8", 0.92))
 			draw_circle(bloom_center, 0.9, Color("#d3a65d", 0.98))
 
-	# Weathered safety-rope sections frame the outer climbing approach.
-	# They are scenic boundary details only, not a suggested route or safe-tile hint.
-	for rail_side in range(2):
-		var rail_x: float = w * (0.055 if rail_side == 0 else 0.945)
-		var rail_top: float = h * 0.485
-		var rail_bottom: float = h * 0.715
-		var rail_points := PackedVector2Array()
-		for post in range(5):
-			var post_t: float = float(post) / 4.0
-			var post_x: float = rail_x + sin(post_t * PI * 1.4 + float(rail_side)) * w * 0.012
-			var post_y: float = lerpf(rail_top, rail_bottom, post_t)
-			rail_points.append(Vector2(post_x, post_y - h * 0.018))
-			# Dark iron foot and weathered timber/metal upright.
-			draw_line(Vector2(post_x, post_y + h * 0.012), Vector2(post_x, post_y - h * 0.025), Color("#18231f", 0.98), 4.2, true)
-			draw_line(Vector2(post_x - 1.0, post_y + h * 0.006), Vector2(post_x - 1.0, post_y - h * 0.022), Color("#8b9a83", 0.82), 1.2, true)
-			draw_circle(Vector2(post_x, post_y - h * 0.025), 2.6, Color("#c3c9b7", 0.94))
-			draw_circle(Vector2(post_x, post_y - h * 0.025), 1.0, Color("#39443e", 0.98))
-		draw_polyline(rail_points, Color("#171d20", 0.94), 4.0, false)
-		draw_polyline(rail_points + PackedVector2Array([Vector2(0.0, -1.2)]), Color("#d2b18a", 0.82), 1.5, false)
-		# Short hanging rope tails and bright knots make the boundary hardware legible.
-		for knot in range(4):
-			var knot_pos: Vector2 = rail_points[knot + 1].lerp(rail_points[knot], 0.28)
-			draw_circle(knot_pos, 2.2, Color("#d8c29d", 0.96))
-			draw_line(knot_pos, knot_pos + Vector2(0.0, h * 0.014), Color("#b99a77", 0.88), 1.4, true)
-	# Small reflective route pennants sit on the outer posts, away from the puzzle cells.
-	for pennant in range(2):
-		var pennant_x: float = w * (0.055 if pennant == 0 else 0.945)
-		var pennant_y: float = h * 0.515
-		var pennant_dir: float = 1.0 if pennant == 0 else -1.0
-		draw_line(Vector2(pennant_x, pennant_y + h * 0.012), Vector2(pennant_x, pennant_y - h * 0.055), Color("#26302c", 0.98), 2.0, true)
-		var pennant_wave: float = sin(ambience_time * 2.25 + float(pennant) * 0.8) * w * 0.006
-		_draw_safe_polygon(PackedVector2Array([
-			Vector2(pennant_x, pennant_y - h * 0.052),
-			Vector2(pennant_x + pennant_dir * w * 0.034 + pennant_wave, pennant_y - h * 0.043),
-			Vector2(pennant_x + pennant_dir * w * 0.024 + pennant_wave * 0.72, pennant_y - h * 0.020),
-			Vector2(pennant_x, pennant_y - h * 0.028)
-		]), Color("#a9474b", 0.96))
-		draw_line(Vector2(pennant_x, pennant_y - h * 0.052), Vector2(pennant_x + pennant_dir * w * 0.027 + pennant_wave * 0.85, pennant_y - h * 0.043), Color("#f0d9c0", 0.78), 1.0, true)
-
-	# High-altitude crosswind carries fine snow across the exposed outer margins.
-	# The central 7x7 climbing route stays clear and readable.
-	var gust_strength: float = 0.5 + 0.5 * sin(ambience_time * 0.62)
-	for stream in range(5):
-		var stream_phase: float = fposmod(ambience_time * (0.045 + float(stream % 3) * 0.012) + float(stream) * 0.21, 1.0)
-		var stream_x: float = w * (0.08 + stream_phase * 0.80)
-		var stream_y: float = h * (0.105 + float(stream % 3) * 0.032)
-		var stream_length: float = w * (0.022 + float(stream % 2) * 0.012)
-		var stream_alpha: float = (0.07 + gust_strength * 0.09) if mountain_style >= 2 else (0.035 + gust_strength * 0.055)
-		draw_polyline(PackedVector2Array([
-			Vector2(stream_x, stream_y),
-			Vector2(stream_x + stream_length * 0.55, stream_y - h * 0.004),
-			Vector2(stream_x + stream_length, stream_y + h * 0.002)
-		]), Color("#eaf7fb", stream_alpha), 1.0 + gust_strength * 0.45, true)
-	for flake in range(18):
-		var flake_phase: float = fposmod(ambience_time * (0.07 + float(flake % 4) * 0.018) + float(flake) * 0.137, 1.0)
-		var flake_x: float = w * (0.035 if flake % 2 == 0 else 0.965) + sin(ambience_time * 0.55 + float(flake)) * w * 0.012
-		var flake_y: float = h * (0.20 + flake_phase * 0.48)
-		var flake_alpha: float = (0.16 + gust_strength * 0.20) if mountain_style >= 2 else (0.09 + gust_strength * 0.12)
-		draw_circle(Vector2(flake_x, flake_y), 0.65 + float(flake % 3) * 0.22, Color("#edf8fb", flake_alpha))
-		draw_line(Vector2(flake_x - w * 0.003, flake_y), Vector2(flake_x + w * 0.003, flake_y - h * 0.003), Color("#edf8fb", flake_alpha * 0.55), 0.7, true)
+	# Y77: outer boundary cables and pennants removed; keep the cliff margins quiet
+	# so the climber, natural holds and main route remain the visual focus.
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

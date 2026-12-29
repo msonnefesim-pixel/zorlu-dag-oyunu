@@ -132,6 +132,8 @@ func _run_movement_checks() -> void:
 	camp.queue_free()
 	var weather_source: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
 	_check(weather_source.contains("warm pollen") and weather_source.contains("angular slate grit") and weather_source.contains("six-point flakes") and weather_source.contains("blue ice splinters"), "Dört dağın iklimine özgü hareketli parçacık efektleri bulunmalı.")
+	var decor_source_y77: String = FileAccess.get_file_as_string("res://scripts/mountain_decor_overlay.gd")
+	_check(not decor_source_y77.contains("Weathered safety-rope sections") and not decor_source_y77.contains("Small reflective route pennants"), "Goruntu kalabaligi yapan dis sinir halatlari ve flamalar kaldirilmis olmali.")
 	print("HAREKET TESTI: kontroller tamamlandi.")
 	if checks_passed:
 		print("BAŞARILI: Hareket, kamera, tırmanış pozu ve kaya temas testleri geçti.")
@@ -143,3 +145,4 @@ func _check(condition: bool, message: String) -> void:
 	if not condition:
 		push_error("HATA: " + message)
 		checks_passed = false
+

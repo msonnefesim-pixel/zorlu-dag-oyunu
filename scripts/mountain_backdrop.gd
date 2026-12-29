@@ -60,10 +60,10 @@ func _draw() -> void:
 	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.19, Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.035))
 	# Faint dawn rays spread from the valley glow across the distant green ridges.
 	if mountain_style == 0:
-		for ray in range(4):
+		for ray in range(2):
 			var ray_start_x: float = w * (0.72 + float(ray) * 0.045)
 			var ray_end_x: float = w * (0.10 + float(ray) * 0.20)
-			var ray_alpha: float = 0.025 if ray % 2 == 0 else 0.018
+			var ray_alpha: float = 0.010 if ray % 2 == 0 else 0.007
 			_draw_safe_polygon(PackedVector2Array([
 				Vector2(ray_start_x, h * 0.20),
 				Vector2(ray_start_x + w * 0.025, h * 0.20),
@@ -114,12 +114,12 @@ func _draw() -> void:
 	# They stay in the sky layer, so the playable cliff remains unobscured.
 	var beam_cycle: float = 0.5 + 0.5 * sin(ambience_time * 0.075)
 	var beam_tint: Color = Color("#f3e5bd") if mountain_style == 0 else Color("#d8e8f3")
-	for beam in range(4):
+	for beam in range(2):
 		var beam_phase: float = sin(ambience_time * 0.045 + float(beam) * 1.25)
 		var beam_top_x: float = w * (0.70 + float(beam) * 0.035) + beam_phase * w * 0.012
 		var beam_bottom_x: float = w * (0.38 + float(beam) * 0.105) + beam_phase * w * 0.025
 		var beam_width: float = w * (0.018 + float(beam % 2) * 0.012)
-		var beam_alpha: float = (0.012 + beam_cycle * 0.014) if mountain_style == 0 else (0.010 + beam_cycle * 0.012)
+		var beam_alpha: float = (0.004 + beam_cycle * 0.005) if mountain_style == 0 else (0.003 + beam_cycle * 0.004)
 		_draw_safe_polygon(PackedVector2Array([
 			Vector2(beam_top_x, h * 0.205),
 			Vector2(beam_top_x + beam_width, h * 0.205),
