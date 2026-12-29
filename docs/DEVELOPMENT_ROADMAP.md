@@ -330,3 +330,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testi, dokunma kilidinin yalnızca aktif tırmanış sırasında çalıştığını kaynak üzerinden doğrular.
 - [x] Mayın, rota, can, puan, kamp, zirve, kayıt biçimi ve çevrimdışı çalışma değiştirilmedi.
 - [x] Görünür sürüm, test beklentileri ve build_version.txt Y74 olarak eşitlendi.
+
+
+## Y75 — Tutunma, ağırlık aktarımı ve ayak itişi
+- [x] Her tırmanış adımında el tutuşu, gövde ağırlık aktarımı ve karşı botun itişi aynı ilerleme eğrisine bağlandı.
+- [x] Dağcı yeni el tutamağını kilitlerken gövdesi kayaya yaklaşır; ardından ayak itişiyle yükselir.
+- [x] Adım tamamlandığında görsel kuvvetler nötrlenir; karakter bekleme pozuna temiz döner.
+- [x] Hareket testleri kuvvet aralıklarını, tırmanış sonu sıfırlamasını ve Y75 sürümünü doğrular.
+- [x] 7×7 rota, mayınlar, can/puan, kamplar, zirve, kayıt şeması ve çevrimdışı çalışma değiştirilmedi.

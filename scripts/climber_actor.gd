@@ -5,6 +5,9 @@ var animation_time: float = 0.0
 var hit_recoil: float = 0.0
 var climb_progress_driven: bool = false
 var grip_settle: float = 0.0
+var weight_transfer: float = 0.0
+var boot_drive: float = 0.0
+var grip_lock: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -17,6 +20,9 @@ func set_climbing(value: bool) -> void:
 	climbing = value
 	if not value:
 		climb_progress_driven = false
+		weight_transfer = 0.0
+		boot_drive = 0.0
+		grip_lock = 0.0
 	queue_redraw()
 
 func play_hit_reaction() -> void:
@@ -39,7 +45,13 @@ func _process(delta: float) -> void:
 
 func set_climb_progress(progress: float) -> void:
 	climb_progress_driven = true
-	animation_time = clampf(progress, 0.0, 1.0) * TAU * 1.5
+	var step: float = clampf(progress, 0.0, 1.0)
+	var transfer_phase: float = step * TAU
+	animation_time = step * TAU * 1.5
+	# Y75: hands secure the next hold before the opposite boot drives the body upward.
+	weight_transfer = sin(transfer_phase)
+	boot_drive = pow(maxf(0.0, sin(transfer_phase + PI * 0.5)), 1.4)
+	grip_lock = 1.0 - absf(sin(transfer_phase))
 	queue_redraw()
 
 func _draw() -> void:
@@ -57,12 +69,13 @@ func _draw() -> void:
 	var pull_phase: float = pow(maxf(0.0, sin(animation_time * 0.5 + 0.35)), 1.35)
 	var body_pull: float = pull_phase * (9.0 if climbing else 0.35) * s
 	# Tutunma aninda iki el de kayaya yuklenir; dirsekler ve eldivenler birlikte yukari cekilir.
-	var grip_tension: float = pull_phase * (2.0 if climbing else 0.0) * s
+	var grip_tension: float = (pull_phase * 1.5 + grip_lock * 1.2) * (1.0 if climbing else 0.0) * s
 	var leg_swing: float = sin(animation_time + PI * 0.65) * (9.0 if climbing else 2.5) * s
 	var body_bob: float = sin(animation_time * 2.0) * (1.8 if climbing else 1.05) * s
 	var body_sway: float = sin(animation_time * 0.5) * (3.2 if climbing else 1.1) * s
 	var wind_lean: float = sin(animation_time * 0.38 + 0.9) * (1.5 if climbing else 0.7) * s
-	center.x += body_sway + wind_lean
+	center.x += body_sway + wind_lean + weight_transfer * 2.2 * s
+	center.y += boot_drive * 1.6 * s - grip_lock * 0.8 * s
 	# Uzanilan kolun tersine hafif agirlik aktarimi: dagci tutunurken govdesini dengeler.
 	center.x += (right_reach - left_reach) * 0.075
 	center.y += body_bob - body_pull
@@ -112,8 +125,8 @@ func _draw() -> void:
 	# Legs bend at the knees; boots search for a foothold.
 	var hip_left := center + Vector2(-3, 5) * s
 	var hip_right := center + Vector2(3, 5) * s
-	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (14.0 if climbing else 0.4)
-	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (13.0 if climbing else 0.4)
+	var lift_left: float = maxf(0.0, sin(animation_time + PI * 0.65)) * (14.0 if climbing else 0.4) + boot_drive * 2.0
+	var lift_right: float = maxf(0.0, -sin(animation_time + PI * 0.65)) * (13.0 if climbing else 0.4) + boot_drive * 1.2
 	var knee_left := center + Vector2(-8 + leg_swing, 12 - lift_left - maxf(0.0, leg_swing) * 0.25 + landing_compression * 0.85) * s
 	var knee_right := center + Vector2(8 - leg_swing, 10 - lift_right - maxf(0.0, -leg_swing) * 0.25 + landing_compression * 0.85) * s
 	# Yukari basan bot, kaya tutusuna yaklasirken ayak bileginden hafif doner.
