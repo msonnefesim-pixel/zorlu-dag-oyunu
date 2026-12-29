@@ -137,6 +137,8 @@ func _run_movement_checks() -> void:
 	_check(actor_source_y79.contains("tether_tension") and actor_source_y79.contains("tether_sag") and actor_source_y79.contains("tether_glint"), "Emniyet ipi ruzgar ve yuk aktarimina gore gerilim degistirmeli.")
 	var decor_source_y77: String = FileAccess.get_file_as_string("res://scripts/mountain_decor_overlay.gd")
 	_check(not decor_source_y77.contains("Weathered safety-rope sections") and not decor_source_y77.contains("Small reflective route pennants"), "Goruntu kalabaligi yapan dis sinir halatlari ve flamalar kaldirilmis olmali.")
+	var actor_source_y84: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
+	_check(actor_source_y84.contains("0.96, 2.72") and actor_source_y84.contains("larger silhouette scale"), "Dağcı çizim ölçeği sahnede daha büyük ve okunur olmalı.")
 	var main_source_y83: String = FileAccess.get_file_as_string("res://scripts/main.gd")
 	_check(main_source_y83.contains("board_grid.size.x * 0.145, 118.0, 158.0") and main_source_y83.contains("actor_width * 1.38"), "Dağcı oyun alanında daha büyük ve okunur görünmeli.")
 	var tile_source_y83: String = FileAccess.get_file_as_string("res://scripts/terrain_tile.gd")

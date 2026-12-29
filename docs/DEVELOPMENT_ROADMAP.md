@@ -402,3 +402,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] 7×7 mantıksal rota, dokunma alanları, mayınlar, kamplar, puan ve kayıt sistemi değişmeden bırakıldı.
 - [x] Godot açılış testi dağcı boyutunu, hareket testi kaya tutamaklarının yeni oranlarını doğrular.
 - [x] Görünür sürüm ve build_version.txt Y83 olarak eşitlendi.
+
+
+## Y84 — Dağcı siluetini sahnede daha okunur hâle getirme
+- [x] Dağcı çizim ölçeğinin üst sınırı 2.42'den 2.72'ye çıkarıldı; gövde, ekipman ve uzuvlar birlikte büyür.
+- [x] Oyun alanındaki karakter yerleşim alanı mobil ve geniş ekran için yeniden oranlandı.
+- [x] Hareket testi çizim ölçeğini, açılış testi yeni karakter alanını doğrular.
+- [x] Mayın rotası, tıklama alanları, hareket eğrisi, kayıt ve puanlama kuralları değiştirilmedi.
+- [x] Görünür sürüm ve build_version.txt Y84 olarak eşitlendi.
