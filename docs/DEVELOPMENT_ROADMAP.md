@@ -310,3 +310,5 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - **Y69:** Added broad, faceted cliff buttresses and long broken ledges along both sides of the main wall to strengthen the mountain's continuous rock-face silhouette. Decorative only; climbing logic, mines, touch targets, checkpoints, and saves unchanged.
 
 - **Y70:** Added a visible climbing harness over the climber's parka, padded leg loops, belay loop and clipped carabiners. Added a source-level movement test for the new climbing equipment. Decorative only; movement, safety tether, lives, route logic and saves unchanged.
+
+- **Y71:** Removed two long decorative anchor ropes that crossed the climbing wall and competed with the main safety line. The seven-anchor route rope and via-ferrata ladder remain; a movement-source check guards against reintroducing the redundant lines. Gameplay and saves unchanged.

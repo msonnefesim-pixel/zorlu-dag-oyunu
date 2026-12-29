@@ -901,17 +901,9 @@ func _draw() -> void:
 			]), Color("#52734c", 0.62))
 			draw_line(Vector2(mx + w * 0.006, my), Vector2(mx + w * 0.021, my - h * 0.002), Color("#9ab477", 0.44), 1.0, true)
 
-	# Anchor ropes stay subtle and never indicate a safe puzzle route.
-	for rope in range(2):
-		var anchor := Vector2(w * (0.29 + float(rope) * 0.39), h * (0.31 + float(rope) * 0.18))
-		var rope_end := anchor + Vector2(w * 0.025, h * 0.50)
-		_draw_safe_polygon(PackedVector2Array([
-			anchor + Vector2(-5.0, -3.0), anchor + Vector2(5.0, -3.0),
-			anchor + Vector2(6.0, 3.0), anchor + Vector2(-4.0, 4.0)
-		]), Color("#111a22", 0.96))
-		draw_circle(anchor, 1.4, Color("#d0d9dc"))
-		draw_line(anchor, rope_end, Color("#161b20", 0.82), 3.0, true)
-		draw_line(anchor + Vector2(-1.0, 0.0), rope_end + Vector2(-1.0, 0.0), Color("#d0ad83", 0.68), 1.0, true)
+	# Y71: remove the two long decorative anchor lines that crossed the whole
+	# wall and competed with the actual seven-anchor climbing rope. The main
+	# rope and right-side via-ferrata ladder remain the only prominent safety lines.
 
 	# Clouds drift in the open valley, away from the central climbing face.
 	for cloud in range(3):

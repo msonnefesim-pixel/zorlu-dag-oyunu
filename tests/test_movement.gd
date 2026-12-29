@@ -40,6 +40,10 @@ func _run_movement_checks() -> void:
 	for route_point in route_points:
 		_check(route_point.x >= 0.0 and route_point.x <= 400.0 and route_point.y >= 0.0 and route_point.y <= 300.0, "Emniyet halatı mobil sahne sınırları içinde kalmalı.")
 	_check(board.has_method("_draw_climbing_route_details"), "Dağ sahnesi sabit halat, ankraj ve via ferrata merdivenini çizmeli.")
+	_check(board.has_method("_draw_climbing_route_details"), "Ana emniyet hattı ve via ferrata merdiveni çizilmeli.")
+	var board_source: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
+	_check(not board_source.contains("for rope in range(2):"), "Görsel karmaşa oluşturan iki uzun dekoratif çapraz halat kaldırılmış olmalı.")
+
 	_check(board.has_method("_draw_grand_cliff_buttresses"), "Ana dag duvarinda buyuk, kesintisiz kaya payandalari ve genis raflar cizilmeli.")
 	_check(board.has_method("_draw_overhanging_cliff_shelves"), "Dag yuzeyinde on planda derin kaya cikintilari cizilmeli.")
 	_check(board.has_method("_draw_mountain_identity_details"), "Dört dağın kendine özgü çevre detayları çizilmeli.")
