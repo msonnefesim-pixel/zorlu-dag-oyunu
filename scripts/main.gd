@@ -19,6 +19,7 @@ const ClimbTraceOverlay = preload("res://scripts/climb_trace_overlay.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
 const MountainDecorOverlay = preload("res://scripts/mountain_decor_overlay.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
+const PREFS_PATH: String = "user://zorlu_dag_preferences.cfg"
 
 var mines: Array[bool] = []
 var revealed: Array[bool] = []
@@ -51,6 +52,8 @@ var route_label: Label
 var mode_button: Button
 var attempt_button: Button
 var restart_confirmation: ConfirmationDialog
+var tutorial_dialog: AcceptDialog
+var help_button: Button
 var tile_buttons: Array[Button] = []
 var climber_markers: Array[Control] = []
 var camp_markers: Array[Control] = []
@@ -78,6 +81,7 @@ func _ready() -> void:
 			_new_attempt(false)
 	elif not _load_saved_game():
 		_new_attempt()
+	_show_tutorial(true)
 
 func _build_interface() -> void:
 	mountain_background = Backdrop.new()
@@ -240,33 +244,51 @@ func _build_interface() -> void:
 	board_grid.call_deferred("_layout_terrain_tiles")
 	call_deferred("_sync_climber_actor")
 
-	# Alt kontrol çubuğu: geniş, dokunması kolay üç ana düğme.
+	# Dört ana kontrol: bayrak, yeni deneme, rehber ve menü.
 	var toolbar := HBoxContainer.new()
-	toolbar.add_theme_constant_override("separation", 8)
+	toolbar.add_theme_constant_override("separation", 5)
 	toolbar.custom_minimum_size = Vector2(0, 50)
 	screen.add_child(toolbar)
 
 	mode_button = Button.new()
-	mode_button.text = "İŞARETLEME: KAPALI"
+	mode_button.text = "BAYRAK"
 	mode_button.custom_minimum_size = Vector2(0, 50)
 	mode_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mode_button.add_theme_font_size_override("font_size", 11)
 	mode_button.pressed.connect(_toggle_flag_mode)
 	toolbar.add_child(mode_button)
 	_apply_flag_mode_style()
 
 	attempt_button = Button.new()
-	attempt_button.text = "YENİ DENEME"
+	attempt_button.text = "YENİ"
 	attempt_button.custom_minimum_size = Vector2(0, 50)
 	attempt_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	attempt_button.add_theme_font_size_override("font_size", 11)
 	attempt_button.pressed.connect(_request_new_attempt)
 	toolbar.add_child(attempt_button)
+
+	help_button = Button.new()
+	help_button.text = "REHBER"
+	help_button.custom_minimum_size = Vector2(0, 50)
+	help_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	help_button.add_theme_font_size_override("font_size", 11)
+	help_button.pressed.connect(_show_tutorial)
+	toolbar.add_child(help_button)
 
 	var menu_button := Button.new()
 	menu_button.text = "MENÜ"
 	menu_button.custom_minimum_size = Vector2(0, 50)
 	menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	menu_button.add_theme_font_size_override("font_size", 11)
 	menu_button.pressed.connect(_return_to_menu)
 	toolbar.add_child(menu_button)
+
+	tutorial_dialog = AcceptDialog.new()
+	tutorial_dialog.title = "İLK TIRMANIŞIN"
+	tutorial_dialog.dialog_text = "ZORLU DAĞ'A HOŞ GELDİN!\n\n1. ALTIN HALKA: Sıradaki bilinmeyen kaya tutamağıdır. Dokunarak tırman.\n\n2. SAYILAR: Üzerindeki sayı, çevresindeki sekiz kayada kaç mayın olduğunu gösterir. İpuçlarını karşılaştır.\n\n3. BAYRAK: Şüpheli kayaya bayrak koy; işareti kaldırmadan oraya tırmanamazsın.\n\n4. KAMPLAR: İki kampı da bul. Canların yenilenir ve son kampın kontrol noktan olur.\n\n5. ZİRVE: İki kamp tamamlanınca en üstteki bayrağa ulaş. Mayınlar can götürür; canların biterse son kampına dönersin."
+	tutorial_dialog.ok_button_text = "TIRMANIŞA BAŞLA"
+	tutorial_dialog.confirmed.connect(_on_tutorial_confirmed)
+	add_child(tutorial_dialog)
 
 	restart_confirmation = ConfirmationDialog.new()
 	restart_confirmation.title = "Yeni tırmanış"
@@ -275,6 +297,23 @@ func _build_interface() -> void:
 	restart_confirmation.cancel_button_text = "VAZGEÇ"
 	restart_confirmation.confirmed.connect(_new_attempt)
 	add_child(restart_confirmation)
+
+func _show_tutorial(first_run: bool = false) -> void:
+	if tutorial_dialog == null:
+		return
+	if first_run:
+		var preferences := ConfigFile.new()
+		if preferences.load(PREFS_PATH) == OK and bool(preferences.get_value("tutorial", "seen", false)):
+			return
+	tutorial_dialog.popup_centered(Vector2i(360, 440))
+
+
+func _on_tutorial_confirmed() -> void:
+	var preferences := ConfigFile.new()
+	preferences.load(PREFS_PATH)
+	preferences.set_value("tutorial", "seen", true)
+	preferences.save(PREFS_PATH)
+
 
 func _request_new_attempt() -> void:
 	if game_over:
@@ -352,7 +391,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	snake_encounter_completed = false
 	rockfall_encounter_completed = false
 	ice_crevasse_encounter_completed = false
-	status_label.text = "Yeni tırmanış rotası hazır. Kayalıklardaki işaretleri incele ve yüksel."
+	status_label.text = "Altın halkalı kayaya dokunarak tırman. Sayılar çevredeki mayınları gösterir."
 	mode_button.text = "İşaretleme: Kapalı"
 	_apply_flag_mode_style()
 	_refresh_header()
@@ -363,7 +402,7 @@ func _toggle_flag_mode() -> void:
 	if game_over:
 		return
 	flag_mode = not flag_mode
-	mode_button.text = "İşaretleme: " + ("Açık" if flag_mode else "Kapalı")
+	mode_button.text = "BAYRAK: AÇIK" if flag_mode else "BAYRAK"
 	_apply_flag_mode_style()
 	_refresh_board()
 	status_label.text = "İşaretleme modu." if flag_mode else "Tırmanış moduna döndün."
@@ -1244,7 +1283,7 @@ func _load_saved_game() -> bool:
 		mountain_decor_overlay.call("set_mountain_style", Progression.get_mountain_index(current_level_id))
 	for i in range(tile_buttons.size()):
 		tile_buttons[i].call("set_mountain_style", Progression.get_mountain_index(current_level_id), i)
-	mode_button.text = "Bayrak: Kapalı"
+	mode_button.text = "BAYRAK"
 	status_label.text = "Kayıtlı tırmanışın geri yüklendi."
 	_refresh_header()
 	_refresh_board()
