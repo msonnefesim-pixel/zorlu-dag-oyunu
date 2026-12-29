@@ -536,15 +536,15 @@ func _on_tile_pressed(index: int) -> void:
 		if camp_indices.has(index):
 			_reach_camp(index)
 		elif index == summit_index:
-			banked_points += attempt_points + 500
+			banked_points += attempt_points + 25
 			attempt_points = 0
 			game_over = true
 			completed_levels = Progression.complete_level(completed_levels, current_level_id)
 			var next_level: int = Progression.get_next_unlocked_level(completed_levels)
 			if next_level >= 0:
-				status_label.text = "ZİRVE SENİN! +500 puan. Sonraki: %s" % Progression.get_level_display(next_level)
+				status_label.text = "ZİRVE SENİN! +25 puan. Sonraki: %s" % Progression.get_level_display(next_level)
 			else:
-				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +500 puan!"
+				status_label.text = "DAĞLARIN EFSANESİ! 40 seviyenin tamamı bitti. +25 puan!"
 			_play_summit_celebration()
 		else:
 			status_label.text = "Sağlam bir tutamak buldun. Tırmanış sürüyor."
@@ -907,16 +907,16 @@ func _play_checkpoint_return_feedback() -> void:
 func _award_safe_climb_step() -> void:
 	climb_streak += 1
 	best_climb_streak = maxi(best_climb_streak, climb_streak)
-	attempt_points += 10
-	if climb_streak % 3 == 0:
-		attempt_points += 15
-		status_label.text = "ÜÇLÜ TIRMANIŞ SERİSİ! +15 bonus puan. Güvenli tutamak zincirini sürdür."
+	attempt_points += 2
+	if climb_streak % 5 == 0:
+		attempt_points += 3
+		status_label.text = "BEŞLİ TIRMANIŞ SERİSİ! +3 bonus puan. Güvenli tutamak zincirini sürdür."
 
 func _reach_camp(index: int) -> void:
 	checkpoint_index = index
 	climb_streak = 0
 	if not reached_camps.has(index):
-		var first_camp_bonus: int = 100 if reached_camps.is_empty() else 0
+		var first_camp_bonus: int = 10 if reached_camps.is_empty() else 0
 		reached_camps.append(index)
 		banked_points += attempt_points + first_camp_bonus
 		attempt_points = 0
