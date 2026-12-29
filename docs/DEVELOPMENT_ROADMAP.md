@@ -454,3 +454,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Çevrimdışı çalışma ve mevcut PWA servis çalışanı güncelleme mekanizması korundu.
 - [ ] Godot, Android APK ve Web dağıtım testleri tamamlanacak; kurulu Chrome PWA'da Y89 ayrıca doğrulanacak.
 - [x] Görünür sürüm ve build_version.txt Y89 olarak eşitlendi.
+
+
+## Y90 — Yakın plan kaya derinliği ve tırmanış odağı
+- [x] Dağ sahnesinin iki alt yanına yakın kamera kaya omuzları eklendi; aydınlık üst dudaklar, koyu ön yüzler ve kısa kırık damarlarıyla ön plan/orta plan ayrımı güçlendirildi.
+- [x] Yeni kaya kütleleri 7×7 oynanabilir tırmanış koridorunun dışında tutuldu; kamp, erzak sandığı ve rota işaretleri korunur.
+- [x] Alt durum bandı telefonda daha az dikey alan kaplayacak şekilde inceltildi.
+- [x] Yeni kaya derinliği katmanının varlığı hareket testine eklendi.
+- [x] Mayınlar, güvenli rota, 49 dokunma hedefi, can, puan, kamplar, kayıt biçimi ve çevrimdışı çalışma değiştirilmedi.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y90 olarak eşitlendi.
