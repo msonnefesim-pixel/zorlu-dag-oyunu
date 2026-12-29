@@ -210,7 +210,7 @@ func _build_interface() -> void:
 	status_panel.anchor_right = 1.0
 	status_panel.anchor_bottom = 1.0
 	status_panel.offset_left = 10.0
-	status_panel.offset_top = -48.0
+	status_panel.offset_top = -42.0
 	status_panel.offset_right = -10.0
 	status_panel.offset_bottom = -8.0
 	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -229,7 +229,7 @@ func _build_interface() -> void:
 	status_style.content_margin_top = 3
 	status_style.content_margin_bottom = 3
 	status_panel.add_theme_stylebox_override("panel", status_style)
-	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 12)
+	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 11)
 	status_label.add_theme_color_override("font_color", Color("#e0e8ec"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status_panel.add_child(status_label)

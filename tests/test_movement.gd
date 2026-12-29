@@ -46,6 +46,7 @@ func _run_movement_checks() -> void:
 
 	_check(board.has_method("_draw_grand_cliff_buttresses"), "Ana dag duvarinda buyuk, kesintisiz kaya payandalari ve genis raflar cizilmeli.")
 	_check(board.has_method("_draw_overhanging_cliff_shelves"), "Dag yuzeyinde on planda derin kaya cikintilari cizilmeli.")
+	_check(board.has_method("_draw_foreground_depth_frame"), "Y90 yakin plan kaya omuzlari dag sahnesine derinlik cercevesi eklemeli.")
 	_check(board.has_method("_draw_mountain_identity_details"), "Dört dağın kendine özgü çevre detayları çizilmeli.")
 	var identity_source: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
 	_check(identity_source.contains("damp moss seams") and identity_source.contains("exposed slate bands") and identity_source.contains("wind-loaded snow pillows") and identity_source.contains("translucent glacier walls"), "Dört dağ için farklı kaya, yosun, kar ve buzul kimlikleri bulunmalı.")

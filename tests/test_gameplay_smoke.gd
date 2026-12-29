@@ -30,5 +30,5 @@ func _run_smoke_test() -> void:
 
 	game.queue_free()
 	await process_frame
-	print("BAŞARILI: Y89 sahne HUD katmanı, 49 doğal tutamak, dağcı ve can kuralları doğrulandı.")
+	print("BAŞARILI: Y90 sahne HUD katmanı, 49 doğal tutamak, dağcı ve can kuralları doğrulandı.")
 	quit(0)
