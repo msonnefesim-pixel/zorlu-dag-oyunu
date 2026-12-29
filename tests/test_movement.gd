@@ -143,6 +143,8 @@ func _run_movement_checks() -> void:
 	_check(main_source_y83.contains("board_grid.size.x * 0.155, 128.0, 170.0") and main_source_y83.contains("actor_width * 1.36"), "Dağcı oyun alanında daha büyük ve okunur görünmeli.")
 	var tile_source_y83: String = FileAccess.get_file_as_string("res://scripts/terrain_tile.gd")
 	_check(tile_source_y83.contains("0.125 + float((tile_seed + i) % 2) * 0.022") and tile_source_y83.contains("hold_shadow.r"), "Kaya tutamakları daha geniş, kalın ve katmanlı görünmeli.")
+	var board_source_y85: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
+	_check(board_source_y85.contains("_draw_waterfall_landmark") and board_source_y85.contains("pool_center") and board_source_y85.contains("_draw_basecamp_landmark"), "Dag sahnesinde animasyonlu selale ve ana kamp simgeleri bulunmali.")
 	var trace_source_y82: String = FileAccess.get_file_as_string("res://scripts/climb_trace_overlay.gd")
 	_check(trace_source_y82.contains("ROPE_REDRAW_INTERVAL") and trace_source_y82.contains("rope_time") and trace_source_y82.contains("_get_anchor_positions"), "Emniyet halatı kamera kayarken ankrajları izlemeli ve hafif gerilim hareketi göstermeli.")
 	_check(trace_source_y82.contains("if anchor.x < 0.0") and trace_source_y82.contains("_draw_rope_segment"), "Kontrol noktalarına dönüşte halat ışınlanma çizgisi oluşturmadan kesilmeli.")

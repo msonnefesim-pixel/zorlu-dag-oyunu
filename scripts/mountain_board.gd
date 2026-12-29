@@ -2338,6 +2338,9 @@ func _draw() -> void:
 	# Dis kenarlardaki kaya cikmalari, ana duvarin onune dogru tasan
 	# raflar gibi cizilir. Altlarindaki koyu oyuklar ucurum derinligini guclendirir.
 	_draw_overhanging_cliff_shelves(w, h, p)
+	# Y85: recognizable alpine landmarks frame the climbing wall, away from its central route.
+	_draw_waterfall_landmark(w, h, p)
+	_draw_basecamp_landmark(w, h, p)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
@@ -2739,3 +2742,82 @@ func _draw_vertical_rock_ribs(w: float, h: float, palette: Dictionary) -> void:
 		])
 		strata = strata + PackedVector2Array([Vector2(offset, 0.0)])
 		draw_polyline(strata, Color(shadow.r, shadow.g, shadow.b, 0.24), maxf(1.0, w * 0.003), true)
+
+
+func _draw_waterfall_landmark(w: float, h: float, p: Dictionary) -> void:
+	# A deep cleft and a falling ribbon of water anchor the right-hand cliff edge.
+	var cleft := PackedVector2Array([
+		Vector2(w * 0.865, h * 0.425), Vector2(w * 0.955, h * 0.455),
+		Vector2(w * 0.985, h * 0.835), Vector2(w * 0.905, h * 0.875),
+		Vector2(w * 0.875, h * 0.695), Vector2(w * 0.845, h * 0.545)
+	])
+	_draw_safe_polygon(cleft, Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.92))
+	var water := PackedVector2Array([
+		Vector2(w * 0.895, h * 0.465), Vector2(w * 0.928, h * 0.475),
+		Vector2(w * 0.944, h * 0.605), Vector2(w * 0.958, h * 0.735),
+		Vector2(w * 0.935, h * 0.815), Vector2(w * 0.902, h * 0.785),
+		Vector2(w * 0.913, h * 0.675), Vector2(w * 0.887, h * 0.565)
+	])
+	_draw_safe_polygon(water, Color("#4a9dbb", 0.88) if mountain_style < 2 else Color("#7acde8", 0.92))
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w * 0.902, h * 0.48), Vector2(w * 0.916, h * 0.49),
+		Vector2(w * 0.925, h * 0.625), Vector2(w * 0.929, h * 0.765),
+		Vector2(w * 0.914, h * 0.79), Vector2(w * 0.911, h * 0.64)
+	]), Color("#c4f3ff", 0.44))
+	var flow: float = fposmod(ambience_time * 0.42, 1.0)
+	for stream in range(5):
+		var sx: float = w * (0.895 + float(stream) * 0.011)
+		var start_y: float = h * (0.50 + float((stream * 3) % 4) * 0.025)
+		var end_y: float = h * (0.72 + flow * 0.10)
+		draw_line(Vector2(sx, start_y), Vector2(sx + sin(ambience_time * 1.8 + float(stream)) * 2.0, end_y), Color("#e5fbff", 0.46 + float(stream % 2) * 0.18), 1.0 + float(stream % 2) * 0.5, true)
+	# Whitewater and a small turquoise basin at the foot of the fall.
+	var pool_center := Vector2(w * 0.93, h * 0.835)
+	draw_ellipse(pool_center, Vector2(w * 0.055, h * 0.018), Color("#173c4b", 0.82))
+	for ripple in range(3):
+		var pulse: float = 0.5 + 0.5 * sin(ambience_time * 2.0 + float(ripple) * 1.8)
+		draw_arc(pool_center + Vector2(0.0, float(ripple) * 1.5), w * (0.018 + pulse * 0.008), 0.12, PI - 0.12, 18, Color("#b7efff", 0.24 + pulse * 0.20), 1.2, true)
+	for rock in range(4):
+		var rx: float = w * (0.87 + float(rock) * 0.025)
+		var ry: float = h * (0.85 + float(rock % 2) * 0.018)
+		_draw_safe_polygon(PackedVector2Array([
+			Vector2(rx - 7.0, ry + 3.0), Vector2(rx - 3.0, ry - 5.0),
+			Vector2(rx + 5.0, ry - 4.0), Vector2(rx + 9.0, ry + 4.0),
+			Vector2(rx + 1.0, ry + 7.0)
+		]), p["shadow"].lightened(0.18))
+		draw_line(Vector2(rx - 3.0, ry - 3.0), Vector2(rx + 4.0, ry - 2.0), Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.56), 1.2, true)
+
+
+func _draw_basecamp_landmark(w: float, h: float, p: Dictionary) -> void:
+	# A small expedition tent, supply pack and warm lantern make the lower-left
+	# ledge feel like a place the climber can actually rest at.
+	var ground_y: float = h * 0.885
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w * 0.025, ground_y + h * 0.025), Vector2(w * 0.055, ground_y - h * 0.018),
+		Vector2(w * 0.19, ground_y - h * 0.025), Vector2(w * 0.235, ground_y + h * 0.018),
+		Vector2(w * 0.20, ground_y + h * 0.045), Vector2(w * 0.06, ground_y + h * 0.045)
+	]), Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.76))
+	var tent := PackedVector2Array([
+		Vector2(w * 0.055, ground_y), Vector2(w * 0.105, ground_y - h * 0.075),
+		Vector2(w * 0.17, ground_y), Vector2(w * 0.145, ground_y + h * 0.012),
+		Vector2(w * 0.075, ground_y + h * 0.012)
+	])
+	_draw_safe_polygon(tent, Color("#bd6737"))
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w * 0.105, ground_y - h * 0.075), Vector2(w * 0.17, ground_y),
+		Vector2(w * 0.145, ground_y + h * 0.012), Vector2(w * 0.105, ground_y + h * 0.012)
+	]), Color("#713d2d"))
+	draw_line(Vector2(w * 0.105, ground_y - h * 0.069), Vector2(w * 0.105, ground_y + h * 0.008), Color("#f3c58b", 0.9), 1.4, true)
+	draw_line(Vector2(w * 0.061, ground_y + h * 0.002), Vector2(w * 0.17, ground_y + h * 0.002), Color("#e9b77e", 0.82), 1.5, true)
+	# Warm camp lantern and a gently flickering fire glow.
+	var lantern := Vector2(w * 0.205, ground_y - h * 0.025)
+	var flicker: float = 0.5 + 0.5 * sin(ambience_time * 5.0)
+	draw_circle(lantern, 5.0 + flicker * 2.0, Color("#ffc36f", 0.10 + flicker * 0.10))
+	draw_rect(Rect2(lantern + Vector2(-2.2, -4.0), Vector2(4.4, 7.0)), Color("#25313a"))
+	draw_rect(Rect2(lantern + Vector2(-1.1, -2.6), Vector2(2.2, 4.2)), Color("#ffd28a", 0.94))
+	draw_line(lantern + Vector2(0.0, -5.0), lantern + Vector2(0.0, -8.0), Color("#c4b18e"), 1.1, true)
+	# A compact pack beside the shelter.
+	var pack := Rect2(Vector2(w * 0.035, ground_y + h * 0.012), Vector2(w * 0.025, h * 0.035))
+	draw_rect(pack, Color("#263b43"))
+	draw_rect(Rect2(pack.position + Vector2(2.0, 2.0), Vector2(pack.size.x - 4.0, pack.size.y * 0.30)), Color("#c17a43"))
+	draw_line(Vector2(pack.position.x + pack.size.x * 0.5, pack.position.y + 2.0), Vector2(pack.position.x + pack.size.x * 0.5, pack.position.y + pack.size.y - 2.0), Color("#d8c49e"), 1.0, true)
+

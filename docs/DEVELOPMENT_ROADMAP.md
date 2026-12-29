@@ -410,3 +410,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testi çizim ölçeğini, açılış testi yeni karakter alanını doğrular.
 - [x] Mayın rotası, tıklama alanları, hareket eğrisi, kayıt ve puanlama kuralları değiştirilmedi.
 - [x] Görünür sürüm ve build_version.txt Y84 olarak eşitlendi.
+
+
+## Y85 — Dağın yaşayan çevresi: şelale ve ana kamp
+- [x] Ana kaya duvarının sağ yamacına katmanlı, akış çizgileri ve su havzasıyla animasyonlu şelale eklendi.
+- [x] Sol alt kaya sahanlığına çadır, ekipman çantası ve titreşen sıcak kamp feneri yerleştirildi.
+- [x] Çevre öğeleri merkezdeki 7×7 tırmanış rotasının ve dokunma hedeflerinin dışında tutuldu.
+- [x] Hareket testi şelale ve kamp çizim katmanlarının varlığını denetler.
+- [x] Oyun kuralları, mayınlar, canlar, kayıt, kamera ve rota sistemi değiştirilmedi.
+- [x] Görünür sürüm ve build_version.txt Y85 olarak eşitlendi.
