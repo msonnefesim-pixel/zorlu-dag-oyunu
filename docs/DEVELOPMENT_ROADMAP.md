@@ -353,3 +353,10 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Gökyüzündeki dekoratif ışık huzmeleri belirgin biçimde azaltıldı; dağ silueti ve kaya yüzeyi ana odak olarak bırakıldı.
 - [x] Görsel sadeleştirme mayın ipuçlarını, tutamakları, kamp/zirve işaretlerini, oyun mantığını ve kayıtları değiştirmez.
 - [x] Hareket testi, dış sınır halatlarının ve flamaların kaldırıldığını doğrular; sürüm Y77 olarak eşitlendi.
+
+
+## Y78 — Kask feneri ve kaya yüzeyi ışık etkileşimi
+- [x] Dağcının kask feneri, iki yumuşak ışık katmanı ve kayaya düşen küçük parlak noktayla daha hacimli görünür.
+- [x] Işık nabzı korunur; hareket, rota, tutamaklar, mayınlar, can/puan, kamplar ve kayıtlar değişmez.
+- [x] Hareket testi ışık konisi, ışık kenarı ve kaya yüzeyi aydınlık noktasının çizim kodunda bulunduğunu doğrular.
+- [x] Görünür sürüm ve build_version.txt Y78 olarak eşitlendi.

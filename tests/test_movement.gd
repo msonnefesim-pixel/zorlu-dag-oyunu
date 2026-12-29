@@ -83,6 +83,7 @@ func _run_movement_checks() -> void:
 	_check(is_zero_approx(actor.grip_lock) and actor.boot_drive > 0.9, "İkinci el aktarımında karşı bot itişi ve el aktarımı birlikte gerçekleşmeli.")
 	actor.call("set_climb_progress", 1.0)
 	_check(is_equal_approx(actor.grip_lock, 1.0), "Yeni kaya tutamağına varıldığında el kilidi tamamlanmalı.")
+	_check(actor_source_y76.contains("beam_end") and actor_source_y76.contains("beam_side") and actor_source_y76.contains("rock-face hotspot"), "Kask feneri kayaya düşen katmanlı ışık konisi ve aydınlık noktası üretmeli.")
 	_check(actor_source_y76.contains("palm_pressure") and actor_source_y76.contains("toe_pressure") and actor_source_y76.contains("contact crescent"), "Eldiven ve bot temas basıncı kaya yüzeyinde görünür çizilmeli.")
 	actor.call("set_climbing", false)
 	_check(is_zero_approx(actor.weight_transfer) and is_zero_approx(actor.boot_drive) and is_zero_approx(actor.grip_lock), "Tırmanış bitince hareket kuvvetleri nötr konuma dönmeli.")

@@ -391,13 +391,26 @@ func _draw() -> void:
 	var lamp_pulse: float = 0.5 + 0.5 * sin(animation_time * 2.6)
 	var lamp_reach: float = (27.0 + lamp_pulse * 5.0) * s
 	var lamp_spread: float = (10.0 + lamp_pulse * 2.0) * s
+	# Y78: layered headlamp cone and a soft rock-face hotspot make the climber's
+	# light read as a beam with a landing point, not a flat triangular decal.
+	var beam_end := lamp_origin + Vector2(lamp_reach, -lamp_spread * 0.55)
+	var beam_side := Vector2(-lamp_spread * 0.62, lamp_spread * 0.78)
 	draw_colored_polygon(PackedVector2Array([
 		lamp_origin + Vector2(1.0, -1.0) * s,
-		lamp_origin + Vector2(lamp_reach, -lamp_spread),
-		lamp_origin + Vector2(lamp_reach + 4.0 * s, lamp_spread * 0.55),
+		beam_end + beam_side * 1.25,
+		beam_end - beam_side * 0.85,
 		lamp_origin + Vector2(2.0 * s, 2.0 * s)
-	]), Color("#f8e6a8", 0.035 + lamp_pulse * 0.025))
-	draw_line(lamp_origin, lamp_origin + Vector2(lamp_reach, -lamp_spread * 0.55), Color("#fff0bd", 0.11 + lamp_pulse * 0.08), 1.0 * s, true)
+	]), Color("#f8e6a8", 0.018 + lamp_pulse * 0.014))
+	draw_colored_polygon(PackedVector2Array([
+		lamp_origin + Vector2(1.0, -0.5) * s,
+		beam_end + beam_side * 0.62,
+		beam_end - beam_side * 0.42,
+		lamp_origin + Vector2(1.5 * s, 1.5 * s)
+	]), Color("#fff0bd", 0.025 + lamp_pulse * 0.022))
+	draw_line(lamp_origin, beam_end, Color("#fff0bd", 0.14 + lamp_pulse * 0.10), 1.0 * s, true)
+	draw_line(lamp_origin + Vector2(1.0, 1.0) * s, beam_end + beam_side * 0.28, Color("#fff5d2", 0.075 + lamp_pulse * 0.045), 0.8 * s, true)
+	draw_circle(beam_end, (3.2 + lamp_pulse * 1.0) * s, Color("#f6e6b4", 0.035 + lamp_pulse * 0.025))
+	draw_circle(beam_end, (1.6 + lamp_pulse * 0.45) * s, Color("#fff0c0", 0.12 + lamp_pulse * 0.08))
 	draw_circle(lamp_origin, (1.4 + lamp_pulse * 0.45) * s, Color("#fff2bd", 0.92))
 	# Snow goggles, padded ear cups and a warm neck gaiter give the climber a clearer alpine silhouette.
 	draw_line(center + Vector2(-7, -23) * s, center + Vector2(7, -23) * s, Color("#202a32"), 2.0 * s, true)
