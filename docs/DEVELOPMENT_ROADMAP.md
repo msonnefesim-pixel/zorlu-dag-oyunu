@@ -481,3 +481,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Açılış testi rehberin, temel kontrollerin ve oyun hedefi açıklamalarının varlığını doğrular.
 - [x] Mayın üretimi, güvenli rota, can, puan, kamp, zirve, seviye ilerlemesi ve mevcut kayıt yapısı korunur.
 - [x] Görünür sürüm ve web servis çalışanı işareti Y92 olarak eşitlendi.
+
+
+## Y93 — Güvenli tırmanış serisi ve ustalık puanları
+- [x] Her güvenli kaya tutamağına ulaşmak 10 temel puan kazandırır; art arda üç güvenli adımda +15 seri bonusu verilir.
+- [x] Aktif seri HUD üzerinde gösterilir; mayına basmak veya kampa varmak seriyi sonlandırır.
+- [x] En iyi seri mevcut deneme boyunca takip edilir; yeni denemede sıfırlanır. Kayıt şeması ve çevrimdışı çalışma değişmez.
+- [x] Oyun açılış testinde seri artışı, üçlü bonus, yeni deneme sıfırlaması ve HUD görünürlüğü doğrulanır.
+- [x] Görünür sürüm ve build_version.txt Y93 olarak eşitlenir.
