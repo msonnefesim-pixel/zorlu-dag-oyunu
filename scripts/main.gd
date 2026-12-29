@@ -1062,6 +1062,8 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	var duration: float = 1.18 if returning else 1.08
 	var camera_target_offset: float = float(board_grid.call("animate_camera_to_row", int(to_index / BOARD_SIZE), duration))
 	var finish: Vector2 = _tile_center(to_index) + Vector2(0.0, camera_target_offset - camera_start_offset)
+	if returning and (climb_trace.is_empty() or climb_trace[climb_trace.size() - 1] != -1):
+		climb_trace.append(-1)
 	if climb_trace.is_empty() or climb_trace[climb_trace.size() - 1] != to_index:
 		climb_trace.append(to_index)
 	if climb_trace_overlay != null:
@@ -1182,7 +1184,10 @@ func _load_saved_game() -> bool:
 	climb_trace.clear()
 	for trace_index in data.get("climb_trace", []):
 		var safe_trace_index: int = int(trace_index)
-		if safe_trace_index >= 0 and safe_trace_index < BOARD_SIZE * BOARD_SIZE and revealed[safe_trace_index] and not mines[safe_trace_index]:
+		if safe_trace_index == -1:
+			if not climb_trace.is_empty() and climb_trace[climb_trace.size() - 1] != -1:
+				climb_trace.append(-1)
+		elif safe_trace_index >= 0 and safe_trace_index < BOARD_SIZE * BOARD_SIZE and revealed[safe_trace_index] and not mines[safe_trace_index]:
 			if climb_trace.is_empty() or climb_trace[climb_trace.size() - 1] != safe_trace_index:
 				climb_trace.append(safe_trace_index)
 

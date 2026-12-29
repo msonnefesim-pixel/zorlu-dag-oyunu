@@ -385,3 +385,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Tırmanış izi yerel kayıt dosyasına eklenir; eski kayıtlarda alan yoksa mevcut oyuncu konumundan güvenli biçimde başlatılır.
 - [x] Halat katmanı tutamakların arkasında çizilir; tıklama alanlarına, mayın mantığına, güvenli rotaya veya kamera hareketine müdahale etmez.
 - [x] Oyun açılış testi rota katmanını ve başlangıç izini doğrular; hareket testi halat/ankraj çizimini denetler.
+
+
+## Y82 — Hareketli kamera ile senkron emniyet halatı
+- [x] Halat ankrajları kamera kayarken 30 FPS sınırında güncellenir; halat kaya noktalarından kopmaz.
+- [x] Halatta çok hafif gerilim titreşimi ve doğal sarkma hareketi bulunur.
+- [x] Can bitip son kampa dönüldüğünde rota kaydına kesinti işareti eklenir; halat ekranda dağ boyunca gerçek dışı düz çizgi çizmez.
+- [x] Kesinti işaretleri kayıt dosyasına yazılır ve eski kayıtlar için geriye dönük uyumluluk korunur.
+- [x] Hareket testleri kamera senkronunu, halat hareketini ve rota kesintilerini doğrular.
+- [x] Görünür sürüm ve build_version.txt Y82 olarak eşitlendi.
