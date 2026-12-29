@@ -70,6 +70,9 @@ func _run_movement_checks() -> void:
 	_check(is_equal_approx(actor.animation_time, PI * 1.5), "Yarım tırmanışta karakter pozu hareketin yarısına gelmeli.")
 	_check(actor.has_method("set_climb_progress") and actor.weight_transfer >= -1.0 and actor.weight_transfer <= 1.0, "Tırmanış sırasında ağırlık aktarımı kontrollü aralıkta kalmalı.")
 	_check(actor.boot_drive >= 0.0 and actor.grip_lock >= 0.0, "Ayak itişi ve el tutuş kilidi negatif olmamalı.")
+	var actor_source_y75: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
+	_check(actor_source_y75.contains("weight_transfer = sin(transfer_phase)") and actor_source_y75.contains("boot_drive = pow") and actor_source_y75.contains("grip_lock = 1.0 - absf"), "El tutuşu, ağırlık aktarımı ve bot itişi aynı tırmanış adımına bağlanmalı.")
+	var actor_source_y76: String = actor_source_y75
 	actor.call("set_climb_progress", 0.0)
 	_check(is_equal_approx(actor.grip_lock, 1.0), "Tırmanış başlangıcında iki el mevcut tutuşu kilitlemeli.")
 	actor.call("set_climb_progress", 0.25)
@@ -81,9 +84,6 @@ func _run_movement_checks() -> void:
 	actor.call("set_climb_progress", 1.0)
 	_check(is_equal_approx(actor.grip_lock, 1.0), "Yeni kaya tutamağına varıldığında el kilidi tamamlanmalı.")
 	_check(actor_source_y76.contains("palm_pressure") and actor_source_y76.contains("toe_pressure") and actor_source_y76.contains("contact crescent"), "Eldiven ve bot temas basıncı kaya yüzeyinde görünür çizilmeli.")
-	var actor_source_y75: String = FileAccess.get_file_as_string("res://scripts/climber_actor.gd")
-	_check(actor_source_y75.contains("weight_transfer = sin(transfer_phase)") and actor_source_y75.contains("boot_drive = pow") and actor_source_y75.contains("grip_lock = 1.0 - absf"), "El tutuşu, ağırlık aktarımı ve bot itişi aynı tırmanış adımına bağlanmalı.")
-	var actor_source_y76: String = actor_source_y75
 	actor.call("set_climbing", false)
 	_check(is_zero_approx(actor.weight_transfer) and is_zero_approx(actor.boot_drive) and is_zero_approx(actor.grip_lock), "Tırmanış bitince hareket kuvvetleri nötr konuma dönmeli.")
 	actor.call("play_grip_settle")
