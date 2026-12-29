@@ -137,6 +137,8 @@ func _run_movement_checks() -> void:
 	_check(actor_source_y79.contains("tether_tension") and actor_source_y79.contains("tether_sag") and actor_source_y79.contains("tether_glint"), "Emniyet ipi ruzgar ve yuk aktarimina gore gerilim degistirmeli.")
 	var decor_source_y77: String = FileAccess.get_file_as_string("res://scripts/mountain_decor_overlay.gd")
 	_check(not decor_source_y77.contains("Weathered safety-rope sections") and not decor_source_y77.contains("Small reflective route pennants"), "Goruntu kalabaligi yapan dis sinir halatlari ve flamalar kaldirilmis olmali.")
+	var trace_source_y81: String = FileAccess.get_file_as_string("res://scripts/climb_trace_overlay.gd")
+	_check(trace_source_y81.contains("set_route") and trace_source_y81.contains("draw_polyline") and trace_source_y81.contains("anchor"), "Gercek tırmanış izi, halat ve kaya ankrajlarıyla çizilmeli.")
 	var decor_source_y80: String = FileAccess.get_file_as_string("res://scripts/mountain_decor_overlay.gd")
 	_check(decor_source_y80.contains("replace the oversized waterfall") and decor_source_y80.contains("Three broad, broken ledges") and not decor_source_y80.contains("Broad alpine waterfall embedded"), "Sag yamaçta büyük şelale yerine doğal kaya çıkıntıları görünmeli.")
 	var backdrop_source_y80: String = FileAccess.get_file_as_string("res://scripts/mountain_backdrop.gd")

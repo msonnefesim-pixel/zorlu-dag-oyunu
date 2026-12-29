@@ -15,6 +15,7 @@ const IceCrevasseEncounter = preload("res://scripts/ice_crevasse_encounter.gd")
 const TrapBlast = preload("res://scripts/trap_blast.gd")
 const CampMarker = preload("res://scripts/camp_marker.gd")
 const TerrainTile = preload("res://scripts/terrain_tile.gd")
+const ClimbTraceOverlay = preload("res://scripts/climb_trace_overlay.gd")
 const MountainBoard = preload("res://scripts/mountain_board.gd")
 const MountainDecorOverlay = preload("res://scripts/mountain_decor_overlay.gd")
 const VersionBadge = preload("res://scripts/version_badge.gd")
@@ -25,6 +26,8 @@ var explored: Array[bool] = []
 var flagged: Array[bool] = []
 var camp_indices: Array[int] = []
 var reached_camps: Array[int] = []
+var climb_trace: Array[int] = []
+var climb_trace_overlay: Control
 var player_index: int = -1
 var checkpoint_index: int = -1
 var summit_index: int = -1
@@ -162,6 +165,13 @@ func _build_interface() -> void:
 	board_grid.custom_minimum_size = Vector2(0, 260)
 	screen.add_child(board_grid)
 
+	climb_trace_overlay = ClimbTraceOverlay.new()
+	climb_trace_overlay.name = "ClimbTraceOverlay"
+	climb_trace_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	climb_trace_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	climb_trace_overlay.z_index = 0
+	board_grid.add_child(climb_trace_overlay)
+
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		var tile: Button = TerrainTile.new()
 		tile.custom_minimum_size = Vector2(90, 52)
@@ -298,6 +308,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 	flagged.clear()
 	camp_indices.clear()
 	reached_camps.clear()
+	climb_trace.clear()
 	var generated_mines: Array = generated["mines"]
 	for i in range(BOARD_SIZE * BOARD_SIZE):
 		mines.append(bool(generated_mines[i]))
@@ -309,6 +320,7 @@ func _new_attempt(advance_if_completed: bool = true) -> void:
 		camp_indices.append(int(camp))
 	player_index = int(generated["start_index"])
 	checkpoint_index = player_index
+	climb_trace.append(player_index)
 	summit_index = int(generated["summit_index"])
 	revealed[player_index] = true
 	_mark_explored_around_player()
@@ -926,6 +938,8 @@ func _refresh_header() -> void:
 func _refresh_board() -> void:
 	if player_index >= 0:
 		board_grid.call("set_camera_row", int(player_index / BOARD_SIZE))
+	if climb_trace_overlay != null:
+		climb_trace_overlay.call("set_route", climb_trace, tile_buttons)
 	for i in range(tile_buttons.size()):
 		var tile: Button = tile_buttons[i]
 		tile.visible = explored[i] or revealed[i] or flagged[i]
@@ -1048,6 +1062,10 @@ func _animate_climber_move(from_index: int, to_index: int, returning: bool = fal
 	var duration: float = 1.18 if returning else 1.08
 	var camera_target_offset: float = float(board_grid.call("animate_camera_to_row", int(to_index / BOARD_SIZE), duration))
 	var finish: Vector2 = _tile_center(to_index) + Vector2(0.0, camera_target_offset - camera_start_offset)
+	if climb_trace.is_empty() or climb_trace[climb_trace.size() - 1] != to_index:
+		climb_trace.append(to_index)
+	if climb_trace_overlay != null:
+		climb_trace_overlay.call("set_route", climb_trace, tile_buttons)
 	climber_actor.position = _climber_top_left(start)
 	climber_actor.visible = true
 	climber_actor.call("set_climbing", true)
@@ -1113,6 +1131,7 @@ func _save_progress() -> void:
 		"flagged": flagged_bytes,
 		"camp_indices": camp_indices,
 		"reached_camps": reached_camps,
+		"climb_trace": climb_trace,
 		"player_index": player_index,
 		"checkpoint_index": checkpoint_index,
 		"summit_index": summit_index,
@@ -1160,6 +1179,12 @@ func _load_saved_game() -> bool:
 		camp_indices.append(int(camp))
 	for camp in data.get("reached_camps", []):
 		reached_camps.append(int(camp))
+	climb_trace.clear()
+	for trace_index in data.get("climb_trace", []):
+		var safe_trace_index: int = int(trace_index)
+		if safe_trace_index >= 0 and safe_trace_index < BOARD_SIZE * BOARD_SIZE and revealed[safe_trace_index] and not mines[safe_trace_index]:
+			if climb_trace.is_empty() or climb_trace[climb_trace.size() - 1] != safe_trace_index:
+				climb_trace.append(safe_trace_index)
 
 	var saved_level_id: int = int(data.get("current_level_id", 0))
 	if saved_level_id < 0 or saved_level_id >= Progression.TOTAL_LEVELS:
@@ -1182,6 +1207,8 @@ func _load_saved_game() -> bool:
 	completed_levels = safe_completed_levels
 	if player_index < 0 or player_index >= BOARD_SIZE * BOARD_SIZE or checkpoint_index < 0 or checkpoint_index >= BOARD_SIZE * BOARD_SIZE or summit_index < 0 or summit_index >= BOARD_SIZE * BOARD_SIZE:
 		return false
+	if climb_trace.is_empty():
+		climb_trace.append(player_index)
 	if not explored.has(true):
 		_mark_explored_around_player()
 	flag_mode = false

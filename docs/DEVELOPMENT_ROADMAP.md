@@ -377,3 +377,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Yeni kaya çıkıntıları yalnızca dekoratif kenar katmanındadır; 7×7 oynanabilir alan, güvenli rota, mayınlar, tutamaklar, kamplar ve kayıtlar değişmez.
 - [x] Hareket testi şelalenin kaldırıldığını, yeni kaya raflarının ve sadeleştirilmiş ışık katmanının bulunduğunu doğrular.
 - [x] Görünür sürüm, test beklentileri ve build_version.txt Y80 olarak eşitlendi.
+
+
+## Y81 — Gerçek tırmanış izi ve emniyet halatı
+- [x] Oyuncunun gerçekten bastığı güvenli tutamaklar sırasıyla kaydedilir; yeni denemede iz başlangıç tutamağından başlar.
+- [x] Dağ sahnesinde, basılan tutamakları birbirine bağlayan gölgeli emniyet halatı ve metal ankraj noktaları görünür.
+- [x] Tırmanış izi yerel kayıt dosyasına eklenir; eski kayıtlarda alan yoksa mevcut oyuncu konumundan güvenli biçimde başlatılır.
+- [x] Halat katmanı tutamakların arkasında çizilir; tıklama alanlarına, mayın mantığına, güvenli rotaya veya kamera hareketine müdahale etmez.
+- [x] Oyun açılış testi rota katmanını ve başlangıç izini doğrular; hareket testi halat/ankraj çizimini denetler.

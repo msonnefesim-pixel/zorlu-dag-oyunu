@@ -14,6 +14,8 @@ func _run_smoke_test() -> void:
 	assert(game.get("tile_buttons") is Array, "Tırmanış tutamakları oluşturulmalı.")
 	assert(game.get("tile_buttons").size() == 49, "7x7 dağ rotası 49 tutamak içermeli.")
 	assert(game.get("climber_actor") != null, "Dağcı karakteri oluşturulmalı.")
+	assert(game.get("climb_trace_overlay") != null, "Gerçek tırmanış rotası katmanı oluşturulmalı.")
+	assert(game.get("climb_trace") is Array and game.get("climb_trace").size() == 1, "Yeni deneme başlangıç tutamağını rota kaydına almalı.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıçta görünür olmalı.")
 	assert(int(game.call("_get_lives_for_level", 0)) == 3, "İlk iki dağ üç can kuralını korumalı.")
 	assert(int(game.call("_get_lives_for_level", 20)) == 2, "Son iki dağ iki can kuralını korumalı.")
