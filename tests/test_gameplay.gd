@@ -423,6 +423,10 @@ func _run_gameplay_checks() -> void:
 	assert(game.get("climber_tween") != null, "Güvenli hamle dağcı hareket animasyonunu başlatmalı.")
 	assert(bool(game.get("tile_buttons")[start].get("climbed_path")), "Oyuncunun geride bıraktığı güvenli taş tırmanış izi olarak işaretlenmeli.")
 	assert(not bool(game.get("tile_buttons")[safe_step].get("climbed_path")), "Oyuncunun bulunduğu taş henüz geride kalmış rota sayılmamalı.")
+	# Sonraki testler doğrudan mantık fonksiyonlarını çağırır; animasyon kilidini temizle.
+	if game.get("climber_tween") != null and game.get("climber_tween").is_running():
+		game.get("climber_tween").kill()
+	game.set("climber_tween", null)
 	# Bu görsel test oyuncuyu ilerletti; sonraki mayın senaryosu başlangıç karesinden başlamalı.
 	game.set("player_index", start)
 	revealed[safe_step] = false
@@ -484,6 +488,9 @@ func _run_gameplay_checks() -> void:
 	camp_indices.append(camp)
 	game.call("_on_tile_pressed", camp)
 	assert(int(game.get("checkpoint_index")) == camp, "Kampa ulaşınca kontrol noktası güncellenmeli.")
+	if game.get("climber_tween") != null and game.get("climber_tween").is_running():
+		game.get("climber_tween").kill()
+	game.set("climber_tween", null)
 	assert(int(game.get("lives")) == 3, "İlk kez ulaşılan kamp eksik canları tamamen yenilemeli.")
 	assert(str(game.get("status_label").text).contains("2 can yenilendi"), "Kamp can yenilemesini oyuncuya bildirmeli.")
 	assert(reached_camps.has(camp), "Ulaşılan kamp kaydedilmeli.")
