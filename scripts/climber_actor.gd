@@ -88,12 +88,18 @@ func _draw() -> void:
 	# A real safety tether leaves the harness and clips into a wall anchor.
 	# It is scenery only and never affects the climbing route or input targets.
 	var tether_harness := center + Vector2(1.0, 5.0) * s
-	var tether_mid := center + Vector2(15.0, -9.0) * s
-	var tether_anchor := center + Vector2(21.0, -27.0) * s
+	# Y79: the belay line responds to wind and load instead of staying perfectly rigid.
+	var tether_tension: float = clampf(grip_lock * 0.62 + absf(weight_transfer) * 0.38, 0.0, 1.0) if climbing else 0.24
+	var tether_sag: float = lerpf(5.0, 1.2, tether_tension)
+	var tether_mid := center + Vector2(15.0 + wind_lean * 0.72 + weight_transfer * 1.2, -9.0 + tether_sag) * s
+	var tether_anchor := center + Vector2(21.0 + wind_lean * 0.42, -27.0 + tether_sag * 0.18) * s
 	draw_line(tether_harness, tether_mid, Color("#111a20", 0.92), 3.2 * s, true)
 	draw_line(tether_mid, tether_anchor, Color("#111a20", 0.92), 3.2 * s, true)
 	draw_line(tether_harness, tether_mid, Color("#d9c49f", 0.96), 1.25 * s, true)
 	draw_line(tether_mid, tether_anchor, Color("#d9c49f", 0.96), 1.25 * s, true)
+	# A short tension glint follows the loaded section of the belay line.
+	var tether_glint := tether_mid.lerp(tether_anchor, 0.58)
+	draw_line(tether_glint + Vector2(-1.2, -0.8) * s, tether_glint + Vector2(1.2, 0.8) * s, Color(0.94, 0.86, 0.68, 0.22 + tether_tension * 0.42), 1.1 * s, true)
 	var tether_plate := PackedVector2Array([
 		tether_anchor + Vector2(-4.0, -2.0) * s,
 		tether_anchor + Vector2(3.0, -3.0) * s,

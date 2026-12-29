@@ -360,3 +360,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Işık nabzı korunur; hareket, rota, tutamaklar, mayınlar, can/puan, kamplar ve kayıtlar değişmez.
 - [x] Hareket testi ışık konisi, ışık kenarı ve kaya yüzeyi aydınlık noktasının çizim kodunda bulunduğunu doğrular.
 - [x] Görünür sürüm ve build_version.txt Y78 olarak eşitlendi.
+
+
+## Y79 — Dinamik emniyet ipi ve yük aktarımı
+- [x] Dağcının emniyet ipi, rüzgâr salınımına ve tırmanış sırasındaki yük aktarımına göre hafifçe yön değiştirir.
+- [x] Yük arttıkça ip sarkması azalır; gevşek ve gergin anlar görsel olarak ayırt edilir.
+- [x] İp üzerindeki küçük metalik ışık vurgusu gerilimle birlikte belirginleşir.
+- [x] Hareket testi ip gerilimi, sarkma ve ışık vurgusu katmanlarının bulunduğunu doğrular.
+- [x] Değişiklik dekoratiftir; tutunma rotası, mayınlar, can/puan, kamplar, kayıtlar ve çevrimdışı çalışma değişmez.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y79 olarak eşitlendi.
