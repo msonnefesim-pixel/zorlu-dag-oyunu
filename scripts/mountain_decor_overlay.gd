@@ -266,168 +266,53 @@ func _draw() -> void:
 		if clump % 3 == 0:
 			draw_circle(Vector2(clump_x, clump_y - h * 0.006), 1.5, Color("#b7c18b", 0.78) if mountain_style == 0 else Color("#a9c6d4", 0.64))
 
-	# Sun catches a handful of wet stone edges close to the waterfall basin.
-	if mountain_style == 0:
-		for wet_stone in range(5):
-			var wet_x: float = w * (0.735 + float(wet_stone) * 0.022)
-			var wet_y: float = h * (0.755 + float(wet_stone % 2) * 0.018)
-			draw_line(Vector2(wet_x, wet_y), Vector2(wet_x + w * 0.009, wet_y - h * 0.004), Color("#b5d9bd", 0.62), 1.4, true)
-			draw_circle(Vector2(wet_x + w * 0.004, wet_y + h * 0.004), 1.2, Color("#5a9b9b", 0.58))
-
-	# Broad alpine waterfall embedded in the right-hand green cliff.
-	# A filled, curved water sheet replaces the thin fence-like appearance.
-	var water_left: float = w * 0.755
-	var water_right: float = w * 0.845
-	var water_top: float = h * 0.425
-	var water_bottom: float = h * 0.765
-	var water_color: Color = Color("#72c9dc") if mountain_style == 0 else Color("#a9e8f6")
-	var water_sway: float = sin(ambience_time * 0.72) * w * 0.004
-	var cascade := PackedVector2Array([
-		Vector2(water_left + w * 0.018, water_top),
-		Vector2(water_right - w * 0.008, water_top + h * 0.012),
-		Vector2(water_right + water_sway, water_top + h * 0.075),
-		Vector2(water_right - w * 0.018 + water_sway, water_top + h * 0.135),
-		Vector2(water_right - w * 0.006, water_top + h * 0.205),
-		Vector2(water_right - w * 0.026, water_top + h * 0.275),
-		Vector2(water_right - w * 0.012, water_bottom),
-		Vector2(water_left - w * 0.018, water_bottom - h * 0.006),
-		Vector2(water_left + w * 0.002, water_top + h * 0.265),
-		Vector2(water_left - w * 0.012, water_top + h * 0.185),
-		Vector2(water_left + w * 0.008, water_top + h * 0.105)
-	])
-	_draw_safe_polygon(cascade, Color(water_color.r, water_color.g, water_color.b, 0.90))
-	# Natural rock shoulders frame the cascade and visually anchor it to the cliff.
-	var bank_dark: Color = Color("#1b352e", 0.94) if mountain_style == 0 else Color("#263d4b", 0.92)
-	var bank_lit: Color = Color("#8ca77a", 0.66) if mountain_style == 0 else Color("#a8c7d6", 0.58)
+	# Y80: replace the oversized waterfall with a climbable-looking rock buttress.
+	# The right margin frames the wall instead of competing with the route.
+	var buttress_left: float = w * 0.835
+	var buttress_right: float = w * 0.985
+	var buttress_top: float = h * 0.405
+	var buttress_base: float = h * 0.845
+	var buttress_shadow: Color = Color("#101d1b", 0.92) if mountain_style == 0 else Color("#14232d", 0.94)
+	var buttress_face: Color = Color("#385143", 0.94) if mountain_style == 0 else Color("#344957", 0.92)
 	_draw_safe_polygon(PackedVector2Array([
-		Vector2(water_left - w * 0.025, water_top + h * 0.035),
-		Vector2(water_left + w * 0.005, water_top - h * 0.018),
-		Vector2(water_left + w * 0.018, water_top + h * 0.012),
-		Vector2(water_left + w * 0.004, water_top + h * 0.095),
-		Vector2(water_left - w * 0.030, water_top + h * 0.115)
-	]), bank_dark)
-	draw_polyline(PackedVector2Array([
-		Vector2(water_left - w * 0.022, water_top + h * 0.045),
-		Vector2(water_left - w * 0.004, water_top + h * 0.008),
-		Vector2(water_left + w * 0.012, water_top + h * 0.020)
-	]), bank_lit, 2.0, true)
+		Vector2(buttress_left + w * 0.025, buttress_top + h * 0.035),
+		Vector2(buttress_left + w * 0.060, buttress_top - h * 0.012),
+		Vector2(buttress_right - w * 0.018, buttress_top + h * 0.018),
+		Vector2(buttress_right, buttress_base),
+		Vector2(buttress_left - w * 0.012, buttress_base - h * 0.018),
+		Vector2(buttress_left + w * 0.018, buttress_top + h * 0.19)
+	]), buttress_shadow)
 	_draw_safe_polygon(PackedVector2Array([
-		Vector2(water_right - w * 0.012, water_top + h * 0.018),
-		Vector2(water_right + w * 0.020, water_top + h * 0.045),
-		Vector2(water_right + w * 0.032, water_top + h * 0.145),
-		Vector2(water_right + w * 0.008, water_top + h * 0.185),
-		Vector2(water_right - w * 0.012, water_top + h * 0.120)
-	]), bank_dark)
-	draw_polyline(PackedVector2Array([
-		Vector2(water_right + w * 0.014, water_top + h * 0.060),
-		Vector2(water_right + w * 0.024, water_top + h * 0.105),
-		Vector2(water_right + w * 0.010, water_top + h * 0.155)
-	]), bank_lit, 1.7, true)
-	# Deep turquoise edge and bright broken crest tie the water to the rock.
-	draw_polyline(PackedVector2Array([
-		Vector2(water_left + w * 0.014, water_top + h * 0.008),
-		Vector2(water_left + w * 0.004, water_top + h * 0.12),
-		Vector2(water_left + w * 0.015, water_top + h * 0.235),
-		Vector2(water_left + w * 0.004, water_bottom - h * 0.012)
-	]), Color("#367f91", 0.82), 3.2, true)
-	draw_line(Vector2(water_left + w * 0.016, water_top), Vector2(water_right - w * 0.010, water_top + h * 0.012), Color("#e6fbff", 0.88), 2.6, true)
-	# A shaded central current and long broken ribbons make the cascade read as flowing water.
-	_draw_safe_polygon(PackedVector2Array([
-		Vector2(water_left + w * 0.034, water_top + h * 0.018),
-		Vector2(water_left + w * 0.052, water_top + h * 0.030),
-		Vector2(water_left + w * 0.061, water_bottom - h * 0.018),
-		Vector2(water_left + w * 0.040, water_bottom - h * 0.008)
-	]), Color("#287b91", 0.34))
-	for stream in range(6):
-		var stream_x: float = water_left + w * (0.012 + float(stream) * 0.012)
-		var sway: float = sin(ambience_time * 1.7 + float(stream) * 0.82) * w * 0.004
-		var phase: float = sin(ambience_time * 1.15 + float(stream) * 0.7)
-		var stream_color: Color = Color("#f0fdff", 0.78) if stream % 2 == 0 else Color("#d4f5fb", 0.58)
+		Vector2(buttress_left + w * 0.060, buttress_top + h * 0.02),
+		Vector2(buttress_left + w * 0.095, buttress_top + h * 0.055),
+		Vector2(buttress_left + w * 0.11, buttress_base - h * 0.05),
+		Vector2(buttress_left + w * 0.035, buttress_base - h * 0.02)
+	]), buttress_face)
+	# Three broad, broken ledges give the cliff a natural climbing silhouette.
+	for ledge in range(3):
+		var ledge_y: float = h * (0.52 + float(ledge) * 0.105)
+		var ledge_x: float = buttress_left + w * (0.018 + float(ledge % 2) * 0.018)
+		var ledge_width: float = w * (0.105 - float(ledge % 2) * 0.012)
+		var ledge_shape := PackedVector2Array([
+			Vector2(ledge_x, ledge_y),
+			Vector2(ledge_x + ledge_width * 0.30, ledge_y - h * 0.018),
+			Vector2(ledge_x + ledge_width, ledge_y + h * 0.008),
+			Vector2(ledge_x + ledge_width * 0.82, ledge_y + h * 0.026),
+			Vector2(ledge_x + ledge_width * 0.12, ledge_y + h * 0.018)
+		])
+		_draw_safe_polygon(ledge_shape, buttress_shadow.lightened(0.16))
+		draw_polyline(PackedVector2Array([ledge_shape[0], ledge_shape[1], ledge_shape[2]]), Color("#9aaa8b", 0.44) if mountain_style == 0 else Color("#a9c6d1", 0.42), 1.8, true)
+	# Long fractures establish scale without bright decorative stripes.
+	for fracture in range(4):
+		var fracture_x: float = buttress_left + w * (0.045 + float(fracture % 2) * 0.052)
+		var fracture_y: float = buttress_top + h * (0.13 + float(fracture) * 0.075)
 		draw_polyline(PackedVector2Array([
-			Vector2(stream_x, water_top + h * 0.025),
-			Vector2(stream_x + sway, water_top + h * 0.105),
-			Vector2(stream_x - sway * 0.45, water_top + h * 0.195),
-			Vector2(stream_x + sway * 0.7 + phase * w * 0.002, water_bottom - h * 0.018)
-		]), stream_color, 1.4 if stream % 2 == 0 else 1.0, true)
-	# A wider natural plunge pool with a soft turquoise center and moving foam.
-	_draw_safe_polygon(PackedVector2Array([
-		Vector2(water_left - w * 0.030, water_bottom - h * 0.006),
-		Vector2(water_left - w * 0.012, water_bottom - h * 0.030),
-		Vector2(water_left + w * 0.028, water_bottom - h * 0.034),
-		Vector2(water_right + w * 0.030, water_bottom - h * 0.012),
-		Vector2(water_right + w * 0.018, water_bottom + h * 0.020),
-		Vector2(water_left + w * 0.006, water_bottom + h * 0.026)
-	]), Color("#3f91a6", 0.78))
-	# Foreground stones and reflected light give the plunge pool a clear shoreline.
-	for pool_stone in range(7):
-		var stone_t: float = float(pool_stone) / 6.0
-		var stone_x: float = lerpf(water_left - w * 0.018, water_right + w * 0.020, stone_t)
-		var stone_y: float = water_bottom + h * (0.018 + float(pool_stone % 2) * 0.010)
-		var stone_w: float = w * (0.006 + float(pool_stone % 3) * 0.002)
-		_draw_safe_polygon(PackedVector2Array([
-			Vector2(stone_x - stone_w, stone_y), Vector2(stone_x - stone_w * 0.55, stone_y - h * 0.010),
-			Vector2(stone_x + stone_w * 0.52, stone_y - h * 0.008), Vector2(stone_x + stone_w, stone_y + h * 0.003),
-			Vector2(stone_x, stone_y + h * 0.006)
-		]), bank_dark)
-		draw_line(Vector2(stone_x - stone_w * 0.45, stone_y - h * 0.006), Vector2(stone_x + stone_w * 0.32, stone_y - h * 0.007), bank_lit, 1.0, true)
-	draw_arc(Vector2((water_left + water_right) * 0.5, water_bottom + h * 0.004), w * 0.043, 0.12, 3.02, 24, Color("#dffaff", 0.72), 1.8, true)
-	for foam in range(8):
-		var foam_x: float = water_left - w * 0.018 + float(foam) * w * 0.012
-		var foam_y: float = water_bottom + sin(ambience_time * 3.0 + float(foam) * 0.8) * h * 0.006
-		draw_circle(Vector2(foam_x, foam_y), 1.6 + float(foam % 3) * 0.6, Color("#effcff", 0.84))
-	# Fine waterfall mist drifts sideways above the plunge pool in soft, changing veils.
-	for veil in range(3):
-		var veil_phase: float = fposmod(ambience_time * (0.10 + float(veil) * 0.025) + float(veil) * 0.31, 1.0)
-		var veil_x: float = water_left + w * (0.012 + veil_phase * 0.11)
-		var veil_y: float = water_bottom - h * (0.018 + float(veil) * 0.012) - sin(veil_phase * PI) * h * 0.025
-		var veil_alpha: float = 0.045 + sin(veil_phase * PI) * 0.055
-		var veil_color: Color = Color("#dffaff", veil_alpha)
-		draw_circle(Vector2(veil_x, veil_y), w * 0.010, veil_color)
-		draw_circle(Vector2(veil_x + w * 0.012, veil_y - h * 0.008), w * 0.007, Color("#eafcff", veil_alpha * 0.72))
-		draw_line(Vector2(veil_x - w * 0.008, veil_y + h * 0.006), Vector2(veil_x + w * 0.018, veil_y + h * 0.002), Color("#dffaff", veil_alpha * 0.9), 1.2, true)
-	# Tiny spray droplets rise and fall around the impact point.
-	for drop in range(4):
-		var drop_phase: float = fposmod(ambience_time * 0.65 + float(drop) * 0.25, 1.0)
-		var drop_x: float = water_left + w * (0.012 + float(drop) * 0.014)
-		var drop_y: float = water_bottom - h * (0.018 + sin(drop_phase * PI) * 0.035)
-		draw_circle(Vector2(drop_x, drop_y), 1.2, Color("#dffaff", 0.74))
+			Vector2(fracture_x, fracture_y),
+			Vector2(fracture_x - w * 0.012, fracture_y + h * 0.045),
+			Vector2(fracture_x + w * 0.006, fracture_y + h * 0.082)
+		]), Color("#0b1517", 0.58), 1.5, true)
+		draw_line(Vector2(fracture_x + w * 0.003, fracture_y + h * 0.012), Vector2(fracture_x + w * 0.014, fracture_y + h * 0.052), Color("#a4b49a", 0.20), 1.0, true)
 
-	# The plunge pool feeds a narrow alpine stream along the outer right margin.
-	# Its curved banks, shallow stones and moving highlights make the waterfall
-	# feel connected to the surrounding landscape rather than ending abruptly.
-	if mountain_style == 0:
-		var stream_start := Vector2(water_right + w * 0.006, water_bottom + h * 0.012)
-		var stream_end := Vector2(w * 0.985, h * 0.965)
-		var stream_mid := Vector2(w * 0.925, h * 0.865)
-		_draw_safe_polygon(PackedVector2Array([
-			stream_start + Vector2(-w * 0.010, 0.0),
-			Vector2(w * 0.875, h * 0.815),
-			Vector2(w * 0.905, h * 0.855),
-			Vector2(w * 0.945, h * 0.915),
-			stream_end + Vector2(0.0, h * 0.008),
-			stream_end + Vector2(-w * 0.035, h * 0.004),
-			Vector2(w * 0.915, h * 0.895),
-			Vector2(w * 0.885, h * 0.845),
-			stream_start + Vector2(w * 0.008, h * 0.010)
-		]), Color("#347f91", 0.78))
-		draw_polyline(PackedVector2Array([
-			stream_start, Vector2(w * 0.885, h * 0.825), stream_mid, stream_end
-		]), Color("#9fe1e4", 0.62), 2.0, true)
-		for ripple in range(6):
-			var ripple_t: float = fposmod(ambience_time * 0.22 + float(ripple) * 0.17, 1.0)
-			var ripple_pos: Vector2 = stream_start.lerp(stream_end, ripple_t)
-			var ripple_width: float = w * (0.008 + float(ripple % 3) * 0.003)
-			draw_line(ripple_pos + Vector2(-ripple_width, 0.0), ripple_pos + Vector2(ripple_width, -h * 0.003), Color("#e1fbf5", 0.55), 1.3, true)
-		for bank_rock in range(5):
-			var bank_x: float = w * (0.875 + float(bank_rock) * 0.022)
-			var bank_y: float = h * (0.825 + float(bank_rock) * 0.028)
-			_draw_safe_polygon(PackedVector2Array([
-				Vector2(bank_x - w * 0.009, bank_y + h * 0.006),
-				Vector2(bank_x - w * 0.006, bank_y - h * 0.008),
-				Vector2(bank_x + w * 0.006, bank_y - h * 0.006),
-				Vector2(bank_x + w * 0.010, bank_y + h * 0.005)
-			]), Color("#29483d", 0.94))
-			draw_line(Vector2(bank_x - w * 0.004, bank_y - h * 0.005), Vector2(bank_x + w * 0.004, bank_y - h * 0.006), Color("#91ad7b", 0.62), 1.2, true)
 	# Dis sol etekte kucuk bir dagci mola noktasi: cadir, fener ve tas sinir.
 	# Kamp yalnizca dekoratif katmandadir; bulmaca hucrelerine girmez.
 	var camp_center := Vector2(w * 0.125, h * 0.925)

@@ -369,3 +369,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testi ip gerilimi, sarkma ve ışık vurgusu katmanlarının bulunduğunu doğrular.
 - [x] Değişiklik dekoratiftir; tutunma rotası, mayınlar, can/puan, kamplar, kayıtlar ve çevrimdışı çalışma değişmez.
 - [x] Görünür sürüm, test beklentileri ve build_version.txt Y79 olarak eşitlendi.
+
+
+## Y80 — Oynanabilir dağ yüzeyini öne çıkaran sahne dönüşümü
+- [x] İlk dağın sağ yamacındaki büyük, parlak şelale dekoru kaldırıldı; yerine dar kenar bölgesinde koyu kaya omurgası, üç geniş doğal raf ve aşınma çatlakları eklendi.
+- [x] Dağcı ve tırmanış rotasıyla yarışan geniş çapraz güneş huzmeleri kaldırıldı; arka plan ışığı yumuşak ortam parıltısına indirildi.
+- [x] Yeni kaya çıkıntıları yalnızca dekoratif kenar katmanındadır; 7×7 oynanabilir alan, güvenli rota, mayınlar, tutamaklar, kamplar ve kayıtlar değişmez.
+- [x] Hareket testi şelalenin kaldırıldığını, yeni kaya raflarının ve sadeleştirilmiş ışık katmanının bulunduğunu doğrular.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y80 olarak eşitlendi.

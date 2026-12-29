@@ -58,19 +58,8 @@ func _draw() -> void:
 	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.48, palette["glow"])
 	# Uzak gökyüzünde dağın mevsimine göre değişen yumuşak ışık.
 	draw_circle(Vector2(w * 0.78, h * 0.34), h * 0.19, Color(palette["peak"].r, palette["peak"].g, palette["peak"].b, 0.035))
-	# Faint dawn rays spread from the valley glow across the distant green ridges.
+	# Y80: soft ambient horizon glow; no diagonal light fan across the playable scene.
 	if mountain_style == 0:
-		for ray in range(2):
-			var ray_start_x: float = w * (0.72 + float(ray) * 0.045)
-			var ray_end_x: float = w * (0.10 + float(ray) * 0.20)
-			var ray_alpha: float = 0.010 if ray % 2 == 0 else 0.007
-			_draw_safe_polygon(PackedVector2Array([
-				Vector2(ray_start_x, h * 0.20),
-				Vector2(ray_start_x + w * 0.025, h * 0.20),
-				Vector2(ray_end_x + w * 0.075, h * 0.67),
-				Vector2(ray_end_x, h * 0.67)
-			]), Color("#d8edc7", ray_alpha))
-		# A soft green horizon glow separates the forest silhouette from the sky.
 		draw_circle(Vector2(w * 0.50, h * 0.61), w * 0.34, Color("#a9cf91", 0.035))
 	# Broad, translucent alpine cloud bands soften the sky and add distance.
 	# The clouds remain above the ridge line and never cover the playable mountain.
@@ -110,22 +99,7 @@ func _draw() -> void:
 		var wisp_len: float = w * (0.045 + float(wisp % 3) * 0.012)
 		draw_line(Vector2(wisp_x, wisp_y), Vector2(wisp_x + wisp_len, wisp_y - h * 0.004), Color(sun_color.r, sun_color.g, sun_color.b, 0.12), 1.3, true)
 
-	# Slow, translucent sunbeams shift behind the distant ridgelines.
-	# They stay in the sky layer, so the playable cliff remains unobscured.
-	var beam_cycle: float = 0.5 + 0.5 * sin(ambience_time * 0.075)
-	var beam_tint: Color = Color("#f3e5bd") if mountain_style == 0 else Color("#d8e8f3")
-	for beam in range(2):
-		var beam_phase: float = sin(ambience_time * 0.045 + float(beam) * 1.25)
-		var beam_top_x: float = w * (0.70 + float(beam) * 0.035) + beam_phase * w * 0.012
-		var beam_bottom_x: float = w * (0.38 + float(beam) * 0.105) + beam_phase * w * 0.025
-		var beam_width: float = w * (0.018 + float(beam % 2) * 0.012)
-		var beam_alpha: float = (0.004 + beam_cycle * 0.005) if mountain_style == 0 else (0.003 + beam_cycle * 0.004)
-		_draw_safe_polygon(PackedVector2Array([
-			Vector2(beam_top_x, h * 0.205),
-			Vector2(beam_top_x + beam_width, h * 0.205),
-			Vector2(beam_bottom_x + beam_width * 1.8, h * 0.565),
-			Vector2(beam_bottom_x, h * 0.565)
-		]), Color(beam_tint.r, beam_tint.g, beam_tint.b, beam_alpha))
+	# Y80: sweeping sunbeams removed; the sky glow remains subtle.
 
 	for i in range(24):
 		var x := fmod(float(i * 149 + 31), maxf(w, 1.0))
