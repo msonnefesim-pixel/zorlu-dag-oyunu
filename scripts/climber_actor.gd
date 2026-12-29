@@ -148,6 +148,10 @@ func _draw() -> void:
 		draw_colored_polygon(foot_shelf, Color("#0d151c", 0.7))
 		draw_colored_polygon(foot_shelf, Color("#46514e", 0.98))
 		draw_line(foot_shelf[1], foot_shelf[2], Color("#b5b39c", 0.72), 1.0 * s, true)
+		# Y76: the boot toe visibly presses into the ledge; the contact shadow tightens under load.
+		var toe_pressure: float = clampf(boot_drive * 0.62 + grip_lock * 0.18, 0.0, 0.8) if climbing else 0.0
+		draw_line(foot_center + Vector2(-4.5, -1.0) * s, foot_center + Vector2(4.5, -1.0) * s, Color(0.035, 0.055, 0.06, toe_pressure), 2.2 * s, true)
+		draw_line(foot_center + Vector2(-3.0, -2.7) * s, foot_center + Vector2(2.5, -2.7) * s, Color(0.78, 0.77, 0.68, toe_pressure * 0.75), 0.9 * s, true)
 	# Kalin, eklemli dagci pantolonu: uyluk ve baldirlar ayri hacimlerle cizilir.
 	draw_colored_polygon(PackedVector2Array([
 		hip_left + Vector2(-2.8, -1.0) * s,
@@ -284,6 +288,13 @@ func _draw() -> void:
 		draw_colored_polygon(grip_shape, Color("#59635f", 0.96))
 		draw_polyline(PackedVector2Array([grip_shape[1], grip_shape[2], grip_shape[3]]), Color("#b5b6a2", 0.78), 1.0 * s, true)
 		draw_line(grip_center + Vector2(-2.0, 1.0) * s, grip_center + Vector2(2.0, 3.0) * s, Color("#273139", 0.9), 1.0 * s, true)
+		# Y76: a compressed contact crescent and tiny chalk flecks show the glove loading the hold.
+		var palm_pressure: float = grip_lock * (0.45 if climbing else 0.0)
+		draw_arc(grip_center + Vector2(0.0, 1.0) * s, 7.2 * s, PI * 0.12, PI * 0.88, 14, Color(0.08, 0.12, 0.13, palm_pressure), 1.8 * s, true)
+		draw_line(grip_center + Vector2(-4.0, 4.0) * s, grip_center + Vector2(3.0, 5.0) * s, Color(0.78, 0.76, 0.66, palm_pressure), 1.0 * s, true)
+		for chalk_index in range(2):
+			var chalk_offset := Vector2(-5.0 + float(chalk_index) * 10.0, -5.0 - boot_drive * 1.5) * s
+			draw_circle(grip_center + chalk_offset, 0.65 * s, Color(0.82, 0.81, 0.72, palm_pressure * 0.8))
 	# Thick insulated sleeves have dark seams and red fabric highlights.
 	draw_line(shoulder_left, elbow_left, Color("#202a32"), 7.0 * s, true)
 	draw_line(elbow_left, hand_left, Color("#202a32"), 6.0 * s, true)

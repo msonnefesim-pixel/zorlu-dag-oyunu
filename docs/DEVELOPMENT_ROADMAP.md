@@ -338,3 +338,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Adım tamamlandığında görsel kuvvetler nötrlenir; karakter bekleme pozuna temiz döner.
 - [x] Hareket testleri kuvvet aralıklarını, tırmanış sonu sıfırlamasını ve Y75 sürümünü doğrular.
 - [x] 7×7 rota, mayınlar, can/puan, kamplar, zirve, kayıt şeması ve çevrimdışı çalışma değiştirilmedi.
+
+
+## Y76 — Kaya yüzeyinde el ve bot teması
+- [x] Eldivenlerin kaya tutamağına yük bindirdiği basınç yayı, temas çizgisi ve ince tebeşir parçacıkları eklendi.
+- [x] Bot burunlarının kaya çıkıntısına bastığı gölge ve kenar vurgusu, ayak itişiyle eşzamanlı çalışır.
+- [x] Hareket testleri el kilidi ve bot itişinin adımın dört evresindeki değerlerini doğrular.
+- [x] Görsel temas katmanı dekoratiftir; rota, çarpışma, mayın, can, puan, kamp, kayıt ve çevrimdışı oyun değişmez.
+- [x] Görünür sürüm ve test beklentileri Y76 olarak eşitlendi.
