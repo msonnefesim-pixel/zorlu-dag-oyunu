@@ -201,39 +201,31 @@ func _build_interface() -> void:
 	mountain_decor_overlay.z_index = 12
 	board_grid.add_child(mountain_decor_overlay)
 
-	# Y89: oyun durumu artık dağ sahnesinin üzerinde duran hafif bir kaya etiketi.
-	# Böylece üst HUD küçülür, tırmanış duvarı telefonda daha fazla alan kazanır.
+	# Y91: durum bilgisi artık dağcının ve kaya rotasının üstüne binmeyen
+	# bağımsız, ince bir satırda gösterilir.
 	var status_panel := PanelContainer.new()
 	status_panel.name = "ClimbStatusPanel"
-	status_panel.anchor_left = 0.0
-	status_panel.anchor_top = 1.0
-	status_panel.anchor_right = 1.0
-	status_panel.anchor_bottom = 1.0
-	status_panel.offset_left = 10.0
-	status_panel.offset_top = -42.0
-	status_panel.offset_right = -10.0
-	status_panel.offset_bottom = -8.0
+	status_panel.custom_minimum_size = Vector2(0, 32)
+	status_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	status_panel.z_as_relative = false
-	status_panel.z_index = 22
 	var status_style := StyleBoxFlat.new()
-	status_style.bg_color = Color("#101923", 0.78)
-	status_style.border_color = Color("#a9bac4", 0.38)
+	status_style.bg_color = Color("#101923", 0.88)
+	status_style.border_color = Color("#a9bac4", 0.34)
 	status_style.set_border_width_all(1)
-	status_style.corner_radius_top_left = 8
-	status_style.corner_radius_top_right = 8
-	status_style.corner_radius_bottom_left = 8
-	status_style.corner_radius_bottom_right = 8
+	status_style.corner_radius_top_left = 7
+	status_style.corner_radius_top_right = 7
+	status_style.corner_radius_bottom_left = 7
+	status_style.corner_radius_bottom_right = 7
 	status_style.content_margin_left = 9
 	status_style.content_margin_right = 9
-	status_style.content_margin_top = 3
-	status_style.content_margin_bottom = 3
+	status_style.content_margin_top = 2
+	status_style.content_margin_bottom = 2
 	status_panel.add_theme_stylebox_override("panel", status_style)
 	status_label = _make_label("HEDEF: 2 kampı geç, zirveye ulaş. Sayılar çevredeki tuzakları gösterir; altın halka bilinmeyen tutamaktır.", 11)
 	status_label.add_theme_color_override("font_color", Color("#e0e8ec"))
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status_panel.add_child(status_label)
-	board_grid.add_child(status_panel)
+	screen.add_child(status_panel)
 
 	# Dağcı artık tek bir karakter olarak taşların üzerinde hareket eder.
 	climber_actor = ClimberActor.new()
