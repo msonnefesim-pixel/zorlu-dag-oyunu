@@ -303,10 +303,11 @@ func _run_gameplay_checks() -> void:
 	camp_indices.clear()
 	reached_camps.clear()
 
-	# Y74: önceki hareket tweeni tamamlanmadan yeni dokunuş kabul edilmez.
-	# Bayrak modu testi gerçek oyundaki bu kilide takılmamak için hareketin bitmesini bekler.
-	while game.get("climber_tween") != null and game.get("climber_tween").is_running():
-		await process_frame
+	# Y74: testler doğrudan mantık fonksiyonlarını çağırır; gerçek zamanlı animasyon beklenmez.
+	# Test kilitlenmesini önlemek için önceki görsel tween test düzeneğinde sonlandırılır.
+	if game.get("climber_tween") != null and game.get("climber_tween").is_running():
+		game.get("climber_tween").kill()
+	game.set("climber_tween", null)
 	print("OYUN TESTI: bayrak modu")
 	# Bayrak modu: aç/kapat, bayrak koy/kaldır ve canı koru.
 	var lives_before_flagging: int = int(game.get("lives"))
