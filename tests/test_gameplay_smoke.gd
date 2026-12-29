@@ -14,6 +14,10 @@ func _run_smoke_test() -> void:
 	assert(game.get("tile_buttons") is Array, "Tırmanış tutamakları oluşturulmalı.")
 	assert(game.get("tile_buttons").size() == 49, "7x7 dağ rotası 49 tutamak içermeli.")
 	assert(game.get("climber_actor") != null, "Dağcı karakteri oluşturulmalı.")
+	assert(game.get("tutorial_dialog") is AcceptDialog, "İlk kez oynayan kullanıcıya rehber sunulmalı.")
+	assert(game.get("help_button") is Button and game.get("help_button").text == "REHBER", "Oyun içinde rehber her zaman erişilebilir olmalı.")
+	assert(str(game.get("tutorial_dialog").dialog_text).contains("ALTIN HALKA") and str(game.get("tutorial_dialog").dialog_text).contains("KAMPLAR"), "Rehber tırmanış, mayın ve kontrol noktası kurallarını açıklamalı.")
+	assert(game.get("help_button").get_parent().get_child_count() == 4, "Telefon alt çubuğunda dört temel kontrol bulunmalı.")
 	assert(game.get("climb_trace_overlay") != null, "Gerçek tırmanış rotası katmanı oluşturulmalı.")
 	assert(game.get("climber_actor").size.x >= 128.0 and game.get("climber_actor").size.y >= 174.0, "Dağcı yeni büyük sahne ölçeğinde görünmeli.")
 	assert(game.get("climb_trace") is Array and game.get("climb_trace").size() == 1, "Yeni deneme başlangıç tutamağını rota kaydına almalı.")
@@ -33,5 +37,5 @@ func _run_smoke_test() -> void:
 
 	game.queue_free()
 	await process_frame
-	print("BAŞARILI: Y91 bağımsız durum bandı, 49 doğal tutamak, dağcı ve can kuralları doğrulandı.")
+	print("BAŞARILI: Y92 oyun rehberi, dört temel kontrol, 49 tutamak, dağcı ve can kuralları doğrulandı.")
 	quit(0)
