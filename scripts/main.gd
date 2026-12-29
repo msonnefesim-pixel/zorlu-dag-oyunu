@@ -364,6 +364,10 @@ func _on_tile_pressed(index: int) -> void:
 		return
 	if ice_crevasse_encounter != null and is_instance_valid(ice_crevasse_encounter):
 		return
+	# Y74: finish the current handhold transfer before accepting another touch.
+	# This prevents rapid taps from interrupting the climber/camera tween mid-step.
+	if climber_tween != null and climber_tween.is_running():
+		return
 
 	if revealed[index]:
 		if mines[index]:

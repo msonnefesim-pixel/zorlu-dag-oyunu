@@ -322,3 +322,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Diyagonal hareketlerde gövde salınımı ve duvardan ayrılma/yeniden temas hissi güçlendirildi.
 - [x] Hareket testleri yeni çekiş ritmini, kamera akışını ve sürüm eşitliğini doğrular.
 - [x] 7×7 mantık, mayınlar, güvenli rota, dokunma alanları, can/puan, kamplar ve yerel kayıt biçimi değiştirilmedi.
+
+
+## Y74 — Tırmanış adımı giriş kilidi
+- [x] Dağcı ve kamera mevcut tutamağa yerleşmeden yeni kaya dokunuşları kabul edilmez.
+- [x] Hızlı/üst üste dokunuşların devam eden karakter ve kamera tween'ini kesmesi engellenir.
+- [x] Hareket testi, dokunma kilidinin yalnızca aktif tırmanış sırasında çalıştığını kaynak üzerinden doğrular.
+- [x] Mayın, rota, can, puan, kamp, zirve, kayıt biçimi ve çevrimdışı çalışma değiştirilmedi.
+- [x] Görünür sürüm, test beklentileri ve build_version.txt Y74 olarak eşitlendi.
