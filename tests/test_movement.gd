@@ -143,6 +143,8 @@ func _run_movement_checks() -> void:
 	_check(main_source_y83.contains("board_grid.size.x * 0.155, 128.0, 170.0") and main_source_y83.contains("actor_width * 1.36"), "Dağcı oyun alanında daha büyük ve okunur görünmeli.")
 	var tile_source_y83: String = FileAccess.get_file_as_string("res://scripts/terrain_tile.gd")
 	_check(tile_source_y83.contains("0.125 + float((tile_seed + i) % 2) * 0.022") and tile_source_y83.contains("hold_shadow.r"), "Kaya tutamakları daha geniş, kalın ve katmanlı görünmeli.")
+	var board_source_y88: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
+	_check(board_source_y88.contains("Short fixed ladders connect selected timber crossings") and board_source_y88.contains("for rung in range(4)") and board_source_y88.contains("ladder_base"), "Ahşap geçitler kaya sahanlığına sabit merdivenlerle bağlanmalı.")
 	var board_source_y87: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")
 	_check(board_source_y87.contains("_draw_timber_crossing") and board_source_y87.contains("tread_count: int = 5") and board_source_y87.contains("Rope handrails"), "Kaya gecitlerinde ahsap basamaklar ve halat korkuluklar bulunmali.")
 	var board_source_y86: String = FileAccess.get_file_as_string("res://scripts/mountain_board.gd")

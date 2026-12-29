@@ -2919,6 +2919,22 @@ func _draw_timber_crossing(path: PackedVector2Array, palette: Dictionary, crossi
 		])
 		draw_polyline(rope_path, Color("#171b1c", 0.90), 3.1, true)
 		draw_polyline(rope_path, Color("#c6a06b", 0.94), 1.5, true)
+	# Short fixed ladders connect selected timber crossings to the next rock shelf.
+	# Their side rails are bolted into the cliff; rungs follow the slope.
+	if crossing_index % 3 == 1:
+		var ladder_base: Vector2 = finish + Vector2(-across.x * bridge_width * 0.68, 7.0)
+		var ladder_top: Vector2 = ladder_base + Vector2(-axis.x * 19.0, -22.0)
+		var ladder_side: Vector2 = across * 5.2
+		draw_line(ladder_base - ladder_side + Vector2(0.0, 2.0), ladder_top - ladder_side, Color("#151b20", 0.92), 5.0, true)
+		draw_line(ladder_base + ladder_side + Vector2(0.0, 2.0), ladder_top + ladder_side, Color("#151b20", 0.92), 5.0, true)
+		draw_line(ladder_base - ladder_side, ladder_top - ladder_side, Color("#9a7048", 0.98), 2.4, true)
+		draw_line(ladder_base + ladder_side, ladder_top + ladder_side, Color("#9a7048", 0.98), 2.4, true)
+		for rung in range(4):
+			var rung_t: float = float(rung + 1) / 5.0
+			var rung_center: Vector2 = ladder_base.lerp(ladder_top, rung_t)
+			draw_line(rung_center - ladder_side * 0.92, rung_center + ladder_side * 0.92, Color("#d0a16a", 0.98), 2.0, true)
+			draw_circle(rung_center - ladder_side * 0.92, 1.0, Color("#e6c18b"))
+			draw_circle(rung_center + ladder_side * 0.92, 1.0, Color("#e6c18b"))
 	# Occasional bridge lantern/reflector marks the crossing without UI text.
 	if crossing_index % 3 == 0:
 		var marker: Vector2 = start.lerp(finish, 0.5) + across * (bridge_width + 5.0) + Vector2(0.0, -9.0)

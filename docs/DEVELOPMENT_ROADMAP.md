@@ -436,3 +436,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testi ahşap basamakları ve halat korkuluk çizimini doğrular.
 - [x] Mayın, can, puan, kayıt, kamera ve 7×7 oyun mantığı değişmedi.
 - [x] Görünür sürüm ve build_version.txt Y87 olarak eşitlendi.
+
+
+## Y88 — Ahşap geçitlerden kaya sahanlıklarına merdiven bağlantıları
+- [x] Belirli ahşap geçitlerin bitişlerine kayaya ankrajlı kısa merdivenler eklendi.
+- [x] Merdivenlerde iki taşıyıcı yan kiriş, dört basamak ve metal bağlantı başları çizilir.
+- [x] Merdivenler yalnızca mevcut dekoratif geçitlerde görünür; oyun rotası, 49 dokunma hedefi veya mayın mantığı değişmez.
+- [x] Hareket testi merdiven bağlantılarının çizim katmanını doğrular.
+- [x] Görünür sürüm ve build_version.txt Y88 olarak eşitlendi.
