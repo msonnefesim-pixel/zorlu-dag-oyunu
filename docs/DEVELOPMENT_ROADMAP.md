@@ -419,3 +419,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Hareket testi şelale ve kamp çizim katmanlarının varlığını denetler.
 - [x] Oyun kuralları, mayınlar, canlar, kayıt, kamera ve rota sistemi değiştirilmedi.
 - [x] Görünür sürüm ve build_version.txt Y85 olarak eşitlendi.
+
+
+## Y86 — Rota işaretleri ve erzak sandığı
+- [x] Sağ kenardaki güvenli kaya sahanlığına metal kuşaklı, kilitli erzak sandığı eklendi.
+- [x] Sol köprü inişine rüzgârda hafifçe dalgalanan rota bayrağı eklendi.
+- [x] Bayrak renkleri dört dağın iklimine uyum sağlar; ana tırmanış alanı ve 49 dokunma hedefi dışında kalır.
+- [x] Hareket testi sandık ve bayrak çizim katmanlarını doğrular.
+- [x] Oyun kuralları, mayınlar, canlar, kayıt ve kamera sistemi değiştirilmedi.

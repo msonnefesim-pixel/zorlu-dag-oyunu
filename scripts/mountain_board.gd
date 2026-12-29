@@ -2341,6 +2341,7 @@ func _draw() -> void:
 	# Y85: recognizable alpine landmarks frame the climbing wall, away from its central route.
 	_draw_waterfall_landmark(w, h, p)
 	_draw_basecamp_landmark(w, h, p)
+	_draw_supply_cache_and_route_flag(w, h, p)
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if snow_active:
@@ -2820,4 +2821,45 @@ func _draw_basecamp_landmark(w: float, h: float, p: Dictionary) -> void:
 	draw_rect(pack, Color("#263b43"))
 	draw_rect(Rect2(pack.position + Vector2(2.0, 2.0), Vector2(pack.size.x - 4.0, pack.size.y * 0.30)), Color("#c17a43"))
 	draw_line(Vector2(pack.position.x + pack.size.x * 0.5, pack.position.y + 2.0), Vector2(pack.position.x + pack.size.x * 0.5, pack.position.y + pack.size.y - 2.0), Color("#d8c49e"), 1.0, true)
+
+
+
+func _draw_supply_cache_and_route_flag(w: float, h: float, p: Dictionary) -> void:
+	# A weathered supply chest sits on a narrow shelf at the outer right edge.
+	# Its silhouette stays outside the central 7x7 interaction field.
+	var chest_center := Vector2(w * 0.805, h * 0.845)
+	_draw_safe_polygon(PackedVector2Array([
+		chest_center + Vector2(-w * 0.038, h * 0.012),
+		chest_center + Vector2(-w * 0.030, -h * 0.030),
+		chest_center + Vector2(w * 0.030, -h * 0.030),
+		chest_center + Vector2(w * 0.039, h * 0.012),
+		chest_center + Vector2(w * 0.028, h * 0.035),
+		chest_center + Vector2(-w * 0.028, h * 0.035)
+	]), Color("#101820", 0.72))
+	_draw_safe_polygon(PackedVector2Array([
+		chest_center + Vector2(-w * 0.034, -h * 0.028),
+		chest_center + Vector2(w * 0.034, -h * 0.028),
+		chest_center + Vector2(w * 0.032, h * 0.018),
+		chest_center + Vector2(-w * 0.032, h * 0.018)
+	]), Color("#80502f"))
+	draw_rect(Rect2(chest_center + Vector2(-w * 0.032, -h * 0.006), Vector2(w * 0.064, h * 0.026)), Color("#a66c3b"))
+	draw_line(chest_center + Vector2(-w * 0.032, -h * 0.006), chest_center + Vector2(w * 0.032, -h * 0.006), Color("#e1b36f", 0.86), 2.0, true)
+	draw_rect(Rect2(chest_center + Vector2(-w * 0.005, -h * 0.012), Vector2(w * 0.010, h * 0.025)), Color("#d7b56e"))
+	draw_circle(chest_center + Vector2(0.0, h * 0.002), 1.7, Color("#28313a"))
+	for band_x in [-0.026, 0.026]:
+		draw_line(chest_center + Vector2(w * band_x, -h * 0.026), chest_center + Vector2(w * band_x, h * 0.022), Color("#d6b477", 0.82), 1.5, true)
+	# A small wind-caught route pennant marks a bridge landing on the left.
+	var pole_base := Vector2(w * 0.205, h * 0.555)
+	var pole_top := pole_base + Vector2(0.0, -h * 0.095)
+	draw_line(pole_base + Vector2(1.5, 1.0), pole_top + Vector2(1.5, 1.0), Color("#080e14", 0.70), 3.2, true)
+	draw_line(pole_base, pole_top, Color("#c4cbd0"), 1.8, true)
+	var flutter: float = sin(ambience_time * 2.6) * w * 0.009
+	var flag_tint: Color = Color("#c65c43") if mountain_style < 2 else Color("#e2f3f8")
+	_draw_safe_polygon(PackedVector2Array([
+		pole_top, pole_top + Vector2(w * 0.060, h * 0.012 + flutter),
+		pole_top + Vector2(w * 0.046, h * 0.043 + flutter * 0.5),
+		pole_top + Vector2(0.0, h * 0.034)
+	]), flag_tint)
+	draw_line(pole_top + Vector2(2.0, h * 0.008), pole_top + Vector2(w * 0.052, h * 0.018 + flutter), Color("#fff0d9", 0.64), 1.0, true)
+	draw_circle(pole_base, 3.0, p["shadow"].lightened(0.22))
 
