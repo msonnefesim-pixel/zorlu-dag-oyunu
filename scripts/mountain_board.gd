@@ -112,14 +112,18 @@ func _layout_terrain_tiles() -> void:
 		# dagilmis tutamaklar gibi saga-sola kirilarak ilerler.
 		var row_phase: float = float(row) * 1.13
 		var col_phase: float = float(col) * 1.47 + row_phase
-		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.065
-		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.035
+		# Y89: her tutamak ayni yatay hatta dizilmez; kaya omurgasi boyunca
+		# satir kaymasi ve kademeli cikinti dalgalariyla dogal bir rota olusturur.
+		var row_drift: float = sin(row_phase * 0.92) * size.x * 0.045
+		var stagger: float = sin(row_phase + float(col) * 0.82) * size.x * 0.078
+		var ledge_break: float = cos(col_phase * 0.73) * size.x * 0.045
+		var fractured_face: float = sin(float(col) * 1.18 + row_phase * 1.10) * size.x * 0.026
 		var x_ratio: float = (float(col) - 3.0) / 3.0
 		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
-		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break
+		var x: float = center_x + x_ratio * horizontal_span * 0.5 + row_drift + stagger + ledge_break + fractured_face
 		var y: float = start_y + y_ratio * vertical_span
-		y += sin(float(i) * 1.91) * base_h * 0.34
-		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.16
+		y += sin(float(i) * 1.91) * base_h * 0.38
+		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.20
 
 		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
 		var tile_w: float = maxf(44.0, base_w * size_variation)
@@ -334,14 +338,16 @@ func _get_climbing_hold_centers(viewport_size: Vector2) -> PackedVector2Array:
 		var col: int = i % BOARD_SIZE
 		var row_phase: float = float(row) * 1.13
 		var col_phase: float = float(col) * 1.47 + row_phase
-		var stagger: float = sin(row_phase + float(col) * 0.82) * viewport_size.x * 0.065
-		var ledge_break: float = cos(col_phase * 0.73) * viewport_size.x * 0.035
+		var row_drift: float = sin(row_phase * 0.92) * viewport_size.x * 0.045
+		var stagger: float = sin(row_phase + float(col) * 0.82) * viewport_size.x * 0.078
+		var ledge_break: float = cos(col_phase * 0.73) * viewport_size.x * 0.045
+		var fractured_face: float = sin(float(col) * 1.18 + row_phase * 1.10) * viewport_size.x * 0.026
 		var x_ratio: float = (float(col) - 3.0) / 3.0
 		var y_ratio: float = float(row) / float(BOARD_SIZE - 1)
-		var x: float = center_x + x_ratio * horizontal_span * 0.5 + stagger + ledge_break
+		var x: float = center_x + x_ratio * horizontal_span * 0.5 + row_drift + stagger + ledge_break + fractured_face
 		var y: float = start_y + y_ratio * vertical_span
-		y += sin(float(i) * 1.91) * base_h * 0.34
-		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.16
+		y += sin(float(i) * 1.91) * base_h * 0.38
+		y += cos(float(col) * 1.67 + float(row) * 0.91) * base_h * 0.20
 		var size_variation: float = 0.84 + float((i * 11 + row * 5) % 8) * 0.045
 		var tile_w: float = maxf(44.0, base_w * size_variation)
 		var tile_h: float = maxf(44.0, base_h * (0.88 + float((i * 7) % 5) * 0.065))

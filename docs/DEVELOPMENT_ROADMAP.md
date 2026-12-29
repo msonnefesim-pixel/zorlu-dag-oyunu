@@ -444,3 +444,13 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Merdivenler yalnızca mevcut dekoratif geçitlerde görünür; oyun rotası, 49 dokunma hedefi veya mayın mantığı değişmez.
 - [x] Hareket testi merdiven bağlantılarının çizim katmanını doğrular.
 - [x] Görünür sürüm ve build_version.txt Y88 olarak eşitlendi.
+
+
+## Y89 — Ana tırmanış sahnesini bütünleştirme
+- [x] Üst HUD sıkıştırıldı; durum mesajı kaya duvarının alt kenarına taşınarak oynanabilir tırmanış alanı büyütüldü.
+- [x] 49 tutamağın yerleşimi satır kayması, kaya kırığı ve dikey düzensizlikle daha doğal bir uçurum rotasına dönüştürüldü.
+- [x] Köprü, ankraj halatları, merdiven, şelale ve ana kamp mevcut dağ duvarı kompozisyonunda korunarak tek sahne içinde birleştirildi.
+- [x] 7×7 mantık, 49 hedef, mayınlar, güvenli rota, kamplar, canlar, puanlar ve yerel kayıt yapısı değiştirilmedi.
+- [x] Çevrimdışı çalışma ve mevcut PWA servis çalışanı güncelleme mekanizması korundu.
+- [ ] Godot, Android APK ve Web dağıtım testleri tamamlanacak; kurulu Chrome PWA'da Y89 ayrıca doğrulanacak.
+- [x] Görünür sürüm ve build_version.txt Y89 olarak eşitlendi.
