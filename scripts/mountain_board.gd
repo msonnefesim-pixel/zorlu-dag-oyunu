@@ -2409,6 +2409,8 @@ func _draw() -> void:
 		draw_circle(Vector2(flake_x, flake_y), 0.7 + float(flake % 3) * 0.28, Color("#f3fbff", flake_alpha))
 		draw_line(Vector2(flake_x - 1.0, flake_y), Vector2(flake_x + 1.0, flake_y - 0.6), Color("#e4f6ff", flake_alpha * 0.55), 0.65, true)
 
+	_draw_foreground_depth_frame(w, h, p)
+
 	# Low foreground silhouettes frame the foot of the mountain.
 	for i in range(9):
 		var tx: float = w * (0.035 + float(i) * 0.115)
@@ -2417,7 +2419,61 @@ func _draw() -> void:
 			Vector2(tx, ty), Vector2(tx - 7, ty + 18), Vector2(tx + 7, ty + 18)
 		]), Color("#14251f", 0.88))
 		_draw_safe_polygon(PackedVector2Array([
-			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9, ty + 23)
+			Vector2(tx, ty + 8), Vector2(tx - 9, ty + 23), Vector2(tx + 9,
+func _draw_foreground_depth_frame(w: float, h: float, p: Dictionary) -> void:
+	# Y90: near-camera rock shoulders frame the playable cliff and create
+	# a stronger foreground/midground separation without covering the route.
+	var left_shadow := Color(p["shadow"].r, p["shadow"].g, p["shadow"].b, 0.94)
+	var left_face := Color(p["rock"].r, p["rock"].g, p["rock"].b, 0.96)
+	var lit_edge := Color(p["ridge"].r, p["ridge"].g, p["ridge"].b, 0.44)
+	var left_shoulder := PackedVector2Array([
+		Vector2(0.0, h * 0.59), Vector2(w * 0.045, h * 0.55),
+		Vector2(w * 0.092, h * 0.64), Vector2(w * 0.112, h * 0.79),
+		Vector2(w * 0.082, h), Vector2(0.0, h)
+	])
+	_draw_safe_polygon(left_shoulder, left_shadow)
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(0.0, h * 0.70), Vector2(w * 0.045, h * 0.64),
+		Vector2(w * 0.074, h * 0.75), Vector2(w * 0.052, h * 0.91),
+		Vector2(0.0, h * 0.96)
+	]), left_face)
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.045, h * 0.55), Vector2(w * 0.092, h * 0.64),
+		Vector2(w * 0.112, h * 0.79)
+	]), lit_edge, 2.0, true)
+
+	var right_shoulder := PackedVector2Array([
+		Vector2(w, h * 0.56), Vector2(w * 0.955, h * 0.60),
+		Vector2(w * 0.918, h * 0.72), Vector2(w * 0.902, h * 0.86),
+		Vector2(w * 0.938, h), Vector2(w, h)
+	])
+	_draw_safe_polygon(right_shoulder, left_shadow)
+	_draw_safe_polygon(PackedVector2Array([
+		Vector2(w, h * 0.72), Vector2(w * 0.955, h * 0.69),
+		Vector2(w * 0.928, h * 0.81), Vector2(w * 0.952, h * 0.94),
+		Vector2(w, h * 0.97)
+	]), left_face.darkened(0.12))
+	draw_polyline(PackedVector2Array([
+		Vector2(w * 0.955, h * 0.60), Vector2(w * 0.918, h * 0.72),
+		Vector2(w * 0.902, h * 0.86)
+	]), lit_edge, 1.8, true)
+
+	# Short fractured seams catch light on the near faces; deterministic
+	# placement keeps the scene stable and costs no extra animation work.
+	for crack in range(4):
+		var y: float = h * (0.68 + float(crack) * 0.065)
+		var lx: float = w * (0.025 + float(crack % 2) * 0.018)
+		var rx: float = w * (0.975 - float(crack % 2) * 0.018)
+		draw_polyline(PackedVector2Array([
+			Vector2(lx, y), Vector2(lx + w * 0.012, y + h * 0.022),
+			Vector2(lx + w * 0.006, y + h * 0.045)
+		]), Color(left_shadow.r, left_shadow.g, left_shadow.b, 0.78), 1.8, true)
+		draw_polyline(PackedVector2Array([
+			Vector2(rx, y + h * 0.012), Vector2(rx - w * 0.010, y + h * 0.032),
+			Vector2(rx - w * 0.004, y + h * 0.052)
+		]), Color(left_shadow.r, left_shadow.g, left_shadow.b, 0.78), 1.8, true)
+
+ ty + 23)
 		]), Color("#1b3028", 0.92))
 
 func _draw_cliff_serpent(w: float, h: float) -> void:
