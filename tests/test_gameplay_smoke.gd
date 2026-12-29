@@ -21,6 +21,13 @@ func _run_smoke_test() -> void:
 	assert(game.get("climb_trace_overlay") != null, "Gerçek tırmanış rotası katmanı oluşturulmalı.")
 	assert(game.get("climber_actor").size.x >= 128.0 and game.get("climber_actor").size.y >= 174.0, "Dağcı yeni büyük sahne ölçeğinde görünmeli.")
 	assert(game.get("climb_trace") is Array and game.get("climb_trace").size() == 1, "Yeni deneme başlangıç tutamağını rota kaydına almalı.")
+	assert(int(game.get("climb_streak")) == 0, "Yeni deneme tırmanış serisini sıfırlamalı.")
+	game.set("attempt_points", 0)
+	game.call("_award_safe_climb_step")
+	game.call("_award_safe_climb_step")
+	assert(int(game.get("attempt_points")) == 20 and int(game.get("climb_streak")) == 2, "İki güvenli tutamak temel puan ve seri oluşturmalı.")
+	game.call("_award_safe_climb_step")
+	assert(int(game.get("attempt_points")) == 45 and int(game.get("best_climb_streak")) == 3, "Üç güvenli adımda +15 seri bonusu verilmeli.")
 	assert(bool(game.get("climber_actor").visible), "Dağcı başlangıçta görünür olmalı.")
 	var status_panel = game.get("status_label").get_parent()
 	assert(status_panel.get_parent() == game.get("board_grid").get_parent(), "Durum bandı dağ sahnesinin dışında, aynı ekran düzeninde bulunmalı.")
@@ -37,5 +44,5 @@ func _run_smoke_test() -> void:
 
 	game.queue_free()
 	await process_frame
-	print("BAŞARILI: Y92 oyun rehberi, dört temel kontrol, 49 tutamak, dağcı ve can kuralları doğrulandı.")
+	print("BAŞARILI: Y93 tırmanış serisi/bonusları, Y92 rehber, kontroller, 49 tutamak ve can kuralları doğrulandı.")
 	quit(0)
