@@ -489,6 +489,7 @@ func _draw_cliff_bridge_network(w: float, h: float, palette: Dictionary) -> void
 		if path_index % 3 == 0:
 			var chip: Vector2 = path[1].lerp(path[2], 0.5)
 			draw_line(chip, chip + Vector2(-4.0, 5.0), Color(ledge_dark.r, ledge_dark.g, ledge_dark.b, 0.62), 1.4, true)
+		_draw_timber_crossing(path, palette, path_index)
 
 func _draw_safe_polygon(points: PackedVector2Array, tint: Color) -> void:
 	if points.size() < 3:
@@ -2862,4 +2863,65 @@ func _draw_supply_cache_and_route_flag(w: float, h: float, p: Dictionary) -> voi
 	]), flag_tint)
 	draw_line(pole_top + Vector2(2.0, h * 0.008), pole_top + Vector2(w * 0.052, h * 0.018 + flutter), Color("#fff0d9", 0.64), 1.0, true)
 	draw_circle(pole_base, 3.0, p["shadow"].lightened(0.22))
+
+
+
+func _draw_timber_crossing(path: PackedVector2Array, palette: Dictionary, crossing_index: int) -> void:
+	# Short timber treads sit on the existing rock ledges; they are visual
+	# stepping bridges, not new movement targets or changes to the 7x7 route.
+	if path.size() < 2:
+		return
+	var start: Vector2 = path[0]
+	var finish: Vector2 = path[path.size() - 1]
+	var axis: Vector2 = (finish - start).normalized()
+	var across: Vector2 = Vector2(-axis.y, axis.x)
+	var bridge_width: float = 15.0
+	var tread_count: int = 5
+	# Dark understructure and two side stringers anchor the boards to the cliff.
+	var left_start: Vector2 = start + across * bridge_width
+	var left_end: Vector2 = finish + across * bridge_width
+	var right_start: Vector2 = start - across * bridge_width
+	var right_end: Vector2 = finish - across * bridge_width
+	draw_line(left_start + Vector2(0.0, 4.0), left_end + Vector2(0.0, 4.0), Color("#10171c", 0.88), 4.0, true)
+	draw_line(right_start + Vector2(0.0, 4.0), right_end + Vector2(0.0, 4.0), Color("#10171c", 0.88), 4.0, true)
+	draw_line(left_start, left_end, Color("#65432e", 0.96), 2.4, true)
+	draw_line(right_start, right_end, Color("#65432e", 0.96), 2.4, true)
+	for tread in range(tread_count):
+		var t: float = (float(tread) + 0.5) / float(tread_count)
+		var center: Vector2 = start.lerp(finish, t)
+		var half: float = bridge_width * (0.88 if tread % 2 == 0 else 0.78)
+		var board_points := PackedVector2Array([
+			center - across * half + Vector2(0.0, -2.0),
+			center + across * half + Vector2(0.0, -2.0),
+			center + across * half + Vector2(0.0, 3.0),
+			center - across * half + Vector2(0.0, 3.0)
+		])
+		_draw_safe_polygon(board_points, Color("#8b5d39") if tread % 2 == 0 else Color("#a87545"))
+		draw_line(board_points[0], board_points[1], Color("#e2b77b", 0.84), 1.15, true)
+		draw_line(board_points[3], board_points[2], Color("#402c22", 0.88), 1.0, true)
+		for nail_side in [-1.0, 1.0]:
+			var nail: Vector2 = center + across * half * 0.72 * nail_side
+			draw_circle(nail, 1.05, Color("#d7c29a", 0.96))
+	# Rope handrails rise on short posts, with a visible dip between supports.
+	for side in [-1.0, 1.0]:
+		var rail_start: Vector2 = start + across * bridge_width * side + Vector2(0.0, -7.0)
+		var rail_end: Vector2 = finish + across * bridge_width * side + Vector2(0.0, -7.0)
+		for post in range(3):
+			var t: float = float(post) / 2.0
+			var foot: Vector2 = rail_start.lerp(rail_end, t)
+			var top: Vector2 = foot + Vector2(0.0, -8.0)
+			draw_line(foot, top, Color("#30251e", 0.96), 2.2, true)
+			draw_circle(top, 1.8, Color("#d2b17d", 0.98))
+		var rope_path := PackedVector2Array([
+			rail_start,
+			rail_start.lerp(rail_end, 0.5) + Vector2(0.0, 2.0),
+			rail_end
+		])
+		draw_polyline(rope_path, Color("#171b1c", 0.90), 3.1, true)
+		draw_polyline(rope_path, Color("#c6a06b", 0.94), 1.5, true)
+	# Occasional bridge lantern/reflector marks the crossing without UI text.
+	if crossing_index % 3 == 0:
+		var marker: Vector2 = start.lerp(finish, 0.5) + across * (bridge_width + 5.0) + Vector2(0.0, -9.0)
+		draw_circle(marker, 3.4, Color("#ffc875", 0.16))
+		draw_circle(marker, 1.4, Color("#f4cf8b", 0.90))
 

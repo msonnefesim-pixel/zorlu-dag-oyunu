@@ -427,3 +427,12 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Bayrak renkleri dört dağın iklimine uyum sağlar; ana tırmanış alanı ve 49 dokunma hedefi dışında kalır.
 - [x] Hareket testi sandık ve bayrak çizim katmanlarını doğrular.
 - [x] Oyun kuralları, mayınlar, canlar, kayıt ve kamera sistemi değiştirilmedi.
+
+
+## Y87 — Ahşap kaya geçitleri ve halat korkuluklar
+- [x] Mevcut kaya eşiklerinin üzerine beşer ahşap basamaklı dar geçitler çizildi.
+- [x] Geçitlere yan kiriş, metal çivi başları, kısa dikmeler ve sarkmalı halat korkuluklar eklendi.
+- [x] Geçitler mevcut dekoratif kaya köprü yollarını izler; yeni tıklama hedefi veya farklı güvenli rota oluşturmaz.
+- [x] Hareket testi ahşap basamakları ve halat korkuluk çizimini doğrular.
+- [x] Mayın, can, puan, kayıt, kamera ve 7×7 oyun mantığı değişmedi.
+- [x] Görünür sürüm ve build_version.txt Y87 olarak eşitlendi.
