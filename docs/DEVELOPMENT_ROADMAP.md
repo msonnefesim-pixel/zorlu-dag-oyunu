@@ -394,3 +394,11 @@ Bu dosya, mevcut kodda bulunan özelliklerle henüz planlanan işleri birbirinde
 - [x] Kesinti işaretleri kayıt dosyasına yazılır ve eski kayıtlar için geriye dönük uyumluluk korunur.
 - [x] Hareket testleri kamera senkronunu, halat hareketini ve rota kesintilerini doğrular.
 - [x] Görünür sürüm ve build_version.txt Y82 olarak eşitlendi.
+
+
+## Y83 — Oynanış sahnesinde dağcı ve kaya tutamaklarını büyütme
+- [x] Dağcı karakterinin oyun alanındaki çizim alanı yaklaşık %40–60 büyütüldü; ekranda ana odak hâline getirildi.
+- [x] El ve ayak tutamakları daha geniş, kalın kaya çıkıntıları olarak yeniden oranlandı; üst dudak ve alt gölge derinliği artırıldı.
+- [x] 7×7 mantıksal rota, dokunma alanları, mayınlar, kamplar, puan ve kayıt sistemi değişmeden bırakıldı.
+- [x] Godot açılış testi dağcı boyutunu, hareket testi kaya tutamaklarının yeni oranlarını doğrular.
+- [x] Görünür sürüm ve build_version.txt Y83 olarak eşitlendi.

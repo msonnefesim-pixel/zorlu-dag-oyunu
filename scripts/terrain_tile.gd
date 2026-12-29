@@ -125,24 +125,25 @@ func _draw() -> void:
 	var holds: PackedVector2Array = _get_hold_anchor_points(Vector2(w, h))
 	for i in range(holds.size()):
 		var point: Vector2 = holds[i] + Vector2(0.0, contact_impact * 1.8)
-		var half_width: float = w * (0.085 + float((tile_seed + i) % 2) * 0.018)
+		var half_width: float = w * (0.125 + float((tile_seed + i) % 2) * 0.022)
 		var lip := PackedVector2Array([
 			point + Vector2(-half_width, h * 0.018),
-			point + Vector2(-half_width * 0.62, -h * 0.035),
-			point + Vector2(half_width * 0.60, -h * 0.032),
+			point + Vector2(-half_width * 0.62, -h * 0.052),
+			point + Vector2(half_width * 0.60, -h * 0.048),
 			point + Vector2(half_width, h * 0.018),
-			point + Vector2(half_width * 0.72, h * 0.075),
-			point + Vector2(-half_width * 0.78, h * 0.075)
+			point + Vector2(half_width * 0.72, h * 0.092),
+			point + Vector2(-half_width * 0.78, h * 0.092)
 		])
 		var underside := PackedVector2Array([
 			point + Vector2(-half_width, h * 0.018),
 			point + Vector2(half_width, h * 0.018),
-			point + Vector2(half_width * 1.10, h * 0.10),
-			point + Vector2(-half_width * 0.78, h * 0.10)
+			point + Vector2(half_width * 1.10, h * 0.12),
+			point + Vector2(-half_width * 0.78, h * 0.12)
 		])
 		_draw_validated_polygon(underside, hold_shadow)
 		_draw_validated_polygon(lip, terrain_color.darkened(0.20))
-		draw_line(point + Vector2(-half_width * 0.62, -h * 0.035), point + Vector2(half_width * 0.60, -h * 0.032), hold_tint, 1.5, true)
+		draw_line(point + Vector2(-half_width * 0.62, -h * 0.052), point + Vector2(half_width * 0.60, -h * 0.048), hold_tint, 2.0, true)
+		draw_line(point + Vector2(-half_width * 0.48, h * 0.038), point + Vector2(half_width * 0.42, h * 0.038), Color(hold_shadow.r, hold_shadow.g, hold_shadow.b, 0.62), 1.0, true)
 		if mountain_style >= 2:
 			var frost_alpha: float = 0.48 if mountain_style == 2 else 0.70
 			draw_line(point + Vector2(-half_width * 0.52, -h * 0.026), point + Vector2(half_width * 0.48, -h * 0.024), Color("#effaff", frost_alpha), 1.0, true)
